@@ -792,6 +792,7 @@ class LangGraphProtectionPipeline(DomainServices):
         price_lambda: float = 1.0,
         price_decay: float = 1.0,
         meter: DisclosureMeter | None = None,
+        evolution=None,
     ):
         super().__init__(deepcopy(config), list(resources))
         self.guard, self.watermark = guard, watermark
@@ -803,6 +804,8 @@ class LangGraphProtectionPipeline(DomainServices):
         self.price_lambda = price_lambda
         self.price_decay = price_decay
         self.meter = meter
+        # None keeps delivery identical. A value is reviewed only after success.
+        self.evolution = evolution
         self.generator = generator
         self.monitor = monitor or LangSmithMonitor()
         self.graph = build_graph()
@@ -826,11 +829,20 @@ class LangGraphProtectionPipeline(DomainServices):
                     )
                 if frame.result is None:
                     raise PermissionError("Governance blocked delivery")
-                return frame.result
+                result = frame.result
             except Exception:
                 # A node failed before finalize could settle the reserved receipts.
                 _cancel_disclosures(frame)
                 raise
+            else:
+                if self.evolution is not None:
+                    self.evolution.background_review(
+                        [
+                            (item.resource.resource_id, item.resource.content)
+                            for item in frame.retrieved
+                        ]
+                    )
+                return result
             finally:
                 self.last_trace = recorder.to_dict()
                 if outer is None:
