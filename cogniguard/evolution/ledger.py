@@ -199,6 +199,34 @@ class EvolutionLedger:
             self._current[target] = chosen
         return touched
 
+    def restore_versions(self, version_ids: set[str]) -> list[str]:
+        """Return quarantined or rolled-back versions to committed.
+
+        Quarantined source ids stay quarantined. A restored version is taken
+        out of the quarantined-version set, so a later proposal may cite it.
+        Each touched target's current version becomes its newest committed row.
+        """
+        restored: list[str] = []
+        targets: set[str] = set()
+        for version_id in version_ids:
+            record = self._versions.get(version_id)
+            if record is None or record.status not in {"quarantined", "rolled_back"}:
+                continue
+            record.status = "committed"
+            self._quarantined_versions.discard(version_id)
+            restored.append(version_id)
+            targets.add(record.event.target)
+        for target in targets:
+            chosen: str | None = None
+            chosen_order = -1
+            for candidate in self._by_target.get(target, []):
+                record = self._versions[candidate]
+                if record.status == "committed" and record.order > chosen_order:
+                    chosen = candidate
+                    chosen_order = record.order
+            self._current[target] = chosen
+        return restored
+
     def _require(self, version_id: str) -> _Record:
         try:
             return self._versions[version_id]
