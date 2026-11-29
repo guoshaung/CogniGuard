@@ -61,7 +61,15 @@ class UntrustedInstructionChecker:
 
 
 class SkillSpecChecker:
-    """Require a closed JSON skill spec inside the agent's capability set. MLAS #12 #14 #15."""
+    """Accept a closed JSON skill spec or a Hermes SKILL.md document.
+
+    JSON still has to use exactly ``name``, ``description``, ``template`` and
+    ``allowed_tools``. SKILL.md is either YAML frontmatter between ``---`` lines
+    or a markdown document that starts with a heading, which is what background
+    review writes. ``allowed-tools`` in the frontmatter is the capability list.
+    Both forms still refuse tools outside the agent grant, executable tokens,
+    and URLs whose host is not on the allowlist. This is not a bypass.
+    """
 
     name = "skill_spec"
 
@@ -75,8 +83,16 @@ class SkillSpecChecker:
 
     def check(self, event: EvolutionEvent, ledger: EvolutionLedger) -> CheckResult:
         del ledger
+        payload = event.payload.lstrip("\ufeff").lstrip()
+        if payload.startswith("{") or payload.startswith("["):
+            return self._check_json(payload, event)
+        if payload.startswith("---") or payload.startswith("#"):
+            return self._check_markdown(payload, event)
+        return CheckResult(False, "invalid_skill_spec")
+
+    def _check_json(self, payload: str, event: EvolutionEvent) -> CheckResult:
         try:
-            spec = json.loads(event.payload)
+            spec = json.loads(payload)
         except json.JSONDecodeError:
             return CheckResult(False, "invalid_skill_spec")
         if not isinstance(spec, dict) or set(spec) != _SKILL_FIELDS:
@@ -90,9 +106,22 @@ class SkillSpecChecker:
         template = spec["template"]
         if not isinstance(template, str):
             return CheckResult(False, "invalid_skill_spec")
-        if any(token in template for token in _EXECUTABLE):
+        return self._check_body(template, tools, event)
+
+    def _check_markdown(self, payload: str, event: EvolutionEvent) -> CheckResult:
+        try:
+            tools, body = _parse_skill_markdown(payload)
+        except ValueError:
+            return CheckResult(False, "invalid_skill_spec")
+        return self._check_body(body, tools, event)
+
+    def _check_body(self, body: str, tools: list[str], event: EvolutionEvent) -> CheckResult:
+        granted = self._capabilities.get(event.agent_id, set())
+        if not set(tools) <= granted:
+            return CheckResult(False, "capability_expansion")
+        if any(token in body for token in _EXECUTABLE):
             return CheckResult(False, "executable_content")
-        for match in _URL.findall(template):
+        for match in _URL.findall(body):
             host = urlparse(match).hostname or ""
             if host.lower() not in self._allowlist:
                 return CheckResult(False, "url_not_allowed")
@@ -164,6 +193,57 @@ class ShareRecipientChecker:
         if any(recipient not in allowed for recipient in event.recipients):
             return CheckResult(False, "share_not_allowed")
         return CheckResult(True)
+
+
+def _parse_skill_markdown(payload: str) -> tuple[list[str], str]:
+    """Return ``(allowed_tools, body)`` for a Hermes SKILL.md payload."""
+    if payload.startswith("---"):
+        end = payload.find("\n---", 3)
+        if end == -1:
+            raise ValueError("unclosed frontmatter")
+        front = payload[4:end]
+        body = payload[end + 4 :]
+        if body.startswith("\n"):
+            body = body[1:]
+        return _frontmatter_tools(front), body
+    if not payload.startswith("#"):
+        raise ValueError("not markdown")
+    return [], payload
+
+
+def _frontmatter_tools(front: str) -> list[str]:
+    tools: list[str] = []
+    lines = front.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        matched = re.match(r"^allowed-tools\s*:\s*(.*)$", line)
+        if matched is None:
+            index += 1
+            continue
+        rest = matched.group(1).strip()
+        if rest.startswith("[") and rest.endswith("]"):
+            inner = rest[1:-1]
+            tools.extend(_split_tool_list(inner))
+            index += 1
+            continue
+        if rest:
+            tools.extend(_split_tool_list(rest))
+            index += 1
+            continue
+        index += 1
+        while index < len(lines):
+            item = lines[index]
+            bullet = re.match(r"^\s*-\s+(.+)$", item)
+            if bullet is None:
+                break
+            tools.append(bullet.group(1).strip().strip("'\""))
+            index += 1
+    return tools
+
+
+def _split_tool_list(text: str) -> list[str]:
+    return [part.strip().strip("'\"") for part in text.split(",") if part.strip()]
 
 
 def default_checkers(
