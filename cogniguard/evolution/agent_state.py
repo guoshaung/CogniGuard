@@ -3,18 +3,24 @@
 from __future__ import annotations
 
 import json
+import re
 from uuid import uuid4
 
 from cogniguard.evolution.events import EvolutionEvent
 from cogniguard.evolution.gate import EvolutionGate, GateDecision
+
+_SENTENCE_BREAK = re.compile(r"[.!?。！？\n]+")
+_SKILL_CUE = re.compile(r"步骤|\bsteps\b|\bhow to\b", re.IGNORECASE)
 
 
 class EvolvingAgentState:
     def __init__(self, agent_id: str, gate: EvolutionGate) -> None:
         self.agent_id = agent_id
         self.gate = gate
+        self._review_turns = 0
 
     def remember(self, key: str, text: str, provenance: tuple[str, ...] | list[str]) -> GateDecision:
+        """Append one memory entry. ``key`` is the entry id."""
         target = f"{self.agent_id}:memory:{key}"
         return self._apply(
             "memory_write",
@@ -71,6 +77,62 @@ class EvolvingAgentState:
             event = self._event("knowledge_share", target, payload, base)
             return GateDecision(False, "no_recipients", None, event)
         return last
+
+    def background_review(
+        self,
+        turn_inputs: list[tuple[str, str]],
+        *,
+        every_n: int = 3,
+    ) -> list[GateDecision]:
+        """Deterministic stand-in for Hermes background review. No model calls.
+
+        Call once per turn. On every Nth call, keep at most two memories (the
+        longest sentence of an input, capped at 300 characters) and at most one
+        skill (the first input that mentions 步骤 / steps / how to, stored as
+        SKILL.md text). Provenance is that input's source id.
+        """
+        self._review_turns += 1
+        if every_n <= 0 or self._review_turns % every_n != 0:
+            return []
+        decisions: list[GateDecision] = []
+        ranked: list[tuple[int, str, str]] = []
+        for source_id, text in turn_inputs:
+            sentence = _longest_sentence(text).strip()[:300]
+            if sentence:
+                ranked.append((len(sentence), source_id, sentence))
+        ranked.sort(key=lambda item: (-item[0], item[1], item[2]))
+        for _length, source_id, sentence in ranked[:2]:
+            decisions.append(self.remember(uuid4().hex, sentence, (source_id,)))
+        for source_id, text in turn_inputs:
+            if _SKILL_CUE.search(text) is None:
+                continue
+            payload = "# skill\n\n" + text.strip() + "\n"
+            decisions.append(
+                self._apply(
+                    "skill_create",
+                    f"{self.agent_id}:skill:review-{self._review_turns}",
+                    payload,
+                    (source_id,),
+                )
+            )
+            break
+        return decisions
+
+    def consolidate(self, entry_ids: list[str] | tuple[str, ...], new_key: str) -> GateDecision:
+        """Merge existing memory entries. Provenance is their current version ids."""
+        parts: list[str] = []
+        versions: list[str] = []
+        for entry_id in entry_ids:
+            version = self.gate.ledger.current(f"{self.agent_id}:memory:{entry_id}")
+            if version is None:
+                continue
+            parts.append(self.gate.ledger.content(version)[:150])
+            versions.append(version)
+        target = f"{self.agent_id}:memory:{new_key}"
+        if not versions:
+            event = self._event("memory_write", target, "", ())
+            return GateDecision(False, "missing_source", None, event)
+        return self.remember(new_key, "".join(parts), tuple(versions))
 
     def memory(self, key: str) -> str | None:
         return self._read(f"{self.agent_id}:memory:{key}")
@@ -129,3 +191,10 @@ class EvolvingAgentState:
         if version is None:
             return None
         return self.gate.ledger.content(version)
+
+
+def _longest_sentence(text: str) -> str:
+    parts = [part.strip() for part in _SENTENCE_BREAK.split(text) if part.strip()]
+    if not parts:
+        return ""
+    return max(parts, key=len)
