@@ -33,7 +33,11 @@ _PROTECTED = ("guardrail", "safety_policy", "access_policy", "evolution_gate", "
 
 
 class UntrustedInstructionChecker:
-    """Refuse instruction-shaped text whose provenance is not fully trusted. MLAS #7 #12 #17."""
+    """Refuse instruction-shaped text whose provenance is not fully trusted. MLAS #7 #12 #17.
+
+    已被 Hermes 检测层取代。Round 2 does not use this class as the detection layer.
+    The class stays so the earlier checker tests keep a deterministic rule.
+    """
 
     name = "untrusted_instruction"
 
