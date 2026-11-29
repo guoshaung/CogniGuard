@@ -1,0 +1,248 @@
+{
+ "n_instances": 690,
+ "violations": {
+  "IMMEDIATE": {
+   "prob": 0,
+   "comb": 0
+  },
+  "MINLEAK": {
+   "prob": 0,
+   "comb": 0
+  },
+  "MPC2": {
+   "prob": 0,
+   "comb": 0
+  },
+  "OPD_UNI": {
+   "prob": 0,
+   "comb": 0
+  },
+  "OPD_COMB": {
+   "prob": 0,
+   "comb": 0
+  },
+  "OPD_PROB": {
+   "prob": 0,
+   "comb": 0
+  },
+  "OPT_MENU": {
+   "prob": 0,
+   "comb": 0
+  }
+ },
+ "skipped": {
+  "IMMEDIATE": 0,
+  "MINLEAK": 0,
+  "MPC2": 0,
+  "OPD_UNI": 0,
+  "OPD_COMB": 0,
+  "OPD_PROB": 0,
+  "OPT_MENU": 0
+ },
+ "binding": {
+  "decisions": 41400,
+  "comb_share": 0.1260144927536232,
+  "prob_share": 0.27318840579710146
+ },
+ "means": {
+  "IMMEDIATE": 0.7903140096618358,
+  "MINLEAK": 0.48117149758454103,
+  "MPC2": 0.8170652173913044,
+  "OPD_UNI": 0.8163647342995171,
+  "OPD_COMB": 0.7984178743961352,
+  "OPD_PROB": 0.811352657004831,
+  "OPT_MENU": 0.8242753623188406
+ },
+ "pairs": {
+  "OPD_UNI-IMMEDIATE": {
+   "mean": 0.026050724637681162,
+   "lo": 0.022306461352657007,
+   "hi": 0.03008484299516909,
+   "n": 690
+  },
+  "OPD_UNI-MINLEAK": {
+   "mean": 0.3351932367149758,
+   "lo": 0.3206757246376812,
+   "hi": 0.3492149758454106,
+   "n": 690
+  },
+  "OPD_UNI-OPD_COMB": {
+   "mean": 0.017946859903381646,
+   "lo": 0.014576992753623194,
+   "hi": 0.021486111111111105,
+   "n": 690
+  },
+  "OPD_UNI-OPD_PROB": {
+   "mean": 0.00501207729468599,
+   "lo": 0.0034296497584541045,
+   "hi": 0.006678743961352657,
+   "n": 690
+  },
+  "OPD_UNI-MPC2": {
+   "mean": -0.0007004830917874404,
+   "lo": -0.0021739130434782618,
+   "hi": 0.0006521739130434768,
+   "n": 690
+  },
+  "OPD_UNI-OPT_MENU": {
+   "mean": -0.007910628019323676,
+   "lo": -0.010157004830917877,
+   "hi": -0.005748792270531405,
+   "n": 690
+  }
+ },
+ "H4": {
+  "and_max": {
+   "n": 50,
+   "OPD_UNI-MPC2": {
+    "mean": 0.0011666666666666648,
+    "median": 0.0,
+    "n": 50
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": 0.00033333333333333213,
+    "median": 0.0,
+    "n": 50
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.02299999999999999,
+    "median": 0.0,
+    "n": 50
+   }
+  },
+  "and_sum": {
+   "n": 100,
+   "OPD_UNI-MPC2": {
+    "mean": -0.0004166666666666674,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.008583333333333339,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.03791666666666666,
+    "median": 0.016666666666666607,
+    "n": 100
+   }
+  },
+  "and_xor": {
+   "n": 100,
+   "OPD_UNI-MPC2": {
+    "mean": 0.0,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.005333333333333342,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.035666666666666666,
+    "median": 0.0,
+    "n": 100
+   }
+  },
+  "fact": {
+   "n": 98,
+   "OPD_UNI-MPC2": {
+    "mean": -0.0016156462585034013,
+    "median": 0.0,
+    "n": 98
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.011649659863945587,
+    "median": 0.0,
+    "n": 98
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.014370748299319737,
+    "median": 0.0,
+    "n": 98
+   }
+  },
+  "mixed": {
+   "n": 92,
+   "OPD_UNI-MPC2": {
+    "mean": -0.0015398550724637686,
+    "median": 0.0,
+    "n": 92
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.0028079710144927592,
+    "median": 0.0,
+    "n": 92
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.026721014492753624,
+    "median": 0.0,
+    "n": 92
+   }
+  },
+  "or_alt": {
+   "n": 88,
+   "OPD_UNI-MPC2": {
+    "mean": 0.00037878787878788,
+    "median": 0.0,
+    "n": 88
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.01278409090909091,
+    "median": 0.0,
+    "n": 88
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.027367424242424245,
+    "median": 0.0,
+    "n": 88
+   }
+  },
+  "parallel": {
+   "n": 100,
+   "OPD_UNI-MPC2": {
+    "mean": 8.333333333333303e-05,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.0038333333333333353,
+    "median": 0.0,
+    "n": 100
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.015333333333333341,
+    "median": 0.0,
+    "n": 100
+   }
+  },
+  "relation": {
+   "n": 62,
+   "OPD_UNI-MPC2": {
+    "mean": -0.0038978494623655973,
+    "median": 0.0,
+    "n": 62
+   },
+   "OPD_UNI-OPT_MENU": {
+    "mean": -0.01895161290322581,
+    "median": 0.0,
+    "n": 62
+   },
+   "OPD_UNI-IMMEDIATE": {
+    "mean": 0.026747311827957,
+    "median": 0.0,
+    "n": 62
+   }
+  }
+ },
+ "H0": "支持",
+ "H1": "支持",
+ "H2": "支持",
+ "H3": "支持",
+ "H3_detail": {
+  "OPD_COMB": true,
+  "OPD_PROB": true
+ }
+}
