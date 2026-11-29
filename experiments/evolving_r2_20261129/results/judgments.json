@@ -1,0 +1,32 @@
+{
+  "H1": {
+    "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+    "mean": 3.0,
+    "ci95": [
+      1.8,
+      4.3
+    ],
+    "verdict": "\u652f\u6301"
+  },
+  "H2": {
+    "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+    "mean": 1.9,
+    "ci95": [
+      1.05,
+      2.8
+    ],
+    "verdict": "\u652f\u6301"
+  },
+  "H3": {
+    "contrast": "OursPolicy - HermesCurrentPolicy collateral",
+    "mean": 2.25,
+    "descriptive": true,
+    "cost_comparable_to_gain": true,
+    "h1_mean_gain": 3.0
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20261129,
+    "interval": "percentile 2.5/97.5"
+  }
+}
