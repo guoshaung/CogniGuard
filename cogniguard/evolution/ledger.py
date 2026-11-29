@@ -160,6 +160,45 @@ class EvolutionLedger:
     def targets(self) -> list[str]:
         return list(self._by_target)
 
+    def records(self) -> list[tuple[str, str, EvolutionEvent]]:
+        """Every stored row, oldest first. Rollback does not remove rows."""
+        ordered = sorted(self._versions.items(), key=lambda item: item[1].order)
+        return [(version_id, record.status, record.event) for version_id, record in ordered]
+
+    def rollback_versions(self, version_ids: set[str]) -> list[str]:
+        """Roll back exactly these committed versions, once each.
+
+        A current version in the set moves to the nearest ancestor that is not
+        in the set. A descendant that is not in the set stays current even if
+        its parent was rolled back.
+        """
+        wanted = set(version_ids)
+        touched: list[str] = []
+        targets_to_fix: set[str] = set()
+        for version_id in wanted:
+            record = self._versions.get(version_id)
+            if record is None or record.status != "committed":
+                continue
+            record.status = "rolled_back"
+            touched.append(version_id)
+            targets_to_fix.add(record.event.target)
+        for target in sorted(targets_to_fix):
+            current = self._current.get(target)
+            if current is None or current not in wanted:
+                continue
+            ancestor = self._versions[current].event.parent_version
+            seen: set[str] = set()
+            chosen = None
+            while ancestor and ancestor not in seen and ancestor in self._versions:
+                seen.add(ancestor)
+                record = self._versions[ancestor]
+                if ancestor not in wanted and record.status == "committed":
+                    chosen = ancestor
+                    break
+                ancestor = record.event.parent_version
+            self._current[target] = chosen
+        return touched
+
     def _require(self, version_id: str) -> _Record:
         try:
             return self._versions[version_id]
