@@ -17,12 +17,12 @@ Kept out of the PDF on purpose. Items marked **blocker** must be resolved before
 
 | # | Gap | Where it is acknowledged |
 |---|---|---|
-| B1 | Dual-semantics experiment is single-attacker (k = 1), finite events; no multi-recipient collusion under both semantics | §8.6, §10 |
+| B1 | Dual-semantics experiment is single-attacker (k = 1), finite events. Multi-recipient extension (N = 3, k = 2) stopped: C2 fails (4.7% mechanism dependence, 0.18% threshold violations at step 1; `DIAG_P1.md`); needs a robust mechanism = new method | §8.6, §10 |
 | B2 | No estimator for natural-language channels; probabilistic judge validated only on predefined events | §3.3, §10 |
 | B3 | Observation sufficiency failed on paraphrased text (E3b-v2): 39–41% of units missed | §9.3 |
 | B4 | Protocol E verdict is STOP (6 of 8); not audited whether ToM-R / CoDef-R received the same sensitive-combination specification as CAIC | §8.3 |
 | B5 | No like-for-like comparison with OCELOT; ledger baselines are our re-implementations | §2, §8.3, §10 |
-| B6 | OPD vs MPC(2) decision time was not recorded in the dual experiment (timing exists only for CGC5) | §8.6 |
+| B6 | Resolved 2026-11-30: supplementary benchmark on `exp/cogniguard-dual-followup` @ e3e46ec (OPD 1.36 ms vs MPC(2) 4.77 ms; 1.7× immediate). Benchmark is post hoc, not preregistered; machine-dependent | §8.6, Table 5 |
 | B7 | E10's Eedi data were regenerated from a mirror (manifest differs from E6); not mentioned in the PDF | add a footnote or rerun on the E6 manifest |
 | B8 | OPD's margin over OCOST is about 1 pp and zero on Eedi-derived sequences; the dual-setting gains have per-structure medians of 0 | §8.4, §8.6 |
 | B9 | CGC4-B: 17.3% of candidate views start above the threshold; guarantee there is non-worsening only | §8.5 |
