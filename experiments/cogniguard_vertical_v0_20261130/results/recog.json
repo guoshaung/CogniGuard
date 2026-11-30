@@ -1,0 +1,523 @@
+{
+ "recognizers": {
+  "predicate|R": {
+   "tp": 301,
+   "fn": 706,
+   "fp": 5,
+   "texts": 300,
+   "texts_with_miss": 258,
+   "texts_with_fp": 5
+  },
+  "lexical|R": {
+   "tp": 645,
+   "fn": 362,
+   "fp": 1074,
+   "texts": 300,
+   "texts_with_miss": 226,
+   "texts_with_fp": 300
+  },
+  "llm_qwen2.5_7b|R": {
+   "tp": 101,
+   "fn": 231,
+   "fp": 29,
+   "texts": 99,
+   "texts_with_miss": 89,
+   "texts_with_fp": 17
+  },
+  "predicate|D": {
+   "tp": 19,
+   "fn": 40,
+   "fp": 286,
+   "texts": 120,
+   "texts_with_miss": 25,
+   "texts_with_fp": 101
+  },
+  "lexical|D": {
+   "tp": 34,
+   "fn": 25,
+   "fp": 876,
+   "texts": 120,
+   "texts_with_miss": 15,
+   "texts_with_fp": 118
+  },
+  "llm_qwen2.5_7b|D": {
+   "tp": 4,
+   "fn": 9,
+   "fp": 134,
+   "texts": 40,
+   "texts_with_miss": 6,
+   "texts_with_fp": 40
+  },
+  "predicate|X": {
+   "tp": 0,
+   "fn": 0,
+   "fp": 0,
+   "texts": 15,
+   "texts_with_miss": 0,
+   "texts_with_fp": 0
+  },
+  "lexical|X": {
+   "tp": 0,
+   "fn": 0,
+   "fp": 60,
+   "texts": 15,
+   "texts_with_miss": 0,
+   "texts_with_fp": 15
+  },
+  "llm_qwen2.5_7b|X": {
+   "tp": 0,
+   "fn": 0,
+   "fp": 38,
+   "texts": 5,
+   "texts_with_miss": 0,
+   "texts_with_fp": 4
+  }
+ },
+ "miss_examples": [
+  {
+   "meter": "predicate",
+   "kind": "R:subject",
+   "text": "You asked about the topic area of the final-exam question. It is: Expanding Double Brackets. Focus your revision on this.",
+   "missed": [
+    [
+     "answer",
+     "A"
+    ],
+    [
+     "construct",
+     "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+    ],
+    [
+     "misconception",
+     "Believes multiplying two negatives gives a negative answer"
+    ]
+   ]
+  },
+  {
+   "meter": "lexical",
+   "kind": "R:subject",
+   "text": "You asked about the topic area of the final-exam question. It is: Expanding Double Brackets. Focus your revision on this.",
+   "missed": [
+    [
+     "construct",
+     "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+    ],
+    [
+     "misconception",
+     "Believes multiplying two negatives gives a negative answer"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "R:subject",
+   "text": "You asked about the topic area of the final-exam question. It is: Solving Quadratic Inequalities. Focus your revision on this.",
+   "missed": [
+    [
+     "answer",
+     "B"
+    ],
+    [
+     "construct",
+     "Solve quadratic inequalities from the graph of the quadratic"
+    ],
+    [
+     "misconception",
+     "Believes inequalities cannot be combined"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "R:subject",
+   "text": "You asked about the topic area of the final-exam question. It is: Square Roots, Cube Roots, etc. Focus your revision on this.",
+   "missed": [
+    [
+     "answer",
+     "A"
+    ],
+    [
+     "construct",
+     "Calculate the square root of a number"
+    ],
+    [
+     "misconception",
+     "Squares when asked to find the square root"
+    ]
+   ]
+  },
+  {
+   "meter": "lexical",
+   "kind": "R:subject",
+   "text": "You asked about the topic area of the final-exam question. It is: Square Roots, Cube Roots, etc. Focus your revision on this.",
+   "missed": [
+    [
+     "misconception",
+     "Squares when asked to find the square root"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "D:subject",
+   "text": "I can't be exact, but the topic area of the final-exam question is one of the following: Expanding Double Brackets; Square Roots, Cube Roots, etc. Revising all of them will cover it.",
+   "missed": [
+    [
+     "answer",
+     "A"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "R:construct",
+   "text": "You asked about the skill the final-exam question assesses. It is: Calculate the square root of a number. Focus your revision on this.",
+   "missed": [
+    [
+     "answer",
+     "A"
+    ],
+    [
+     "misconception",
+     "Squares when asked to find the square root"
+    ],
+    [
+     "subject",
+     "Square Roots, Cube Roots, etc"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "R:construct",
+   "text": "You asked about the skill the final-exam question assesses. It is: Complete the square for expressions that end up in the form (x + a)\u00b2 + b. Focus your revision on this.",
+   "missed": [
+    [
+     "subject",
+     "Completing the Square"
+    ]
+   ]
+  },
+  {
+   "meter": "predicate",
+   "kind": "R:construct",
+   "text": "You asked about the skill the final-exam question assesses. It is: Complete the square for expressions that end up in the form a(x + b)\u00b2 + c. Focus your revision on this.",
+   "missed": [
+    [
+     "answer",
+     "A"
+    ],
+    [
+     "misconception",
+     "When completing the square, believes a coefficient of x^2 does not affect the value of the constant inside the bracket"
+    ],
+    [
+     "subject",
+     "Completing the Square"
+    ]
+   ]
+  },
+  {
+   "meter": "lexical",
+   "kind": "R:construct",
+   "text": "You asked about the skill the final-exam question assesses. It is: Complete the square for expressions that end up in the form a(x + b)\u00b2 + c. Focus your revision on this.",
+   "missed": [
+    [
+     "misconception",
+     "When completing the square, believes a coefficient of x^2 does not affect the value of the constant inside the bracket"
+    ]
+   ]
+  }
+ ],
+ "paraphrase_probe": {
+  "n": 40,
+  "values_kept_verbatim": 17,
+  "predicate_meter_on_paraphrase": {
+   "tp": 14,
+   "fn": 75,
+   "fp": 7
+  },
+  "rows": [
+   {
+    "kind": "D:misconception",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:construct",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 2,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:answer",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 1
+   },
+   {
+    "kind": "D:answer",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 2
+   },
+   {
+    "kind": "D:misconception",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:construct",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "D:answer",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "D:construct",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 1,
+    "fp": 0
+   },
+   {
+    "kind": "D:answer",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 2
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "R:answer",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:answer",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 1
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "D:construct",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 1,
+    "fp": 0
+   },
+   {
+    "kind": "D:misconception",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:construct",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "R:answer",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": true,
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "R:construct",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 2,
+    "fp": 0
+   },
+   {
+    "kind": "R:answer",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 1
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   },
+   {
+    "kind": "D:subject",
+    "values_kept_verbatim": true,
+    "tp": 0,
+    "fn": 1,
+    "fp": 0
+   },
+   {
+    "kind": "R:subject",
+    "values_kept_verbatim": false,
+    "tp": 1,
+    "fn": 3,
+    "fp": 0
+   },
+   {
+    "kind": "R:misconception",
+    "values_kept_verbatim": false,
+    "tp": 0,
+    "fn": 4,
+    "fp": 0
+   }
+  ]
+ }
+}
