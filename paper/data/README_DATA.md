@@ -13,4 +13,14 @@ Nothing here is a new experiment.
 
 Worked examples (Figs. 1, 3, 4, 5 in the PDF) are computed inside `scripts/make_figures.py`; they are illustrations, not results.
 
+## Added for the second version
+
+| File | Used in | Source |
+|---|---|---|
+| `heldout.json` | Table 4, Figs. 7(a), 8(a), held-out paragraph | `exp/cogniguard-ma-dual` @ 6a84b91, `experiments/cogniguard_closeout_20261130/results/heldout.json` (all and held-out, both settings; cluster bootstrap) |
+| `analysis_d1_main.json`, `analysis_d1_main_extra.json` | Tables 4–6, Figs. 8(b), 9(a,b) | same branch, `experiments/cogniguard_ma_dual_20261130/results/` (rerun D1) |
+| `audit_single.json` | Table 5 | same branch, `experiments/cogniguard_closeout_20261130/results/audit_single.json` |
+
+Numbers transcribed from reports on that branch (not from JSON): safety-constraint ablation counts and certification counts (`REPORT_D1.md` §3), first-run failure (`REPORT_MA.md` via `PAPER_TABLES.md`), single-adversary cost (`REPORT_FOLLOWUP.md`), Protocol C and B4 (`PAPER_TABLES.md` table 5), counterexample (`THEORY_FIX.md` §1, re-derived exactly in the figure script). The figure and table numbers quoted in the first part of this file refer to the first version in `archive/`.
+
 Third-party data (Eedi, Sum Leaks) are not included: Sum Leaks carries no licence and Eedi's terms are unverified.

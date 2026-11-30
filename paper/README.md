@@ -1,51 +1,50 @@
-# CogniGuard — ESWA manuscript package (first complete draft)
+# CogniGuard — ESWA manuscript package (second version, 2026-11-30)
 
 ## Build
 
 ```
-cd paper
-python3 scripts/make_figures.py      # optional: regenerates figures/*.pdf and *.svg (needs matplotlib)
-pdflatex main && bibtex main && pdflatex main && pdflatex main
+python3 paper/scripts/make_figures_v2.py     # from the repository root; redraws Figs. 3-10 (needs matplotlib)
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-Requires TeX Live with `elsarticle`, `algorithm`/`algpseudocode` (algorithmicx), `booktabs`, `float`, `natbib`.
-The compiled draft is `main.pdf` (24 pages, single column, `elsarticle` preprint layout).
+Requires TeX Live with `elsarticle`, `algorithmicx`, `booktabs`, `float`, `natbib`. Output: `main.pdf`, 30 pages.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `main.tex` | Whole manuscript: front matter, Sections 1–11, Appendix A (proofs), Appendix B (configuration) |
-| `refs.bib` | BibTeX database (40 entries; three have unverified details, see `TODO.md`) |
-| `figures/` | Seven figures, each as vector `.pdf` (used by LaTeX) and editable `.svg` |
-| `scripts/make_figures.py` | Single Matplotlib script that draws every figure |
-| `data/` | Numbers behind the result figures, with provenance (`data/README_DATA.md`) |
-| `TODO.md` | Evidence gaps, unverified items and conservative choices made while drafting |
+| `main.tex` | Manuscript: Sections 1–11, Appendix A (proofs), B (configuration), C (abandoned mechanisms) |
+| `refs.bib` | Bibliography (40 entries) |
+| `figures/` | Figs. 1–2 supplied artwork (PNG); Figs. 3–10 as vector PDF and editable SVG |
+| `scripts/make_figures_v2.py` | Draws Figs. 3–10; worked examples are computed exactly inside the script |
+| `data/` | Numbers behind the figures and tables (`data/README_DATA.md`) |
+| `REVISION_REPORT.md` | What changed from the first version and why |
+| `TODO.md` | Missing experiments and open issues |
+| `archive/v1_20261130/` | First version (tex, pdf, bib, figures, script); also tag `paper-v1-20261130` |
 
-## Figure numbering
+## Figures
 
-File names follow the drafting order; numbers in the PDF follow first citation.
-
-| File | Number in PDF | Content |
+| No. | File | Content |
 |---|---|---|
-| `fig1_motivation` | Fig. 1 | compositional leakage; myopic disclosure |
-| `fig2_architecture` | Fig. 2 | three-layer architecture with implementation status |
-| `fig3_caic` | Fig. 3 | CAIC worked example (minimum-helper table) |
-| `fig4_opd` | Fig. 4 | OPD worked example |
-| `fig7_joint_channel` | Fig. 5 | value-dependent vs simulatable vs joint-channel mechanism |
-| `fig5_main_results` | Fig. 6 | Protocol E, E10, CGC5, dual experiment |
-| `fig6_boundary` | Fig. 7 | E11 gain and cost, E9 latency, E3b-v2 extractor misses |
+| 1 | `fig1_classroom.png` | motivation (supplied) |
+| 2 | `fig2_overview.png` | framework overview (supplied; one caption line patched, original kept as `fig2_overview_as_supplied.png`) |
+| 3 | `fig3_caic_dp` | CAIC: incidence matrix, subset-lattice DP, step counts |
+| 4 | `fig4_opd_objective` | OPD: successor-by-option serviceability matrix and objective |
+| 5 | `fig5_joint_channel` | stitched-channel counterexample, exact margins, certification pipeline |
+| 6 | `fig6_rq1_caic` | E10 and E11 |
+| 7 | `fig7_rq2_opd` | dual-semantics forest plot; L5 |
+| 8 | `fig8_rq3_ablation` | opportunity-value and safety-constraint ablations |
+| 9 | `fig9_rq4_cost` | latency, solver calls, E9 scaling |
+| 10 | `fig10_rq5_text` | Protocol E, Protocol B4, E3b-v2 |
 
 ## Names: paper vs repository
 
-| Paper | Code / experiment directories |
+| Paper | Repository |
 |---|---|
 | CAIC | CA-PD (`cogniguard/governance/reconstruction.py`) |
-| OPD | A1 (`experiments/cogniguard_cgc4/a_engine.py`) |
-| PE | Protocol E |
-| L5 | CGC5 |
-| JC | CGC4 candidate B |
+| OPD / unified OPD | A1 / `OPD_UNI` |
 | DS | `experiments/cogniguard_dual_20261129` |
+| MP (first run, rerun D1) | `experiments/cogniguard_ma_dual_20261130` |
+| L5, JC | CGC5, CGC4 candidate B |
+| PE, PC, PB4 | Protocol E, C, B4 |
 | T2 | E3b-v2 |
-
-No experiment was run and no frozen file was changed to produce this package.

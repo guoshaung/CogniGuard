@@ -1,44 +1,35 @@
-# Evidence gaps and items to verify before submission
+# 待补充实验与未解决问题（不进入 PDF 正文）
 
-Kept out of the PDF on purpose. Items marked **blocker** must be resolved before submission.
+## A. 投稿前必须处理
 
-## A. Bibliographic and factual checks
+| # | 事项 |
+|---|---|
+| A1 | 图 1、图 2 的人物素材版权风险（见 `REVISION_REPORT.md` §5）；两图需矢量版或高分辨率版 |
+| A2 | 图 2 的 SVG 源文件同步修改过时文字（目前是位图修补） |
+| A3 | PrivacyFlow（arXiv 2610.40714）的确切标题与作者；OCELOT 作者（Jin Xie、Songze Li，来自总表，未独立核实）及正文对它的描述 |
+| A4 | 作者列表、单位、通讯作者、基金、CRediT、Highlights、Cover letter |
+| A5 | Eedi 的引用格式与许可条款；5 条会议文献缺页码 |
+| A6 | Staddon 2003、Woodruff–Staddon 2004、Toland 等 2010、Chen–Chu 2008、Biskup–Bonatti 2004 的全文核对（目前依据摘要与二手资料） |
 
-| # | Item | Status |
+## B. 缺失的实验
+
+| # | 缺口 | 正文中的交代 |
 |---|---|---|
-| A1 | **blocker** OCELOT (arXiv 2606.12341): author list missing in `refs.bib`; the sentence "also considers budgets shared across recipients and a posterior audit" rests on the user's reading of §IV-C/IV-D, I could not open the paper | verify wording and add authors |
-| A2 | **blocker** PrivacyFlow (arXiv 2610.40714): exact title and authors unverified; description ("per-fact allow sets") from an abstract-level reading | verify |
-| A3 | Eedi: citation form requested by the organisers, and licence terms | verify |
-| A4 | Full-text check of Staddon 2003, Woodruff & Staddon 2004, Toland et al. 2010, Chen & Chu 2008, Biskup & Bonatti 2004 against how Section 2 describes them | abstracts / secondary sources only so far |
-| A5 | Five conference entries lack page numbers (BibTeX warnings); DOIs not checked one by one | fill in |
-| A6 | Author list, affiliations, corresponding author, funding, CRediT statement, highlights, cover letter | not written |
+| B1 | **完整方法（双语义 + OPD）的自然语言端到端实验：从未运行** | §9.5 开头、§10 |
+| B2 | 官方 OCELOT、官方 PrivacyFlow 的忠实复现（无代码） | 表 3、§2、§10 |
+| B3 | 自然语言信道估计器；长名称单元的抽取（E3b-v2 漏判 39%–41%） | §3.3、§9.5 |
+| B4 | 单攻击者实验未做精确认证后的重跑（按要求未重跑） | §9.2、表 5 |
+| B5 | 多主体只有 N = 3、k = 2、H = 5，全局树最多 256 个节点；更大规模未测 | §9.4、§10 |
+| B6 | Protocol E 中 LLM 原生基线是否获得同样的敏感组合规格，未审计 | §9.5 |
+| B7 | E10 的 Eedi 数据由镜像重新生成，清单哈希与 E6 不同；正文未提 | 需脚注或重跑 |
+| B8 | 与 MPC2 的等效性：未预注册等效界，只能写"无显著差异" | §9.2 |
+| B9 | 依赖隐藏状态但联合信道仍安全的机制类（命题 7 只给充分条件） | §7.3、§10 |
 
-## B. Evidence gaps (stated as limitations in the paper)
+## C. 本轮自行决定的保守处理
 
-| # | Gap | Where it is acknowledged |
-|---|---|---|
-| B1 | Dual-semantics experiment is single-attacker (k = 1), finite events. Multi-recipient extension (N = 3, k = 2) stopped: C2 fails (4.7% mechanism dependence, 0.18% threshold violations at step 1; `DIAG_P1.md`); needs a robust mechanism = new method | §8.6, §10 |
-| B2 | No estimator for natural-language channels; probabilistic judge validated only on predefined events | §3.3, §10 |
-| B3 | Observation sufficiency failed on paraphrased text (E3b-v2): 39–41% of units missed | §9.3 |
-| B4 | Protocol E verdict is STOP (6 of 8); not audited whether ToM-R / CoDef-R received the same sensitive-combination specification as CAIC | §8.3 |
-| B5 | No like-for-like comparison with OCELOT; ledger baselines are our re-implementations | §2, §8.3, §10 |
-| B6 | Resolved 2026-11-30: supplementary benchmark on `exp/cogniguard-dual-followup` @ e3e46ec (OPD 1.36 ms vs MPC(2) 4.77 ms; 1.7× immediate). Benchmark is post hoc, not preregistered; machine-dependent | §8.6, Table 5 |
-| B7 | E10's Eedi data were regenerated from a mirror (manifest differs from E6); not mentioned in the PDF | add a footnote or rerun on the E6 manifest |
-| B8 | OPD's margin over OCOST is about 1 pp and zero on Eedi-derived sequences; the dual-setting gains have per-structure medians of 0 | §8.4, §8.6 |
-| B9 | CGC4-B: 17.3% of candidate views start above the threshold; guarantee there is non-worsening only | §8.5 |
-| B10 | Refusal channel when witnesses depend on the secret (condition C2) is not closed for the structural CAIC gate | §3.5, §10 |
-
-## C. Conservative choices made while drafting (no question was asked)
-
-1. The watermark module, the self-evolving/lineage line (LCC, R3–R5) and Gates 0–2/W0 are left out; self-evolving agents appear only as future work.
-2. Experiments have short paper names (PE, L5, JC, DS, T2); the mapping is in `README.md`.
-3. Table 4 reports instance-clustered intervals that I recomputed; the frozen report's intervals differ in the third decimal.
-4. "About 77% of the headroom" = (OPD_UNI − IMMEDIATE)/(OPT_MENU − IMMEDIATE) from the means.
-5. The 162,000-decision audit and the MySQL tests are reported as implementation checks, not as contributions.
-6. Fig. 6(c) shows four of the nine CGC5 conditions; the other five are in `REPORT_CGC5.md` and should go to supplementary material.
-7. Single-column preprint layout, numeric citations; ESWA formatting details (highlights, word limits) not yet applied.
-
-## D. Not done tonight
-
-- Supplementary material (full per-cell tables for E10, E11, CGC5).
-- A language pass by a second reader; a check of every number in the text against `data/` by someone other than the drafter.
+1. Protocol B、D、NoWM 组件消融、MS 误设实验、水印与自进化线没有进入正文（B 只在 PB4 段落提了一句）。
+2. Fig. 7(b) 只画 CGC5 九个条件中的四个。
+3. 旧版图 7（值依赖闸门 / 可模拟闸门 / 联合信道三联图）删除，内容改为 §7.1 的文字。
+4. 图 3(c) 是解析步数，不是实测；实测在图 9(c)。
+5. 表 6 的单攻击者与多主体时延并列但分栏，图注与正文都写明不可互相比较。
+6. 摘要约 290 词，超过 ESWA 常见的 250 词上限，定稿时需压缩。
