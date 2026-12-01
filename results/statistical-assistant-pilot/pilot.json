@@ -1,0 +1,113 @@
+{
+ "data": {
+  "source": "OULAD studentInfo.csv (real)",
+  "rows": 32593,
+  "K": 5,
+  "pass_rate": 0.472
+ },
+ "part1_reconstruction": {
+  "pairs": 194,
+  "pairs_r1": 46,
+  "EXACT_reconstructed_r1": 46,
+  "EXACT_reconstructed_all_groups": 194,
+  "PCT1_uniquely_reconstructed_r1": 46,
+  "ROUND5_uniquely_reconstructed_r1": 0,
+  "r1_outcome_split_passed/not": [
+   22,
+   24
+  ]
+ },
+ "part2_caic_vs_prob": {
+  "tracker_pairs": 194,
+  "tau=0.75": {
+   "CAIC_blocks": 194,
+   "PROB_blocks": 126,
+   "CAIC_only_(prob_allows)": 68,
+   "CAIC_only_by_r": {
+    "2": 16,
+    "3": 42,
+    "4": 10
+   }
+  },
+  "tau=0.9": {
+   "CAIC_blocks": 194,
+   "PROB_blocks": 100,
+   "CAIC_only_(prob_allows)": 94,
+   "CAIC_only_by_r": {
+    "2": 16,
+    "3": 42,
+    "4": 36
+   }
+  },
+  "published_cells_1and2attr": 8231,
+  "homogeneous_published_cells_(PROB_only_blocks)": 79
+ },
+ "part3_sequential_service": {
+  "module_presentations": [
+   "EEE-2014B",
+   "AAA-2013J",
+   "AAA-2014J"
+  ],
+  "seeds": 5,
+  "summary": {
+   "AAA-2013J": {
+    "queries": 73.0,
+    "STATIC_answered": 73.0,
+    "STATIC_individuals_derivable_by_coalition": 1.4,
+    "IMMEDIATE_single_answered": 70.4,
+    "LOOKAHEAD_single_answered": 70.8,
+    "LOOKAHEAD_single_withheld_for_future": 0.2,
+    "IMMEDIATE_coalition_answered": 69.8,
+    "LOOKAHEAD_coalition_answered": 70.4,
+    "LOOKAHEAD_coalition_withheld_for_future": 1.0,
+    "OFFLINE_mindegree_coalition_answered": 53.4
+   },
+   "AAA-2014J": {
+    "queries": 72.0,
+    "STATIC_answered": 72.0,
+    "STATIC_individuals_derivable_by_coalition": 0.2,
+    "IMMEDIATE_single_answered": 72.0,
+    "LOOKAHEAD_single_answered": 72.0,
+    "LOOKAHEAD_single_withheld_for_future": 0.0,
+    "IMMEDIATE_coalition_answered": 60.4,
+    "LOOKAHEAD_coalition_answered": 71.8,
+    "LOOKAHEAD_coalition_withheld_for_future": 0.2,
+    "OFFLINE_mindegree_coalition_answered": 59.8
+   },
+   "EEE-2014B": {
+    "queries": 85.0,
+    "STATIC_answered": 85.0,
+    "STATIC_individuals_derivable_by_coalition": 1.4,
+    "IMMEDIATE_single_answered": 83.6,
+    "LOOKAHEAD_single_answered": 84.2,
+    "LOOKAHEAD_single_withheld_for_future": 0.2,
+    "IMMEDIATE_coalition_answered": 67.8,
+    "LOOKAHEAD_coalition_answered": 77.4,
+    "LOOKAHEAD_coalition_withheld_for_future": 4.2,
+    "OFFLINE_mindegree_coalition_answered": 48.0
+   }
+  },
+  "LOOKAHEAD_minus_IMMEDIATE_coalition": {
+   "mean": 7.2,
+   "min": 0,
+   "max": 57,
+   "runs_positive": 5,
+   "runs_negative": 0,
+   "runs": 15
+  }
+ },
+ "part4_dp_reference": {
+  "eps_per_query=0.1": {
+   "r1_outcome_guess_accuracy_from_2_noisy_counts": 0.512,
+   "mean_abs_count_error": 9.95
+  },
+  "eps_per_query=0.5": {
+   "r1_outcome_guess_accuracy_from_2_noisy_counts": 0.565,
+   "mean_abs_count_error": 1.99
+  },
+  "eps_per_query=1.0": {
+   "r1_outcome_guess_accuracy_from_2_noisy_counts": 0.622,
+   "mean_abs_count_error": 1.0
+  }
+ }
+}

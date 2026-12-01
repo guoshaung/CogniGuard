@@ -1,0 +1,65 @@
+{
+ "status": "PILOT_FROZEN (exploratory pilot; NOT a formal experiment, not preregistered)",
+ "frozen_at": "2026-12-01T19:20:21",
+ "code": {
+  "experiments/statistical-assistant-pilot/pilot.py": "cd7fce1f3cb33efa0cb2ce05f9c807dc6a523938c95f36399cf6da1a259f92f6"
+ },
+ "config": {
+  "K": 5,
+  "TAUS": [
+   0.75,
+   0.9
+  ],
+  "SEEDS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "module_presentations": "top-3 by tracker pairs: EEE-2014B, AAA-2013J, AAA-2014J",
+  "roles": "module_lead, tutor_0, tutor_1 (2 largest regions), support (disability=Y)",
+  "attrs": [
+   "gender",
+   "region",
+   "highest_education",
+   "imd_band",
+   "age_band",
+   "disability"
+  ],
+  "release_variants": [
+   "EXACT",
+   "PCT1",
+   "ROUND5"
+  ],
+  "dp_eps_per_query": [
+   0.1,
+   0.5,
+   1.0
+  ],
+  "seed_string": "oulad-pilot/{module}{presentation}/{seed}"
+ },
+ "data": {
+  "source": "OULAD via UCI dataset 349 (Kuzilek et al. 2017, CC BY 4.0)",
+  "zip_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "studentInfo.csv_sha256": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+  "rows": {
+   "studentInfo": 32593,
+   "studentAssessment": 173912,
+   "assessments": 206
+  },
+  "note": "MM-FOPD author archive (sha256 90dda450...) not on this machine; row counts match its audit"
+ },
+ "env": {
+  "python": "3.12.16",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "venv": "/Users/MBP/Exp/CogniGuard/data/rag-environment/.venv"
+ },
+ "outputs": {
+  "pilot.json": "1044d58d3fcece6e557cd257004eae62ddd1f4e254a9e7867c7f259756ebdaff",
+  "pilot_runs.csv": "c31b61573f01d0dfb5d0d4dcd0a426ef919176cd8cf7f57c4a37e5e32cfc13e4",
+  "failure_cases.json": "d30e83d3d19256e62bbc0cc122462b8277b229888c3aa7f66e4fd95b79e142b0"
+ },
+ "rerun_check": "pilot.json regenerated after adding per-run logging; all sections identical to the first run"
+}
