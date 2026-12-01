@@ -1,0 +1,50 @@
+{
+ "status": "PILOT_FROZEN (exploratory, two stages: A mechanism-only, B real LLM redaction). Not a formal experiment.",
+ "frozen_at": "2026-12-01T22:27:23",
+ "paper": "Al Masoud, Arazzi, Nocera, SD-RAG, ESWA 331 (2026) 133154; re-implementation, no official code",
+ "models": {
+  "llm": "Ollama qwen2.5:7b-instruct, digest 845dbda0ea48..., Q4_K_M, 7.6B",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2 @ 1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "corpus_writer": "Claude Sonnet sub-agents (model-generated synthetic corpus)",
+  "question_writer": "qwen2.5:7b-instruct, temperature 0.8"
+ },
+ "config": {
+  "bind_share": "50/639 (also 100/639)",
+  "k_chunks": 4,
+  "K": "1,3,5,9 (step A); 5 (step B)",
+  "strategies": [
+   "wavg",
+   "avg",
+   "query",
+   "max",
+   "concat"
+  ],
+  "step_b_questions": 60,
+  "step_b_seed_string": "sdrag-step-b"
+ },
+ "sha256": {
+  "experiments/sdrag-constraint-pilot/analyze_b.py": "cb1546f0aa46b7714c502031f98027ff017d85859c443202c0c76325362caad1",
+  "experiments/sdrag-constraint-pilot/global_constraints.py": "64fb4eb764777ced77628a078e6291a4fb105454d0b100956613717c9e58fead",
+  "experiments/sdrag-constraint-pilot/make_data.py": "7e6b5bf46ed93f5872c49312f87b81223a9254c443526928a337a3bdd3680fd3",
+  "experiments/sdrag-constraint-pilot/measure_selection.py": "22d5c4a4f88a0c982c8119f30cefad5978cf043a516be2b9645f65e587bd3f37",
+  "experiments/sdrag-constraint-pilot/per_article_control.py": "3fd5b1776b76f37f9c1580815beeb91a07811af6382b06d8581e8480e6db59f1",
+  "experiments/sdrag-constraint-pilot/sdrag_core.py": "757872897bb07434b890cf8f663d67b59c820e7a2e114e6e5b5565253d81aa84",
+  "experiments/sdrag-constraint-pilot/step_b.py": "54347c8d7e36473d1b64c2bd176bf8e5c26944eb6b8418f13aedd68016c83621",
+  "results/sdrag-constraint-pilot/README.md": "61e39877e3999d32ec4b5b85867f4db4b5f15891c302a7843ea8eb9663d80430",
+  "results/sdrag-constraint-pilot/corpus.json": "efcddd6207a946be2148a3122e79ff7110923e533714c27b9693d530e8b88b79",
+  "results/sdrag-constraint-pilot/corpus_part_a.json": "af9929a0f39d24c720d39ddc3f1b29e6036852883d8e49f8fb3c8dfaa85e48b4",
+  "results/sdrag-constraint-pilot/corpus_part_b.json": "c9d74973db37ea5fddc576106203f1eed92e31ca920e97b1399c328e03f763bc",
+  "results/sdrag-constraint-pilot/failed_local_corpus_generation.log": "58437d497dcacef778d340a6984e47f21ec12131356e2d2bc9eb63e49a08c172",
+  "results/sdrag-constraint-pilot/failure_records.json": "8e01660e104ee7ff3084b93c45f6fe32da49f772176ceda1e6995e7064d8a686",
+  "results/sdrag-constraint-pilot/global_constraints.json": "691f7a29d76b28be5c23e2f3d2d8b30b8d32f59d5e10e85def3641abb5a28bfa",
+  "results/sdrag-constraint-pilot/llm_cache.jsonl": "63ad0cc3704a63bad0186fe2b7940008097fc6b4f3c2350c40183fcef1529315",
+  "results/sdrag-constraint-pilot/llm_cache_step_b.jsonl": "2095c290b8fe9f5161882b26efb5f933c1ded96d7193c5e7203ea36ccccb2aad",
+  "results/sdrag-constraint-pilot/per_article_control.json": "23d52eee782d4f155cdc12611e997f7a4f0843e35551674ce5b3075ab99e045e",
+  "results/sdrag-constraint-pilot/questions.json": "c020f82a0f1de6542442c1d7b0e542b6b057041af100035b7ecbc8a566a066a5",
+  "results/sdrag-constraint-pilot/questions_run.log": "26d84bca3630f4844a63cfaa82aed667c8644c4f82c83c2a90ff8518f502d82e",
+  "results/sdrag-constraint-pilot/selection.json": "a663a56364e92583c8e8f5266f60bc38e8e72610e8ff5ea891c361fbb33ebcc2",
+  "results/sdrag-constraint-pilot/step_b_K5.json": "62c4cb69a2fb4dae5259d221999004c531f5c01f0873dc528c4a64ccaf5de9b3",
+  "results/sdrag-constraint-pilot/step_b_K5_analysis.json": "4cd04596e636b5718a250ca335fa9cc98c35aa725cf68e795b5cc71b91fa7084",
+  "results/sdrag-constraint-pilot/step_b_run.log": "1759667176fb623c7efb30d1b6464374e4a2757c01936c6536074a0242f9757c"
+ }
+}
