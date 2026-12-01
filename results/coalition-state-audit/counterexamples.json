@@ -1,0 +1,104 @@
+{
+ "CE1_pair_ok_but_single_violates": {
+  "relaxed": {
+   "count": 1019,
+   "smallest": {
+    "worlds": 4,
+    "secret": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "prior_weights": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "tau": "3/5",
+    "b_partition": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "u": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "single_V1_pre": "3/5",
+    "single_u_cells_V1": [
+     "1",
+     "1/2"
+    ],
+    "pair_states": [
+     {
+      "support": [
+       0,
+       3
+      ],
+      "V1_pre": "1",
+      "u_cells_V1": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "support": [
+       1,
+       2
+      ],
+      "V1_pre": "1",
+      "u_cells_V1": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  "fixed": {
+   "count": 0
+  }
+ },
+ "CE2_product_form_with_nonlocal_decisions": {
+  "setting": "b's mechanism depends on a's randomised output (non-local governor)",
+  "factorises": false,
+  "rows": [
+   {
+    "y": 0,
+    "o_a": 0,
+    "o_b": "('X',)",
+    "P(h_a,h_b|y)": "3/4",
+    "P(h_a|y)P(h_b|y)": "9/16",
+    "equal": false
+   },
+   {
+    "y": 0,
+    "o_a": 1,
+    "o_b": "('R', 0)",
+    "P(h_a,h_b|y)": "1/4",
+    "P(h_a|y)P(h_b|y)": "1/16",
+    "equal": false
+   },
+   {
+    "y": 1,
+    "o_a": 0,
+    "o_b": "('X',)",
+    "P(h_a,h_b|y)": "1/4",
+    "P(h_a|y)P(h_b|y)": "1/16",
+    "equal": false
+   },
+   {
+    "y": 1,
+    "o_a": 1,
+    "o_b": "('R', 1)",
+    "P(h_a,h_b|y)": "3/4",
+    "P(h_a|y)P(h_b|y)": "9/16",
+    "equal": false
+   }
+  ]
+ }
+}
