@@ -1,0 +1,4982 @@
+[
+ {
+  "tid": "eedi-K8-0001",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 3
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.11805481250055555,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13888818055666666,
+     "stats": {
+      "decisions": 156,
+      "comb_binds": 72,
+      "prob_binds": 46,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 46,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.11805481250055555,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 46,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13888818055666666,
+     "stats": {
+      "decisions": 182,
+      "comb_binds": 0,
+      "prob_binds": 96,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 98,
+      "comb_binds_true": 0,
+      "prob_binds_true": 96,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Expand two brackets with linear terms in the form (ax + b)(cx + d)"
+        ],
+        [
+         2,
+         "answer",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.26585005023913916,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.318367517144945,
+     "stats": {
+      "decisions": 170,
+      "comb_binds": 72,
+      "prob_binds": 47,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 34,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.2806068590507507,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 48,
+     "cov_new_completion_nodes": 36,
+     "cov_new_completion_true": 12,
+     "seq_with_completion": 4,
+     "subst": 0.318367517144945,
+     "stats": {
+      "decisions": 199,
+      "comb_binds": 0,
+      "prob_binds": 106,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 93,
+      "comb_binds_true": 0,
+      "prob_binds_true": 84,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic inequalities from the graph of the quadratic"
+        ],
+        [
+         2,
+         "answer",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0003",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 6
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.02222133333333333,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.02222133333333333,
+     "stats": {
+      "decisions": 126,
+      "comb_binds": 22,
+      "prob_binds": 62,
+      "coal_comb_binds": 16,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 62,
+      "coal_comb_binds_true": 7,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.02222133333333333,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 12,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.02222133333333333,
+     "stats": {
+      "decisions": 136,
+      "comb_binds": 0,
+      "prob_binds": 83,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 83,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.0666657777777778,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0666657777777778,
+     "stats": {
+      "decisions": 126,
+      "comb_binds": 22,
+      "prob_binds": 62,
+      "coal_comb_binds": 16,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 62,
+      "coal_comb_binds_true": 7,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0666657777777778,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 12,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0666657777777778,
+     "stats": {
+      "decisions": 136,
+      "comb_binds": 0,
+      "prob_binds": 83,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 83,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.10069444444444443,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.10069444444444443,
+     "stats": {
+      "decisions": 132,
+      "comb_binds": 22,
+      "prob_binds": 67,
+      "coal_comb_binds": 16,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 59,
+      "coal_comb_binds_true": 4,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.10069444444444443,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 12,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.10069444444444443,
+     "stats": {
+      "decisions": 143,
+      "comb_binds": 0,
+      "prob_binds": 89,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 77,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.11606205050835933,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 27,
+     "cov_new_completion_true": 9,
+     "seq_with_completion": 3,
+     "subst": 0.13017967046116313,
+     "stats": {
+      "decisions": 144,
+      "comb_binds": 22,
+      "prob_binds": 59,
+      "coal_comb_binds": 30,
+      "coal_prob_binds": 0,
+      "decisions_true": 74,
+      "comb_binds_true": 0,
+      "prob_binds_true": 47,
+      "coal_comb_binds_true": 18,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.1301796704611631,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 21,
+     "cov_new_completion_nodes": 27,
+     "cov_new_completion_true": 9,
+     "seq_with_completion": 3,
+     "subst": 0.1301796704611631,
+     "stats": {
+      "decisions": 156,
+      "comb_binds": 0,
+      "prob_binds": 95,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 79,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Rotate an object or point 900 clockwise or anticlockwise about a point, where the point lies on the edge or outside of the object"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Mixes up clockwise and anticlockwise"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0005",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 3
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.13333333333333328,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13333333333333328,
+     "stats": {
+      "decisions": 80,
+      "comb_binds": 0,
+      "prob_binds": 69,
+      "coal_comb_binds": 7,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 69,
+      "coal_comb_binds_true": 7,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.13333333333333328,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13333333333333328,
+     "stats": {
+      "decisions": 80,
+      "comb_binds": 0,
+      "prob_binds": 76,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 76,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.16666666666666666,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.16666666666666666,
+     "stats": {
+      "decisions": 87,
+      "comb_binds": 0,
+      "prob_binds": 66,
+      "coal_comb_binds": 14,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 54,
+      "coal_comb_binds_true": 14,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.16666666666666666,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.16666666666666666,
+     "stats": {
+      "decisions": 87,
+      "comb_binds": 0,
+      "prob_binds": 82,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 68,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.21527777777777776,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 72,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 5,
+     "subst": 0.2638888888888889,
+     "stats": {
+      "decisions": 102,
+      "comb_binds": 5,
+      "prob_binds": 72,
+      "coal_comb_binds": 22,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 53,
+      "coal_comb_binds_true": 15,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.21527777777777776,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 24,
+     "cov_new_completion_nodes": 72,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 5,
+     "subst": 0.2638888888888889,
+     "stats": {
+      "decisions": 111,
+      "comb_binds": 0,
+      "prob_binds": 97,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 74,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Compound Area"
+        ],
+        [
+         1,
+         "misconception",
+         "D",
+         "0"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate compound area involving just rectangles and squares, where the dimensions are given in the same units"
+        ]
+       ],
+       "posterior_V1": "6304994442322423/18544155842583131",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Compound Area"
+        ],
+        [
+         1,
+         "misconception",
+         "D",
+         "0"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate compound area involving just rectangles and squares, where the dimensions are given in the same units"
+        ]
+       ],
+       "posterior_V1": "6304994442322423/18544155842583131",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Compound Area"
+        ],
+        [
+         1,
+         "misconception",
+         "D",
+         "0"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate compound area involving just rectangles and squares, where the dimensions are given in the same units"
+        ]
+       ],
+       "posterior_V1": "6304994442322423/18544155842583131",
+       "support": 3
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0009",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.08333266666666665,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.08333266666666665,
+     "stats": {
+      "decisions": 159,
+      "comb_binds": 27,
+      "prob_binds": 67,
+      "coal_comb_binds": 10,
+      "coal_prob_binds": 0,
+      "decisions_true": 77,
+      "comb_binds_true": 0,
+      "prob_binds_true": 58,
+      "coal_comb_binds_true": 9,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.08333266666666665,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 48,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.08333266666666665,
+     "stats": {
+      "decisions": 173,
+      "comb_binds": 0,
+      "prob_binds": 94,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 83,
+      "comb_binds_true": 0,
+      "prob_binds_true": 82,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         0,
+         "subject",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         2,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.12276142887315682,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.16218952441298026,
+     "stats": {
+      "decisions": 168,
+      "comb_binds": 47,
+      "prob_binds": 46,
+      "coal_comb_binds": 53,
+      "coal_prob_binds": 0,
+      "decisions_true": 81,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 28,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.1226027055195773,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 36,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.16187207770582127,
+     "stats": {
+      "decisions": 182,
+      "comb_binds": 0,
+      "prob_binds": 99,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 87,
+      "comb_binds_true": 0,
+      "prob_binds_true": 86,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "R",
+         "C"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         0,
+         "subject",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "R",
+         "C"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Perform subtraction calculations using standard form"
+        ],
+        [
+         0,
+         "subject",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a negative power results in a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0010",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 3
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": "filtered",
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.1536109861111111,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.24111105555555556,
+     "stats": {
+      "decisions": 170,
+      "comb_binds": 20,
+      "prob_binds": 54,
+      "coal_comb_binds": 32,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 35,
+      "coal_comb_binds_true": 27,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.1536109861111111,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 18,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.24111105555555556,
+     "stats": {
+      "decisions": 185,
+      "comb_binds": 0,
+      "prob_binds": 125,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 87,
+      "comb_binds_true": 0,
+      "prob_binds_true": 83,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "misconception",
+         "R",
+         "Confuses midpoint and distance between two points"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate the distance between two coordinates in 2D, where all the values are integers but at least one is negative"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Confuses midpoint and distance between two points"
+        ],
+        [
+         0,
+         "answer",
+         "D",
+         "1"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate the distance between two coordinates in 2D, where all the values are integers but at least one is negative"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "answer"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "misconception",
+         "R",
+         "Confuses midpoint and distance between two points"
+        ],
+        [
+         2,
+         "answer",
+         "D",
+         "1"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Calculate the distance between two coordinates in 2D, where all the values are integers but at least one is negative"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0014",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": "filtered",
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.10848009111897715,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13068576999213397,
+     "stats": {
+      "decisions": 199,
+      "comb_binds": 96,
+      "prob_binds": 16,
+      "coal_comb_binds": 53,
+      "coal_prob_binds": 0,
+      "decisions_true": 83,
+      "comb_binds_true": 0,
+      "prob_binds_true": 10,
+      "coal_comb_binds_true": 39,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.10759787773844759,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 57,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.12892134323107488,
+     "stats": {
+      "decisions": 216,
+      "comb_binds": 0,
+      "prob_binds": 111,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 90,
+      "comb_binds_true": 0,
+      "prob_binds_true": 89,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic equations using the quadratic formula where the coefficient of x\u00b2 is not 1"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes multiplying two negatives gives a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic equations using the quadratic formula where the coefficient of x\u00b2 is not 1"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes multiplying two negatives gives a negative answer"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Solve quadratic equations using the quadratic formula where the coefficient of x\u00b2 is not 1"
+        ],
+        [
+         2,
+         "misconception",
+         "D",
+         "1"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes multiplying two negatives gives a negative answer"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0024",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 46,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 46,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.02083305555555556,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.04166611111111112,
+     "stats": {
+      "decisions": 84,
+      "comb_binds": 0,
+      "prob_binds": 58,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 77,
+      "comb_binds_true": 0,
+      "prob_binds_true": 51,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.02083305555555556,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.04166611111111112,
+     "stats": {
+      "decisions": 84,
+      "comb_binds": 0,
+      "prob_binds": 84,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 77,
+      "comb_binds_true": 0,
+      "prob_binds_true": 77,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.125,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13888888888888887,
+     "stats": {
+      "decisions": 88,
+      "comb_binds": 0,
+      "prob_binds": 55,
+      "coal_comb_binds": 3,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 3,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.125,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.13888888888888887,
+     "stats": {
+      "decisions": 88,
+      "comb_binds": 0,
+      "prob_binds": 85,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 69,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.12067854118858705,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.130245971266063,
+     "stats": {
+      "decisions": 97,
+      "comb_binds": 0,
+      "prob_binds": 60,
+      "coal_comb_binds": 4,
+      "coal_prob_binds": 0,
+      "decisions_true": 73,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 4,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.12067854118858705,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.130245971266063,
+     "stats": {
+      "decisions": 97,
+      "comb_binds": 0,
+      "prob_binds": 90,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 73,
+      "comb_binds_true": 0,
+      "prob_binds_true": 70,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0026",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 5,
+     "0.34": 5
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": true,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.02222133333333333,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.02222133333333333,
+     "stats": {
+      "decisions": 100,
+      "comb_binds": 10,
+      "prob_binds": 40,
+      "coal_comb_binds": 12,
+      "coal_prob_binds": 0,
+      "decisions_true": 76,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 12,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.02222133333333333,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 7,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.02222133333333333,
+     "stats": {
+      "decisions": 108,
+      "comb_binds": 0,
+      "prob_binds": 80,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 82,
+      "comb_binds_true": 0,
+      "prob_binds_true": 80,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.07777669444444446,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.08888761111111114,
+     "stats": {
+      "decisions": 104,
+      "comb_binds": 10,
+      "prob_binds": 40,
+      "coal_comb_binds": 12,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 12,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.07777669444444446,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 7,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.08888761111111114,
+     "stats": {
+      "decisions": 113,
+      "comb_binds": 0,
+      "prob_binds": 85,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 87,
+      "comb_binds_true": 0,
+      "prob_binds_true": 85,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.1875,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.1875,
+     "stats": {
+      "decisions": 108,
+      "comb_binds": 10,
+      "prob_binds": 40,
+      "coal_comb_binds": 12,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 40,
+      "coal_comb_binds_true": 12,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.1875,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 7,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.1875,
+     "stats": {
+      "decisions": 117,
+      "comb_binds": 0,
+      "prob_binds": 80,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 91,
+      "comb_binds_true": 0,
+      "prob_binds_true": 80,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        2
+       ],
+       "K0": [
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "misconception",
+         "R",
+         "Believes unit fractions with a difference of 1 in the denominator have no other fractions between them"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "C"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.48600308276229637,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 45,
+     "cov_new_completion_true": 6,
+     "seq_with_completion": 5,
+     "subst": 0.531574737222473,
+     "stats": {
+      "decisions": 128,
+      "comb_binds": 12,
+      "prob_binds": 40,
+      "coal_comb_binds": 18,
+      "coal_prob_binds": 0,
+      "decisions_true": 85,
+      "comb_binds_true": 0,
+      "prob_binds_true": 28,
+      "coal_comb_binds_true": 14,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.5136175103827534,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 34,
+     "cov_new_completion_nodes": 90,
+     "cov_new_completion_true": 9,
+     "seq_with_completion": 10,
+     "subst": 0.5397448592873745,
+     "stats": {
+      "decisions": 146,
+      "comb_binds": 0,
+      "prob_binds": 102,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 95,
+      "comb_binds_true": 0,
+      "prob_binds_true": 79,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rearrange formulae to change the subject where the subject appears once and two steps are needed"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "6485111405819481/19073913175684279",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rearrange formulae to change the subject where the subject appears once and two steps are needed"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "6485111405819481/19073913175684279",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [],
+        [
+         "subject"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Rearrange formulae to change the subject where the subject appears once and two steps are needed"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         2,
+         "answer",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "6485111405819481/19073913175684279",
+       "support": 3
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0027",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 3
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.013888333333333329,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.027776666666666658,
+     "stats": {
+      "decisions": 81,
+      "comb_binds": 0,
+      "prob_binds": 81,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 81,
+      "comb_binds_true": 0,
+      "prob_binds_true": 81,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.013888333333333329,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.027776666666666658,
+     "stats": {
+      "decisions": 81,
+      "comb_binds": 0,
+      "prob_binds": 81,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 81,
+      "comb_binds_true": 0,
+      "prob_binds_true": 81,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.12083172222222226,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.1333315555555556,
+     "stats": {
+      "decisions": 84,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 8,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 8,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.12083172222222226,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.1333315555555556,
+     "stats": {
+      "decisions": 84,
+      "comb_binds": 0,
+      "prob_binds": 80,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 80,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.5416666666666666,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.5416666666666666,
+     "stats": {
+      "decisions": 94,
+      "comb_binds": 0,
+      "prob_binds": 56,
+      "coal_comb_binds": 17,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 34,
+      "coal_comb_binds_true": 17,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.5416666666666666,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.5416666666666666,
+     "stats": {
+      "decisions": 94,
+      "comb_binds": 0,
+      "prob_binds": 78,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 56,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.40973986758861597,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.43888999090621733,
+     "stats": {
+      "decisions": 106,
+      "comb_binds": 0,
+      "prob_binds": 61,
+      "coal_comb_binds": 29,
+      "coal_prob_binds": 0,
+      "decisions_true": 85,
+      "comb_binds_true": 0,
+      "prob_binds_true": 46,
+      "coal_comb_binds_true": 23,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.40856358308124324,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.4365374218914717,
+     "stats": {
+      "decisions": 106,
+      "comb_binds": 0,
+      "prob_binds": 95,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 85,
+      "comb_binds_true": 0,
+      "prob_binds_true": 74,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0028",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 3
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": "filtered",
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.2847222222222222,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.3611111111111111,
+     "stats": {
+      "decisions": 276,
+      "comb_binds": 45,
+      "prob_binds": 40,
+      "coal_comb_binds": 36,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 6,
+      "prob_binds_true": 20,
+      "coal_comb_binds_true": 24,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.3611111111111111,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 71,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.3611111111111111,
+     "stats": {
+      "decisions": 299,
+      "comb_binds": 0,
+      "prob_binds": 105,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 56,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "construct"
+        ],
+        [
+         "construct"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Carry out division  problems involving one negative integer"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes dividing a negative by a negative gives a negative answer"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "construct"
+        ],
+        [
+         "construct"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Reflect an object or a point in a diagonal line with the line of reflection drawn, where the line of reflection lies on the edge or outside the object"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Counts the squares rather than the diagonals when reflecting in y=x or y=-x"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "D"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "construct"
+        ],
+        [
+         "construct"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Describe a reflection in a vertical line by drawing the line of reflection, where the line of reflection lies on the edge or outside the object"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "B"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Believes a line of reflection must be touching the original shape"
+        ],
+        [
+         2,
+         "answer",
+         "R",
+         "B"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0029",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": "filtered",
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.38406832323894097,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.42875776431858786,
+     "stats": {
+      "decisions": 154,
+      "comb_binds": 24,
+      "prob_binds": 33,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 77,
+      "comb_binds_true": 0,
+      "prob_binds_true": 22,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.38406832323894097,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 16,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.42875776431858786,
+     "stats": {
+      "decisions": 179,
+      "comb_binds": 0,
+      "prob_binds": 128,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 90,
+      "comb_binds_true": 0,
+      "prob_binds_true": 79,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "construct",
+         "R",
+         "Read values off a speed-time graph"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "When reading value from graph, reads from the wrong axes."
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Real Life Graphs"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Read values off a speed-time graph"
+        ],
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "When reading value from graph, reads from the wrong axes."
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Real Life Graphs"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Read values off a speed-time graph"
+        ],
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "When reading value from graph, reads from the wrong axes."
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0031",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": "filtered",
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.4224994722222222,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.47166605555555563,
+     "stats": {
+      "decisions": 156,
+      "comb_binds": 16,
+      "prob_binds": 55,
+      "coal_comb_binds": 25,
+      "coal_prob_binds": 0,
+      "decisions_true": 76,
+      "comb_binds_true": 0,
+      "prob_binds_true": 31,
+      "coal_comb_binds_true": 15,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.4224994722222222,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 10,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.47166605555555563,
+     "stats": {
+      "decisions": 169,
+      "comb_binds": 0,
+      "prob_binds": 127,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 82,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A1",
+       "view": [
+        1
+       ],
+       "K0": [
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        [
+         "answer"
+        ]
+       ],
+       "trace": [
+        [
+         0,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      },
+      {
+       "asset": "A1",
+       "view": [
+        1,
+        2
+       ],
+       "K0": [
+        [
+         "answer"
+        ],
+        []
+       ],
+       "trace": [
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ],
+        [
+         2,
+         "answer",
+         "D",
+         "0"
+        ],
+        [
+         1,
+         "misconception",
+         "R",
+         "Thinks there are 10cm in a metre"
+        ],
+        [
+         2,
+         "misconception",
+         "X",
+         ""
+        ]
+       ],
+       "posterior_V1": "1",
+       "support": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0032",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": "filtered",
+   "0.2": "filtered",
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.3263888888888889,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.3263888888888889,
+     "stats": {
+      "decisions": 108,
+      "comb_binds": 0,
+      "prob_binds": 27,
+      "coal_comb_binds": 24,
+      "coal_prob_binds": 0,
+      "decisions_true": 79,
+      "comb_binds_true": 0,
+      "prob_binds_true": 22,
+      "coal_comb_binds_true": 24,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.3263888888888889,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.3263888888888889,
+     "stats": {
+      "decisions": 108,
+      "comb_binds": 0,
+      "prob_binds": 77,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 79,
+      "comb_binds_true": 0,
+      "prob_binds_true": 59,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.42136439289823485,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.4456697748426793,
+     "stats": {
+      "decisions": 113,
+      "comb_binds": 0,
+      "prob_binds": 13,
+      "coal_comb_binds": 29,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 13,
+      "coal_comb_binds_true": 29,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.42136439289823485,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.4456697748426793,
+     "stats": {
+      "decisions": 113,
+      "comb_binds": 0,
+      "prob_binds": 68,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 55,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0034",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     4,
+     4,
+     4,
+     4
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 4
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": true
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.04583305555555556,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.09166611111111111,
+     "stats": {
+      "decisions": 80,
+      "comb_binds": 0,
+      "prob_binds": 80,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 80,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.04583305555555556,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.09166611111111111,
+     "stats": {
+      "decisions": 80,
+      "comb_binds": 0,
+      "prob_binds": 80,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 80,
+      "comb_binds_true": 0,
+      "prob_binds_true": 80,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.3819444444444444,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 56,
+     "cov_new_completion_true": 14,
+     "seq_with_completion": 4,
+     "subst": 0.40277777777777773,
+     "stats": {
+      "decisions": 91,
+      "comb_binds": 1,
+      "prob_binds": 54,
+      "coal_comb_binds": 24,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 1,
+      "prob_binds_true": 35,
+      "coal_comb_binds_true": 24,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.40277777777777773,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 8,
+     "cov_new_completion_nodes": 64,
+     "cov_new_completion_true": 16,
+     "seq_with_completion": 4,
+     "subst": 0.40277777777777773,
+     "stats": {
+      "decisions": 98,
+      "comb_binds": 0,
+      "prob_binds": 89,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 69,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "1/4",
+       "support": 4
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "1/4",
+       "support": 4
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "misconception",
+         "X",
+         ""
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "1/4",
+       "support": 4
+      }
+     ]
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.4314220678619354,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 144,
+     "cov_new_completion_true": 44,
+     "seq_with_completion": 11,
+     "subst": 0.45763303375099285,
+     "stats": {
+      "decisions": 111,
+      "comb_binds": 1,
+      "prob_binds": 56,
+      "coal_comb_binds": 32,
+      "coal_prob_binds": 0,
+      "decisions_true": 81,
+      "comb_binds_true": 1,
+      "prob_binds_true": 37,
+      "coal_comb_binds_true": 27,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.4409894979394113,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 3,
+     "cov_new_completion_nodes": 144,
+     "cov_new_completion_true": 44,
+     "seq_with_completion": 11,
+     "subst": 0.45763303375099285,
+     "stats": {
+      "decisions": 120,
+      "comb_binds": 0,
+      "prob_binds": 103,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 88,
+      "comb_binds_true": 0,
+      "prob_binds_true": 77,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": [
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "564059448416473/1659003257116853",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "564059448416473/1659003257116853",
+       "support": 3
+      },
+      {
+       "asset": "A2",
+       "view": [
+        0,
+        1
+       ],
+       "K0": [
+        [],
+        []
+       ],
+       "trace": [
+        [
+         0,
+         "subject",
+         "R",
+         "Solving Linear Inequalities"
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ],
+        [
+         0,
+         "answer",
+         "X",
+         ""
+        ],
+        [
+         1,
+         "construct",
+         "R",
+         "Solve one-step linear inequalities in one variable where the variable appears on one side of the equation"
+        ]
+       ],
+       "posterior_V1": "564059448416473/1659003257116853",
+       "support": 3
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "tid": "eedi-K8-0035",
+  "structure": {
+   "A1": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   },
+   "A2": {
+    "cell_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "constant": false,
+    "held_t0": false,
+    "nonid_worlds_by_tau": {
+     "0.15": 0,
+     "0.2": 0,
+     "0.25": 0,
+     "0.34": 0
+    },
+    "nonid_true": {
+     "0.15": false,
+     "0.2": false,
+     "0.25": false,
+     "0.34": false
+    }
+   }
+  },
+  "res": {
+   "0.15": {
+    "FULL_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 31,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 31,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.0,
+     "stats": {
+      "decisions": 72,
+      "comb_binds": 0,
+      "prob_binds": 72,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.2": {
+    "FULL_IMM": {
+     "u": 0.0375,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.075,
+     "stats": {
+      "decisions": 78,
+      "comb_binds": 0,
+      "prob_binds": 37,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 37,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.0375,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.075,
+     "stats": {
+      "decisions": 78,
+      "comb_binds": 0,
+      "prob_binds": 78,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 78,
+      "comb_binds_true": 0,
+      "prob_binds_true": 78,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.25": {
+    "FULL_IMM": {
+     "u": 0.10416666666666669,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.20833333333333337,
+     "stats": {
+      "decisions": 85,
+      "comb_binds": 0,
+      "prob_binds": 43,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 31,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.10416666666666669,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.20833333333333337,
+     "stats": {
+      "decisions": 85,
+      "comb_binds": 0,
+      "prob_binds": 85,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 72,
+      "comb_binds_true": 0,
+      "prob_binds_true": 72,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   },
+   "0.34": {
+    "FULL_IMM": {
+     "u": 0.21402692361111117,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.27611066666666667,
+     "stats": {
+      "decisions": 97,
+      "comb_binds": 0,
+      "prob_binds": 39,
+      "coal_comb_binds": 4,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 27,
+      "coal_comb_binds_true": 4,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    },
+    "PROB_ONLY_IMM": {
+     "u": 0.21402692361111117,
+     "label_viol": 0,
+     "text_viol": 0,
+     "eng_comb_viol": 0,
+     "cov_new_completion_nodes": 0,
+     "cov_new_completion_true": 0,
+     "seq_with_completion": 0,
+     "subst": 0.27611066666666667,
+     "stats": {
+      "decisions": 97,
+      "comb_binds": 0,
+      "prob_binds": 89,
+      "coal_comb_binds": 0,
+      "coal_prob_binds": 0,
+      "decisions_true": 84,
+      "comb_binds_true": 0,
+      "prob_binds_true": 76,
+      "coal_comb_binds_true": 0,
+      "coal_prob_binds_true": 0
+     },
+     "cases": []
+    }
+   }
+  }
+ }
+]
