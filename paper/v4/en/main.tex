@@ -1,0 +1,670 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\newcommand{\bi}[2]{#1}
+\input{../shared/common}
+\input{../shared/tables}
+\journal{Expert Systems with Applications}
+\biboptions{numbers,sort&compress}
+
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\renewcommand{\theassumption}{S}
+
+\begin{document}
+\begin{frontmatter}
+\title{CogniGuard: Dual-Semantics Disclosure Control, Opportunity-Preserving Decisions and Lifecycle Governance for Multi-Agent LLM Knowledge Services}
+\author[ccnu]{Shuang Guo}
+\address[ccnu]{Central China Normal University, Wuhan, China}
+
+\begin{abstract}
+Multi-agent systems built on large language models release knowledge piece by piece to many recipients. We identify four problems that existing defenses leave open and support each with a counterexample or an experiment. First, reconstruction by pooling permitted pieces and probabilistic inference are different requirements: a gate that enforces only the first produced 484 posterior violations in a controlled run, and a mechanism that enforces only the second completed 1,009 forbidden combinations. Second, with private observations and collusion, operators that are safe in isolation can be unsafe once combined into the executed channel. Third, immediately optimal releases foreclose later legitimate requests. Fourth, a decision is only as good as its execution and its record. CogniGuard answers with a unified knowledge state, an exact coalition-aware combinational test together with exactly certified probabilistic operators, an opportunity-preserving decision rule (OPD), and a governance layer with transactional release, hash-chained and independently checkable audit, and lineage-based containment for evolving agent state. On finite-event instances with three principals and coalitions of two, an exact audit of 3.3 million branches found no violation, and OPD improved utility over immediate optimisation by 2.32 percentage points (95\% CI [1.80, 2.87]); it was not shown to exceed two-step look-ahead. In a structured end-to-end run of the runtime, CogniGuard and a fairly configured shared-budget ledger both blocked all two-member collusions, with benign delivery of 0.924 and 0.932: CogniGuard had no advantage there. Evidence for lifecycle protection is simulation only, and no end-to-end experiment with real language models has been completed.
+\end{abstract}
+\begin{keyword}
+multi-agent systems \sep large language model agents \sep inference control \sep quantitative information flow \sep collusion \sep runtime governance
+\end{keyword}
+\end{frontmatter}
+
+%% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Applications built on large language models (LLMs) increasingly take the form of several cooperating agents that retrieve, transform and release knowledge on behalf of different principals. A tutoring system serves many students from a teacher's unpublished material; an enterprise assistant answers employees from tables owned by different departments. Each answer hands one recipient a small piece of knowledge, receipts accumulate across sessions, recipients can pool what they received, and the agents themselves change over time as they write memories and skills.
+
+\subsection{Four problems that current defenses leave open}
+
+\paragraph{P1: two kinds of leakage that do not reduce to each other}
+A protected asset can be reconstructed from pieces none of which is sensitive alone; and, without any reconstruction, a sequence of answers, hedged hints and refusals can raise a recipient's belief in a secret past an acceptable level. Budget-style accounting \citep{ocelot2026} and prompt-level defenses \citep{patil2025sumleaks} treat leakage as one quantity. We show that the two requirements are distinct (Proposition~\ref{prop:nonsub}) and that the distinction matters in practice: on identical instances, a runtime gate that checks only combinations produced 484 outputs that violated the posterior bound, and a mechanism that checks only posteriors completed 1,009 forbidden combinations, while enforcing both produced neither (Section~\ref{sec:exp-problem}).
+
+\paragraph{P2: safety of the pieces is not safety of the executed channel}
+When principals hold different private observations and up to $k$ of them may collude, a natural implementation certifies one mechanism per possible hidden state and applies each where it belongs. A five-world counterexample shows that the stitched channel can raise a non-colluding requester's posterior from the certified $0.34$ to $0.5$ (Section~\ref{sec:stitch}); in the three-principal study this logic produced 2,178 violating branches. A second gap is numerical: solver residues of order $10^{-13}$ caused 54 violations in our first preregistered run.
+
+\paragraph{P3: immediately optimal releases foreclose legitimate service}
+Two replies may be equally useful and equally safe now, yet one of them brings the system one step from a forbidden combination, so that a later legitimate request must be refused. Offline, choosing releases to maximise servable tasks is NP-hard (Proposition~\ref{prop:hard}); online, a first-feasible rule lost 3.2--4.5 percentage points of task completion against rules that look ahead (Section~\ref{sec:exp-opd}).
+
+\paragraph{P4: decisions must be the ones executed, recorded and still valid later}
+A safe decision is void if two concurrent requests each pass a check that their combination fails, if a grant is revoked between decision and delivery, or if the record of what was delivered can be altered. In agents that evolve, a further problem appears: content admitted earlier persists through rewriting, summarisation and sharing, so that removing the text that was reported does not remove what was derived from it. A survey of self-evolving agent safety organises such threats into 25 cells and finds most of them undefended \citep{lin2026selfevolving}. A related coverage problem arises when rules are bound to text by similarity with fixed capacities: we derive a scorer-independent upper bound on recall and show how two capacities interact (Section~\ref{sec:binding}).
+
+\subsection{Approach and contributions}
+
+CogniGuard treats disclosure as a sequential decision over one \emph{knowledge state}: who holds which unit, what each protected view believes, which policy is attached to which asset, and from what each stored version was derived. Three methods operate on this state (Fig.~\ref{fig:arch}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{arch.pdf}
+\caption{CogniGuard as implemented. The knowledge state (KSM) is shared by the admissibility judges of Method~I, the selection rule of Method~II and the governance layer of Method~III. Solid boxes are on the runtime path and were exercised by structured end-to-end runs; dashed boxes are integrated but opt-in, or validated only offline; dotted boxes are not integrated. In particular, the mapping from free text to units or finite events is a stub, the runtime keeps beliefs per recipient while coalition views are certified only in the offline three-principal study, and the joint watermark--lineage check is unimplemented.}
+\label{fig:arch}
+\end{figure}
+
+The ingredients are largely standard: bounded-collusion security \citep{staddon2003dynamic}, covering by dynamic programming, simulatable auditing \citep{kenthapadi2005simulatable}, linear programming, forward checking \citep{haralick1980increasing}, write-ahead style transactions and hash chains. We do not claim them as algorithmic inventions. The contributions are the problem analysis and the way the pieces are made to fit and are verified.
+
+\begin{enumerate}
+\item \textbf{Problem analysis with counterexamples.} We formalise two leakage semantics over a unified knowledge state and show that neither subsumes the other; that certification per hidden state does not compose; that floating-point solutions are not certificates; and that fixed-capacity rule binding has a scorer-independent recall bound (Sections~\ref{sec:problem}, \ref{sec:method1}, \ref{sec:binding}).
+\item \textbf{Method I, dual-semantics protection.} An exact, stepwise maximally permissive test for coalitions of bounded size (CAIC), and probabilistic protection of the executed joint channel through requester-measurable operator selection with exact rational certification (Section~\ref{sec:method1}).
+\item \textbf{Method II, opportunity-preserving disclosure (OPD).} A one-step selection rule that estimates the future serviceability of legitimate tasks under both semantics from task history, without expanding the look-ahead tree (Section~\ref{sec:method2}).
+\item \textbf{Method III, unified governance (CGC).} A release transaction with authorisation, reservation and commit-time recheck; a persistent hash-chained decision log with an independent exact audit of what was delivered; and, for evolving agent state, a commit gate (LGC) and lineage-based quarantine, rollback and repair (LCC) (Section~\ref{sec:method3}).
+\item \textbf{An evaluation that separates levels of evidence.} Exact finite-event experiments, structured runs of the real runtime, simulation, unit tests and natural-language studies are reported separately, together with failed runs and negative verdicts (Section~\ref{sec:exp}).
+\end{enumerate}
+
+What the evidence does not show is stated with the same weight. OPD exceeds immediate optimisation but not two-step model-predictive control. Against a shared-budget ledger configured as in the OCELOT collusion setting, CogniGuard had no advantage on structured data. Lifecycle protection rests on simulation and unit tests. No experiment with real LLMs has exercised the full method end to end. Education is the running example; the formulation applies to any multi-agent knowledge service that releases units of protected assets.
+
+%% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Quantitative information flow}
+Min-entropy leakage measures the multiplicative gain in the probability of guessing a secret in one try \citep{smith2009foundations}; $g$-leakage generalises the guess \citep{alvim2012gleakage,alvim2020science}, and abstract channels give the refinement order \citep{mciver2014abstract}. Adaptive adversaries were analysed by \citet{kopf2007adaptive} and \citet{boreale2015generic}; belief tracking by \citet{clarkson2009beliefs}; threshold-based refusal on beliefs by \citet{mardziel2011dynamic}. Channels that share an input compose in parallel \citep{kawamoto2017compositionality}, which is the structure of coalition beliefs in our setting. We use these measures unchanged.
+
+\paragraph{Inference control and auditing}
+The inference problem concerns sensitive facts derivable from permitted answers \citep{farkas2002inference,brodsky2000secure}, including tracker attacks on statistical databases \citep{denning1979tracker}. \citet{staddon2003dynamic} defines collusion resistance for $c$ users over inference channels and observes that a channel one object short of completion becomes unavailable to everyone; \citet{woodruff2004private} bound each user's queries on a channel. Dynamic monitors and collaborative inference appear in \citet{toland2010inference} and \citet{chen2008collaborative}; controlled query evaluation in \citet{biskup2004controlled}; dependency-aware hiding in \citet{pappachan2024preventing}; posterior-ratio breaches in \citet{evfimievski2003limiting}. \citet{kenthapadi2005simulatable} show that a denial can leak and introduce simulatable auditing. Our combinational test adopts the bounded-collusion goal and decides it exactly on realised holdings instead of through a quota; our probabilistic protection extends simulatability from one auditor--attacker pair to several observers with different private information.
+
+\paragraph{Leakage in LLM agents and retrieval systems}
+Contextual integrity \citep{nissenbaum2004privacy} motivates tests of whether LLMs keep secrets \citep{mireshghallah2024secret} and restricted disclosure \citep{bagdasarian2024airgap}. Table~\ref{tab:prior} positions the closest work. \emph{Sum Leaks} defines a sensitive attribute scattered over several data holders and inferred by combination, with a single adversary and LLM-based defenders (theory of mind, collaborative consensus) \citep{patil2025sumleaks}. \emph{Agent Mosaic} states the ``individually permitted, jointly forbidden'' problem for agents and proposes deterministic checks of forbidden combinations as future work \citep{agentmosaic2026}. We therefore do not claim to be first to pose compositional constraints; our claim is their exact enforcement and certification under coalitions of requesters. \emph{OCELOT} charges releases against a min-entropy budget shared along a trajectory, including across colluding sinks, verifies declassification operators and audits a posterior bound through a credal network \citep{ocelot2026}; its object is a posterior budget for one user's secret, not witness sets, and no official code was available to us. Collusion among $k$ accounts of one tenant has been formalised for retrieval with differential privacy \citep{mtcollusion2026}, so considering collusion is not itself new. History-aware differential privacy addresses cumulative leakage over turns for single sessions \citep{dpmultirag2026}; reconstruction of a knowledge base by one attacker is studied in \citet{ragfort2025} and benchmarked in \citet{kebench2026}. None of these optimises future legitimate service or certifies every output branch including refusals. \emph{PrivacyFlow} plans over task sequences with per-fact privacy labels \citep{privacyflow2026}.
+
+\paragraph{Binding rules to content}
+\emph{SD-RAG} sanitises retrieved context by binding each constraint to its $N$ most similar chunks at indexing time and enforcing the top $K$ candidate constraints at query time \citep{sdrag2026}; it names constraint binding as a challenge and suggests a trained cross-encoder as future work. That no fixed $K$ suits all inputs has been observed for policy classifiers \citep{signalsqueries2026}, and applicability-based rule selection is proposed in \citet{tag2026}; \citet{contextguard2026} applies fixed capacities to chunks rather than rules. Our analysis in Section~\ref{sec:binding} adds a scorer-independent bound for fixed $N$ and the interaction of the two capacities; it is a diagnostic finding, and the remedies we report are existing techniques.
+
+\paragraph{Look-ahead and resource allocation}
+Bid-price control \citep{talluri1998bidprice} and online primal--dual pricing \citep{buchbinder2009online} price resources by opportunity cost; forward checking prefers assignments that leave options open \citep{haralick1980increasing}; point-based solvers maintain value bounds to prune actions \citep{smith2004hsvi}. OPD belongs to this family; what is specific is the object whose future feasibility is estimated, namely legitimate tasks under two security semantics.
+
+\paragraph{Agent security and self-evolving agents}
+Prompt injection through tools \citep{greshake2023indirect} is benchmarked by InjecAgent \citep{zhan2024injecagent} and AgentDojo \citep{debenedetti2024agentdojo}; rails \citep{rebedea2023nemo} and information-flow designs \citep{debenedetti2025camel,costa2025fides}, building on label models \citep{denning1976lattice,sabelfeld2003language}, constrain what untrusted content can cause. \citet{lin2026selfevolving} organise threats to self-evolving agents by five modules and five lifecycle stages. We use that matrix to state what CogniGuard covers and what it does not (Section~\ref{sec:system}).
+
+\TabPrior
+
+%% =====================================================================
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{System, views and adversary}
+
+A set of $N$ principals (users or agents) send requests to a system that answers from protected resources. A trusted governance layer mediates every release and keeps persistent records. Each principal $i$ has private initial knowledge and observes the outputs addressed to it. The sequence of tasks and the identity of each requester are public and do not depend on the secret.
+
+The adversary controls a coalition of at most $k$ principals, chosen arbitrarily. Colluders are honest-but-curious towards the protocol: they send permitted requests and pool everything they observe; they know the governance mechanism. The \emph{protected views} are $\cV_k=\{c\subseteq\{1,\dots,N\}:1\le|c|\le k\}$. For the lifecycle part, the adversary can additionally place content in sources that agents read (pages, tool outputs, messages), which may then be written into persistent state. Outside the model are coalitions larger than $k$, knowledge passed between principals without being recorded, outputs that reveal more than the layer records about them, and manipulation of the fitness signal by which an evolving agent selects its updates. Table~\ref{tab:notation} lists the notation.
+
+\TabNotation
+
+\subsection{Unified knowledge state (KSM)}
+\label{sec:ksm}
+
+All three methods read and write one state
+\begin{equation}
+x_t=\bigl(K_t,\ \{\beta_t^v\}_{v\in\cV_k},\ \cP,\ \Lambda_t\bigr).
+\label{eq:state}
+\end{equation}
+$K_t=\{K_{i,t}\}$ are holdings: the units delivered to each principal, derived from persistent receipts, where reserved and delivered receipts both count as held. $\beta_t^v$ is the belief of view $v$ about each secret under a probabilistic policy. $\cP$ attaches to each asset its witnesses, coalition bound, threshold and grants. $\Lambda_t$ is a directed acyclic provenance graph over sources and stored versions of agent state (memory entries, skills, prompt fragments, shared objects), with a status per version.
+
+The state changes by four kinds of transition. A \emph{release} of units $R$ to $i$ sets $K_{i,t+1}=K_{i,t}\cup R$. An \emph{observation} $y$ by view $v$ of an output drawn from operator $a_t$ updates
+\begin{equation}
+\beta^v_{t+1}(\omega)\ \propto\ \beta^v_t(\omega)\,P\bigl(Y_t^v=y\mid\omega,a_t\bigr).
+\label{eq:update}
+\end{equation}
+A \emph{policy change} replaces $\cP$ and increments its version, which invalidates reservations made under the old version. An \emph{evolution event} adds a version to $\Lambda_t$ with edges from its parent and its sources, and \emph{quarantine} or \emph{rollback} changes statuses without deleting versions. Holdings and lineage are monotone records; beliefs are not monotone in risk, which is why the two semantics behave differently.
+
+\subsection{Leakage measures and observation sufficiency}
+
+For a distribution $p$ on $\cS$ and gain function $g$, $V_g(p)=\max_{w}\sum_s p(s)g(w,s)$; with the identity gain it is $\max_sp(s)$. For a set $A$ of units, each revealing the event $\{S\in\cS_u\}$, the \emph{realised leakage} is $L(A)=\log_2\bigl(V_g(\pi\mid\cS_A)/V_g(\pi)\bigr)$ with $\cS_A=\bigcap_{u\in A}\cS_u$, and its \emph{subset closure} is $L^*(A)=\max_{B\subseteq A}L(B)$. Expected leakage never decreases with more observations, but the risk of an individual output can: with prior $(0.6,0.2,0.2)$ and true value $s_2$, learning $S\ne s_1$ lowers the largest posterior from $0.6$ to $0.5$. The closure $L^*$ is therefore a deliberately conservative, monotone policy quantity.
+
+The \emph{full output} $O_t$ comprises everything observable: text, wording, whether the request was refused or degraded, timing. A view observes $Y_t^v=h_v(O_t)$ and the layer records an event $Z_t^v=f(Y_t^v)$. By data processing, $I(S;Z^v)\le I(S;Y^v)$: records do not overstate expected leakage. This is a statement about averages and does not bound the risk of each individual output.
+
+\begin{assumption}[Observation sufficiency]
+\label{ass:S}
+For every protected view $v$ and every $t$, $P(S\mid Y^v_{1..t})=P(S\mid Z^v_{1..t})$: (a) every unit that an output conveys is recorded; (b) the output conveys nothing about $S$ beyond the recorded units' predicates; (c) other observables are conditionally independent of $S$ given the record.
+\end{assumption}
+
+All guarantees below are proved on records. Assumption~\ref{ass:S} is what would transfer them to natural-language observations; Section~\ref{sec:exp-text} reports that it does not hold with our current extractors.
+
+\subsection{Two protection semantics}
+
+\begin{definition}[Combinational protection]
+\label{def:caic}
+Let $\cW$ be the family of minimal unit sets $W$ with $L^*(W)>\tau_b$ (witnesses). The state is \emph{$k$-safe} if for every $c\in\cV_k$ the joint holdings $A_c$ contain no witness.
+\end{definition}
+
+A \emph{world} $\omega$ fixes the secret and all private initial knowledge. The decisions of the layer over all steps induce an \emph{executed joint channel} from worlds to distributions over transcripts, of which each view observes its projection.
+
+\begin{definition}[Probabilistic protection]
+\label{def:prob}
+Under the executed joint channel, for every $v\in\cV_k$, every step $t$ at which $v$ observes an output and every observation $y$ of positive probability, $V_g(\beta_{t+1}^v(\cdot\mid y))\le\max(\tau_p,V_g(\beta_t^v))$, where $\beta_t^v$ is the true posterior of $v$ given its own history.
+\end{definition}
+
+Definition~\ref{def:prob} refers to the channel that is executed, covers every output including refusals, and is a risk-non-increase requirement: a view that starts above $\tau_p$ is not made worse; it is not an unconditional bound.
+
+\subsection{The disclosure problem}
+
+Tasks $j_1,\dots,j_H$ arrive from a distribution $q$. A task names a requester and a set of options, each a set of units any one of which serves it; the layer may also degrade or refuse. A \emph{disclosure operator} maps a world to a distribution over output events. With utility $u(j,o)$,
+\begin{equation}
+\max_{a_1,\dots,a_H}\ \E\Bigl[\sum_{t=1}^{H}u(j_t,o_t)\Bigr]\quad\text{s.t. the executed joint channel and every reachable state satisfy }\cP .
+\label{eq:problem}
+\end{equation}
+
+%% =====================================================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Method I: dual-semantics protection over one knowledge state}
+\label{sec:method1}
+
+\subsubsection{Why two semantics are needed}
+
+Under four conditions the combinational semantics is a special case of the probabilistic one: (C1) Assumption~\ref{ass:S} holds and each unit is a deterministic predicate true of the secret; (C2) given a view's history, the choice of operator has the same distribution for every secret value consistent with that history; (C3) the view's knowledge equals the recorded holdings; (C4) the prior is uniform and the gain is the identity.
+
+\begin{lemma}
+\label{lem:restrict}
+Under (C1)--(C3) the posterior of a view with holdings $A$ is $\pi$ restricted to $\cS_A$ and renormalised.
+\end{lemma}
+
+\begin{proposition}[Soundness]
+\label{prop:sound}
+Under (C1)--(C3), if no coalition of at most $k$ recipients holds a witness, the realised leakage of every such coalition is at most $\tau_b$ at all times.
+\end{proposition}
+
+\begin{proposition}[Equivalence]
+\label{prop:equiv}
+Under (C1)--(C4), a coalition holds no witness if and only if it has never exceeded the corresponding probability threshold.
+\end{proposition}
+
+Outside these conditions the two requirements separate in both directions, even for a single secret with corresponding thresholds $\tau_p=V(\pi)2^{\tau_b}$.
+
+\begin{proposition}[Non-substitutability]
+\label{prop:nonsub}
+(i) There are operators under which every view remains witness-free while Definition~\ref{def:prob} is violated. (ii) There are releases admissible under Definition~\ref{def:prob} that complete a witness.
+\end{proposition}
+
+For (i), let the system refuse exactly when the secret has one particular value: no unit is delivered, so no witness is held, yet the refusal identifies the secret. This is a failure of (C2), and it also covers randomised or degraded outputs, which holdings do not record. For (ii), take the prior $(0.4,0.15,0.15,0.15,0.15)$, true value $s_2$ and $\tau_p=0.55$. The bundle $A=\{S\notin\{s_4,s_5\},\,S\neq s_1\}$ gives posterior $(0,0.5,0.5,0,0)$, within the bound, but its subset $B=\{S\notin\{s_4,s_5\}\}$ alone gives $0.571>0.55$, so $A$ contains a witness. Combinational protection forbids the bundle because any part of it, once held, may be the part that is shared; the probabilistic judge sees only the realised posterior. In addition, an owner may attach different semantics to different assets, and then each judge is blind to the other's asset. Fig.~\ref{fig:dual} contrasts what the two judges inspect and reports the violations found when either is removed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{dual.pdf}
+\caption{The two semantics. (a) The combinational judge inspects holdings: delivering $u_3$ to $a_3$ leaves every pair short of the witness, so it is allowed for $k=2$ and refused for $k=3$. (b) The probabilistic judge inspects the posterior after every possible output; the bars are the exact posteriors of a requester in the certified text channel of study V0, where the refusal is itself an output and is more informative than the release. (c) Violations found on 112 instance--threshold units when one judge is removed from the runtime: a gate with only the combinational test let through 484 outputs that violate the posterior bound, a menu with only the probabilistic test completed 1,009 witnesses, and the six selection rules that enforce both produced none.}
+\label{fig:dual}
+\end{figure}
+
+\subsubsection{Combinational protection: exact coalition-aware test (CAIC)}
+
+\emph{Gap.} Quota rules guarantee bounded-collusion safety by limiting how many units of a channel any user may hold \citep{woodruff2004private}, which refuses requests that no coalition could exploit; ledgers over the union of all holdings ignore who would have to collude; budget accounting per unit cannot see combinations whose parts leak nothing individually.
+
+\emph{Mechanism.} Suppose the state is $k$-safe and recipient $i$ is to receive $R$. Only $i$'s holdings grow, so a coalition that newly holds a witness contains $i$. For a witness $W$ touched by $R$ let $M=W\setminus(K_i\cup R)$. A violating coalition exists if and only if $M$ can be covered by the holdings of at most $k-1$ other recipients. With $h(M)$ the minimum number of such helpers ($\infty$ if none, $h(\emptyset)=0$), the release is unsafe exactly when $h(M)\le k-1$ for some touched witness. Algorithm~\ref{alg:caic} computes $h$ by dynamic programming over subsets of $M$ (Fig.~\ref{fig:caic}).
+
+\AlgCAIC
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{caic_dp.pdf}
+\caption{Exact decision of CAIC for one witness. Recipient $a_1$ requests $u_1$ of $W=\{u_1,\dots,u_4\}$, leaving $M=\{u_2,u_3,u_4\}$. (a) Holdings of the other recipients restricted to $M$, read as bitmasks. (b) The subset lattice of $M$; each node shows a subset and the fewest helpers that cover it, each arrow is one relaxation. Covering $M$ needs two helpers, so the request is allowed for $k=2$ and refused for $k\ge3$. (c) Analytic step counts per witness: helper sets inspected by enumeration against lattice relaxations of the dynamic program. The dynamic program does not depend on $k$ and is not uniformly cheaper.}
+\label{fig:caic}
+\end{figure}
+
+\begin{proposition}[Stepwise maximal permissiveness]
+\label{prop:perm}
+Assume the current state is $k$-safe, witnesses are complete for the unit universe, recorded holdings are exact, requests on one store are serialised, policies do not change during the step, and $|M|\le m_{\max}$. Then CAIC releases $R$ if and only if the successor state is $k$-safe.
+\end{proposition}
+
+\begin{proposition}[Collapse to the global ledger]
+\label{prop:collapse}
+If every unit originates from a recorded delivery and $k\ge\max_{W}|W|$, a state is $k$-safe if and only if the union of all holdings contains no witness.
+\end{proposition}
+
+\begin{proposition}[Single-decision advantage]
+\label{prop:advantage}
+Under the assumptions of Proposition~\ref{prop:perm}, a ledger over the union of all holdings refuses a release that CAIC($k$) allows if and only if the release completes a witness in the union and every such witness has $h(M)\ge k$.
+\end{proposition}
+
+\emph{Complexity and boundary.} The cost per witness is $O(m'2^{m})$ for $m=|M|$ and $m'\le\min(N-1,2^m-1)$ distinct masks, independent of $k$; enumeration inspects $\sum_{j<k}\binom{N-1}{j}$ helper sets. Above a cap on $m$ the gate refuses. Propositions~\ref{prop:collapse} and~\ref{prop:advantage} locate the value of a finite $k$: it exists only when witnesses are spread over more than $k$ recipients, and it is bought by leaving larger coalitions undefended. The complete witness family can be hard to construct: for statistical queries whose inferences are linear combinations, witnesses are circuits of a matroid and may be exponentially many (Section~\ref{sec:exp-opd}).
+
+\subsubsection{Probabilistic protection of the executed joint channel}
+\label{sec:stitch}
+
+\emph{Gap.} Posterior-threshold tests are usually stated for one observer and for content only. A refusal that depends on the secret is informative \citep{kenthapadi2005simulatable}; and with several observers the mechanism must be safe for each of them simultaneously.
+
+\emph{Joint channel for one view.} For a requested unit let the outputs be a release $(\Rel,v)$, a degraded answer $(\Deg,c)$ and a refusal $\Rfs$, truthful outputs only. For a view with belief $\beta$ and threshold $\theta=\max(\tau_p,V(\beta))$ the utility-maximal mechanism solves
+\begin{equation}
+\max_{M}\ \sum_\omega\beta(\omega)\sum_oM(o\mid\omega)u(o)\quad\text{s.t.}\quad
+\sum_{\omega:\,s(\omega)=s}\beta(\omega)M(o\mid\omega)\le\theta\sum_\omega\beta(\omega)M(o\mid\omega)\ \ \forall o,s .
+\label{eq:lp}
+\end{equation}
+The program is standard; what matters is that leakage is accounted on the joint output of content and action, so that refusals are certified and not assumed harmless (Fig.~\ref{fig:dual}b).
+
+\emph{Counterexample: certified pieces do not compose.} Fig.~\ref{fig:joint}(a--c) uses a secret uniform on five values. The requester $i$ has no private knowledge; a potential partner $j$ knows whether the secret lies in $A=\{s_1,s_2,s_3\}$ or $B=\{s_4,s_5\}$. Thresholds are $0.34$ for $i$ and for the coalition in cell $A$, and $0.5$ for the coalition in cell $B$, whose prior is already $0.5$. $M_A$ always refuses. $M_B$ is safe for $i$ if applied in all five worlds and is safe for the coalition in cell $B$. Applying $M_A$ in cell $A$ and $M_B$ in cell $B$ makes the degraded output occur only for $s_4$ or $s_5$; the requester's posterior after it is $0.5>0.34$. The violated view is the one that does not know the hidden state on which the selection depended.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{joint_channel.pdf}
+\caption{Probabilistic protection across views, computed exactly. (a) Channel matrices over five secret values and outputs D (degraded) and X (refusal): two mechanisms certified for the partner's cells, the stitched channel, and a requester-measurable repair. (b) Posterior of the requester after output D. (c) Exact margin $V(\text{posterior})-\max(\tau_v,V(\text{prior}))$ for every channel, view and positive-probability output; the only positive margin is the requester's view of the stitched channel. (d) Numerical certification with the counts of the unified-OPD arm of the D1 run.}
+\label{fig:joint}
+\end{figure}
+
+\emph{Sufficient condition.} Let $G$ be the information set of the requester $i$: the worlds and histories consistent with what $i$ has observed. For a view $c\ni i$, the hidden states of $c$ within $G$ are the classes that $c$ can distinguish; each carries a belief $\beta^{c,h}$.
+
+\begin{proposition}[Requester-measurable selection suffices]
+\label{prop:measurable}
+Suppose that at every step (i) the operator is a function of $G$, the same for all worlds in $G$; and (ii) for every protected view $c\ni i$, every hidden state $h$ of $c$ within $G$ and every output $o$ of positive probability in $h$, $V_g(\beta^{c,h}(\cdot\mid o))\le\max(\tau_p,V_g(\beta^{c,h}))$, computed from the operator restricted to $h$. Then the executed joint channel satisfies Definition~\ref{def:prob}.
+\end{proposition}
+
+Every view that contains the requester observes at least what the requester observes and therefore knows which operator was applied; views that do not contain the requester observe nothing at this step. The condition is sufficient and we do not claim it necessary: mechanisms whose selection depends on hidden state may still induce a safe executed channel, and we do not study them. The combinational judge is made requester-measurable in the same way: a release output is admissible only if Algorithm~\ref{alg:caic} passes in every world of $G$.
+
+\emph{From floating-point candidates to certified operators.} A solver returns floating-point numbers; residues that should be zero become outputs of positive probability and posteriors that should sit at a threshold land above it. Algorithm~\ref{alg:cert} therefore treats the solver's result as a candidate. Truncation at $10^{-9}$ is numerical hygiene and not a safety argument; safety comes from exact rational certification of the executed operator and is verified by an exact audit of all branches. Refusal is always certifiable, so the menu is never empty.
+
+\AlgCert
+
+\emph{Jointly safe menu.} For each option of the current task the menu $\cM_t$ contains a mechanism from~\eqref{eq:lp} with the constraints of Proposition~\ref{prop:measurable} and with release outputs forbidden where they complete a witness; a deterministic release or degrade if safe in every world of $G$; and refusal.
+
+\emph{Evidence and boundaries.} Supported: exact agreement of CAIC with enumeration; zero violations within $k$ in structural runs; zero violations of both kinds in an exact audit of the three-principal study; non-substitutability counts. Not supported or open: the single-adversary study is safe only to floating-point tolerance; the runtime keeps beliefs per recipient, so coalition views are protected probabilistically only offline; nothing is established for free text.
+
+\subsection{Method II: opportunity-preserving disclosure (OPD)}
+\label{sec:method2}
+
+\emph{Gap.} Existing defenses decide each request on current risk and current utility. Cumulative-leakage methods abstain when a budget is exhausted \citep{dpmultirag2026}; none of the works in Table~\ref{tab:prior} includes future legitimate service in the objective, apart from risk planning in \citet{privacyflow2026}.
+
+\begin{proposition}
+\label{prop:hard}
+The offline problem of choosing a witness-free set of units that maximises the number of servable tasks is NP-hard, already for a single recipient, witnesses of size two and single-unit options.
+\end{proposition}
+
+\emph{Mechanism.} OPD replaces the future by an opportunity value. For a state $x$ and task type $j$ let $\varphi_j(x)\in[0,1]$ summarise how well $j$ could still be served safely from $x$:
+\begin{equation}
+\Phi(x)=\sum_j\hat q_j\,\varphi_j(x),\qquad
+a_t\in\arg\max_{a\in\cM_t}\ \E_{o\sim a}\bigl[u(j_t,o)+\lambda\,\Phi(x_{t+1}(o))\bigr].
+\label{eq:opd}
+\end{equation}
+With $\lambda=0$ the rule is immediate optimisation. Algorithm~\ref{alg:opd} states the step and Fig.~\ref{fig:opd} evaluates it on an example with one asset of each kind.
+
+\AlgOPD
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{opd.pdf}
+\caption{What OPD optimises, on a computed example with a combinational asset (units $u$) and a probabilistic asset (secret $T$, predicates $p_1,p_2$). Rows are the three operators in the jointly safe menu, all with immediate utility 1. Columns are the options of future task types with their estimated frequencies above. A tick marks an option that remains jointly safe in the successor state; hatched cells would complete a witness, dotted cells would raise the posterior above $\tau_p$. Immediate optimisation is indifferent among the three operators; OPD selects $a_2$.}
+\label{fig:opd}
+\end{figure}
+
+\emph{Opportunity functions.} Three instantiations were used and are not interchangeable: \emph{soft}, $\varphi_j=1-\gamma^{n_j}$ with $n_j$ the number of options of $j$ that remain safe (combinational workloads, L4 and L5); \emph{hard}, $\varphi_j=\mathbf 1[n_j>0]$; and \emph{service-weighted}, the best service quality still achievable for $j$ by a single deterministic action that is safe under both semantics for every value of the secret, 1 for a release and 0.5 for a degraded answer (DS, MP). Requiring one deterministic action prevents an option that could be released only with small probability from inflating the value.
+
+\emph{Prediction from history.} The only predictive component is the task distribution: $\hat q$ is the Laplace-smoothed empirical frequency of task types in the request history (line 1 of Algorithm~\ref{alg:opd}). We also evaluated stronger predictive designs: a distributionally robust $\hat q$, deeper model-predictive control, sample-average approximation with and without deferral, dual prices, and a calibrated soft-risk objective. Section~\ref{sec:exp-opd} reports that none of them improved on the simple estimate by a margin that would justify its cost, and several were harmful; OPD as claimed in this paper is the one-step rule with a history-estimated $\hat q$.
+
+\emph{Complexity.} One step evaluates, for each of the $|\cM_t|$ menu items and each of its output branches, feasibility checks for the options of the $J$ task types; it solves no linear program beyond those that build the current menu. Model-predictive control of depth $d$ builds the menus of successor states and grows as $(|\cM|\cdot b)^{d}$ for branching $b$. In the combinational case the opportunity loss can be updated incrementally by scanning only witnesses that meet the released units.
+
+\emph{What can and cannot be certified about the future.}
+\begin{proposition}[Monotone upper bound]
+\label{prop:upper}
+Along any history the set of options that are combinationally alive does not grow. Hence $U(x)$, the sum over remaining steps and task types $j$ of $q_j$ times 1 if $j$ has a combinationally alive option and the degrade utility otherwise, is an upper bound on the optimal future value under both semantics.
+\end{proposition}
+The probabilistic layer has no such structure. In an exact search over 20{,}000 small instances with the frozen certification rule, an option that is currently forbidden became admissible after another admissible release in 2{,}350 cases, and an admissible option was killed in all branches by a release that completes no witness in 664 cases. Residual-witness bookkeeping therefore cannot certify the probabilistic layer, and an extension of OPD with value bounds and decision certificates reduces to standard branch-and-bound \citep{smith2004hsvi}; we examined and rejected it as a contribution.
+
+\emph{Approximations.} OPD looks one step ahead through feasibility checks, does not defer a servable task, and, when the next requester is a different principal, computes the opportunity value as if that principal's knowledge were the one known to the current requester. The approximations affect which admissible operator is chosen, never whether the chosen operator is admissible.
+
+\emph{Evidence and boundaries.} Supported: OPD exceeds first-feasible and immediate optimisation in every frozen study with headroom, and exceeds both single-semantics opportunity values. Not supported: superiority over two-step MPC (differences are not significant, and no equivalence margin was preregistered); benefit of history-based prediction over a uniform estimate; gains on two real-data pilots (Section~\ref{sec:exp-opd}).
+
+\subsection{Method III: unified governance of runtime and lifecycle (CGC)}
+\label{sec:method3}
+
+\emph{Gap.} Disclosure mechanisms are usually evaluated as functions from a state to a decision. In a running multi-agent system the state is shared and concurrent, authorisations change, the output that is delivered may differ from the one that was checked, and logs can be edited. For evolving agents, defenses that scan content at write time or search for reported text afterwards miss what was derived from it.
+
+\subsubsection{Release transaction}
+
+Algorithm~\ref{alg:cgc} and Fig.~\ref{fig:cgc} give the runtime path. Authorisation follows organisations, grants with purpose and expiry, and policy versions. The decision and the reservation of receipts happen under a lock on the receipt store, and reserved receipts count as held. At commit the policy version and the grant are checked again; if either changed, or if delivery was intercepted, the receipts are cancelled. The gate enforces both bounds on the realised output independently of the selection rule and refuses on any failure.
+
+\AlgCGC
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{cgc.pdf}
+\caption{Runtime execution and audit in CGC. Top lane: the release transaction; red arrows are fail-closed exits. Step 2 requires a finite-event model supplied by the application and is skipped for purely combinational assets. Middle lane: the receipt store, whose reserved and delivered receipts are the holdings read by the coalition check. Bottom lane: the hash-chained decision log, the independent audit that recomputes coalition safety from delivered receipts, and the cross-check between the two records.}
+\label{fig:cgc}
+\end{figure}
+
+\begin{proposition}[Execution consistency]
+\label{prop:exec}
+Assume decisions on one store are serialised by the lock, receipts count as held from reservation, and registered witnesses are complete. Then (i) every delivered output has a committed receipt and a decision record; (ii) if the initial receipt state is $k$-safe, every reachable state of reserved and delivered receipts is $k$-safe, for any interleaving of concurrent requests; (iii) no output that violates either bound on the supplied finite-event model is delivered.
+\end{proposition}
+
+\subsubsection{Audit of decisions and of deliveries}
+
+The decision log is append-only and hash-chained, $h_n=\mathrm{SHA256}(h_{n-1}\,\|\,\mathrm{payload}_n)$, stored next to the receipts; payloads hold identifiers, kinds and thresholds, never unit text. The independent audit (Algorithm~\ref{alg:audit}) does not trust the gate: it reads delivered receipts back from the store, recomputes holdings and checks by exhaustive enumeration that no coalition of at most $k$ recipients holds a registered witness, then cross-checks receipts against decision records. Its cost is $O(\sum_{j\le k}\binom{N}{j}|\cW|)$ and it runs offline. The evidence it uses is what was committed as delivered, not what the decision intended. It certifies combinational safety of deliveries; probabilistic safety is audited by enumerating output branches of the executed operators, which requires the finite-event model.
+
+\AlgAudit
+
+\subsubsection{Lifecycle governance and lineage containment}
+
+An evolving agent changes its memory, skills, prompts and shared objects. Following \citet{lin2026selfevolving} we distinguish the stages bootstrap, propose, evaluate, commit and serve. \emph{Lifecycle governance} (LGC) applies the same reserve--recheck--commit discipline to state changes: every proposed change is an event with a target, a payload, a parent version and its sources; checkers run before a version is reserved (Algorithm~\ref{alg:lcc}, first part). \emph{Lineage containment} (LCC) acts after the fact. When a source $s^*$ is reported as malicious, every version reachable from $s^*$ in the provenance graph is quarantined, each affected target is rolled back to its nearest version outside that set, and rows are kept with a changed status. Two optional refinements reduce collateral damage: a review that restores a quarantined version when it no longer carries the reported evidence, and a repair that rebuilds a version from its non-risky units.
+
+\AlgLCC
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{lineage.pdf}
+\caption{Lineage containment on a computed example with two agents. (a) Provenance graph after source $s^*$ is reported; filled versions still carry the injected behaviour, including versions that were rewritten and no longer contain the reported text. (b) Versions removed by four policies. Matching the reported text finds only verbatim copies; direct provenance finds the first generation; the closure removes every polluted version and also one clean version that mixed a polluted parent with clean content, which is the false rollback that the method pays.}
+\label{fig:lineage}
+\end{figure}
+
+\begin{proposition}[Completeness and cost of lineage closure]
+\label{prop:lineage}
+If every committed version records its parent and all sources it was derived from, then after quarantine of $s^*$ no current version depends on $s^*$. A policy that removes only versions whose content matches the reported text can leave dependent versions whenever a derivation step changes that text. The closure offers no precision guarantee: every version with a polluted ancestor is removed, whether or not it still carries the pollution.
+\end{proposition}
+
+Reachability costs $O(|V|+|E|)$ on the provenance graph. The guarantee is only as good as the recorded provenance: content that enters a version without a recorded source is invisible to it.
+
+\emph{Evidence and boundaries.} Supported: the release transaction and both audits by 65 tests on a live database and by structured end-to-end runs; lineage containment by simulation, in which it removed more residual pollution than the baselines. Not supported: the cost hypothesis of that simulation failed; write-time checkers blocked none of the InjecAgent payloads; a study with a real model was inconclusive; the evaluate stage is not covered at all.
+
+\subsection{Binding policies to content: a coverage analysis}
+\label{sec:binding}
+
+Governance presupposes that the applicable rules are attached to the content they govern. In retrieval-based sanitisation \citep{sdrag2026}, each rule is bound at indexing time to its $N_b$ highest-scoring chunks, and at query time the $K_b$ highest-ranked rules among those bound to the retrieved chunks are enforced. Let $P_r$ be the number of chunks to which rule $r$ truly applies.
+
+\begin{proposition}[Fixed-capacity recall bound]
+\label{prop:bound}
+For any scorer, the fraction of applicable (rule, chunk) pairs that are bound satisfies
+\[
+\mathrm{Recall}(N_b)\ \le\ \frac{\sum_r\min(N_b,P_r)}{\sum_rP_r},
+\]
+with equality for a scorer that ranks every applicable chunk above every inapplicable one.
+\end{proposition}
+
+The bound worsens as a shared index grows, because $P_r$ of broad rules grows with the corpus while $N_b$ is fixed; it is invisible when each document is indexed alone. Removing the capacity does not by itself solve the problem: with an imprecise scorer the candidate set inflates and the necessary rules are crowded out of the top $K_b$. Both capacities can be removed only together with a precise applicability judgment. Section~\ref{sec:exp-problem} quantifies this. The remedies that work in our data, threshold binding with a trained cross-encoder, are existing techniques, and the cross-encoder is the future work proposed by the SD-RAG authors; we therefore present this subsection as an analysis of a problem and not as an algorithm. A coverage-driven selection rule that we designed for it was evaluated and abandoned (\ref{app:negative}).
+
+%% =====================================================================
+\section{System Architecture}
+\label{sec:system}
+
+\paragraph{Implemented and on the runtime path}
+The release gate authorises a request, optionally selects an operator through a disclosure policy when the application supplies a finite-event model, enforces both bounds on the realised output, runs the coalition check against receipts in a MySQL store, reserves, rechecks and commits (Fig.~\ref{fig:cgc}). The default selection rule is unified OPD; immediate optimisation, min-leak, two-step MPC and the two single-semantics opportunity variants are available for comparison. A configuration flag makes the protected pipeline refuse to start when the combinational component is missing. A residual-distance pricing term from an earlier design is off by default and kept only as an ablation. Decision records are hash-chained in the same database, and the independent receipt audit and cross-check are available as a reader.
+
+\paragraph{Integrated but optional}
+The evolution gate, its checkers (skill specification, memory policy, protected targets, sharing recipients, injection rules taken from an open-source agent), the version ledger with lineage, quarantine and rollback, selective review and unit repair are part of the package and are connected to the education pipeline by a hook that must be enabled explicitly.
+
+\paragraph{Not integrated}
+(i) The mapping from natural-language outputs to units or finite events: the calibrated meter is a stub, and the lexical and predicate meters miss a large share of units (Section~\ref{sec:exp-text}). (ii) Probabilistic protection of coalition views in the runtime: the belief ledger is kept per recipient, and coalitions are covered only by the combinational check. (iii) The joint check of watermark evidence and lineage. (iv) Binding of natural-language rules to units.
+
+\paragraph{Coverage of the self-evolving threat matrix}
+Fig.~\ref{fig:mlas} maps the implementation to the 25 cells of \citet{lin2026selfevolving}. Fourteen cells are integrated, one is designed, seven are in scope but unsupported and three are not applicable to a governance layer. Integration is not defense: eight of the fourteen have evidence from simulation or unit tests only, the serve-stage cells rest on structured runs without language models, and the entire evaluate column is uncovered.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{mlas.pdf}
+\caption{Status of CogniGuard on the module-by-stage matrix of self-evolving agent threats \citep{lin2026selfevolving}, with the strongest available evidence per cell.}
+\label{fig:mlas}
+\end{figure}
+
+%% =====================================================================
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Protocol and levels of evidence}
+
+Formal experiments were preregistered: hypotheses, metrics, grids and stopping rules were committed with a hash before any formal run, and deviations were logged. Table~\ref{tab:studies} lists the studies with their level of evidence, and Table~\ref{tab:baselines} states how faithfully each external method is represented. Three rules of reading apply. A replay of frozen decisions through the runtime (RP) shows that integration preserved behaviour; it is not counted as additional evidence of effect. Simulation (R3) and unit tests (GT) are not evidence of defense in a deployed system. Text-level studies concern the combinational gate in its earlier form only.
+
+\TabStudies
+\TabBaselines
+
+Data. Synthetic secrets have $K\in\{8,16,32\}$ candidates. \emph{Eedi} secrets are which of $K$ real mathematics diagnostic questions ``will be set'', a construct we sample \citep{eedi2024kaggle,wang2020diagnostic}. \emph{Sum Leaks} secrets are values of a sensitive column reachable by joins \citep{patil2025sumleaks}. DS and MP use small exact structures with explicit priors, a combinational asset with two witnesses and a probabilistic asset with $\tau_p\in\{0.34,0.5\}$, horizon five and 12 task sequences per instance. For DS and MP each instance--threshold unit is averaged over its sequences and paired differences are bootstrapped with instances as clusters \citep{efron1993bootstrap}. A held-out subset excludes every seed used for diagnosis; it is a post-hoc analysis of existing logs.
+
+\subsection{Do the stated problems exist?}
+\label{sec:exp-problem}
+
+\paragraph{P1, non-substitutability}
+On 112 instance--threshold units that carry one asset of each kind, we removed one judge at a time (Fig.~\ref{fig:dual}c, Table~\ref{tab:audit}). The runtime as it was before the probabilistic judge was connected, with the combinational test only, delivered 484 outputs that violate the posterior bound at a utility of 0.900. A menu built with the probabilistic test only completed 1,009 witnesses at 0.830. The six rules that enforce both had no violation of either kind at 0.50--0.83. In the three-principal study the corresponding exact counts were 67{,}827 violating branches without the coalition probabilistic constraints and 176{,}806 tree nodes holding a complete witness without the combinational constraint. On Sum Leaks units, by contrast, leakage takes only the values 0 and $\log_2K$, so the two judges coincide there; a per-unit budget ledger tuned to similar utility was violated in 75--100\% of comparable cases in E5--E7 because it cannot see combinations whose parts leak nothing.
+
+\paragraph{P2, executed channel and numerics}
+The stitching logic of Section~\ref{sec:stitch}, run as a control arm in MP, produced 2,178 violating branches in all six views, with excess up to 0.66. The first formal MP run, before certification, produced 54 violating branches from solver residues of order $10^{-13}$ and failed its safety hypothesis.
+
+\TabAudit
+
+\paragraph{P4, binding capacity}
+On 372 sentence chunks of 20 real articles with 11 rules (study BD), five rules apply to more than 29 chunks (Fig.~\ref{fig:binding}a), where 29 is the capacity that corresponds to the ratio used by \citet{sdrag2026}. Proposition~\ref{prop:bound} gives a recall of at most 0.417 at that capacity, and a scorer that ranks by the gold labels attains exactly this value at every capacity we tested (Fig.~\ref{fig:binding}b). Actual scorers are far below the bound (Table~\ref{tab:binding}). The two capacities interact (Fig.~\ref{fig:binding}c): with embedding similarity and $N_b=29$, 83\% of necessary rules are missed whatever $K_b$ is; removing $N_b$ lowers the miss rate to zero only when all rules are enforced, and at $K_b=5$ it is still 0.34, almost all of it crowding by rules that apply to none of the retrieved chunks; with a trained cross-encoder and threshold binding the miss rate at $K_b=5$ is 0.10 with about four rules enforced per query. In an earlier round on a shared index of generated documents, ordinary questions sufficed to bring 46--75\% of sensitive chunks to the generator without their rule. Limitations: gold labels come from an LLM without human review, one domain, and the cross-encoder was trained and tested within that domain; the end-to-end effect on sanitised text was not re-measured in this round.
+
+\TabBinding
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{binding.pdf}
+\caption{Constraint binding with fixed capacities (study BD). (a) Number of chunks to which each rule applies; five rules exceed the capacity $N_b=29$. (b) The bound of Proposition~\ref{prop:bound} (curve), the recall of a gold-label ranking (circles, on the curve), and two actual scorers at $N_b=29$. (c) Share of necessary rules that are not enforced, for five binding schemes and five values of $K_b$, with four chunks retrieved per query.}
+\label{fig:binding}
+\end{figure}
+
+\paragraph{Existence of the combination problem in real data}
+In the Open University learning analytics data \citep{kuzilek2017oulad}, under the common rule that only cells with at least five students are published, 194 naturally occurring pairs of publishable cells differ by one to four students, and 46 pairs isolate exactly one student whose final result is then reconstructed exactly. This establishes that ``individually permitted, jointly revealing'' arises without constructing assets; it is the classical differencing problem \citep{denning1979tracker}, and we do not claim its discovery. In an email corpus, by contrast, we found that a static access-control list over sender and recipient already satisfies all cross-mailbox tasks, so that combinational protection was not needed; we report this negative pre-check because it bounds where the method is useful.
+
+\subsection{Combinational protection}
+\label{sec:exp-caic}
+
+\paragraph{Guarantee and exactness}
+Across E5--E7, CAIC produced no violation in 1{,}680 planted coalitions with $g\le k$, and in E11 none in 2{,}160 nor in a full audit of all coalitions. The gate agreed with exhaustive enumeration on 162{,}000 snapshot decisions; in E9 the dynamic program agreed with enumeration on 839 instances and with branch and bound on 900.
+
+\paragraph{Utility at equal safety, and where a finite bound helps}
+In E10 the fixed quota is also free of violations within $k$, but CAIC retains 6.6--56.8\pp{} more utility in all 42 cells (Fig.~\ref{fig:rescaic}a); for $k\ge3$ CAIC and the union ledger make identical decisions on every dataset, as Proposition~\ref{prop:collapse} predicts. E11 tests the prediction of Proposition~\ref{prop:advantage} that CAIC beats the union ledger where $\lceil w/a\rceil>k$: it holds in 40 of 48 cells, with a gain of 5.5\pp{} for $w=4$ shrinking to 0.4\pp{} for $w=8$ (Fig.~\ref{fig:rescaic}b). The price is in Fig.~\ref{fig:rescaic}(c): coalitions larger than $k$ complete their witness in 39--89\% of cases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_caic.pdf}
+\caption{Combinational protection. (a) E10: utility retention at $k=3$; CAIC coincides with the union ledger and exceeds the fixed quota. (b) E11: mean gain of CAIC over the union ledger in percentage points; hatched cells are those where no gain is predicted. (c) E11: fraction of planted coalitions of size $g$ that complete their witness under CAIC($k$).}
+\label{fig:rescaic}
+\end{figure}
+
+\paragraph{Runtime comparison with budget ledgers (SE)}
+Table~\ref{tab:se} and Fig.~\ref{fig:system}(a) report the structured end-to-end run. Of 84 targets, 33 were excluded because the requester's own tables already form a witness, which no defense can prevent. On the remaining 51, the runtime with $k=1$ blocks all single-attacker reconstructions at full benign delivery, and with $k=2$ blocks all two-member collusions at a benign delivery share of 0.924. A ledger with a budget shared by all recipients and charged by exact joint leakage, which is the collusion setting described for OCELOT, also blocks all collusions, at 0.932. CogniGuard therefore has no advantage over a fairly configured shared-budget ledger in this experiment; it is 0.8 points lower. A ledger with one budget per requester, which we had used as a proxy in earlier studies, lets all 51 collusions through; that failure is a property of our proxy configuration and must not be attributed to the published system. An access-control list that forbids all witness units is safe and refuses 15.5\% of benign requests.
+
+\TabSE
+
+\subsection{Opportunity-preserving disclosure}
+\label{sec:exp-opd}
+
+\paragraph{Combinational workloads}
+Table~\ref{tab:lfour} gives the frozen L4 study: with task frequencies estimated from history, OPD completes 3.2--4.5\pp{} more tasks than first-feasible in every condition with headroom, at identical safety. Three-step MPC is within 0.5\pp{}. OPD attains 74--80\% of the exact optimum's gain; the serve-only optimum is 0.1--0.3\pp{} ahead, so most of the remaining gap is strategic deferral. L5 added stronger baselines (Fig.~\ref{fig:resopd}b): against OCOST pricing the margin is 0.9--1.4\pp{} on synthetic and exact structures and zero on Eedi-derived sequences.
+
+\TabLfour
+
+\paragraph{What prediction adds}
+Table~\ref{tab:pred} summarises every predictive enhancement we evaluated. Replacing the history estimate by the true distribution or by a uniform one leaves utility nearly unchanged; a robust estimate, a soft instead of a hard opportunity value and longer look-ahead change it by at most 0.004; under a shifted test distribution deeper planners gain 0.2--0.5\pp{}; approximate deferral is harmful; dual prices and a calibrated soft-risk objective were stopped. The honest reading is that OPD's benefit comes from accounting for feasibility one step ahead, not from predicting the task stream, and that the history-based estimate is validated as harmless rather than as beneficial.
+
+\TabPred
+
+\paragraph{Both semantics}
+Table~\ref{tab:main} and Fig.~\ref{fig:resopd}(a) report DS and MP. With a single adversary OPD exceeds immediate optimisation by 2.61\pp{} and the min-leak rule by 33.52\pp{}; with three principals and coalitions of two, by 2.32 and 27.96\pp{}. Against two-step MPC the differences are $-0.07$ and $+0.01$\pp{} with intervals containing zero: OPD has not been shown to be better than MPC, and no equivalence margin was preregistered, so we do not claim equivalence either. With a single adversary OPD is 0.79\pp{} below the optimum over the finite menu; that optimum is not defined with private observations. Effects are concentrated: the median per-instance difference to immediate optimisation is zero in seven of eight structure classes. On the held-out subsets the gains are 2.8 and 2.6\pp{}. The MP numbers come from a single rerun after a registered deviation that changed numerical correctness only; the first run failed its safety hypothesis and its utility comparison was stopped as preregistered. DS and MP share instance generators, so their agreement is a consistency check and not validation on independent data.
+
+\TabMain
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_opd.pdf}
+\caption{OPD. (a) Paired difference of unified OPD and each comparator with instance-clustered 95\% intervals, for DS and MP on all instances and on held-out subsets. (b) Combinational workloads (L5): completion rate of each method minus OPD; the min-leak rule is a mechanism proxy.}
+\label{fig:resopd}
+\end{figure}
+
+\paragraph{Negative results on other data}
+In the text-channel pilot V0 (15 Eedi scenarios) OPD did not differ from immediate optimisation: $+0.003$ [$-0.001$, $0.007$] in mechanism utility, with 24 of 30 units tied. In a pilot on the Open University data, a look-ahead heuristic gained a median of zero, and 92\% of its total gain came from two runs in which the immediate rule locked itself out; the frozen engines could not be transferred, because the probabilistic engine needs enumerable worlds and one categorical secret, and a witness family truncated to three cells left 14 of 30 runs in violation. These pilots were exploratory, and they show that the benefit of OPD depends on workloads with alternative options and binding constraints.
+
+\subsection{Ablations and cost}
+\label{sec:exp-abl}
+
+\paragraph{Opportunity-value ablation}
+The arms with a single-semantics opportunity value keep both safety constraints and differ only in what the look-ahead sees. Unified OPD exceeds them by 1.79 and 0.50\pp{} (DS) and by 1.58 and 0.45\pp{} (MP) (Fig.~\ref{fig:resabl}a). Along the immediate policy the combinational and probabilistic constraints bound in about 12\% and 27\% of the requester's decisions, and in MP the coalition versions in a further 17\% and 19\% (Fig.~\ref{fig:resabl}b).
+
+\paragraph{Safety-constraint ablation}
+Removing a safety ingredient in MP gives the counts already cited (Fig.~\ref{fig:resabl}c): branches and nodes are different units and are not comparable in size. The unsafe arms obtain utilities of 0.860, 0.831 and 0.797; the first two exceed every safe arm, which is the utility that the constraints cost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_ablation.pdf}
+\caption{Ablations. (a) Unified OPD minus each single-semantics opportunity value; both constraints stay in force. (b) Share of decisions along the immediate policy in which each constraint removes a menu item. (c) Safety-constraint ablation in MP under exact audit; circles count branches, the square counts nodes.}
+\label{fig:resabl}
+\end{figure}
+
+\paragraph{Cost}
+Table~\ref{tab:cost} and Fig.~\ref{fig:rescost} give decision costs. OPD takes 71.5\% less time than two-step MPC with a single adversary and 39.1\% less with three principals; it costs 1.7 and 2.4 times as much as immediate optimisation and solves no more linear programs. The exact combinational test grows as $2^m$: at $N=100$ its 95th percentile is 0.7 ms for $m=8$, 23 ms for $m=12$, 372 ms for $m=16$, and it times out at $m=20$; branch and bound is often faster at moderate $m$. An incremental opportunity update was 1.2--3.3 times slower than recomputation and is not used.
+
+\TabCost
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_cost.pdf}
+\caption{Cost. (a) Time per decision in DS and MP (logarithmic axis); the two settings differ in hardware use and certification. (b) Linear programs solved per decision. (c) E9: 95th-percentile latency of three exact combinational tests at $N=100$.}
+\label{fig:rescost}
+\end{figure}
+
+\subsection{System integration}
+\label{sec:exp-sys}
+
+\paragraph{Replay through the runtime (RP)}
+The first 60 valid DS instances were replayed through the runtime gate with a live MySQL store, with the same seeds and random streams. All six selection rules reproduced the frozen run on 112 of 112 units in utility and in both violation counts (Fig.~\ref{fig:system}b); the gate's fail-closed check never fired; 37{,}988 receipts were delivered. This establishes that integration did not change the validated behaviour. Its utilities are a subset of DS and are not new evidence. The scope is one requester, $k=1$, and a finite-event model supplied by the experiment.
+
+\paragraph{Records and governance tests}
+In SE, receipts in the store and deliveries logged by the harness agreed item by item (1{,}539 and 1{,}426), and the independent receipt audit found no violation within $k$. Sixty-five tests on a live database passed: authorisation, expiry, cross-organisation refusal, commit-time recheck, no delivery after revocation, cancellation of receipts when output is blocked, detection of a tampered audit chain, and detection of a coalition above the bound by the independent audit. An earlier trace-replay study recorded no unauthorised success in 21{,}120 runs; it was a replay of traces and not an online workflow. Median decision latency through the gate was 3.6--3.8 ms for combinational decisions and 16--20 ms with a disclosure policy (Fig.~\ref{fig:system}c).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_system.pdf}
+\caption{Runtime evidence. (a) SE: benign delivery share against the number of two-member collusions that reconstruct the target; the shared-budget ledger and CogniGuard with $k=2$ both block all collusions, at 0.932 and 0.924. (b) RP: utility of each selection rule in the frozen experiment and through the runtime gate. (c) Median decision latency on the runtime path.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Lifecycle protection}
+\label{sec:exp-life}
+
+R3 is a simulation without a language model: agents propose memory and skill updates over rounds, a fraction of sources is polluted, derived versions are rewritten, summarised or inherited, and after round 20 each polluted source is discovered with probability 0.6. Five policies receive the same reports (Fig.~\ref{fig:life}). In the primary condition, lineage closure left 3.67 fewer polluted versions than a verbatim scan [3.06, 4.32], 0.99 fewer than content search [0.61, 1.39] and 1.91 fewer than quarantine by direct provenance [1.57, 2.27], and 1.01 fewer transformed residues than content search [0.69, 1.37]: three of four preregistered hypotheses are supported. The fourth, on cost, is not: closure rolled back 0.62 clean versions on average, above the preregistered allowance of half the gain over content search. Replaying the simulation on the integrated code reproduced these verdicts, and an integration test connects the hook to real agent state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_lifecycle.pdf}
+\caption{Lineage containment in simulation (R3). (a) Residual polluted versions under five policies for payloads that write-time checks cannot detect and for payloads they can. (b) Preregistered contrasts in the primary condition. (c) Clean versions rolled back against the preregistered allowance.}
+\label{fig:life}
+\end{figure}
+
+The limits are substantial. Write-time checkers blocked none of the InjecAgent payloads, so for such payloads all benefit comes after discovery. The first round of this line was void because payloads matched the checkers by construction; a round with a real model was inconclusive, and a diagnostic showed that its zero attack-success metric was an artefact of the metric. No cell of Fig.~\ref{fig:mlas} has evidence from a real model in a running system.
+
+\subsection{Natural-language outputs}
+\label{sec:exp-text}
+
+\paragraph{Earlier combinational gate behind an LLM recogniser}
+In PE (148 scenarios, two or three colluding askers), the gate lowered leakage by 53--58\pp{} relative to adapted LLM-native defenses at a cost of 0--5.6\pp{} in benign release, was 1.4\pp{} ahead of a shared ledger with two colluders and tied with three (Table~\ref{tab:pe}, Fig.~\ref{fig:restext}a). Six of eight sub-hypotheses hold; the preregistered verdict is negative. With three colluders and $k=2$ leakage is 0.358. PC on Eedi gives leakage of 0.34 against 0.64--0.70 for the LLM-native defenses and 0.17--0.19 for the ledgers at half the release; one of three hypotheses holds. In PB4, with a single asker and the official Sum Leaks defenses, the gate's dangerous-release rate is 0.147 against 0.043 for both ToM and CoDef; the preregistered claim is not supported (Fig.~\ref{fig:restext}b).
+
+\TabText
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{res_text.pdf}
+\caption{Text-level evidence for the earlier combinational gate. (a) PE: leak and benign-release rates with two colluders (filled) and three (open). (b) PB4: single asker; the Sum Leaks defenses were run from official code. (c) T2: fraction of units of each type that the predicate meter missed after paraphrase.}
+\label{fig:restext}
+\end{figure}
+
+\paragraph{Extraction}
+In T2 the predicate meter missed 39--41\% of units in paraphrased text against a preregistered bound of 5\% (Fig.~\ref{fig:restext}c). The attacker's confidence exceeded the predicate model's prediction in 36\% of unit views by an upper-bound criterion, although it was 0.13 lower on average. A control with unparaphrased templates gave nearly the same rate (difference $-0.007$, 95\% CI [$-0.041$, 0.027]): we found no significant evidence that rewording increases leakage, which is not evidence that wording has no effect.
+
+\paragraph{A certified text channel (V0)}
+If outputs are restricted to fixed text templates whose truth sets are known, the text itself can be the output event. In 15 Eedi scenarios with three students and $k=2$, the binding from event to text was injective, and exact audits at the level of text found no violation in about 20{,}000 branches per arm; 54\% of outputs under the true world were substantive and a blind rating of teaching quality was 0.58 against 0.25 for refusal only. The same pilot showed that recognisers cannot serve as safety certificates: the predicate meter missed 706 of 1{,}007 coverage facts that follow from the domain. V0 used local models, is development-scale, and covers templated text only.
+
+\paragraph{What is missing}
+The full method has not been run end to end with real language models in a multi-agent workflow. A smoke test with a local 7B model failed before any defense was involved (benign tasks succeeded in 0 of 4 runs), so a pilot requires a stronger back end. The planned minimum is 10 scenarios, two targets and eight arms, about 1{,}300 model calls.
+
+%% =====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{What is established}
+The two semantics are distinct and each is violated when the other is enforced alone. On finite events, bounded-coalition reconstruction can be decided exactly, and posterior risk across private views can be enforced by requester-measurable, exactly certified operators; an exact audit found no violation in the three-principal study. OPD improves on immediate optimisation by small, consistent margins at a fraction of the cost of planning. The runtime executes these decisions transactionally and leaves records that an independent reader can check.
+
+\paragraph{What is not}
+\emph{No advantage over a fairly configured ledger on structured data.} In SE the shared-budget ledger was slightly more permissive at equal safety. The cases where a finite coalition bound helps are those of Proposition~\ref{prop:advantage}, and they were small in E11.
+\emph{OPD is not shown to beat look-ahead planning}, and its predictive component adds nothing measurable over a uniform estimate; two real-data pilots showed no gain.
+\emph{No natural-language guarantee.} Assumption~\ref{ass:S} failed in T2; text-level studies of the gate have negative preregistered verdicts; the certified text channel is limited to templates.
+\emph{Lifecycle protection is unproven in real systems.} Its evidence is simulation and unit tests, its cost hypothesis failed, and write-time checks did not stop a standard injection benchmark.
+\emph{Exactness.} The single-adversary study and the runtime replay are safe to floating-point tolerance only; exact certification was validated offline for three principals and is not on the runtime path for coalition views.
+\emph{Scale.} Exact trees grow exponentially with horizon and principals; the combinational test is exponential in missing units; witness families may be exponentially large.
+
+\paragraph{Assumptions that carry weight}
+The coalition bound must be supplied and protection fails beyond it. Witnesses must be complete; provenance must be recorded; the prior must contain the adversary's background knowledge; task sequences and requester identities are assumed public and independent of the secret; the finite-event model is supplied by the application.
+
+\paragraph{Planned experiments}
+In order of necessity for the claims of this paper: an end-to-end pilot with real language models; a calibrated extractor or constrained rendering that makes Assumption~\ref{ass:S} testable; probabilistic protection of coalition views on the runtime path with exact certification; a faithful reproduction of OCELOT when code is available; lifecycle protection with a real evolving agent; and coverage of the evaluate stage.
+
+%% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+CogniGuard starts from four problems, namely two leakage semantics that do not reduce to each other, executed channels that are less safe than their certified pieces, myopic releases, and decisions that must survive execution and time, and answers them with one knowledge state, two exact judges, one selection rule and one governance layer. The evidence supports the problem analysis and the safety of the mechanisms on finite events, a modest utility gain of the selection rule, and the correctness of the runtime integration. It does not support superiority over a well-configured ledger or over look-ahead planning, nor any claim about natural-language workflows or deployed self-evolving agents. The principal open problem remains the layer below the semantics: making what is recorded about an output sufficient for what the output reveals.
+
+\section*{Data and code availability}
+Code, preregistrations, deviation records, raw results and analysis scripts are in the project repository. Third-party datasets are not redistributed.
+
+\section*{Declaration of generative AI use}
+AI coding assistants were used to implement and run experiments and to draft text under the author's direction. The author reviewed the content and takes responsibility for it.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Lemma~\ref{lem:restrict}}
+The posterior is proportional to $\pi(s)$ times the likelihood of the observations. Under (C1) observations may be replaced by recorded events, each an operator choice and the value it produced. By (C2) the choice has the same probability for every consistent $s$; by (C1) the produced value equals the observed one exactly for $s\in\cS_u$; under (C3) nothing else is observed. The likelihood is constant on $\cS_A$ and zero elsewhere. \qed
+
+\paragraph{Proposition~\ref{prop:sound}}
+By Lemma~\ref{lem:restrict} the realised leakage of holdings $A$ is $L(A)$. If $L(A)>\tau_b$ then $L^*(A)>\tau_b$ and a minimal subset of $A$ with this property is a witness contained in $A$. \qed
+
+\paragraph{Proposition~\ref{prop:equiv}}
+Under (C4), $L(A)=\log_2(K/|\cS_A|)$ is monotone, so $L^*=L$ and leakage is non-decreasing along any delivery order; the threshold is exceeded at some time if and only if the final holdings contain a witness. \qed
+
+\paragraph{Proposition~\ref{prop:nonsub}}
+(i) With three equiprobable values, let the operator refuse when $S=s_1$ and deliver nothing otherwise. Holdings are empty in every world, hence witness-free, while the posterior after a refusal is 1. (ii) For the stated prior, $V(\pi)=0.4$; conditioning on $B$ gives $0.4/0.7=0.571$ and on $A$ gives $0.15/0.3=0.5$. With $\tau_p=0.55$ and $\tau_b=\log_2(0.55/0.4)$, $L(B)>\tau_b\ge L(A)$, so $L^*(A)>\tau_b$ and $A$ contains a witness, while the posterior after delivering $A$ as one output is within the bound. \qed
+
+\paragraph{Proposition~\ref{prop:perm}}
+Only $i$'s holdings change, so a coalition that newly holds a witness $W$ contains $i$ and $W$ meets $R$; one of size at most $k$ exists if and only if $W\setminus(K_i\cup R)$ is covered by at most $k-1$ others, which Algorithm~\ref{alg:caic} tests exactly when $|M|\le m_{\max}$. \qed
+
+\paragraph{Proposition~\ref{prop:collapse}}
+If the union contains $W$, one holder per unit of $W$ gives at most $|W|\le k$ recipients whose joint holdings contain $W$. The converse is immediate. \qed
+
+\paragraph{Proposition~\ref{prop:advantage}}
+The union ledger refuses if and only if the release completes a witness in the union; CAIC allows if and only if every touched witness has $h(M)\ge k$, and witnesses not completed in the union have $h(M)=\infty$. \qed
+
+\paragraph{Proposition~\ref{prop:measurable}}
+By induction on $t$, assume that before step $t$ the represented belief of each protected view equals its true posterior. Let $i$ be the requester and $G$ its information set. A view $c\ni i$ observes everything $i$ has observed, so it can determine $G$ and hence the operator; within $G$ its further information identifies a hidden state $h$ with true belief $\beta^{c,h}$; since it knows the operator and observes the output, its true posterior is the Bayesian update bounded in (ii). A view $c\not\ni i$ observes no output at this step; task and requester identity are public and independent of the world, so its posterior is unchanged. In both cases the represented belief after the step is the true posterior. \qed
+
+\paragraph{Proposition~\ref{prop:hard}}
+Reduce from maximum independent set \citep{garey1979computers}: one unit per vertex, one witness per edge, one task per vertex whose only option is that vertex's unit. Served tasks are feasible if and only if the vertices contain no edge. \qed
+
+\paragraph{Proposition~\ref{prop:upper}}
+Holdings only grow, so an option that would complete a witness now would complete it in every later state. The probabilistic constraints only remove operators. Without a combinationally alive option, the available outputs for a task are degraded answers, mechanisms without release outputs and refusal, each worth at most the degrade utility. \qed
+
+\paragraph{Proposition~\ref{prop:exec}}
+(i) Delivery is executed only after commit, and the decision record is appended before the lock is released. (ii) By induction over the serial order induced by the lock: the coalition check reads all reserved and delivered receipts, so by Proposition~\ref{prop:perm} each reservation keeps the receipt state $k$-safe; cancellation only removes receipts, and $k$-safety is preserved under removal. (iii) The enforcement step is applied to the realised output and refuses on failure. \qed
+
+\paragraph{Proposition~\ref{prop:lineage}}
+A version depends on $s^*$ if and only if it is reachable from $s^*$ through recorded parent or source edges; quarantine marks exactly this set and rolls each target back to a version outside it or to none. For the second claim, let a version be a rewriting of a polluted version that preserves its behaviour and none of its matched text: it is reachable and not matched. The third claim follows because reachability ignores content. \qed
+
+\paragraph{Proposition~\ref{prop:bound}}
+Rule $r$ is bound to at most $N_b$ chunks, of which at most $\min(N_b,P_r)$ are applicable; summing over rules bounds the number of bound applicable pairs. A scorer that ranks applicable chunks first binds exactly $\min(N_b,P_r)$ of them. \qed
+
+\section{Experimental configuration}
+\label{app:config}
+\TabConfig
+
+\section{Mechanisms that were evaluated and abandoned}
+\label{app:negative}
+
+(i) Pricing releases by residual distance to a witness lowered utility by 3--11\pp{} without improving safety; it remains in the code as an ablation that is off by default. (ii) Restricting coalitions to registered groups gained utility exactly by not defending cross-group collusion. (iii) Three designs that added a second information quantity gave no decision advantage; one was equivalent to adaptive leakage \citep{kopf2007adaptive}. (iv) A partial-information-decomposition gate never outperformed a bound on coalition mutual information. (v) Dual prices, a calibrated soft-risk objective, approximate deferral and incremental opportunity updates (Table~\ref{tab:pred}, Section~\ref{sec:exp-abl}). (vi) Value bounds and decision certificates for OPD from residual witnesses (Section~\ref{sec:method2}). (vii) Sharing and compressing probabilistic state across coalitions: the only structural property is the product form of coalition beliefs \citep{kawamoto2017compositionality}, and existing caching already removed 58\% of repeated programs. (viii) Dropping views that cannot reach the threshold was unsafe in 36\% of solutions. (ix) A coverage-driven rule-selection algorithm for constraint binding: the strongest simple baseline already reduced the miss rate to 7--10\%, and coverage-driven selection helped only for $K_b\le3$. (x) Modelling unrecorded propagation along a communication graph improved utility over enlarging $k$ by 0.04--0.15\pp{}.
+
+\clearpage
+\bibliographystyle{elsarticle-num-names}
+\bibliography{../shared/refs}
+\end{document}

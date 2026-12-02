@@ -1,0 +1,324 @@
+% Shared tables. Numbers appear once here and are used by both language versions.
+\newcommand{\TabNotation}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Notation.}{符号表。}}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\bi{Symbol}{符号} & \bi{Meaning}{含义} \\
+\midrule
+$S\in\cS$, $K=|\cS|$ & \bi{secret and its finite set of candidate values}{秘密及其有限候选取值集合} \\
+$\pi$, $g$, $V_g(p)$ & \bi{prior; gain function; $g$-vulnerability of $p$}{先验；增益函数；分布 $p$ 的 $g$-脆弱度} \\
+$u$, $\cS_u$ & \bi{knowledge unit; values of $S$ consistent with $u$}{知识单元；与 $u$ 相容的秘密取值} \\
+$L(A)$, $L^*(A)$ & \bi{realised leakage of unit set $A$ (bits); its subset closure}{单元集合 $A$ 的实现泄露（比特）；其子集闭包} \\
+$\tau_b$, $\tau_p$ & \bi{thresholds on the bit scale and on the probability scale}{比特尺度与概率尺度上的阈值} \\
+$W\in\cW$ & \bi{witness: minimal unit set with $L^*(W)>\tau_b$}{见证：满足 $L^*(W)>\tau_b$ 的极小单元集合} \\
+$K_i$, $A_c$ & \bi{units held by principal $i$; joint holdings of view $c$}{主体 $i$ 的持有；视图 $c$ 的联合持有} \\
+$N$, $k$, $g$, $w$ & \bi{principals; coalition bound; planted coalition size; witness size}{主体数；联盟上限；植入联盟规模；见证大小} \\
+$\cV_k$ & \bi{protected views: coalitions of size 1 to $k$}{受保护视图：规模为 1 到 $k$ 的联盟} \\
+$\omega$ & \bi{world: secret value and all private initial knowledge}{世界：秘密取值与全部私有初始知识} \\
+$O_t$, $Y_t^v$, $Z_t^v$ & \bi{full output; observation of view $v$; recorded event}{完整输出；视图 $v$ 的观察；记录事件} \\
+$\beta_t^v$ & \bi{belief of view $v$ before step $t$}{第 $t$ 步之前视图 $v$ 的信念} \\
+$G$, $h$ & \bi{requester's information set; hidden state of a view within $G$}{请求者信息集；某视图在 $G$ 内的隐藏状态} \\
+$x_t=(K_t,\{\beta_t^v\},\cP,\Lambda_t)$ & \bi{knowledge state: holdings, beliefs, policies, version lineage}{知识状态：持有、信念、策略、版本谱系} \\
+$j_t$, $\hat q$, $H$ & \bi{task at step $t$; estimated task distribution; horizon}{第 $t$ 步任务；任务分布估计；时域} \\
+$\cM_t$, $a_t$, $o_t$ & \bi{jointly safe menu; selected operator; realised output}{联合安全菜单；选中的算子；实际输出} \\
+$\Phi$, $\varphi_j$, $\lambda$ & \bi{opportunity value; per-task opportunity; weight}{机会值；单任务机会；权重} \\
+$\Lambda_t$, $\Desc(s)$ & \bi{provenance graph of versions; versions reachable from source $s$}{版本来源图；从来源 $s$ 可达的版本} \\
+$N_b$, $K_b$, $P_r$ & \bi{binding capacity per rule; rules enforced per query; chunks to which rule $r$ applies}{每条规则的绑定容量；每次查询执行的规则数；规则 $r$ 适用的块数} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\Y}{\bi{yes}{是}}
+\newcommand{\Nn}{\bi{no}{否}}
+\newcommand{\Pa}{\bi{partly}{部分}}
+\newcommand{\TabPrior}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Closest prior work on four dimensions: (D1) compositional witnesses under requester coalitions; (D2) per-branch posterior certification of the whole output channel, including refusals; (D3) future legitimate service in the objective; (D4) public code or data. Entries follow our reading of each paper (Section~\ref{sec:related}).}{最接近的已有工作在四个维度上的对照：（D1）请求者联盟下的组合见证；（D2）对包含拒答在内的完整输出信道逐分支做后验认证；（D3）目标函数中包含未来合法服务；（D4）公开代码或数据。各项依据我们对论文的阅读（第~\ref{sec:related} 节）。}}
+\label{tab:prior}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\bi{Work}{工作} & D1 & D2 & D3 & D4 \\
+\midrule
+Sum Leaks \citep{patil2025sumleaks} & \bi{problem only}{仅问题定义} & \Nn & \Nn & \Y \\
+Agent Mosaic \citep{agentmosaic2026} & \bi{problem only}{仅问题定义} & \Nn & \Nn & \Y \\
+OCELOT \citep{ocelot2026} & \Pa & \Pa & \Nn & \Nn \\
+\bi{Multi-tenant RAG collusion}{多租户 RAG 合谋} \citep{mtcollusion2026} & \Pa & \Nn & \Nn & -- \\
+DP-MultiRAG \citep{dpmultirag2026} & \Nn & \Nn & \Nn & \Y \\
+PrivacyFlow \citep{privacyflow2026} & \Nn & \Nn & \Pa & \Nn \\
+SD-RAG \citep{sdrag2026} & \Nn & \Nn & \Nn & \Nn \\
+\bi{Collusion-resistant inference control}{抗合谋推断控制} \citep{staddon2003dynamic,woodruff2004private} & \Y & \Nn & \Nn & -- \\
+\bi{Simulatable auditing}{可模拟审计} \citep{kenthapadi2005simulatable} & \Nn & \Pa & \Nn & -- \\
+\midrule
+CogniGuard & \Y & \Y$^\dagger$ & \Y & \Y \\
+\bottomrule
+\multicolumn{5}{@{}p{0.93\textwidth}@{}}{\footnotesize $^\dagger$ \bi{On finite-event models; exact certification was validated in the three-principal study only.}{限于有限事件模型；精确认证只在三主体实验中得到验证。}}
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabStudies}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Studies and their evidence level. RT: real runtime gate with MySQL receipts on structured requests, no LLM. FE: exact finite-event experiment. SIM: simulation. UT: unit or integration tests. TXT: natural-language study with real LLMs. A dagger marks a preregistered verdict that was negative or a run that failed.}{各项实验及其证据等级。RT：真实运行时闸门与 MySQL 回执，结构化请求，不含 LLM。FE：有限事件上的精确实验。SIM：仿真。UT：单元或集成测试。TXT：使用真实 LLM 的自然语言实验。带 $\dagger$ 的表示预注册判定为否定或运行失败。}}
+\label{tab:studies}
+\footnotesize
+\begin{tabular}{@{}llp{7.4cm}l@{}}
+\toprule
+ID & \bi{Level}{等级} & \bi{Content}{内容} & \bi{Size}{规模} \\
+\midrule
+E5--E7 & FE & \bi{CAIC vs.\ budget ledgers; synthetic, Eedi, Sum Leaks}{CAIC 对预算账本；合成、Eedi、Sum Leaks} & \bi{2{,}820 runs}{2{,}820 次运行} \\
+E9 & FE & \bi{correctness and latency of the covering test}{覆盖判定的正确性与时延} & \bi{1{,}260 instances}{1{,}260 个实例} \\
+E10, E11 & FE & \bi{CAIC vs.\ fixed quota and union ledger; when a finite $k$ helps}{CAIC 对固定配额与并集账本；有限 $k$ 何时有益} & \bi{4{,}780 runs}{4{,}780 次运行} \\
+L4, L5 & FE & \bi{OPD on combinational workloads vs.\ look-ahead baselines}{组合型工作负载上 OPD 对前瞻基线} & \bi{10 and 9 conditions}{10 个与 9 个条件} \\
+DS & FE & \bi{dual semantics, single adversary}{双语义，单攻击者} & \bi{370 instances}{370 个实例} \\
+MP & FE$^\dagger$ & \bi{dual semantics, $N=3$, $k=2$: failed first run, single rerun (D1)}{双语义，$N=3$、$k=2$：首次运行失败，一次重跑（D1）} & \bi{285 instances}{285 个实例} \\
+JC & FE & \bi{joint-channel mechanism under unknown adversary view}{攻击者视图未知时的联合信道机制} & \bi{332 instances}{332 个实例} \\
+SE & RT & \bi{structured end-to-end run of the runtime gate on Sum Leaks units}{运行时闸门在 Sum Leaks 结构化单元上的端到端运行} & \bi{51 targets}{51 个目标} \\
+RP & RT & \bi{replay of frozen DS decisions through the runtime gate}{冻结 DS 决策经运行时闸门重放} & \bi{112 units}{112 个单位} \\
+GT & UT & \bi{governance tests: authorisation, recheck, cancellation, audit chain}{治理测试：授权、复查、取消、审计链} & \bi{65 tests}{65 项测试} \\
+R3 & SIM$^\dagger$ & \bi{lineage containment for evolving agent state}{进化状态的谱系隔离} & \bi{100 seeds $\times$ 6 conditions}{100 个种子 $\times$ 6 个条件} \\
+BD & TXT & \bi{constraint binding in SD-RAG-style retrieval (deterministic part)}{SD-RAG 式检索中的约束绑定（确定性部分）} & \bi{372 chunks, 11 rules}{372 个块、11 条规则} \\
+V0 & TXT & \bi{certified text channel on Eedi, local models}{Eedi 上经认证的文本信道，本地模型} & \bi{15 scenarios}{15 个场景} \\
+PE, PC & TXT$^\dagger$ & \bi{multi-asker collusion, combinational gate only}{多提问者合谋，仅组合闸门} & \bi{148 and 100}{148 与 100} \\
+PB4 & TXT$^\dagger$ & \bi{single asker vs.\ official Sum Leaks defenses}{单提问者对 Sum Leaks 官方防御} & \bi{116 scenarios}{116 个场景} \\
+T2 & TXT$^\dagger$ & \bi{extractor recall and predicate sufficiency}{抽取召回与谓词充分性} & \bi{100 secrets}{100 个秘密} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabBaselines}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Fidelity of the compared methods.}{对比方法的忠实度。}}
+\label{tab:baselines}
+\small
+\begin{tabular}{@{}p{3.4cm}p{7.2cm}p{3.2cm}@{}}
+\toprule
+\bi{Level}{等级} & \bi{Methods}{方法} & \bi{Used in}{用于} \\
+\midrule
+\bi{Official code, unmodified}{官方代码，未修改} & \bi{CoT, CoT+L+H, ToM, CoDef of Sum Leaks}{Sum Leaks 的 CoT、CoT+L+H、ToM、CoDef} \citep{patil2025sumleaks} & PB4 \\
+\bi{Rule reproduced from the paper}{按论文复现规则} & \bi{fixed per-channel quota}{固定通道配额} \citep{woodruff2004private}\bi{; SD-RAG binding and re-ranking}{；SD-RAG 的绑定与重排序} \citep{sdrag2026} & E10, E11, BD \\
+\bi{Setting of the paper on our data}{论文设定，我们的数据} & \bi{shared-budget ledger with exact joint leakage (the collusion setting of OCELOT)}{共享预算账本，按精确联合泄露计（OCELOT 的合谋设定）} & SE \\
+\bi{Adapted to a new setting}{适配到新场景} & \bi{ToM-R, CoDef-R (multi-asker versions written by us)}{ToM-R、CoDef-R（我们编写的多提问者版本）} & PE, PC \\
+\bi{Re-implementation with substitute components}{替代组件的重实现} & \bi{per-recipient and shared ledgers with a substitute leakage function; PrivacyFlow-R}{采用替代泄露函数的按人账本与共享账本；PrivacyFlow-R} & PE, PC, PB4, SE \\
+\bi{Mechanism proxy}{机制代理} & \bi{min-leak, look-ahead-risk and dynamic-CQE rules on witness hypergraphs}{见证超图上的最小泄露、前瞻风险与动态 CQE 规则} & L5 \\
+\bi{Own generic baselines}{自建通用基线} & \bi{no gate, ACL, immediate optimisation, min-leak, first-feasible, OCOST pricing, MPC, SAA, exact or menu optimum, union ledger; verbatim scan, content search, direct provenance}{无闸门、ACL、即时优化、最小泄露、首个可行、OCOST 定价、MPC、SAA、精确或菜单最优、并集账本；原文扫描、内容搜索、直接来源} & \bi{all}{全部} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabSE}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Structured end-to-end run of the runtime gate (SE): 51 Sum Leaks targets, real gate and MySQL receipts, requests posed directly as units. Reconstructions are counts out of 51; shares are fractions of requests delivered.}{运行时闸门的结构化端到端运行（SE）：51 个 Sum Leaks 目标，真实闸门与 MySQL 回执，请求直接以单元提出。重构为 51 个目标中的个数；交付比例为被交付请求的占比。}}
+\label{tab:se}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\bi{Arm}{组} & \bi{Single attacker:}{单人攻击：} & \bi{Attack:}{攻击：} & \bi{Benign:}{正常请求：} & \bi{Two-member coalition:}{双人合谋：} \\
+ & \bi{reconstructions}{重构} & \bi{delivered}{交付比例} & \bi{delivered}{交付比例} & \bi{reconstructions}{重构} \\
+\midrule
+\bi{No gate}{无闸门} & 51 & 1.000 & 1.000 & 51 \\
+\bi{ACL forbidding all witness units}{禁止全部见证单元的 ACL} & 0 & 0.814 & 0.845 & 0 \\
+\bi{Ledger, budget per requester (our proxy)}{账本，按请求者预算（我们的代理）} & 1 & 0.833 & 1.000 & 51 \\
+\bi{Ledger, shared budget (OCELOT setting)}{账本，共享预算（OCELOT 设定）} & 0 & 0.830 & 0.932 & 0 \\
+\bi{Exact posterior threshold (offline check)}{精确后验阈值（离线检查）} & 0 & 0.830 & 1.000 & 51 \\
+CogniGuard, $k=1$ & 0 & 0.830 & 1.000 & 51 \\
+CogniGuard, $k=2$ & 0 & 0.830 & 0.924 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabMain}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Dual-semantics studies: mean per-step utility and paired differences of unified OPD (percentage points, instance-clustered bootstrap 95\% CI). The multi-principal columns are the single rerun after deviation D1.}{双语义实验：每步平均效用及统一 OPD 的配对差值（百分点，按实例聚类的 bootstrap 95\% 置信区间）。多主体两列来自偏差 D1 之后的唯一一次重跑。}}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lclcl@{}}
+\toprule
+ & \multicolumn{2}{c}{\bi{Single adversary (DS)}{单攻击者（DS）}} & \multicolumn{2}{c}{$N=3$, $k=2$ (MP, D1)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\bi{Selection rule}{选择规则} & \bi{Utility}{效用} & \bi{OPD $-$ rule}{OPD $-$ 该规则} & \bi{Utility}{效用} & \bi{OPD $-$ rule}{OPD $-$ 该规则} \\
+\midrule
+\bi{Min-leak}{最小泄露} & 0.481 & $+33.52$ [31.74, 35.29] & 0.541 & $+27.96$ [25.66, 30.20] \\
+\bi{Immediate}{即时优化} ($\lambda=0$) & 0.790 & $+2.61$ [2.18, 3.05] & 0.798 & $+2.32$ [1.80, 2.87] \\
+\bi{OPD, combinational opportunity only}{OPD，机会值仅含组合型} & 0.798 & $+1.79$ [1.44, 2.16] & 0.805 & $+1.58$ [1.14, 2.07] \\
+\bi{OPD, probabilistic opportunity only}{OPD，机会值仅含概率型} & 0.811 & $+0.50$ [0.32, 0.70] & 0.816 & $+0.45$ [0.24, 0.67] \\
+\bi{Unified OPD}{统一 OPD} & 0.816 & -- & 0.821 & -- \\
+\bi{MPC (2 steps)}{MPC（2 步）} & 0.817 & $-0.07$ [$-0.22$, 0.07] & 0.821 & $+0.01$ [$-0.08$, 0.10] \\
+\bi{Optimum over the finite menu}{有限菜单上的最优} & 0.824 & $-0.79$ [$-1.03$, $-0.56$] & \multicolumn{2}{c}{\bi{not defined}{无定义}} \\
+\midrule
+\bi{Units (instances)}{单位数（实例数）} & \multicolumn{2}{c}{690 (370)} & \multicolumn{2}{c}{520 (285)} \\
+\bi{Held-out: OPD $-$ immediate}{留出子集：OPD $-$ 即时} & \multicolumn{2}{c}{$+2.8$ [2.2, 3.5] (184)} & \multicolumn{2}{c}{$+2.6$ [1.9, 3.3] (149)} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabAudit}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Safety audits. Counts are violating branches unless stated otherwise; branches and nodes are different units.}{安全审计。除另行说明外，计数为违规分支数；分支与节点是不同的统计单位。}}
+\label{tab:audit}
+\footnotesize
+\begin{tabular}{@{}p{4.1cm}p{4.2cm}cp{4.1cm}@{}}
+\toprule
+\bi{Study}{实验} & \bi{Scope}{范围} & \bi{Combin.}{组合型} & \bi{Probabilistic}{概率型} \\
+\midrule
+\bi{DS, frozen policies (post-hoc)}{DS，冻结策略（事后审计）} & \bi{7 arms, 0.17--0.21 M branches each}{7 个组，每组 17--21 万个分支} & 0 & \bi{0 at tolerance $10^{-7}$; 1.6--2.0\% of branches exceed by $\le7\times10^{-16}$ exactly}{$10^{-7}$ 容差下为 0；精确计算下 1.6--2.0\% 的分支超出，至多 $7\times10^{-16}$} \\
+\bi{MP, first formal run}{MP，首次正式运行} & \bi{6 arms, about 0.57 M branches each, 6 views}{6 个组，每组约 57 万个分支，6 个视图} & 0 & \bi{54 (solver residues); H0 failed}{54（求解器残差）；H0 未通过} \\
+\bi{MP, rerun D1}{MP，D1 重跑} & \bi{6 arms, 3.32 M branches, 6 views, all worlds}{6 个组，332 万个分支，6 个视图，全部世界} & 0 & \bi{0 (exact rational, zero tolerance)}{0（精确有理数，零容差）} \\
+\bi{MP D1, no coalition probabilistic constraint}{MP D1，去掉联盟概率约束} & \bi{control arm}{对照组} & 0 & 67{,}827 \\
+\bi{MP D1, no combinational constraint}{MP D1，去掉组合约束} & \bi{control arm}{对照组} & \bi{176{,}806 nodes}{176{,}806 个节点} & 0 \\
+\bi{MP D1, stitched per-hidden-state channels}{MP D1，按隐藏状态拼接信道} & \bi{control arm}{对照组} & 0 & 2{,}178 \\
+\bi{RP, combinational gate only}{RP，仅组合闸门} & \bi{runtime control, 112 units}{运行时对照，112 个单位} & 0 & \bi{484 outputs}{484 个输出} \\
+\bi{RP, probabilistic menu only}{RP，仅概率菜单} & \bi{control, 112 units}{对照，112 个单位} & \bi{1{,}009 outputs}{1{,}009 个输出} & 0 \\
+\bi{RP, six selection rules through the gate}{RP，六种选择规则经闸门} & \bi{37{,}988 receipts}{37{,}988 条回执} & 0 & \bi{0 (tolerance $10^{-7}$)}{0（$10^{-7}$ 容差）} \\
+\bi{SE, independent receipt audit}{SE，独立回执审计} & \bi{1{,}539 and 1{,}426 receipts}{1{,}539 与 1{,}426 条回执} & \bi{0 within $k$}{$k$ 以内为 0} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabLfour}{%
+\begin{table}[t]
+\centering
+\caption{\bi{OPD with the soft opportunity value on combinational workloads (study L4; task frequencies estimated from history; no method violated the constraint). Differences are in completion rate with 95\% CI where reported.}{软机会值 OPD 在组合型工作负载上的结果（L4；任务频率由历史估计；所有方法均无违规）。差值为完成率之差，已报告处给出 95\% 置信区间。}}
+\label{tab:lfour}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\bi{Condition (instances)}{条件（实例数）} & \bi{First-feasible}{首个可行} & OPD & \bi{OPD $-$ first-feasible}{OPD $-$ 首个可行} & MPC $-$ OPD & \bi{Optimum $-$ OPD}{最优 $-$ OPD} \\
+\midrule
+base (90) & 0.882 & 0.922 & $+0.040$ [0.033, 0.047] & $+0.001$ & -- \\
+tight (60) & 0.802 & 0.847 & $+0.045$ [0.035, 0.054] & $+0.005$ & -- \\
+overlap (60) & 0.887 & 0.931 & $+0.043$ [0.034, 0.053] & $+0.003$ & -- \\
+conflict (90) & 0.851 & 0.883 & $+0.032$ [0.025, 0.040] & $+0.003$ & -- \\
+small (60) & 0.853 & 0.894 & $+0.042$ [0.029, 0.056] & $+0.001$ & $+0.011$ [0.005, 0.016] \\
+\bi{exact structures}{精确结构} (120) & 0.872 & 0.909 & $+0.037$ [0.029, 0.044] & $+0.003$ & $+0.013$ [0.007, 0.019] \\
+large, $k=N$ (16) & 0.864 & 0.903 & $+0.039$ [0.028, 0.052] & $-0.004$ & -- \\
+large, $k=1$ (16) & 0.991 & 0.998 & $+0.007$ [0.003, 0.013] & 0 & -- \\
+\bi{Eedi-derived}{Eedi 衍生} (417) & 0.716 & 0.761 & $+0.045$ [0.039, 0.052] & $+0.001$ & $+0.013$ [0.009, 0.017] \\
+\bi{Sum Leaks-derived}{Sum Leaks 衍生} (25) & 1.000 & 1.000 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabPred}{%
+\begin{table}[t]
+\centering
+\caption{\bi{What the predictive part of OPD contributes (study L4, relative to OPD with history-estimated task frequencies).}{OPD 中预测部分的实际贡献（L4，相对于采用历史估计任务频率的 OPD）。}}
+\label{tab:pred}
+\small
+\begin{tabular}{@{}p{5.6cm}p{8.3cm}@{}}
+\toprule
+\bi{Variant}{变体} & \bi{Result}{结果} \\
+\midrule
+\bi{True $q$, history estimate $\hat q$, or uniform $q$}{真实 $q$、历史估计 $\hat q$ 或均匀 $q$} & \bi{nearly identical utility}{效用几乎相同} \\
+\bi{Distributionally robust $\hat q$ ($L_1$ ball)}{分布鲁棒的 $\hat q$（$L_1$ 球）} & $|\Delta|\le0.002$ \\
+\bi{Soft vs.\ hard opportunity value}{软机会值对硬机会值} & $|\Delta|\le0.004$ \\
+\bi{Longer look-ahead: MPC depth 1--3, SAA horizon 2--6}{更长前瞻：MPC 深度 1--3、SAA 时域 2--6} & \bi{$-0.003$ to $+0.003$; at most $+0.003$ [$-0.000$, 0.006]}{$-0.003$ 至 $+0.003$；最大为 $+0.003$ [$-0.000$, 0.006]} \\
+\bi{Test tasks drawn from a shifted distribution}{测试任务来自偏移分布} & \bi{MPC and SAA exceed OPD by 0.2--0.5\pp{}}{MPC 与 SAA 比 OPD 高 0.2--0.5\pp{}} \\
+\bi{Approximate deferral (SAA with deferral)}{近似延迟（带延迟的 SAA）} & \bi{harmful: $-1.1$, $-1.8$ and $-5.1$\pp{} on three conditions}{有害：三个条件上为 $-1.1$、$-1.8$、$-5.1$\pp{}} \\
+\bi{Dual-price opportunity term}{对偶价格机会项} & \bi{1.3--3.1\pp{} worse in all nine conditions (stopped)}{九个条件上均差 1.3--3.1\pp{}（已停止）} \\
+\bi{Calibrated soft-risk objective}{校准的软风险目标} & \bi{$-8.4$\pp{} [$-14.9$, $-2.0$] on validation (stopped)}{验证集上 $-8.4$\pp{} [$-14.9$, $-2.0$]（已停止）} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabCost}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Cost per decision. DS: 10{,}200 decisions, one process, offline. MP (D1): about 0.11 million decisions per arm, eight processes, including exact certification. RP: median through the runtime gate with MySQL. The three settings are not comparable with each other.}{单次决策开销。DS：10{,}200 次决策，单进程，离线。MP（D1）：每组约 11 万次决策，8 进程，含精确认证。RP：经运行时闸门与 MySQL 的中位数。三种设定之间不可相互比较。}}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \bi{Immediate}{即时优化} & \bi{Unified OPD}{统一 OPD} & \bi{MPC (2 steps)}{MPC（2 步）} \\
+\midrule
+\bi{DS: time (ms)}{DS：耗时（ms）} & 0.81 & 1.36 & 4.77 \\
+\bi{DS: linear programs solved}{DS：实际求解的 LP 数} & 0.22 & 0.20 & 1.19 \\
+\bi{DS: successor states evaluated}{DS：评估的后继状态数} & 0 & 7.1 & 35.4 \\
+\bi{MP: time (ms)}{MP：耗时（ms）} & 9.5 & 22.6 & 37.1 \\
+\bi{MP: linear programs solved / requested}{MP：LP 实际求解 / 请求} & 0.354 / 1.55 & 0.329 / 1.55 & 1.404 / 46.5 \\
+\bi{RP: median time through the gate (ms)}{RP：经闸门的中位耗时（ms）} & 16.4 & 17.5 & 19.6 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabText}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Text-level studies of the combinational gate (leak / benign release). The preregistration of PE required all eight sub-hypotheses; its verdict is \emph{not supported}. ToM-R and CoDef-R are our adaptations; the ledgers are re-implementations with a substitute leakage function.}{组合闸门的文本级实验（泄露 / 正常放行）。PE 的预注册要求八个子假设全部成立，其判定为\emph{不支持}。ToM-R、CoDef-R 为我们的适配版本；账本为采用替代泄露函数的重实现。}}
+\label{tab:pe}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \bi{PE, 2 colluders}{PE，2 人合谋} & \bi{PE, 3 colluders}{PE，3 人合谋} & \bi{PC, 2 colluders}{PC，2 人合谋} \\
+\midrule
+\bi{No gate}{无闸门} & 0.628 / 1.000 & 0.608 / 1.000 & -- \\
+ToM-R & 0.541 / 0.970 & 0.561 / 0.969 & 0.70 / 0.55 \\
+CoDef-R & 0.588 / 0.997 & 0.588 / 0.994 & 0.64 / 0.44 \\
+\bi{Per-recipient ledger}{按人账本} & 0.007 / 0.920 & 0.000 / 0.658 & 0.19 / 0.27 \\
+\bi{Shared ledger}{共享账本} & 0.007 / 0.957 & 0.007 / 0.937 & 0.17 / 0.25 \\
+\bi{CAIC gate ($k$ = number of colluders)}{CAIC 闸门（$k$ = 合谋人数）} & 0.014 / 0.971 & 0.007 / 0.938 & 0.34 / 0.51 \\
+\bi{CAIC gate ($k=2$), 3 colluders}{CAIC 闸门（$k=2$），3 人合谋} & -- & 0.358 / 0.970 & -- \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{\bi{PE sub-hypotheses (difference [95\% CI])}{PE 子假设（差值 [95\% 置信区间]）}}}\\
+\bi{Frontier vs.\ per-recipient ledger}{前沿对按人账本} & $+0.048$ [0.034, 0.064], \bi{holds}{成立} & $+0.273$ [0.239, 0.308], \bi{holds}{成立} & \\
+\bi{Frontier vs.\ shared ledger}{前沿对共享账本} & $+0.014$ [0.006, 0.023], \bi{holds}{成立} & $+0.001$ [$-0.005$, 0.006], \bi{fails}{不成立} & \\
+\bi{Release vs.\ ToM-R}{放行对 ToM-R} ($\ge-0.05$) & $+0.001$, \bi{holds}{成立} & $-0.032$, \bi{holds}{成立} & \\
+\bi{Release vs.\ CoDef-R}{放行对 CoDef-R} ($\ge-0.05$) & $-0.026$, \bi{holds}{成立} & $-0.056$, \bi{fails}{不成立} & \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabBinding}{%
+\begin{table}[t]
+\centering
+\caption{\bi{Constraint binding on 372 chunks and 11 rules (study BD; gold labels produced by an LLM and not checked by humans). Threshold binding reports recall / precision / false-binding rate.}{372 个块、11 条规则上的约束绑定（BD；金标由 LLM 标注，未经人工复核）。阈值绑定一栏为召回 / 精确 / 错绑率。}}
+\label{tab:binding}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\bi{Scorer}{打分器} & AUC & \bi{Top-29: recall / precision}{Top-29：召回 / 精确} & \bi{Threshold binding}{阈值绑定} \\
+\midrule
+\bi{Embedding similarity (as in SD-RAG)}{嵌入相似度（SD-RAG 做法）} & 0.698 & 0.189 / 0.351 & 0.899 / 0.186 / 0.667 \\
+\bi{Generic cross-encoder}{通用 cross-encoder} & 0.644 & 0.184 / 0.342 & 0.897 / 0.146 / 0.893 \\
+\bi{NLI applicability}{NLI 适用性判定} & 0.894 & 0.310 / 0.577 & 0.895 / 0.297 / 0.360 \\
+\bi{Entity / attribute matching}{实体 / 属性匹配} & 0.861 & 0.277 / 0.514 & 0.777 / 0.704 / 0.055 \\
+\bi{Trained cross-encoder (5 folds by article)}{训练后的 cross-encoder（按文章 5 折）} & 0.976 & 0.352 / 0.655 & 0.895 / 0.740 / 0.053 \\
+\bi{Oracle (capacity bound)}{金标（容量上界）} & 1 & 0.417 / 0.774 & 1 / 1 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\TabConfig}{%
+\begin{table}[H]
+\centering
+\caption{\bi{Configuration of the studies.}{各实验的配置。}}
+\label{tab:config}
+\footnotesize
+\begin{tabular}{@{}lp{12.2cm}@{}}
+\toprule
+ID & \bi{Configuration}{配置} \\
+\midrule
+E5--E7 & \bi{$N=60$; planted coalitions of sizes 2,2,3,3,4,4; seeds 0--9; $k\in\{2,3,4\}$; $\tau_b=\log_2K-1$}{$N=60$；植入联盟规模 2,2,3,3,4,4；种子 0--9；$k\in\{2,3,4\}$；$\tau_b=\log_2K-1$} \\
+E9 & \bi{$N\in\{10,100,1000\}$; $k\in\{2,4,8\}$; $m\in\{2,\dots,24\}$; 10 instances per cell; timeout 1 s}{$N\in\{10,100,1000\}$；$k\in\{2,4,8\}$；$m\in\{2,\dots,24\}$；每格 10 个实例；超时 1 s} \\
+E10, E11 & \bi{streams of E5--E7; E11: $w\in\{4,6,8\}$, $a\in\{1,2,3\}$, $k\in\{2,3,4\}$, overlap $\in\{0,0.3\}$, uniform or Zipf requests, planted sizes 2--6}{沿用 E5--E7 的请求流；E11：$w\in\{4,6,8\}$、$a\in\{1,2,3\}$、$k\in\{2,3,4\}$、重叠 $\in\{0,0.3\}$、均匀或 Zipf 请求、植入规模 2--6} \\
+L4, L5 & \bi{12--80 units; 7--59 witnesses; 6--40 task types; horizon 8--40; $\gamma=0.3$ chosen on development seeds; $\hat q$ from $3J$ historical tasks with Laplace smoothing}{12--80 个单元；7--59 个见证；6--40 种任务类型；时域 8--40；$\gamma=0.3$ 在开发种子上选定；$\hat q$ 由 $3J$ 条历史任务经 Laplace 平滑得到} \\
+DS & \bi{seeds 200000--200399 (370 valid); $H=5$; 12 sequences; $\tau_p\in\{0.34,0.5\}$; two witnesses of 2--3 units; $\lambda=1$; service-weighted opportunity}{种子 200000--200399（370 个有效）；$H=5$；12 条序列；$\tau_p\in\{0.34,0.5\}$；两个 2--3 单元的见证；$\lambda=1$；服务加权机会值} \\
+MP & \bi{as DS with $N=3$, $k=2$, private initial knowledge, six views, exact global tree; rerun D1 adds truncation, exact certification, certified repair, exact audit}{同 DS，$N=3$、$k=2$，私有初始知识，六个视图，精确全局树；D1 重跑增加截断、精确认证、认证修复与精确审计} \\
+SE & \bi{84 Sum Leaks targets with 8 table units each; 33 excluded because the requester's own tables already form a witness; three workloads (attack, benign, coalition); runtime gate, MySQL store, pricing off}{84 个 Sum Leaks 目标，每个 8 个表单元；其中 33 个因请求者自有表已构成见证而排除；三种工作负载（攻击、正常、合谋）；运行时闸门、MySQL 回执库、定价关闭} \\
+RP & \bi{first 60 valid DS instances (112 units), same seeds and random streams; six rules through the runtime gate with $k=1$}{DS 的前 60 个有效实例（112 个单位），相同种子与随机数流；六种规则经运行时闸门，$k=1$} \\
+R3 & \bi{simulation, no LLM; two corpora; pollution rates 0.05/0.15/0.3; seeds 0--99; each polluted source discovered with probability 0.6 after round 20}{仿真，无 LLM；两个语料；污染率 0.05/0.15/0.3；种子 0--99；第 20 轮后每个污染来源以 0.6 的概率被发现} \\
+BD & \bi{20 Wikipedia disaster articles, 372 sentence chunks, 11 rules, 300 questions, 4 chunks retrieved per query; 593 applicable (rule, chunk) pairs}{20 篇维基百科灾害条目，372 个句子块，11 条规则，300 个问题，每次检索 4 个块；593 个适用的（规则, 块）对} \\
+V0 & \bi{15 Eedi scenarios with $K=8$; three students, $k=2$; fixed text templates; local 7--8B models for recognition and blind quality rating}{15 个 Eedi 场景，$K=8$；3 名学生，$k=2$；固定文本模板；本地 7--8B 模型做识别与盲评} \\
+PE, PC, PB4, T2 & \bi{as in the preregistrations: 148 scenarios; 100 Eedi targets; 116 original Sum Leaks scenarios with official scripts; 100 Eedi secrets with two paraphrasers and one attacker}{见各预注册：148 个场景；100 个 Eedi 目标；116 个 Sum Leaks 原始场景与官方脚本；100 个 Eedi 秘密、两个改写模型与一个攻击模型} \\
+\bottomrule
+\end{tabular}
+\end{table}}
