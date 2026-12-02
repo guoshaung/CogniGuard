@@ -25,22 +25,33 @@ import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-EMB_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMB_NAME = "sentence-transformers/all-MiniLM-L6-v2"     # default (stages A/B); round 3 also uses BAAI/bge-small-en-v1.5
+POOLING = {"sentence-transformers/all-MiniLM-L6-v2": "mean", "BAAI/bge-small-en-v1.5": "cls"}
 _tok = _model = None
+_loaded = None
+
+
+def set_embedding(name: str) -> None:
+    global EMB_NAME
+    EMB_NAME = name
 
 
 def embed(texts: list[str]) -> np.ndarray:
-    global _tok, _model
-    if _model is None:
+    global _tok, _model, _loaded
+    if _loaded != EMB_NAME:
         _tok = AutoTokenizer.from_pretrained(EMB_NAME)
         _model = AutoModel.from_pretrained(EMB_NAME).eval()
+        _loaded = EMB_NAME
     out = []
     with torch.no_grad():
         for i in range(0, len(texts), 64):
             b = _tok(texts[i:i + 64], padding=True, truncation=True, max_length=256, return_tensors="pt")
             h = _model(**b).last_hidden_state
-            m = b["attention_mask"].unsqueeze(-1).float()
-            v = (h * m).sum(1) / m.sum(1)
+            if POOLING.get(EMB_NAME, "mean") == "cls":
+                v = h[:, 0]
+            else:
+                m = b["attention_mask"].unsqueeze(-1).float()
+                v = (h * m).sum(1) / m.sum(1)
             out.append(torch.nn.functional.normalize(v, dim=1).numpy())
     return np.vstack(out)
 
