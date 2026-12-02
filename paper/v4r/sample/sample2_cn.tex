@@ -1,0 +1,84 @@
+\documentclass[UTF8,10pt,a4paper,twocolumn,fontset=fandol]{ctexart}
+\usepackage[left=1.7cm,right=1.7cm,top=2.2cm,bottom=2.2cm,columnsep=0.7cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\newcommand{\bi}[2]{#2}
+\input{../shared/common}
+\ctexset{section={format=\large\bfseries\raggedright},subsection={format=\normalsize\itshape\raggedright}}
+\title{\Large\bfseries CogniGuard：面向多智能体知识服务的累积披露治理框架\\[2pt]{\normalsize（样稿：引言与方法第一小节）}}
+\author{}\date{}
+\begin{document}
+\twocolumn[\maketitle]
+
+\section{引言}
+
+随着大语言模型（LLM）能力的提升，基于 LLM 的智能体已被用于教育、办公和科研等场景。多智能体系统把复杂任务分解给多个角色，各智能体通过消息传递和共享记忆协作完成任务 \citep{debenedetti2024agentdojo,lin2026selfevolving}。在课程辅导中，备课智能体整理教师的讲义和题库，答疑智能体面向学生，测评智能体负责命题与批改。这类系统的知识来源往往包含不能完全公开的内容，例如尚未发布的试题、评分细则和学生成绩。
+
+为了完成任务，智能体需要参考这些受保护的资料，并把其中一部分内容转述给用户。现有的保护方法以单次回答为判断单位：访问控制和信息流标签规定数据可以流向哪些主体 \citep{costa2025fides,debenedetti2025camel}，输出过滤检查一条回答是否包含敏感内容 \citep{rebedea2023nemo}。在多智能体知识服务中，同一份资料会被分成多次、交给多个用户，每次只涉及其中很小的一部分。我们观察到，在这种条件下，即使每一次回答都符合规定，资料仍可能被泄露，如图~\ref{fig:process} 所示。
+
+具体而言，累积披露带来三个问题。其一，多个用户可以交换各自得到的片段，从而拼出任何一人都无权获得的内容，\citet{patil2025sumleaks} 已在多智能体场景中验证了这种组合泄露。其二，用户对秘密的推断会随交互逐步增强，系统的拒绝同样会透露信息 \citep{kenthapadi2005simulatable}。其三，已交付的内容无法收回，当前的回答会限制此后可以安全回答的范围，逐次判断的方法容易使后续的正常请求被大量拒绝。前两个问题在已有工作中常被合并为单一的泄露预算 \citep{ocelot2026}；本文的分析表明，二者对应不同的约束，只满足其中之一时另一种泄露仍会发生。
+
+针对上述问题，本文提出 CogniGuard，一个面向多智能体知识服务的披露治理框架。CogniGuard 维护一个跨请求、跨用户的知识状态，记录每个用户已获得的知识单元以及各观察者对秘密的后验信念，并在该状态上同时施加两类约束：组合型约束限制任意不超过 $k$ 人的用户联盟共同持有的内容，概率型约束限制每个可能输出之后的后验。两类约束的判定均采用成熟的方法，前者归结为集合覆盖问题，后者归结为线性规划。在满足约束的候选回答中，CogniGuard 根据后续任务的可服务性进行选择，以减少对正常请求的拒绝。
+
+框架在运行时以事务方式执行披露决策，并保存可独立核对的交付记录。我们在合成数据、Eedi 数学诊断题库和 Sum Leaks 基准上进行了实验。结果表明，CogniGuard 在三主体合谋场景的全部输出分支上均满足两类约束；与只按当前效用决策的方法相比，任务效用提高 2.3 个百分点，决策开销低于两步前瞻规划。本文的主要贡献如下：
+
+\begin{itemize}
+\item 提出多智能体知识服务中的累积披露问题，将其形式化为共享知识状态上的组合型约束与概率型约束，并通过实例说明两类约束不可相互替代，以及多用户条件下分别设计的安全机制不能直接组合使用。
+\item 设计双语义披露治理框架 CogniGuard，在统一的知识状态上完成两类约束的精确判定，并引入机会保留的决策规则，在安全约束内兼顾后续任务的可服务性。
+\item 在结构化数据和包含真实数据库的运行环境中验证了框架的安全性与任务效用，并与配额方法和预算账本方法进行了比较。
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{process.pdf}
+\caption{多智能体知识服务中累积披露的示例。（a）三名学生各自获得一条被允许的提示，汇总后可确定未公开的试题；（b）一次回答或一次拒绝都会改变学生对试题的后验，拒绝后的后验高于回答后的后验；（c）当前效用相同的三种回答，对后续任务可服务性的影响不同。}
+\label{fig:process}
+\end{figure*}
+
+\setcounter{section}{2}
+\section{CogniGuard 方法}
+
+本节介绍 CogniGuard 的设计。我们首先给出知识状态以及两类披露约束的定义和判定方法（第~\ref{sec:s31} 节）；在此基础上，说明如何在满足约束的候选回答中进行机会保留的选择（第~3.2 节）；最后介绍披露决策的执行与审计（第~3.3 节）。
+
+\subsection{双语义披露约束}
+\label{sec:s31}
+
+在多智能体知识服务中，系统向 $N$ 个用户提供回答，受保护的秘密记为 $S$，取值于有限集合 $\cS$，先验分布为 $\pi$。我们把回答中涉及秘密的内容划分为知识单元。知识单元 $u$ 是关于 $S$ 的一个事实，获得 $u$ 的用户可以把 $S$ 的可能取值缩小到 $\cS_u\subseteq\cS$。例如，当 $S$ 表示“期末试题是题库中的哪一道”时，“试题考查分数运算”和“试题为两小问”各是一个知识单元。
+
+CogniGuard 用知识状态 $x_t$ 记录截至第 $t$ 次交互的披露情况：
+\begin{equation}
+x_t=\bigl(K_t,\ B_t\bigr),
+\end{equation}
+其中 $K_t=\{K_{1},\dots,K_{N}\}$，$K_i$ 为用户 $i$ 已获得的知识单元集合；$B_t=\{\beta^{c}\}$，$\beta^{c}$ 为观察者 $c$ 对 $S$ 的后验分布。考虑到用户之间可能交换信息，观察者既包括单个用户，也包括规模不超过 $k$ 的用户联盟，$k$ 为系统设定的合谋规模上限。每次交付后，系统更新接收者的持有，并按贝叶斯规则更新相关观察者的后验。
+
+\textbf{组合型约束。}组合型约束针对由多个片段拼出受保护内容的情形。设 $A$ 为一组知识单元，其泄露量定义为猜中秘密的概率相对先验的提升 \citep{smith2009foundations}：
+\begin{equation}
+L(A)=\log_2\frac{\max_s\pi(s\mid\cS_A)}{\max_s\pi(s)},\qquad \cS_A=\bigcap_{u\in A}\cS_u ,
+\end{equation}
+其中 $\pi(\cdot\mid\cS_A)$ 为已知 $A$ 中全部单元时 $S$ 的条件分布。泄露量超过阈值 $\tau_b$ 的极小单元集合称为见证，全体见证记为 $\cW$。组合型约束要求任意不超过 $k$ 人的联盟共同持有的单元都不包含见证：
+\begin{equation}
+\forall c,\ |c|\le k,\ \forall W\in\cW:\quad W\not\subseteq\bigcup_{i\in c}K_i .
+\label{eq:comb}
+\end{equation}
+
+当用户 $i$ 请求单元集合 $R$ 时，需要判断交付后式~\eqref{eq:comb} 是否仍然成立。由于只有 $i$ 的持有发生变化，只需检查包含 $i$ 的联盟。对每个与 $R$ 相交的见证 $W$，记 $i$ 尚缺的单元为 $M=W\setminus(K_i\cup R)$，并定义
+\begin{equation}
+h(M)=\min\Bigl\{|c'|:\ c'\subseteq\{1,\dots,N\}\setminus\{i\},\ M\subseteq\bigcup_{j\in c'}K_j\Bigr\},
+\end{equation}
+即覆盖 $M$ 所需其他用户的最少人数，无法覆盖时取 $\infty$。交付 $R$ 满足组合型约束，当且仅当所有相关见证都有 $h(M)\ge k$。$h(M)$ 的计算是一个集合覆盖问题，我们采用按 $M$ 的子集进行的动态规划求解，其代价为 $O(N\cdot2^{|M|})$；实际场景中 $|M|$ 较小，$|M|$ 超过设定上限时系统拒绝该请求。与限制每个用户查询数量的配额方法 \citep{woodruff2004private} 相比，这一判定依据的是各用户的实际持有，只有在确实存在可凑齐见证的联盟时才拒绝请求。
+
+\textbf{概率型约束。}组合型约束只反映用户持有哪些单元。系统是否回答、回答到什么程度，同样会影响用户对秘密的推断，而持有记录无法体现这一点。为此，CogniGuard 对每个观察者的后验施加第二类约束。对于被请求的单元 $u$，系统的输出 $o$ 可以是 $u$ 的真实取值、较粗的取值或拒绝。披露机制 $M(o\mid\omega)$ 表示在世界 $\omega$ 下给出输出 $o$ 的概率，其中世界 $\omega$ 包含秘密的取值和各用户的初始知识。概率型约束要求，对每个观察者 $c$ 和每个出现概率为正的输出 $o$，
+\begin{equation}
+\max_s\ \beta^{c}(s\mid o)\ \le\ \max\bigl(\tau_p,\ \max_s\beta^{c}(s)\bigr),
+\label{eq:prob}
+\end{equation}
+其中 $\beta^{c}(\cdot\mid o)$ 为 $c$ 观察到 $o$ 之后的后验，$\tau_p$ 为后验阈值。右端取两者中的较大值，表示对于交互之前把握已高于 $\tau_p$ 的观察者，只要求其后验不再上升。
+
+满足式~\eqref{eq:prob} 且期望效用最大的机制可由线性规划求得。约束对拒绝输出同样成立，因此求得的机制会在秘密的多个取值下以一定概率拒绝，使用户不能由拒绝反推秘密，这与可模拟审计 \citep{kenthapadi2005simulatable} 的思想一致。
+
+在多用户条件下，式~\eqref{eq:prob} 需要对所有包含请求者 $i$ 的联盟成立，而联盟的后验取决于其他成员的初始知识。如果针对其他成员的每一种知识情形分别求解机制，并在运行时按实际情形选用，那么不知道该情形的用户所面对的是多个机制的混合，其后验可能超过阈值。在一个包含五个候选取值的实例中，两个分别满足约束的机制按上述方式使用后，请求者的后验由 0.34 上升到 0.5（详见附录 A）。因此，CogniGuard 规定机制只能依据请求者自身可见的信息来确定，并在同一个线性规划中加入所有相关联盟、所有知识情形下的约束。这样，每个观察者都能确定系统使用的机制，按该机制计算的后验即其真实后验。线性规划的数值解在执行前转换为有理数并逐项验证式~\eqref{eq:prob}，未通过验证的机制不予使用。
+
+\textbf{两类约束的关系。}当先验均匀、每个单元都是确定性的事实且系统不采用随机化或拒绝时，联盟的后验完全由其持有决定，式~\eqref{eq:comb} 与式~\eqref{eq:prob} 等价。一般情况下二者并不重合：依赖秘密取值的拒绝不改变任何用户的持有，却会改变后验；反之，一组单元整体交付后的后验可以低于阈值，而其中的一部分单独就构成见证。CogniGuard 因此同时施加两类约束，把同时满足式~\eqref{eq:comb} 与式~\eqref{eq:prob} 的机制集合记为 $\cM_t$，作为第~3.2 节披露决策的候选集合。
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{../shared/refs}
+\end{document}
