@@ -188,7 +188,7 @@ class ReleaseGate:
         self,
         req_base: ReleaseRequest,
         candidates,
-        price_lambda: float = 1.0,
+        price_lambda: float = 0.0,
         decay: float = 1.0,
     ) -> tuple[Candidate | None, GateDecision]:
         """Pick the highest-scoring safe candidate and reserve only that one."""

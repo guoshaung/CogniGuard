@@ -789,10 +789,14 @@ class LangGraphProtectionPipeline(DomainServices):
         target_registry=None,
         coalition_k=None,
         registry_holder=None,
-        price_lambda: float = 1.0,
+        price_lambda: float = 0.0,
         price_decay: float = 1.0,
         meter: DisclosureMeter | None = None,
     ):
+        required = ((config or {}).get("release_gate") or {}).get("required", False) if isinstance(config, dict) else False
+        if required and (disclosure_store is None or target_registry is None or coalition_k is None):
+            # Fail closed: a deployment that requires compositional release control must not run without it.
+            raise ValueError("release_gate.required: disclosure_store, target_registry and coalition_k are required")
         super().__init__(deepcopy(config), list(resources))
         self.guard, self.watermark = guard, watermark
         self.retrieval_guard = retrieval_guard

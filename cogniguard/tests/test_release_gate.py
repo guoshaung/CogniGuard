@@ -577,13 +577,26 @@ def test_farther_safe_candidate_wins_on_price(store: DisclosureStore) -> None:
     close = Candidate("close", (_unit("a"), _unit("b")), utility=1.0)
     far = Candidate("far", (_unit("a"), _unit("x")), utility=0.95)
 
-    chosen, decision = gate.select_and_reserve(_base(), [close, far])
+    # Residual-distance pricing is kept only as an ablation (paper App. C(i)); it must be requested explicitly.
+    chosen, decision = gate.select_and_reserve(_base(), [close, far], price_lambda=1.0)
 
     assert chosen is far
     assert decision.reason == "ok"
     assert decision.evidence["accepted_count"] == 2
     assert decision.evidence["selected"] == "far"
     assert _reserved_units(store) == {"a", "x"}
+
+
+def test_default_selection_does_not_price_residual_distance(store: DisclosureStore) -> None:
+    # Default lambda = 0: the higher-utility safe candidate wins (immediate selection, no distance pricing).
+    gate = ReleaseGate(store, target_registry=_goal("a", "b", "c", "d"), coalition_k=1)
+    close = Candidate("close", (_unit("a"), _unit("b")), utility=1.0)
+    far = Candidate("far", (_unit("a"), _unit("x")), utility=0.95)
+
+    chosen, decision = gate.select_and_reserve(_base(), [close, far])
+
+    assert chosen is close
+    assert decision.evidence["selected"] == "close"
 
 
 def test_empty_candidate_is_selected_when_it_is_the_only_safe_one(store: DisclosureStore) -> None:

@@ -104,7 +104,7 @@ def release_model_text(
     gate: ReleaseGate,
     turn: HostTurn,
     *,
-    price_lambda: float = 1.0,
+    price_lambda: float = 0.0,
     decay: float = 1.0,
 ) -> HostRelease:
     """Commit the model text, or return ``refuse_text`` without delivering it.
