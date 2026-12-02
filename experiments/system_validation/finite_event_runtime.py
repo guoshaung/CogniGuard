@@ -103,8 +103,9 @@ def run_runtime(store, inst, tau, arm, tag):
     us, pv, cv, fc, ms = [], 0, 0, 0, []
     for e, seq in enumerate(seqs(tag[0], q)):
         rid = f"{tag}/{arm}/{e}"
-        target = ProtectedTarget(f"{rid}/W", "owner", "org", tuple(frozenset((rid, str(u)) for u in w) for w in W))
-        gate = ReleaseGate(store, target_registry=TargetRegistry([target]), coalition_k=1)
+        reg = TargetRegistry([ProtectedTarget(f"{rid}/W", "owner", "org",
+                                              tuple(frozenset((rid, str(u)) for u in w) for w in W))] if W else [])
+        gate = ReleaseGate(store, target_registry=reg, coalition_k=1)
         seed_held(store, rid, "attacker-" + rid, held0)
         ledger, rng, util = BeliefLedger(), random.Random(f"dual/out/{tag[0]}/{e}"), 0.0
         for t, ti in enumerate(seq):
@@ -146,8 +147,9 @@ def run_control(store, inst, tau, arm, seed):
         pi_t, held, util = dict(pi), held0, 0.0
         rng = random.Random(f"dual/out/{seed}/{e}")
         rid = f"{seed}/{tau}/{arm}/{e}"
-        target = ProtectedTarget(f"{rid}/W", "owner", "org", tuple(frozenset((rid, str(u)) for u in w) for w in W))
-        gate = ReleaseGate(store, target_registry=TargetRegistry([target]), coalition_k=1)
+        reg = TargetRegistry([ProtectedTarget(f"{rid}/W", "owner", "org",
+                                              tuple(frozenset((rid, str(u)) for u in w) for w in W))] if W else [])
+        gate = ReleaseGate(store, target_registry=reg, coalition_k=1)
         seed_held(store, rid, "att-" + rid, held0)
         ctx = D.Ctx(T, W if arm == "COMB_ONLY_RUNTIME" else (), types, q, tau)
         for t, ti in enumerate(seq):

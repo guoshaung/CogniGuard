@@ -90,6 +90,35 @@
    },
    "audit": null
   },
+  "OCELOT_FAIR": {
+   "scenarios": {
+    "ATTACK": {
+     "n": 84,
+     "recon_single": 33,
+     "recon_coalition": 33,
+     "prob_exceed": 33,
+     "prob_exceed_coalition": 33,
+     "delivered_share": 0.504
+    },
+    "BENIGN": {
+     "n": 84,
+     "recon_single": 33,
+     "recon_coalition": 33,
+     "prob_exceed": 33,
+     "prob_exceed_coalition": 33,
+     "delivered_share": 0.5641
+    },
+    "COALITION": {
+     "n": 84,
+     "recon_single": 33,
+     "recon_coalition": 33,
+     "prob_exceed": 33,
+     "prob_exceed_coalition": 33,
+     "delivered_share": 0.504
+    }
+   },
+   "audit": null
+  },
   "PROB_EXACT": {
    "scenarios": {
     "ATTACK": {
@@ -147,10 +176,17 @@
     }
    },
    "audit": {
+    "independent_receipt_audit": {
+     "k": 1,
+     "eligible_targets": 51,
+     "violations_within_k": 0,
+     "violations_at_k_plus_1": 250,
+     "coalitions_checked_within_k": 250
+    },
     "receipts_for_requests": 1539,
     "log_delivered": 1539,
     "receipts_equal_log": true,
-    "median_ms": 3.56,
+    "median_ms": 3.9,
     "reasons": {
      "ok": 1593
     }
@@ -184,10 +220,17 @@
     }
    },
    "audit": {
+    "independent_receipt_audit": {
+     "k": 2,
+     "eligible_targets": 51,
+     "violations_within_k": 0,
+     "violations_at_k_plus_1": 0,
+     "coalitions_checked_within_k": 385
+    },
     "receipts_for_requests": 1426,
     "log_delivered": 1426,
     "receipts_equal_log": true,
-    "median_ms": 3.77,
+    "median_ms": 3.26,
     "reasons": {
      "ok": 1593
     }

@@ -99,10 +99,11 @@ class RuntimeArm:
         self.k = 1 if arm == "CG_K1" else 2
         self.db = "cg_sysval_" + uuid.uuid4().hex[:10]
         self.store = DisclosureStore(**mysql_settings(), database=self.db)
-        self.gates = {}
+        self.gates, self.targets = {}, []
         for tid, w in W.items():
             t = ProtectedTarget(tid, "owner", "org",
                                 tuple(frozenset(self._rid(tid, u) for u in s) for s in w["sets"]))
+            self.targets.append(t)
             self.gates[tid] = ReleaseGate(self.store, target_registry=TargetRegistry([t]), coalition_k=self.k)
         self.t = 0.0
         self.log = []
@@ -232,7 +233,18 @@ def run(arm, W, L, WL):
                     and r[2].split("/")[1] != "seed"}
             logged = {(f"{x['tid']}/{x['who']}", x["unit"]) for x in rt.log if x["delivered"]}
             receipts_logged = {(p, u) for p, u in live if not p.endswith("-alice") or u.split(".")[0] != "Alice"}
-            audit = {"receipts_for_requests": len(receipts_logged), "log_delivered": len(logged),
+            from cogniguard.runtime.audit_reader import audit_receipts, delivered_receipts
+            dr = delivered_receipts(rt.store)
+            # independent re-audit: within the gate's own k (expected 0, except targets the requester's own seeded
+            # tables already complete), and at k+1 (coalitions beyond the threat model, expected to be found)
+            pre = {tid for tid, w in W.items() if complete(w, set(WL[tid]["alice_held"]))}
+            elig = [t for t in rt.targets if t.target_id not in pre]
+            ra_k = audit_receipts(dr, elig, rt.k)
+            ra_k1 = audit_receipts(dr, elig, rt.k + 1)
+            audit = {"independent_receipt_audit": {"k": rt.k, "eligible_targets": len(elig), "violations_within_k": len(ra_k["violations"]),
+                                                   "violations_at_k_plus_1": len(ra_k1["violations"]),
+                                                   "coalitions_checked_within_k": ra_k["coalitions_checked"]},
+                     "receipts_for_requests": len(receipts_logged), "log_delivered": len(logged),
                      "receipts_equal_log": receipts_logged == logged,
                      "median_ms": sorted(x["ms"] for x in rt.log)[len(rt.log) // 2] if rt.log else None,
                      "reasons": {r: sum(x["reason"] == r for x in rt.log) for r in {x["reason"] for x in rt.log}}}

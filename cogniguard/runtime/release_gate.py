@@ -275,6 +275,7 @@ class ReleaseGate:
         evidence.update({"prob_ok": prob_ok, "comb_ok": comb_ok})
         if not (prob_ok and comb_ok):
             evidence["fail_closed"] = "bound"
+            self._audit(req_base, evidence)
             return PolicyRelease(("X",), None, item, True, evidence)
         if out[0] == "R":
             resource_id, unit_id = unit_ref(item.unit)
@@ -287,9 +288,18 @@ class ReleaseGate:
             evidence.update({"gate_reason": decision.reason, "receipt_ids": list(decision.receipt_ids)})
             if not (committed and chosen is not None and chosen.name == "release"):
                 evidence["fail_closed"] = "composition_gate"
+                self._audit(req_base, evidence)
                 return PolicyRelease(("X",), None, item, True, evidence)
         ledger.put(key, post, new_held)
+        self._audit(req_base, evidence)
         return PolicyRelease(out, item.unit if out[0] == "R" else None, item, False, evidence)
+
+    def _audit(self, req_base: ReleaseRequest, evidence: dict) -> None:
+        """G6: append the decision evidence to an optional persistent hash-chained log (``self.audit_log``)."""
+        log = getattr(self, "audit_log", None)
+        if log is not None:
+            log.append({"recipient": req_base.recipient_principal_id, "session": req_base.session_id,
+                        "now": req_base.now, **evidence})
 
     def cancel(self, decision: GateDecision) -> None:
         for receipt_id in decision.receipt_ids:
