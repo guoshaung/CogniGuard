@@ -236,6 +236,61 @@ class ReleaseGate:
                     self.store.commit(receipt_id)
                 return True
 
+    def release_with_policy(
+        self,
+        req_base: ReleaseRequest,
+        policy,
+        ledger,
+        key,
+        task,
+        world,
+        rng,
+        *,
+        prior,
+        held0,
+        unit_ref,
+        tol: float = 1e-7,
+    ):
+        """G5: probabilistic + combinatorial disclosure decision on the runtime path.
+
+        ``policy`` (cogniguard.runtime.disclosure_policy.DisclosurePolicy) picks the operator from public state;
+        the realised output is re-checked against BOTH bounds (fail closed); a released unit additionally passes the
+        compositional check and is reserved/committed as a receipt. ``world`` is the data owner's true value and is
+        used only to realise the chosen mechanism's output.
+        """
+        from cogniguard.runtime.disclosure_policy import PolicyRelease, posterior, realise
+
+        model = policy.model
+        belief, held = ledger.get(key, prior, held0)
+        thr = model.threshold(belief)
+        item = policy.choose(belief, held, task)
+        out = realise(item, world, rng)
+        post = posterior(belief, item, out)
+        new_held = held | {item.unit} if out[0] == "R" else held
+        evidence = {"arm": policy.arm, "kind": item.kind, "output_kind": out[0], "threshold": thr,
+                    "vmax_before": model.vmax(belief), "vmax_after": model.vmax(post) if post else None,
+                    "expected_utility": item.expected_utility}
+        prob_ok = bool(post) and model.vmax(post) <= thr + tol
+        comb_ok = model.comb_safe(new_held)
+        evidence.update({"prob_ok": prob_ok, "comb_ok": comb_ok})
+        if not (prob_ok and comb_ok):
+            evidence["fail_closed"] = "bound"
+            return PolicyRelease(("X",), None, item, True, evidence)
+        if out[0] == "R":
+            resource_id, unit_id = unit_ref(item.unit)
+            chosen, decision = self.select_and_reserve(
+                req_base,
+                (Candidate("release", (UnitRelease(resource_id, unit_id, repr(item.unit)),), 1.0),
+                 Candidate("refuse", (), 0.0)),
+            )
+            committed = self.commit(decision, req_base.now) if decision.allowed else False
+            evidence.update({"gate_reason": decision.reason, "receipt_ids": list(decision.receipt_ids)})
+            if not (committed and chosen is not None and chosen.name == "release"):
+                evidence["fail_closed"] = "composition_gate"
+                return PolicyRelease(("X",), None, item, True, evidence)
+        ledger.put(key, post, new_held)
+        return PolicyRelease(out, item.unit if out[0] == "R" else None, item, False, evidence)
+
     def cancel(self, decision: GateDecision) -> None:
         for receipt_id in decision.receipt_ids:
             self.store.cancel(receipt_id)

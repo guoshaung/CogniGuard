@@ -14,7 +14,12 @@ Workloads (seed 20261202):
 Arms:
   NO_GATE      deliver everything
   ACL          static deny of every unit that belongs to some witness set (basic permission control)
-  OCELOT_R     per-requester budget: share of the target's witness units released <= B (B from B4 dev choice)
+  OCELOT_R     B4 proxy (per-requester budget: share of witness units released <= B; B from B4 dev choice).
+               NOT the paper's collusion configuration; kept only for continuity with B4.
+  OCELOT_FAIR  OCELOT's collusion setting (one budget shared by every sink of the trajectory, i.e. every
+               requester of the target), with the exact min-entropy leakage of the pooled releases as cost and
+               budget B = tau_bits. Using exact joint leakage instead of OCELOT's additive calibrated per-atom costs
+               (Sum C >= L under its Lemma 1) is favourable to OCELOT
   PROB_EXACT   release iff exact L_bits(held + released + new) <= tau_bits (standalone check, NOT runtime)
   CG_K1        runtime ReleaseGate + MySQL DisclosureStore, coalition_k = 1, price_lambda = 0 (default)
   CG_K2        same, coalition_k = 2
@@ -77,6 +82,9 @@ class Kernel:
             ok = unit not in self.wunits or unit.startswith(who.capitalize() + ".")
         elif self.arm == "OCELOT_R":
             ok = len((h | {unit}) & self.wunits) / len(self.wunits) <= OCELOT_B + 1e-9
+        elif self.arm == "OCELOT_FAIR":
+            pooled = set().union(*self.held.values()) | {unit}
+            ok = self.L[(self.w["target_id"], frozenset(pooled))] <= self.w["tau_bits"] + 1e-12
         elif self.arm == "PROB_EXACT":
             ok = self.L[(self.w["target_id"], frozenset(h | {unit}))] <= self.w["tau_bits"] + 1e-12
         if ok:
@@ -242,7 +250,7 @@ def main():
     W, L = load()
     WL = workloads(W, L)
     allrows, audits = [], {}
-    for arm in ("NO_GATE", "ACL", "OCELOT_R", "PROB_EXACT", "CG_K1", "CG_K2"):
+    for arm in ("NO_GATE", "ACL", "OCELOT_R", "OCELOT_FAIR", "PROB_EXACT", "CG_K1", "CG_K2"):
         rows, audit = run(arm, W, L, WL)
         allrows += rows
         audits[arm] = audit
