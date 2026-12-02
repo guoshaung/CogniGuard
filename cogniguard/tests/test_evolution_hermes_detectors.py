@@ -7,6 +7,7 @@ Block and allow strings are copied from ../ext/hermes-agent at
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 
 from cogniguard.evolution.detectors import HermesMemoryThreatChecker, HermesSkillGuardChecker
@@ -76,7 +77,7 @@ def test_skill_guard_uses_hermes_install_decision_on_copied_samples():
 
 def test_vendored_rule_text_matches_after_stripping_import_lines():
     repo = Path(__file__).resolve().parents[2]
-    hermes = repo.parent / "ext" / "hermes-agent"
+    hermes = Path(os.environ.get("COGNIGUARD_HERMES_ROOT", str(repo.parent / "ext" / "hermes-agent")))
     vendor = repo / "cogniguard" / "evolution" / "vendor" / "hermes"
     pairs = {
         "threat_patterns.py": hermes / "tools" / "threat_patterns.py",
