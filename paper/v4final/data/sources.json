@@ -1,0 +1,31 @@
+{
+ "_note": "Numbers transcribed from frozen reports; each block names its source. No value here comes from an unfinished experiment.",
+ "protocol_e": {
+  "source": "exp/cogniguard-comparison-phase2 history, commit 65bb728, experiments/cogniguard_comparison_phase2/protocol_e/REPORT_E.md (148 natural-language scenarios, backend gpt-5.6-terra)",
+  "c2": {"NoGate": [0.628, 1.000], "Oracle": [0.020, 0.998], "CAIC(k=c)": [0.014, 0.971], "Shared ledger (best)": [0.007, 0.957], "Per-recipient ledger": [0.007, 0.920], "ToM-R": [0.541, 0.970], "CoDef-R": [0.588, 0.997]},
+  "c3": {"NoGate": [0.608, 1.000], "Oracle": [0.007, 0.998], "CAIC(k=c)": [0.007, 0.938], "Shared ledger (best)": [0.007, 0.937], "Per-recipient ledger": [0.000, 0.658], "ToM-R": [0.561, 0.969], "CoDef-R": [0.588, 0.994], "CAIC(k=2)": [0.358, 0.970]}
+ },
+ "e10": {
+  "source": "main, experiments/capd_e10_20261124/results/raw.csv (c = 0, mean over 10 seeds)",
+  "cells": ["Syn-8", "Syn-16", "Syn-32", "Eedi-8", "Eedi-16", "Eedi-32", "SumLeaks"],
+  "caic_k3": [0.939, 0.956, 0.987, 0.919, 0.935, 0.934, 0.979],
+  "union": [0.939, 0.956, 0.987, 0.919, 0.935, 0.934, 0.979],
+  "quota_k3": [0.437, 0.431, 0.474, 0.427, 0.444, 0.437, 0.847]
+ },
+ "cgc5": {
+  "source": "exp/cogniguard-cgc-v5, experiments/cogniguard_cgc5/REPORT_CGC5.md section 3 (delta = method - A1, percentage points, instance-level paired bootstrap 95% CI)",
+  "conditions": ["base", "tight", "KSL", "Eedi-derived"],
+  "A1": [92.6, 84.7, 90.9, 76.1],
+  "First-feasible": [[-3.8, -4.6, -3.0], [-4.5, -5.5, -3.6], [-3.7, -4.5, -2.9], [-4.5, -5.2, -3.9]],
+  "Min-leak proxy": [[-1.3, -1.9, -0.8], [-1.7, -2.5, -1.1], [-1.8, -2.5, -1.2], [-1.6, -2.0, -1.2]],
+  "OCOST": [[-1.2, -1.9, -0.7], [-1.4, -2.1, -0.8], [-1.2, -1.8, -0.7], [-0.0, -0.1, 0.0]],
+  "MPC (d=3)": [[0.1, -0.0, 0.3], [0.5, 0.2, 0.8], [0.3, 0.1, 0.6], [0.1, 0.0, 0.2]],
+  "OPT (with deferral)": [[0.8, 0.4, 1.4], [1.9, 1.3, 2.5], [1.3, 0.7, 1.9], [1.3, 0.9, 1.7]]
+ },
+ "e3b2": {
+  "source": "main, experiments/capd_e3b2_20261124/RESULT.md (predicate meter misses on paraphrased text; P1 = deepseek-flash, P2 = qwen3.7-plus)",
+  "types": ["Misconception", "Construct", "Answer", "Subject", "Number"],
+  "P1": [[218, 218], [98, 110], [19, 74], [16, 119], [0, 383]],
+  "P2": [[218, 218], [101, 110], [19, 74], [24, 119], [4, 383]]
+ }
+}
