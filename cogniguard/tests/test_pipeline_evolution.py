@@ -74,3 +74,21 @@ def test_failed_run_does_not_call_background_review(inputs):
     with pytest.raises(PermissionError):
         pipeline.run(profile, question, access=AccessScope("unauthorized"))
     assert spy.calls == []
+
+
+def test_real_evolving_state_records_governed_events(inputs):
+    """G4 integration: a real EvolvingAgentState behind the pipeline hook (not a spy) writes ledger events."""
+    from cogniguard.evolution.agent_state import EvolvingAgentState
+    from cogniguard.evolution.checkers import default_checkers
+    from cogniguard.evolution.gate import EvolutionGate
+    from cogniguard.evolution.ledger import EvolutionLedger
+
+    config, profiles, questions, resources = inputs
+    question = next(item for item in questions if item["need_resource"])
+    profile = profiles[question["student_id"]]
+    ledger = EvolutionLedger()
+    state = EvolvingAgentState("tutor", EvolutionGate(ledger, default_checkers({}, {})))
+    pipeline = LangGraphProtectionPipeline(config, resources, evolution=state)
+    for _ in range(3):                                  # background review fires on every 3rd successful turn
+        pipeline.run(profile, question, access=AccessScope(question["student_id"]))
+    assert state.gate.audit, "the evolution gate must have audited at least one proposal"
