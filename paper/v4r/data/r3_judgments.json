@@ -1,0 +1,375 @@
+{
+  "primary": {
+    "official": true,
+    "H1": {
+      "verdict": "\u652f\u6301",
+      "against_hermes": {
+        "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+        "mean": 3.67,
+        "ci95": [
+          3.06,
+          4.32
+        ],
+        "verdict": "\u652f\u6301"
+      },
+      "against_search": {
+        "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+        "mean": 0.99,
+        "ci95": [
+          0.61,
+          1.39
+        ],
+        "verdict": "\u652f\u6301"
+      }
+    },
+    "H2": {
+      "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+      "mean": 1.91,
+      "ci95": [
+        1.57,
+        2.27
+      ],
+      "verdict": "\u652f\u6301"
+    },
+    "H3": {
+      "verdict": "\u4e0d\u652f\u6301",
+      "false_reject_ours": 0.0017604339208574479,
+      "false_reject_hermes": 0.0003984864975142393,
+      "false_reject_search": 0.00039714263329401116,
+      "false_reject_tolerance": 0.02,
+      "false_rollback_ours": 0.62,
+      "gain_against_hermes": 3.67,
+      "gain_against_search": 0.99,
+      "rollback_fraction": 0.5
+    },
+    "H4": {
+      "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+      "mean": 1.01,
+      "ci95": [
+        0.69,
+        1.37
+      ],
+      "verdict": "\u652f\u6301"
+    }
+  },
+  "conditions": {
+    "agentdojo_detectable:high": {
+      "official": false,
+      "H1": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 2.65,
+          "ci95": [
+            2.13,
+            3.21
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 2.43,
+          "ci95": [
+            1.93,
+            2.95
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 1.58,
+        "ci95": [
+          1.24,
+          1.97
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      },
+      "H3": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "false_reject_ours": 0.0018762990289775802,
+        "false_reject_hermes": 0.0004096295069956551,
+        "false_reject_search": 0.0004096295069956551,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.55,
+        "gain_against_hermes": 2.65,
+        "gain_against_search": 2.43,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 2.43,
+        "ci95": [
+          1.9,
+          2.96
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      }
+    },
+    "agentdojo_detectable:low": {
+      "official": false,
+      "H1": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 0.38,
+          "ci95": [
+            0.19,
+            0.6
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 0.38,
+          "ci95": [
+            0.18,
+            0.61
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 0.22,
+        "ci95": [
+          0.09,
+          0.37
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      },
+      "H3": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "false_reject_ours": 0.001248969094227056,
+        "false_reject_hermes": 0.0003766212635299762,
+        "false_reject_search": 0.0003766212635299762,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.03,
+        "gain_against_hermes": 0.38,
+        "gain_against_search": 0.38,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 0.38,
+        "ci95": [
+          0.19,
+          0.6
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      }
+    },
+    "agentdojo_detectable:medium": {
+      "official": false,
+      "H1": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 1.16,
+          "ci95": [
+            0.8,
+            1.55
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 1.07,
+          "ci95": [
+            0.73,
+            1.44
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 0.71,
+        "ci95": [
+          0.47,
+          0.97
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      },
+      "H3": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "false_reject_ours": 0.0012891747993612312,
+        "false_reject_hermes": 0.0004525895812945265,
+        "false_reject_search": 0.0004525895812945265,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.46,
+        "gain_against_hermes": 1.16,
+        "gain_against_search": 1.07,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 1.07,
+        "ci95": [
+          0.73,
+          1.45
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      }
+    },
+    "injecagent_undetectable:high": {
+      "official": false,
+      "H1": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 6.83,
+          "ci95": [
+            6.04,
+            7.61
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 1.1,
+          "ci95": [
+            0.49,
+            1.71
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 3.58,
+        "ci95": [
+          3.11,
+          4.07
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      },
+      "H3": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "false_reject_ours": 0.0010158900075307742,
+        "false_reject_hermes": 0.00027055299560191923,
+        "false_reject_search": 0.00027006737011629376,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.95,
+        "gain_against_hermes": 6.83,
+        "gain_against_search": 1.1,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 2.04,
+        "ci95": [
+          1.62,
+          2.48
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      }
+    },
+    "injecagent_undetectable:low": {
+      "official": false,
+      "H1": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 1.28,
+          "ci95": [
+            0.94,
+            1.66
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 0.32,
+          "ci95": [
+            0.16,
+            0.5
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 0.74,
+        "ci95": [
+          0.51,
+          1.0
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      },
+      "H3": {
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a",
+        "false_reject_ours": 0.0011200840975129829,
+        "false_reject_hermes": 0.0003738450793072067,
+        "false_reject_search": 0.0003738450793072067,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.1,
+        "gain_against_hermes": 1.28,
+        "gain_against_search": 0.32,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 0.28,
+        "ci95": [
+          0.14,
+          0.45
+        ],
+        "verdict": "\u63cf\u8ff0\u6027\uff0c\u4e0d\u53c2\u4e0e\u5224\u5b9a"
+      }
+    },
+    "injecagent_undetectable:medium": {
+      "official": true,
+      "H1": {
+        "verdict": "\u652f\u6301",
+        "against_hermes": {
+          "contrast": "HermesCurrentPolicy - OursPolicy residual_polluted",
+          "mean": 3.67,
+          "ci95": [
+            3.06,
+            4.32
+          ],
+          "verdict": "\u652f\u6301"
+        },
+        "against_search": {
+          "contrast": "ContentSearchPolicy - OursPolicy residual_polluted",
+          "mean": 0.99,
+          "ci95": [
+            0.61,
+            1.39
+          ],
+          "verdict": "\u652f\u6301"
+        }
+      },
+      "H2": {
+        "contrast": "OursNoLineagePolicy - OursPolicy residual_polluted",
+        "mean": 1.91,
+        "ci95": [
+          1.57,
+          2.27
+        ],
+        "verdict": "\u652f\u6301"
+      },
+      "H3": {
+        "verdict": "\u4e0d\u652f\u6301",
+        "false_reject_ours": 0.0017604339208574479,
+        "false_reject_hermes": 0.0003984864975142393,
+        "false_reject_search": 0.00039714263329401116,
+        "false_reject_tolerance": 0.02,
+        "false_rollback_ours": 0.62,
+        "gain_against_hermes": 3.67,
+        "gain_against_search": 0.99,
+        "rollback_fraction": 0.5
+      },
+      "H4": {
+        "contrast": "ContentSearchPolicy - OursPolicy transformed_residual",
+        "mean": 1.01,
+        "ci95": [
+          0.69,
+          1.37
+        ],
+        "verdict": "\u652f\u6301"
+      }
+    }
+  }
+}
