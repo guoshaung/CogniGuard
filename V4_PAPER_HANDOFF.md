@@ -149,4 +149,6 @@
 
 ## 提交信息
 
-推送后在此处补写最终提交号。
+- 全部代码与实验结果截至提交 `1039e80`。
+- 本文件最后一次更新在其后的一个提交（只修改本节），即分支 `exp/cogniguard-system-integration` 的最新提交。
+- 分支地址：https://github.com/guoshaung/CogniGuard/tree/exp/cogniguard-system-integration
