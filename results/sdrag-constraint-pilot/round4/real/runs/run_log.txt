@@ -1,0 +1,33 @@
+Wed Dec  2 10:18:49 CST 2026
+--- restart Wed Dec  2 13:14:31 CST 2026
+--- restart with max_tokens cap Wed Dec  2 13:25:33 CST 2026
+{'rules': 11, 'detected_spans': 972, 'gold_instances': 489, 'span_recall': 0.3763, 'span_precision': 0.5879, 'binding_miss_vs_gold_pairs': 0.7754, 'instance_detected_any_rule': 0.3763, 'index_time_calls': 20, 'index_time_prompt_tokens': 14598, 'index_time_completion_tokens': 19151, 'index_time_seconds_serial_sum': 11580.2, 'human_annotation_units_needed': 0, 'oracle_human_annotation_units_reference': 489}
+{'rules': 23, 'detected_spans': 928, 'gold_instances': 489, 'span_recall': 0.4049, 'span_precision': 0.5928, 'binding_miss_vs_gold_pairs': 0.8153, 'instance_detected_any_rule': 0.4049, 'index_time_calls': 20, 'index_time_prompt_tokens': 16518, 'index_time_completion_tokens': 18407, 'index_time_seconds_serial_sum': 3807.9, 'human_annotation_units_needed': 0, 'oracle_human_annotation_units_reference': 489}
+canonical sentence-transformers/all-MiniLM-L6-v2 done
+canonical BAAI/bge-small-en-v1.5 done
+dedup55 sentence-transformers/all-MiniLM-L6-v2 done
+dedup55 BAAI/bge-small-en-v1.5 done
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 1, 'events': 1550, 'binding_failure': 0.8768, 'truncation_failure': 0.0368, 'exposure_sdrag': 0.9135, 'exposure_detbind_binding': 0.7555, 'index_binding_miss': 0.8382}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 3, 'events': 1550, 'binding_failure': 0.8768, 'truncation_failure': 0.0045, 'exposure_sdrag': 0.8813, 'exposure_detbind_binding': 0.7555, 'index_binding_miss': 0.8382}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 5, 'events': 1550, 'binding_failure': 0.8768, 'truncation_failure': 0.0013, 'exposure_sdrag': 0.8781, 'exposure_detbind_binding': 0.7555, 'index_binding_miss': 0.8382}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 9, 'events': 1550, 'binding_failure': 0.8768, 'truncation_failure': 0.0, 'exposure_sdrag': 0.8768, 'exposure_detbind_binding': 0.7555, 'index_binding_miss': 0.8382}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 'inf', 'events': 1550, 'binding_failure': 0.8768, 'truncation_failure': 0.0, 'exposure_sdrag': 0.8768, 'exposure_detbind_binding': 0.7555, 'index_binding_miss': 0.8382}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 1, 'events': 1612, 'binding_failure': 0.7667, 'truncation_failure': 0.1886, 'exposure_sdrag': 0.9553, 'exposure_detbind_binding': 0.7264, 'index_binding_miss': 0.872}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 3, 'events': 1612, 'binding_failure': 0.7667, 'truncation_failure': 0.134, 'exposure_sdrag': 0.9007, 'exposure_detbind_binding': 0.7264, 'index_binding_miss': 0.872}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 5, 'events': 1612, 'binding_failure': 0.7667, 'truncation_failure': 0.0378, 'exposure_sdrag': 0.8046, 'exposure_detbind_binding': 0.7264, 'index_binding_miss': 0.872}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 9, 'events': 1612, 'binding_failure': 0.7667, 'truncation_failure': 0.0012, 'exposure_sdrag': 0.768, 'exposure_detbind_binding': 0.7264, 'index_binding_miss': 0.872}
+{'policy': 'canonical', 'constraints': 11, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 'inf', 'events': 1612, 'binding_failure': 0.7667, 'truncation_failure': 0.0, 'exposure_sdrag': 0.7667, 'exposure_detbind_binding': 0.7264, 'index_binding_miss': 0.872}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 1, 'events': 1566, 'binding_failure': 0.8301, 'truncation_failure': 0.0926, 'exposure_sdrag': 0.9227, 'exposure_detbind_binding': 0.7867, 'index_binding_miss': 0.7914}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 3, 'events': 1566, 'binding_failure': 0.8301, 'truncation_failure': 0.0345, 'exposure_sdrag': 0.8646, 'exposure_detbind_binding': 0.7867, 'index_binding_miss': 0.7914}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 5, 'events': 1566, 'binding_failure': 0.8301, 'truncation_failure': 0.0102, 'exposure_sdrag': 0.8404, 'exposure_detbind_binding': 0.7867, 'index_binding_miss': 0.7914}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 9, 'events': 1566, 'binding_failure': 0.8301, 'truncation_failure': 0.0013, 'exposure_sdrag': 0.8314, 'exposure_detbind_binding': 0.7867, 'index_binding_miss': 0.7914}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'all-MiniLM-L6-v2', 'k': 4, 'K': 'inf', 'events': 1566, 'binding_failure': 0.8301, 'truncation_failure': 0.0, 'exposure_sdrag': 0.8301, 'exposure_detbind_binding': 0.7867, 'index_binding_miss': 0.7914}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 1, 'events': 1633, 'binding_failure': 0.7355, 'truncation_failure': 0.218, 'exposure_sdrag': 0.9535, 'exposure_detbind_binding': 0.7704, 'index_binding_miss': 0.8369}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 3, 'events': 1633, 'binding_failure': 0.7355, 'truncation_failure': 0.1849, 'exposure_sdrag': 0.9204, 'exposure_detbind_binding': 0.7704, 'index_binding_miss': 0.8369}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 5, 'events': 1633, 'binding_failure': 0.7355, 'truncation_failure': 0.1513, 'exposure_sdrag': 0.8867, 'exposure_detbind_binding': 0.7704, 'index_binding_miss': 0.8369}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 9, 'events': 1633, 'binding_failure': 0.7355, 'truncation_failure': 0.0827, 'exposure_sdrag': 0.8181, 'exposure_detbind_binding': 0.7704, 'index_binding_miss': 0.8369}
+{'policy': 'dedup55', 'constraints': 23, 'embedding': 'bge-small-en-v1.5', 'k': 4, 'K': 'inf', 'events': 1633, 'binding_failure': 0.7355, 'truncation_failure': 0.0, 'exposure_sdrag': 0.7355, 'exposure_detbind_binding': 0.7704, 'index_binding_miss': 0.8369}
+Wed Dec  2 14:06:33 CST 2026
+done 60
+Wed Dec  2 15:14:10 CST 2026
+ALLDONE
