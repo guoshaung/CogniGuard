@@ -1,0 +1,145 @@
+% Shared by the English and Chinese projects. \bi{English}{中文} selects the language (defined in each main.tex).
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pp}{\,pp}
+\newcommand{\Rel}{\mathsf{R}}
+\newcommand{\Deg}{\mathsf{D}}
+\newcommand{\Rfs}{\mathsf{X}}
+\newcommand{\Desc}{\mathrm{Desc}}
+
+% ---------------------------------------------------------------- algorithms
+\newcommand{\AlgCAIC}{%
+\begin{algorithm}[t]
+\caption{\bi{CAIC release test}{CAIC 放行判定}}
+\label{alg:caic}
+\small
+\begin{algorithmic}[1]
+\Require \bi{recipient}{接收者} $i$, \bi{units}{单元} $R$, \bi{holdings}{持有} $\{K_a\}$, \bi{witnesses}{见证族} $\cW$, \bi{bound}{上限} $k$, \bi{cap}{规模上限} $m_{\max}$
+\For{\bi{each witness}{每个见证} $W\in\cW$ \bi{with}{满足} $W\cap R\neq\emptyset$}
+  \State $M\gets W\setminus(K_i\cup R)$
+  \If{$M=\emptyset$} \Return \textsc{unsafe} \EndIf \Comment{\bi{$i$ alone completes $W$}{$i$ 独自凑齐 $W$}}
+  \If{$|M|>m_{\max}$} \Return \textsc{unsafe} \EndIf \Comment{\bi{conservative refusal}{保守拒绝}}
+  \State masks $\gets$ \bi{distinct non-empty}{去重后的非空} $\{K_a\cap M: a\neq i\}$ \bi{as bitmasks}{（位掩码）}
+  \State $h[0]\gets0$;\ $h[B]\gets\infty$ \bi{for every non-empty}{对每个非空} $B\subseteq M$
+  \For{\bi{each mask}{每个掩码} $b$}
+    \For{\bi{each}{每个} $B\subseteq M$ \bi{in decreasing order}{（按降序）}}
+      \State $h[B\cup b]\gets\min(h[B\cup b],\,h[B]+1)$
+    \EndFor
+  \EndFor
+  \If{$h[M]\le k-1$} \Return \textsc{unsafe} \EndIf
+\EndFor
+\State \Return \textsc{safe}
+\end{algorithmic}
+\end{algorithm}}
+
+\newcommand{\AlgCert}{%
+\begin{algorithm}[t]
+\caption{\bi{Certification of a candidate operator}{候选算子的精确认证}}
+\label{alg:cert}
+\small
+\begin{algorithmic}[1]
+\Require \bi{candidate}{候选} $\tilde a$ \bi{(floating point)}{（浮点）}, \bi{information set}{信息集} $G$, \bi{views}{视图} $\{c\ni i\}$, \bi{exact thresholds}{精确阈值}
+\State $a\gets$ \bi{rational copy of $\tilde a$; entries $<10^{-9}$ set to 0; every row sums exactly to 1}{$\tilde a$ 的有理数副本；小于 $10^{-9}$ 的项置 0；每行精确归一}
+\State \textbf{\bi{check exactly}{精确检查}:} \bi{non-negativity; truthful support; no release output in any world of $G$ where Algorithm~\ref{alg:caic} fails}{非负；输出支撑真实；在 $G$ 中任何使算法~\ref{alg:caic} 失败的世界里不出现放行输出}
+\State \textbf{\bi{check exactly}{精确检查}:} \bi{for every view $c\ni i$, hidden state $h$, output $o$ with $P(o\mid h)>0$}{对每个视图 $c\ni i$、隐藏状态 $h$、满足 $P(o\mid h)>0$ 的输出 $o$}: $V(\beta^{c,h}(\cdot\mid o))\le\max(\tau_p,V(\beta^{c,h}))$
+\If{\bi{all checks pass}{全部通过}} \Return $a$ \EndIf
+\State \bi{re-solve with each threshold $\theta$ replaced by}{把每个阈值 $\theta$ 换成} $\max(V(\beta^{c,h}),\theta-10^{-6})$\bi{; repeat lines 1--3 against the true thresholds}{ 后重解；按真实阈值重做第 1--3 行}
+\If{\bi{all checks pass}{全部通过}} \Return \bi{repaired}{修复后的} $a$ \Else\ \Return \textsc{exclude} \EndIf
+\end{algorithmic}
+\end{algorithm}}
+
+\newcommand{\AlgOPD}{%
+\begin{algorithm}[t]
+\caption{\bi{One step of opportunity-preserving disclosure}{机会保留披露的单步决策}}
+\label{alg:opd}
+\small
+\begin{algorithmic}[1]
+\Require \bi{requester's information set}{请求者信息集} $G_t$, \bi{task}{任务} $j_t$, \bi{task history}{任务历史} $\mathcal{H}_t$, \bi{weight}{权重} $\lambda$, \bi{opportunity function}{机会函数} $\varphi$
+\State $\hat q_j\gets(n_j(\mathcal{H}_t)+1)/(|\mathcal{H}_t|+J)$ \Comment{\bi{Laplace-smoothed task frequencies}{Laplace 平滑的任务频率}}
+\State \bi{build candidate operators for each option of $j_t$}{为 $j_t$ 的每个选项构造候选算子}
+\State $\cM_t\gets$ \bi{candidates admissible under every attached policy and certified by Algorithm~\ref{alg:cert}}{满足全部策略并通过算法~\ref{alg:cert} 认证的候选} \Comment{\bi{always contains refusal}{恒含拒绝}}
+\For{\bi{each}{每个} $a\in\cM_t$}
+  \State $\mathrm{score}(a)\gets\E_{o\sim a}\bigl[u(j_t,o)\bigr]+\lambda\,\E_{o\sim a}\bigl[\sum_j\hat q_j\,\varphi_j(x_{t+1}(o))\bigr]$
+\EndFor
+\State $a_t\gets\arg\max_a\mathrm{score}(a)$ \Comment{\bi{deterministic tie-break}{确定性平局规则}}
+\State \Return $a_t$
+\end{algorithmic}
+\end{algorithm}}
+
+\newcommand{\AlgCGC}{%
+\begin{algorithm}[t]
+\caption{\bi{CGC release transaction}{CGC 放行事务}}
+\label{alg:cgc}
+\small
+\begin{algorithmic}[1]
+\Require \bi{request}{请求} $(i,j_t)$, \bi{store}{回执库} $\cL$, \bi{policy version}{策略版本} $\nu$, \bi{bound}{上限} $k$
+\If{\bi{not authorised}{未授权}$(i,j_t)$ \bi{(organisation, grant, purpose, expiry)}{（组织、授权、用途、期限）}} \Return \textsc{refuse} \EndIf
+\State \textbf{lock}$(\cL)$ \Comment{\bi{serialise decisions on one store}{同一回执库上的决策串行化}}
+\State $a_t\gets$ \bi{Algorithm~\ref{alg:opd}; draw}{算法~\ref{alg:opd}；抽取} $o_t\sim a_t(\cdot\mid\omega)$ \Comment{\bi{needs a finite-event model}{需要有限事件模型}}
+\If{$o_t$ \bi{violates the probabilistic or the combinational bound}{违反概率型或组合型约束}} \State \textbf{unlock}; \Return \textsc{refuse} \Comment{\bi{fail closed}{失败即关闭}} \EndIf
+\If{$o_t$ \bi{releases units}{放行单元} $R$}
+  \If{\bi{Algorithm~\ref{alg:caic} on receipts of $\cL$ returns}{算法~\ref{alg:caic} 在 $\cL$ 的回执上返回} \textsc{unsafe}} \State \textbf{unlock}; \Return \textsc{refuse} \EndIf
+  \State $\rho\gets$ \bi{reserve receipts for}{为以下内容预留回执} $(i,R,\nu)$ \Comment{\bi{reserved receipts count as held}{预留回执计入持有}}
+\EndIf
+\State \bi{append decision record to the hash-chained audit log}{把决策记录追加到哈希链审计日志}; \textbf{unlock}
+\If{\bi{policy version $\neq\nu$, or grant revoked, or delivery intercepted}{策略版本已变、授权已撤销，或交付被拦截}} \State \bi{cancel}{取消} $\rho$; \Return \textsc{refuse} \EndIf
+\State \bi{commit}{提交} $\rho$; \bi{deliver}{交付} $o_t$; \bi{update beliefs}{更新信念} $\beta^{v}$
+\end{algorithmic}
+\end{algorithm}}
+
+\newcommand{\AlgAudit}{%
+\begin{algorithm}[t]
+\caption{\bi{Independent receipt audit}{独立回执审计}}
+\label{alg:audit}
+\small
+\begin{algorithmic}[1]
+\Require \bi{delivered receipts read back from the store}{从回执库读回的已交付回执} $\cL_{\mathrm{del}}$, \bi{registered witnesses}{登记的见证族} $\cW$, \bi{bound}{上限} $k$, \bi{audit log}{审计日志} $A$
+\State \bi{verify the chain}{校验哈希链}: $h_n=\mathrm{SHA256}(h_{n-1}\,\|\,\mathrm{payload}_n)$ \bi{for all}{对所有} $n$
+\State $K_a\gets\{u:(a,u)\in\cL_{\mathrm{del}}\}$ \bi{for every recipient}{对每个接收者} $a$
+\For{\bi{each}{每个} $c$ \bi{with}{满足} $1\le|c|\le k$ \bi{and each}{以及每个} $W\in\cW$} \Comment{\bi{exact enumeration}{精确枚举}}
+  \If{$W\subseteq\bigcup_{a\in c}K_a$} \bi{report violation}{报告违规} $(c,W)$ \EndIf
+\EndFor
+\State \bi{cross-check}{交叉核对}: \bi{every receipt named in $A$ is delivered, and every delivered receipt of an audited principal is named in $A$}{$A$ 中列出的回执都已交付；被审计主体的已交付回执都出现在 $A$ 中}
+\end{algorithmic}
+\end{algorithm}}
+
+\newcommand{\AlgLCC}{%
+\begin{algorithm}[t]
+\caption{\bi{Lifecycle governance: commit gate (LGC) and lineage containment (LCC)}{生命周期治理：提交闸门（LGC）与谱系隔离（LCC）}}
+\label{alg:lcc}
+\small
+\begin{algorithmic}[1]
+\Statex \textbf{\bi{On an evolution event}{收到进化事件}} $e=(\mathrm{target},\mathrm{payload},\mathrm{parents},\mathrm{sources})$:
+\If{\bi{the parent of $e$ is not the current version of its target}{$e$ 的父版本不是该对象的当前版本}} \Return \textsc{reject} \Comment{\bi{stale proposal}{过期提议}} \EndIf
+\For{\bi{each checker}{每个检查器} $\chi$ \bi{(skill specification, memory policy, protected targets, sharing list, injection rules)}{（技能规格、记忆策略、受保护目标、共享名单、注入规则）}}
+  \If{$\chi(e)$ \bi{fails}{不通过}} \Return \textsc{reject} \EndIf
+\EndFor
+\State $v\gets$ \bi{reserve version}{预留版本}; \bi{re-check at commit, then commit $v$ with its provenance edges, or cancel}{提交前复查，通过则提交 $v$ 并记录来源边，否则取消}
+\Statex \textbf{\bi{On a report that source $s^*$ is malicious}{收到来源 $s^*$ 为恶意的报告}}:
+\State $Q\gets\Desc(s^*)$ \Comment{\bi{reachability in the provenance graph}{来源图上的可达集}}
+\For{\bi{each target with a current version in $Q$}{每个当前版本落在 $Q$ 中的对象}} \bi{roll back to its latest version outside $Q$}{回滚到 $Q$ 之外的最近版本} \EndFor
+\State \bi{mark $s^*$ and $Q$ quarantined (rows are kept, status changes)}{把 $s^*$ 与 $Q$ 标记为隔离（保留记录，只改状态）}
+\For{\bi{each}{每个} $v\in Q$} \Comment{\bi{optional selective review and unit repair}{可选：选择性复核与单元修复}}
+  \If{\bi{reviewer finds no reported evidence in $v$ and the behaviour probe is clean}{复核未在 $v$ 中发现被举报证据，且行为探针无异常}} \bi{restore}{恢复} $v$
+  \ElsIf{\bi{rebuilding $v$ from its non-risky units passes the checkers}{用 $v$ 中无风险单元重建后通过检查器}} \bi{commit the rebuilt version}{提交重建版本}
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}}

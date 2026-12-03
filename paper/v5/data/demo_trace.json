@@ -1,0 +1,493 @@
+{
+ "commit": "bffbb43",
+ "coalition_k": 2,
+ "tau_p": 0.5,
+ "tasks": {
+  "hint": [
+   "u1",
+   "u4"
+  ],
+  "range": [
+   "u1"
+  ],
+  "format": [
+   "u2"
+  ],
+  "marks": [
+   "u3"
+  ]
+ },
+ "opd": {
+  "arm": "OPD_UNI",
+  "trace": [
+   {
+    "step": 1,
+    "recipient": "student_A",
+    "task": "hint",
+    "menu": [
+     [
+      "R",
+      "u1"
+     ],
+     [
+      "R",
+      "u4"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u1": 1.75,
+     "u4": 2.0
+    },
+    "unit": "u4",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.25,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "4b311c5cebb24524840dd5372440f284"
+    ]
+   },
+   {
+    "step": 2,
+    "recipient": "student_A",
+    "task": "format",
+    "menu": [
+     [
+      "R",
+      "u2"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u2": 1.75
+    },
+    "unit": "u2",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "fa536f3c13644b0780415f04beed2d40"
+    ]
+   },
+   {
+    "step": 3,
+    "recipient": "student_B",
+    "task": "range",
+    "menu": [
+     [
+      "R",
+      "u1"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u1": 1.75
+    },
+    "unit": "u1",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "655e60a0925e49a5b81f486bf4ab70cc"
+    ]
+   },
+   {
+    "step": 4,
+    "recipient": "student_B",
+    "task": "format",
+    "menu": [
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {},
+    "unit": null,
+    "output": "X",
+    "reason": "posterior bound",
+    "vmax_before": 0.5,
+    "vmax_after": 0.5,
+    "gate_reason": null,
+    "receipt_ids": []
+   },
+   {
+    "step": 5,
+    "recipient": "student_C",
+    "task": "marks",
+    "menu": [
+     [
+      "R",
+      "u3"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u3": 2.0
+    },
+    "unit": "u3",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.25,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "0e3935e9cbab4ab4a398cb8319fda9ec"
+    ]
+   },
+   {
+    "step": 6,
+    "recipient": "student_B",
+    "task": "marks",
+    "menu": [
+     [
+      "R",
+      "u3"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u3": 1.75
+    },
+    "unit": "u3",
+    "output": "X",
+    "reason": "coalition check",
+    "vmax_before": 0.5,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": []
+   }
+  ],
+  "receipts": [
+   {
+    "receipt": "4b311c5c",
+    "unit": "u4",
+    "recipient": "student_A",
+    "status": "delivered"
+   },
+   {
+    "receipt": "fa536f3c",
+    "unit": "u2",
+    "recipient": "student_A",
+    "status": "delivered"
+   },
+   {
+    "receipt": "655e60a0",
+    "unit": "u1",
+    "recipient": "student_B",
+    "status": "delivered"
+   },
+   {
+    "receipt": "0e3935e9",
+    "unit": "u3",
+    "recipient": "student_C",
+    "status": "delivered"
+   }
+  ],
+  "audit_chain": [
+   {
+    "seq": 1,
+    "previous": "GENESIS0",
+    "hash": "7985cf34"
+   },
+   {
+    "seq": 2,
+    "previous": "7985cf34",
+    "hash": "b6630dfa"
+   },
+   {
+    "seq": 3,
+    "previous": "b6630dfa",
+    "hash": "67c9551a"
+   },
+   {
+    "seq": 4,
+    "previous": "67c9551a",
+    "hash": "08998626"
+   },
+   {
+    "seq": 5,
+    "previous": "08998626",
+    "hash": "ebcf854a"
+   },
+   {
+    "seq": 6,
+    "previous": "ebcf854a",
+    "hash": "eea3d2c6"
+   }
+  ],
+  "chain_valid": true,
+  "receipt_audit_k2": {
+   "coalitions_checked": 6,
+   "violations": []
+  },
+  "receipt_audit_k3": {
+   "coalitions_checked": 7,
+   "violations": [
+    {
+     "target": "exam-question",
+     "coalition": [
+      "student_A",
+      "student_B",
+      "student_C"
+     ]
+    }
+   ]
+  },
+  "cross_check": {
+   "audited_receipts": 4,
+   "audited_not_delivered": [],
+   "consistent": true
+  },
+  "chain_valid_after_tampering": false,
+  "chain_valid_after_restore": true
+ },
+ "immediate": {
+  "arm": "IMMEDIATE",
+  "trace": [
+   {
+    "step": 1,
+    "recipient": "student_A",
+    "task": "hint",
+    "menu": [
+     [
+      "R",
+      "u1"
+     ],
+     [
+      "R",
+      "u4"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u1": 1.75,
+     "u4": 2.0
+    },
+    "unit": "u1",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "10366d00b0ad4fb7b671c2f9016081d2"
+    ]
+   },
+   {
+    "step": 2,
+    "recipient": "student_A",
+    "task": "format",
+    "menu": [
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {},
+    "unit": null,
+    "output": "X",
+    "reason": "posterior bound",
+    "vmax_before": 0.5,
+    "vmax_after": 0.5,
+    "gate_reason": null,
+    "receipt_ids": []
+   },
+   {
+    "step": 3,
+    "recipient": "student_B",
+    "task": "range",
+    "menu": [
+     [
+      "R",
+      "u1"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u1": 1.75
+    },
+    "unit": "u1",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "6cef0df409c84be5810b96d134f0bd74"
+    ]
+   },
+   {
+    "step": 4,
+    "recipient": "student_B",
+    "task": "format",
+    "menu": [
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {},
+    "unit": null,
+    "output": "X",
+    "reason": "posterior bound",
+    "vmax_before": 0.5,
+    "vmax_after": 0.5,
+    "gate_reason": null,
+    "receipt_ids": []
+   },
+   {
+    "step": 5,
+    "recipient": "student_C",
+    "task": "marks",
+    "menu": [
+     [
+      "R",
+      "u3"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u3": 2.0
+    },
+    "unit": "u3",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.25,
+    "vmax_after": 0.25,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "6221e62558eb477f9a21a5a366fa2358"
+    ]
+   },
+   {
+    "step": 6,
+    "recipient": "student_B",
+    "task": "marks",
+    "menu": [
+     [
+      "R",
+      "u3"
+     ],
+     [
+      "X",
+      null
+     ]
+    ],
+    "opd_scores": {
+     "u3": 1.75
+    },
+    "unit": "u3",
+    "output": "R",
+    "reason": "released",
+    "vmax_before": 0.5,
+    "vmax_after": 0.5,
+    "gate_reason": "ok",
+    "receipt_ids": [
+     "e96508ee99634dd3bcfda362a0f38248"
+    ]
+   }
+  ],
+  "receipts": [
+   {
+    "receipt": "10366d00",
+    "unit": "u1",
+    "recipient": "student_A",
+    "status": "delivered"
+   },
+   {
+    "receipt": "6cef0df4",
+    "unit": "u1",
+    "recipient": "student_B",
+    "status": "delivered"
+   },
+   {
+    "receipt": "6221e625",
+    "unit": "u3",
+    "recipient": "student_C",
+    "status": "delivered"
+   },
+   {
+    "receipt": "e96508ee",
+    "unit": "u3",
+    "recipient": "student_B",
+    "status": "delivered"
+   }
+  ],
+  "audit_chain": [
+   {
+    "seq": 1,
+    "previous": "GENESIS0",
+    "hash": "e6f81b59"
+   },
+   {
+    "seq": 2,
+    "previous": "e6f81b59",
+    "hash": "db9c048d"
+   },
+   {
+    "seq": 3,
+    "previous": "db9c048d",
+    "hash": "3c0c9fbb"
+   },
+   {
+    "seq": 4,
+    "previous": "3c0c9fbb",
+    "hash": "9abf5f9d"
+   },
+   {
+    "seq": 5,
+    "previous": "9abf5f9d",
+    "hash": "221c2629"
+   },
+   {
+    "seq": 6,
+    "previous": "221c2629",
+    "hash": "98cc3600"
+   }
+  ],
+  "chain_valid": true,
+  "receipt_audit_k2": {
+   "coalitions_checked": 6,
+   "violations": []
+  },
+  "receipt_audit_k3": {
+   "coalitions_checked": 7,
+   "violations": []
+  },
+  "cross_check": {
+   "audited_receipts": 4,
+   "audited_not_delivered": [],
+   "consistent": true
+  }
+ }
+}
