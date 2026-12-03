@@ -1,0 +1,22 @@
+{
+  "experiment": "E-V1 formal run",
+  "command": "cd <worktree> && (time nice -n 19 .project/.venv-langgraph/bin/python -m experiments.external_compare_20261203.ev1 main 8) > results/ev1_main_log.txt 2>&1",
+  "stage": "main",
+  "seeds": "200000-200399 (400 seeds; 285 instances pass the md.make / tau filter, 520 (instance,tau) units)",
+  "processes": 8,
+  "priority": "nice -n 19",
+  "python": "3.13.18 (.project/.venv-langgraph)",
+  "numpy": "2.4.4",
+  "worktree": "/Users/MBP/Exp/CogniGuard/worktrees/opd-theory",
+  "branch": "exp/cogniguard-opd-theory",
+  "HEAD": "bffbb4306f6acfbc814d358a0e6268de5443794f (experiment files uncommitted)",
+  "started_finished": "2026-12-03, finished 20:05, wall 43 min 23 s, user 12584 s",
+  "frozen_dependencies_sha256": {
+    "experiments/cogniguard_ma_dual_20261130/ma.py": "508e7f647893276e5872478c8779fac69de83d7f519ed5bf1127f98105e390e4",
+    "experiments/cogniguard_ma_dual_20261130/ma_d1.py": "926bb9b9d9800459611bb69a2f708cd4df803e468ef345f11e904d77ebffbe2b",
+    "experiments/cogniguard_dual_followup_20261130/md.py": "ae4bae2b6cbd0319ac2fc88f2a91df610b9af7815bd3dea8a74721040f19eaaa",
+    "experiments/cogniguard_ma_dual_20261130/results/ma_d1_main_raw.json.gz": "4892062d95ad6cf4b5e3350987ce314fb1d0a51dc1f84d399f923a30d336671c"
+  },
+  "prereg": "PREREG_EV1.md (PREREG_EV1.sha256), code: EV1_CODE.sha256, deviations: DEVIATIONS_EV1.md (none)",
+  "record_granularity": "aggregated per (instance, tau, arm, condition, auditor, component, view, truth, verdict) with count and probability weight, plus per-episode Oracle (branches, violations) per view. NOT per-node audit records (see TRACE-LEVEL AUDIT LIMITATION in EV1_RESULT.md)."
+}
