@@ -1,0 +1,45 @@
+units 690
+
+## V1 coverage per kernel
+KERN: kern0(all) 278/690; J* nonempty 606/690; |J*| {0: 84, 1: 5, 2: 31, 3: 89, 4: 203, 5: 278}; mean q(J*) 0.737
+KH: kern0(all) 285/690; J* nonempty 606/690; |J*| {0: 84, 1: 5, 2: 31, 3: 89, 4: 196, 5: 285}; mean q(J*) 0.739
+KHG: kern0(all) 285/690; J* nonempty 607/690; |J*| {0: 83, 1: 5, 2: 32, 3: 89, 4: 196, 5: 285}; mean q(J*) 0.739
+nesting violations |J*_KERN|<=|J*_KH|<=|J*_KHG|: 0
+
+## G1 guarantee: worst ratio of each K arm on its own J* sequences
+KERN: units 606 max 2.000000 violations(>2.0) 0 leaves_own_kernel 0
+KH: units 606 max 2.000000 violations(>2.0) 0 leaves_own_kernel 0
+KHG: units 607 max 2.000000 violations(>2.0) 0 leaves_own_kernel 0
+
+## Policy table
+| policy | all-seq worst: median / >2 / inf | on J*_KHG seqs: max / >2 (of units with J*_KHG) | E util under q |
+| OPD_UNI | 2.00 / 336 / 35 | 5.000 / 111 of 607 | 0.8079 |
+| OPT_MENU | 1.67 / 282 / 0 | 9.808 / 85 of 607 | 0.8159 |
+| KERN | 1.67 / 318 / 225 | inf / 8 of 607 | 0.7722 |
+| KH | 1.67 / 290 / 10 | 2.000 / 0 of 607 | 0.7768 |
+| KHG | 1.67 / 289 / 10 | 2.000 / 0 of 607 | 0.7771 |
+
+## Paired differences in E util under q (unit bootstrap 5000, seed 20261203)
+KHG - KERN: +0.0050 [+0.0029, +0.0070]
+KH - KERN: +0.0046 [+0.0027, +0.0066]
+KHG - KH: +0.0003 [+0.0001, +0.0007]
+KHG - OPD_UNI: -0.0308 [-0.0378, -0.0245]
+KHG - OPT_MENU: -0.0388 [-0.0454, -0.0323]
+KH - OPD_UNI: -0.0311 [-0.0376, -0.0247]
+KERN - OPD_UNI: -0.0358 [-0.0437, -0.0284]
+
+## Out of scope: inf worst ratio over all sequences
+OPD_UNI 35
+OPT_MENU 0
+KERN 225
+KH 10
+KHG 10
+
+## Frontier (KH[J]; rho = 0 row is K-OPD*, P2)
+frontier points 13705 guarantee violations (worst ratio on J-seq > 2): 0 max 2.000000000000001
+| rho (min q(J)) | units with feasible J | mean q(J) | E util (chosen J) | minus OPD_UNI, same units [95% CI] |
+| 0.0 | 606 | 0.777 | 0.8595 | +0.0018 [-0.0002, +0.0036] |
+| 0.25 | 594 | 0.813 | 0.8711 | +0.0011 [-0.0008, +0.0028] |
+| 0.5 | 564 | 0.868 | 0.8933 | -0.0002 [-0.0019, +0.0015] |
+| 0.75 | 481 | 0.940 | 0.9236 | -0.0017 [-0.0044, +0.0006] |
+| 0.9 | 381 | 0.987 | 0.9476 | -0.0037 [-0.0072, -0.0008] |

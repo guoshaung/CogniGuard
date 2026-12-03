@@ -1,0 +1,25 @@
+units 690
+| arm | utility | VF LPs | menu LPs | CPU s | decisions certified w/o LP | prob viol | comb viol | thr drift |
+| IMMEDIATE | 0.7903 | 0 | 9559 | 42.0 | 0/41400 | 0 | 0 | 0 |
+| OPD_UNI | 0.8164 | 0 | 8646 | 65.8 | 0/41400 | 0 | 0 | 0 |
+| VF_LOWER | 0.8148 | 0 | 8660 | 112.1 | 0/41400 | 0 | 0 | 0 |
+| MPC2 | 0.8171 | 0 | 49855 | 241.9 | 0/41400 | 0 | 0 | 0 |
+| VF_EXACT | 0.8163 | 49703 | 8732 | 433.1 | 0/41400 | 0 | 0 | 0 |
+| VF_SW0 | 0.8164 | 25750 | 8732 | 331.8 | 40068/41400 | 0 | 0 | 0 |
+| VF_SW01 | 0.8164 | 3961 | 8708 | 152.3 | 40182/41400 | 0 | 0 | 0 |
+| VF_H | 0.8164 | 25261 | 8732 | 313.8 | 40085/41400 | 0 | 0 | 0 |
+| OPT_MENU | 0.8243 | 0 | 313842 | 858.3 | 0/41400 | 0 | 0 | 0 |
+VF_SW0 - VF_EXACT +0.0001 [+0.0000, +0.0004]
+VF_SW01 - VF_EXACT +0.0000 [-0.0003, +0.0005]
+VF_H - VF_SW0 -0.0000 [-0.0001, +0.0001]
+VF_EXACT - MPC2 -0.0008 [-0.0017, +0.0002]
+VF_EXACT - OPD_UNI -0.0001 [-0.0012, +0.0012]
+VF_LOWER - OPD_UNI -0.0015 [-0.0035, -0.0000]
+VF_EXACT - IMMEDIATE +0.0260 [+0.0221, +0.0301]
+VF_H - MPC2 -0.0006 [-0.0016, +0.0003]
+OPT_MENU - VF_H +0.0078 [+0.0056, +0.0101]
+identical traces {'SW0=EXACT': [688, 690], 'SW01=EXACT': [522, 690], 'H=SW0': [554, 690]}
+cut checks (checked, violated) [[669679, 0], [198254, 0]]
+initial-state items 16972; C<0: 305; mean C 0.0897; share C_comb 0.205; items with C_comb>0 2092
+pairs 1227; loss subadditive 207; superadditive 608
+lower-bound rule vs exact on VF_EXACT states: agree 40243/41400; regret mean 0.00000, p99 0.0000, max 0.0000, >0.01: 0

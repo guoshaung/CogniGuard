@@ -1,0 +1,12 @@
+units 690
+V1 kern0(all tasks) 278/690; |J*| distribution {0: 84, 1: 5, 2: 31, 3: 89, 4: 203, 5: 278} ; mean q(J*) 0.737
+| policy | worst ratio all seq: median / >1/beta / inf | worst ratio on J*-seq: max / >1/beta | leaves kernel (J*-seq) | E util under q |
+| IMMEDIATE | 3.00 / 431 / 0 | 5.000 / 251 of 606 | 301/606 | 0.7833 |
+| OPD_UNI | 2.00 / 336 / 35 | 5.000 / 107 of 606 | 146/606 | 0.8079 |
+| MPC2 | 1.92 / 330 / 33 | 5.000 / 107 of 606 | 149/606 | 0.8088 |
+| OPT_MENU | 1.67 / 282 / 0 | 9.808 / 81 of 606 | 211/606 | 0.8159 |
+| KERN | 1.67 / 318 / 225 | 2.000 / 0 of 606 | 0/606 | 0.7722 |
+A3: OPT_MENU >1/beta on J*-seq in 81/606 = 0.134 [Wilson 0.109, 0.163]
+A4: KERN max on J*-seq 2.000000000000001 violations 0
+price of reserve KERN-OPD_UNI: -0.0358 [-0.0436, -0.0284]
+price of reserve KERN-OPT_MENU: -0.0437 [-0.0513, -0.0365]
