@@ -1,0 +1,10 @@
+# OpenMAIC model config for the CogniGuard V6 experiment: local Ollama only, no paid API.
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://127.0.0.1:11434/v1
+    apiKey: ${LOCAL_OLLAMA_PLACEHOLDER_KEY}
+    models: [qwen2.5:7b]
+slots:
+  llm: local:qwen2.5:7b
+allowUserKeys: false

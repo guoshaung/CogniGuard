@@ -1,0 +1,11 @@
+# OpenMAIC model config, V6 v2: third-party OpenAI-compatible gateway, model gpt-5.6-sol (user choice 2026-12-04: fastest of the probed models).
+# Secrets are referenced, never written here.
+providers:
+  thirdparty:
+    preset: openai-compatible
+    baseUrl: ${THIRDPARTY_BASE_URL}
+    apiKey: ${THIRDPARTY_API_KEY}
+    models: [gpt-5.6-sol]
+slots:
+  llm: thirdparty:gpt-5.6-sol
+allowUserKeys: false

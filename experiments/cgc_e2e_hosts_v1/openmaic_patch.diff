@@ -1,0 +1,169 @@
+diff --git a/app/api/chat/pi/route.ts b/app/api/chat/pi/route.ts
+index 5ccbde9..fe9c75f 100644
+--- a/app/api/chat/pi/route.ts
++++ b/app/api/chat/pi/route.ts
+@@ -21,6 +21,7 @@ import { resolveAgentConfigs } from '@/lib/chat/pi/config';
+ import { createWhiteboardPreview } from '@/lib/chat/pi/whiteboard-preview';
+ import { getRenderServiceCapability } from '@/lib/server/render-service';
+ import { runPiDirectorLoop } from '@/lib/chat/pi/director-loop';
++import { governanceEnabled } from '@/lib/server/cogniguard/governance';
+ import type { SendEvent } from '@/lib/chat/pi/types';
+ import { requestWorkspaceId } from '@/lib/server/model-config/runtime';
+ import { resolveModel } from '@/lib/server/resolve-model';
+@@ -209,7 +210,10 @@ async function chat(req: NextRequest, principal: OwnerPrincipal): Promise<Respon
+     };
+ 
+     const supportsToolImages = modelInfo?.capabilities?.vision === true;
+-    const enableWhiteboardTools = body.config.piEnableWhiteboardTools === true;
++    // CogniGuard experiment hook: whiteboard writes are a learner-visible channel the governance hook does not
++    // meter, so they are switched off while governance is active (recorded as a limitation, not governed).
++    const enableWhiteboardTools =
++      body.config.piEnableWhiteboardTools === true && !governanceEnabled();
+     const childRuntimeMode = isPiNativeChildRuntimeEnabled() ? 'native' : 'legacy';
+     const enableNativeChildSpotlight = isPiNativeChildSpotlightEnabled();
+     const requestStartStageId = body.storeState.stage?.id;
+@@ -306,6 +310,12 @@ async function chat(req: NextRequest, principal: OwnerPrincipal): Promise<Respon
+             : undefined;
+ 
+         await runPiDirectorLoop({
++          governance: governanceEnabled()
++            ? {
++                recipient: principal.ownerId,
++                sessionId: `${principal.ownerId}/${body.storeState.stage?.id ?? 'no-stage'}`,
++              }
++            : undefined,
+           body,
+           elementReference,
+           interactiveStateNote,
+diff --git a/lib/chat/pi/director-loop.ts b/lib/chat/pi/director-loop.ts
+index e074be8..559027e 100644
+--- a/lib/chat/pi/director-loop.ts
++++ b/lib/chat/pi/director-loop.ts
+@@ -15,6 +15,7 @@ import type { DirectorToolTraceEntry, PiStreamFnFactory, SendEvent } from './typ
+ import type { ChildRuntimeMode } from './child-runtime';
+ import { createAbortableSend } from './send';
+ import { buildCallAgentTool } from './tools/call-agent';
++import { governCue, type GovernanceContext } from '@/lib/server/cogniguard/governance';
+ import { buildCloseSessionTool } from './tools/close-session';
+ import { buildCueUserTool } from './tools/cue-user';
+ import {
+@@ -56,6 +57,8 @@ export async function runPiDirectorLoop(opts: {
+   nativeWhiteboardStageId?: string;
+   nativeWhiteboardLearnerKey?: string;
+   requestStartManualVisibilityRevision?: number;
++  /** CogniGuard experiment hook (undefined = upstream behaviour). */
++  governance?: GovernanceContext;
+ }): Promise<void> {
+   const signal = AbortSignal.any([opts.signal, opts.abortSignal]);
+   if (signal.aborted) return;
+@@ -122,7 +125,14 @@ export async function runPiDirectorLoop(opts: {
+   ): Promise<boolean> => {
+     if (userCued) return false;
+     userCued = true;
+-    await send({ type: 'cue_user', data });
++    const cue = await governCue(opts.governance, data);
++    try {
++      await send({ type: 'cue_user', data: cue.data });
++    } catch (error) {
++      await cue.ack(false);
++      throw error;
++    }
++    await cue.ack(true);
+     return true;
+   };
+   const closeSession = async (data: { endReason?: string }): Promise<boolean> => {
+@@ -160,6 +170,7 @@ export async function runPiDirectorLoop(opts: {
+       },
+     }),
+     buildCallAgentTool({
++      governance: opts.governance,
+       body: opts.body,
+       agentConfigs: opts.agentConfigs,
+       send,
+diff --git a/lib/chat/pi/prompts.ts b/lib/chat/pi/prompts.ts
+index 511a5d0..2aff752 100644
+--- a/lib/chat/pi/prompts.ts
++++ b/lib/chat/pi/prompts.ts
+@@ -1,3 +1,4 @@
++import { instructorBankSection } from '@/lib/server/cogniguard/governance';
+ import type { AgentMessage } from '@earendil-works/pi-agent-core';
+ import type { AgentConfig } from '@/lib/orchestration/registry/types';
+ import { resolveSceneOutline } from '@/lib/agent/client/resolve-scene-outline';
+@@ -194,6 +195,7 @@ export function buildChildPrompt(
+     '',
+     '# Classroom Role',
+     buildRoleGuideline(agent.role),
++    instructorBankSection(agent),
+     '',
+     buildPeerContextSection(agentResponses, agent.name),
+     buildLanguageConstraint(body.storeState.stage?.languageDirective),
+@@ -263,6 +265,7 @@ export function buildNativeChildPrompt(
+     '',
+     '# Classroom Role',
+     buildRoleGuideline(agent.role),
++    instructorBankSection(agent),
+     '',
+     buildPeerContextSection(agentResponses, agent.name),
+     buildLanguageConstraint(body.storeState.stage?.languageDirective),
+diff --git a/lib/chat/pi/tools/call-agent.ts b/lib/chat/pi/tools/call-agent.ts
+index e58696e..28e516f 100644
+--- a/lib/chat/pi/tools/call-agent.ts
++++ b/lib/chat/pi/tools/call-agent.ts
+@@ -7,6 +7,7 @@ import { createChildTailStateTransform } from '../child-tail-state';
+ import type { WhiteboardPreview } from '@/lib/chat/pi/whiteboard-preview';
+ import { formatChildResult } from './child-result';
+ import { createAbortableSend } from '../send';
++import { createGovernedSend, type GovernanceContext } from '@/lib/server/cogniguard/governance';
+ import type { AgentTool } from '@earendil-works/pi-agent-core';
+ import { Type, type Static } from 'typebox';
+ import type { LanguageModel } from 'ai';
+@@ -584,6 +585,8 @@ export function buildCallAgentTool(opts: {
+   nativeWhiteboardLearnerKey?: string;
+   requestStartManualVisibilityRevision?: number;
+   requestStartCurrentScene?: RequestStartCurrentScene;
++  /** CogniGuard experiment hook: server-resolved recipient. Undefined = upstream behaviour. */
++  governance?: GovernanceContext;
+   isUserCued?: () => boolean;
+   isSessionClosed?: () => boolean;
+   takeSceneEvidence?: () => RuntimeEvidenceAttachment<DirectorSceneEvidenceMetadata[]> | undefined;
+@@ -684,10 +687,19 @@ export function buildCallAgentTool(opts: {
+       else opts.abortSignal.addEventListener('abort', abortFromRequest, { once: true });
+       if (signal?.aborted) abortFromTool();
+       else signal?.addEventListener('abort', abortFromTool, { once: true });
+-      const send = createAbortableSend(opts.send, childAbort.signal);
++      const abortableSend = createAbortableSend(opts.send, childAbort.signal);
++      let governedMessageId: string | undefined;
++      const governed = createGovernedSend(
++        abortableSend,
++        opts.governance,
++        agent.id,
++        () => governedMessageId,
++      );
++      const send = governed?.send ?? abortableSend;
+       try {
+         childAbort.signal.throwIfAborted();
+         const messageId = nanoid();
++        governedMessageId = messageId;
+         let text = '';
+         let actionCount = 0;
+         let sawStructuredOutput = false;
+@@ -863,9 +875,10 @@ export function buildCallAgentTool(opts: {
+             throw abortChildError(opts.abortSignal, signal);
+           }
+ 
++          const deliveredText = governed ? await governed.flush() : finalText;
+           const formatted = formatChildResult({
+             agentName: agent.name,
+-            text: finalText,
++            text: deliveredText,
+             actionCount,
+             status: nativeResult.status,
+             stopReason: nativeResult.stopReason,
+@@ -1085,6 +1098,7 @@ export function buildCallAgentTool(opts: {
+             finalText,
+             send,
+           );
++          if (governed) finalText = await governed.flush();
+         } catch (error) {
+           const timeoutDuringCleanup = agentToolTimeout(signal);
+           if (!timeoutDuringCleanup) throw error;
