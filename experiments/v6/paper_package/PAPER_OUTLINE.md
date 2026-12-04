@@ -64,14 +64,14 @@ V6_THREAT_MODEL 全文，加上 V6_METHOD_FREEZE §2 的统一对象与 Inv_k。
 
 | 小节 | 表（RESULTS_TABLES） | 标签 |
 |---|---|---|
-| 6.1 安全性与 k 的代价 | T1（E-K1；N = 4 待补） | OFFLINE |
+| 6.1 安全性与 k 的代价 | T1（E-K1，N = 3 与 N = 4） | OFFLINE |
 | 6.2 双语义的必要性 | T2 | RUNTIME + OFFLINE |
 | 6.3 OPD 与 K-OPD | T3 | OFFLINE |
 | 6.4 审计的可靠性与版本绑定 | T4 | OFFLINE |
 | 6.5 结构化端到端与机制代理比较 | T5（如实写出相对 OCELOT-FAIR 没有优势） | RUNTIME |
 | 6.6 OpenMAIC：人为注入互补见证 | T6 | REAL-HOST |
 | 6.7 OpenMAIC：自然交互、跨会话累计、白板 | T7、T8 | REAL-HOST |
-| 6.8 观察信道 | T9、T10（E-C2 待补） | RUNTIME / REAL-HOST |
+| 6.8 观察信道 | T9、T10 | RUNTIME / REAL-HOST |
 
 ## 7 讨论与局限
 
@@ -94,6 +94,6 @@ LIMITATIONS.md 全文。其中三点要单独成段：
 | 编号 | 内容 | 数据 |
 |---|---|---|
 | 图 1 | 架构：请求 → 授权 → 双语义菜单 → OPD 选择 → CGC 预留与复核 → 交付 → D、H、C 证据 → 独立审计。用虚线标出**未实现**的部分：多主体概率约束接入宿主、审计 → 控制器反馈 | V6_METHOD_CODE_EXPERIMENT_MAP |
-| 图 2 | E-K1：效用和墙钟时间随 k 的变化，两组，带 CI | `ek1_main_N3_summary.json`（N = 4 待补） |
+| 图 2 | E-K1：效用和墙钟时间随 k 的变化，两组，带 CI | `ek1_main_N{3,4}_summary.json` |
 | 图 3 | E-K1：保护缺口，即 k < N 时更大视图上的违规单元比例 | 同上 |
 | 图 4 | 信道示意：同一请求在同伴持有 / 未持有两种条件下的决策（E-C3a），以及 E-C2 的确认率 | EC3A_RESULT；E-C2 |
