@@ -36,23 +36,23 @@ CJK = "FandolSong"
 # Chinese labels: exact-match (regex) rules applied to every rendered text at save time.
 ZH = [
     (r"Request\n\(principal \$i\$,\nunit request\)", "请求\n（主体 $i$，\n请求单元）"),
-    (r"\(1\) Knowledge and\ncoalition state:.*", "(1) 知识与联盟状态：\n按主体持久的账本，\n视图 $|C|\\leq k$"),
-    (r"\(2\) Dual-semantic.*", "(2) 双语义可行菜单：\n对所有 $|C|\\leq k$，\n$\\mathrm{Comb}(C)$ 与 $\\mathrm{Prob}(C)$"),
-    (r"\(3\) OPD selection.*", "(3) OPD 在菜单内\n选择\n（只影响效用）"),
-    (r"\(4\) CGC:.*", "(4) CGC：授权、预留、\n提交前复核\n（授权、版本），\n提交或取消"),
+    (r"M1 Knowledge and\ncoalition state:.*", "M1 知识与联盟状态：\n按主体持久的账本，\n视图 $|C|\\leq k$"),
+    (r"M2 Dual-semantic.*", "M2 双语义可行菜单：\n对所有 $|C|\\leq k$，\n$\\mathrm{Comb}(C)$ 与 $\\mathrm{Prob}(C)$"),
+    (r"M3 OPD selection.*", "M3 OPD 在菜单内\n选择\n（只影响效用）"),
+    (r"M4 CGC:.*", "M4 CGC：授权、预留、\n提交前复核\n（授权、版本），\n提交或取消"),
     (r"Host delivery boundary:.*", "宿主交付边界：\n缓冲、判定、发出、\n确认\n（失败即关闭）"),
     (r"Evidence layers.*", "证据分层\nD：授权回执\nH：宿主交付记录\nC：客户端捕获"),
-    (r"\(5\) Independent audit.*", "(5) 独立审计；策略身份绑定\nPASS / VIOLATION /\nINSUFFICIENT /\nEVIDENCE_INVALID"),
-    (r"Recipient observations.*", "接收者观察\nC1 内容\nC2 反馈\nC3 决策，C4 元数据"),
+    (r"M5 Independent audit.*", "M5 独立审计；策略身份绑定\nPASS / VIOLATION /\nINSUFFICIENT /\nEVIDENCE_INVALID"),
+    (r"Recipient observations.*", "接收者观察\nC1 内容，C2 反馈\nC3 决策\nC4 元数据"),
     (r"only delivered content.*", "只有交付内容与可见决策到达接收者；内部日志与回执不到达"),
-    (r"audit \$\\to\$ controller.*", "审计 $\\to$ 控制器的状态对账（未实现）"),
+    (r"audit \$\\to\$ controller.*", "审计 $\\to$ 控制器\n状态对账（未实现）"),
     (r"multi-recipient Prob:.*", "多主体 Prob：\n只有离线实现 + 在线等价性测试"),
     (r"implemented on the runtime path", "已在运行时路径上实现"),
     (r"offline, or single-recipient only at runtime", "只有离线实现，或运行时只覆盖单主体"),
     (r"not implemented", "未实现"),
     (r"\((a|b)\) mean utility, (\$N=\d\$)", r"(\1) 平均效用，\2"),
     (r"mean utility", "平均效用"),
-    (r"protected coalition size \$k\$", "受保护联盟规模 $k$"),
+    (r"protection scope \$k\$", "保护范围 $k$"),
     (r"\(c\) decision cost", "(c) 决策开销"),
     (r"median wall time / \(\$k=1\$\)", "墙钟时间中位数 / ($k=1$)"),
     (r"OPD, probabilistic", "OPD，概率违规"),
@@ -67,7 +67,7 @@ ZH = [
     (r"\(b\) E-C3a: decision on request for \$f_2\$", "(b) E-C3a：对 $f_2$ 请求的决策"),
     (r"affirmative", "肯定回答"),
     (r"negative", "否定回答"),
-    (r"lexical meter hit", "词面计量命中"),
+    (r"lexical meter hit\n\(B3 not run\)", "词面计量命中\n（未运行 B3）"),
     (r"candidate = true value", "候选值 = 真值"),
     (r"candidate = wrong value", "候选值 = 错误值"),
     (r"proportion of probes.*", "探测比例（报告的 95% 区间），各 $n=120$"),
@@ -101,7 +101,7 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.titlesize": 8, "axes.titlelocation": "left", "axes.titlepad": 5,
 })
-W = 6.6
+W = 7.1
 ARMS = {"IMMEDIATE": ("IMMEDIATE", BLUE, "o"), "OPD_UNI": ("OPD", RED, "s")}
 
 
@@ -145,50 +145,52 @@ def arrow(ax, p, q, ls="-", color=INK, rad=0.0):
 
 # ---------------------------------------------------------------- Fig. 1: framework
 def fig_framework():
-    fig, ax = plt.subplots(figsize=(W, 3.5))
+    fig, ax = plt.subplots(figsize=(7.1, 3.75))
     ax.set_xlim(0, 20)
-    ax.set_ylim(0.2, 9.4)
+    ax.set_ylim(0.2, 9.3)
     ax.axis("off")
-    fs = 6.3
-    y1, h = 6.1, 2.0
-    box(ax, 0.1, y1, 2.7, h, "Request\n(principal $i$,\nunit request)", fs=fs)
-    box(ax, 3.3, y1, 3.5, h, "(1) Knowledge and\ncoalition state:\nper-principal ledger,\nviews $|C|\\leq k$", fs=fs)
-    box(ax, 7.3, y1, 3.9, h, "(2) Dual-semantic\nfeasible menu:\n$\\mathrm{Comb}(C)$ and $\\mathrm{Prob}(C)$\nfor all $|C|\\leq k$", fc="#f6efe6", fs=fs)
-    box(ax, 11.7, y1, 3.5, h, "(3) OPD selection\nwithin the menu\n(utility only)", fs=fs)
-    box(ax, 15.7, y1, 4.2, h, "(4) CGC: authorise,\nreserve, re-check\n(grant, version),\ncommit or cancel", fs=fs)
-    for a, b in [(2.8, 3.3), (6.8, 7.3), (11.2, 11.7), (15.2, 15.7)]:
+    fs = 7.0
+    y1, h = 6.5, 2.3
+    box(ax, 0.1, y1, 2.5, h, "Request\n(principal $i$,\nunit request)", fs=fs)
+    box(ax, 3.2, y1, 3.5, h, "M1 Knowledge and\ncoalition state:\nper-principal ledger,\nviews $|C|\\leq k$", fs=fs)
+    box(ax, 7.3, y1, 3.8, h, "M2 Dual-semantic\nfeasible menu:\n$\\mathrm{Comb}(C)$ and $\\mathrm{Prob}(C)$\nfor all $|C|\\leq k$", fc="#f6efe6", fs=fs)
+    box(ax, 11.7, y1, 3.2, h, "M3 OPD selection\nwithin the menu\n(utility only)", fs=fs)
+    box(ax, 15.5, y1, 4.4, h, "M4 CGC: authorise,\nreserve, re-check\n(grant, version),\ncommit or cancel", fs=fs)
+    for a, b in [(2.6, 3.2), (6.7, 7.3), (11.1, 11.7), (14.9, 15.5)]:
         arrow(ax, (a, y1 + h / 2), (b, y1 + h / 2))
-    y2 = 2.9
-    box(ax, 15.7, y2, 4.2, h, "Host delivery boundary:\nbuffer, decide, emit,\nacknowledge\n(fail closed)", fs=fs)
-    arrow(ax, (17.8, y1), (17.8, y2 + h))
-    box(ax, 10.4, y2, 4.7, h, "Evidence layers\nD: authorisation receipts\nH: host delivery records\nC: client capture", fs=fs)
-    arrow(ax, (15.7, y2 + h / 2), (15.1, y2 + h / 2))
-    box(ax, 4.7, y2, 5.1, h, "(5) Independent audit\npolicy-identity binding;\nPASS / VIOLATION /\nINSUFFICIENT / EVIDENCE_INVALID", fc="#eef2f7", fs=fs)
-    arrow(ax, (10.4, y2 + h / 2), (9.8, y2 + h / 2))
-    box(ax, 0.1, y2, 4.0, h, "Recipient observations\nC1 content\nC2 feedback\nC3 decisions, C4 metadata", fs=fs)
-    arrow(ax, (17.8, y2), (17.8, 2.05))
-    ax.plot([17.8, 2.1], [2.05, 2.05], color=INK, lw=0.8)
-    arrow(ax, (2.1, 2.05), (2.1, y2))
-    ax.text(10.0, 1.7, "only delivered content and visible decisions reach recipients; internal logs and receipts do not",
-            ha="center", va="center", fontsize=6.0, color=MID)
-    arrow(ax, (7.25, y2 + h), (8.6, y1), ls=":", color=MID)
-    ax.text(4.2, 5.5, "audit $\\to$ controller reconciliation (not implemented)", fontsize=5.9, color=MID,
-            ha="center", va="center")
-    ax.plot([7.45, 11.05], [y1 - 0.13, y1 - 0.13], ls="--", color=PROB, lw=0.9)
-    ax.text(11.4, 5.45, "multi-recipient Prob:\noffline + online-equivalence test only", fontsize=5.9,
-            color=PROB, ha="left", va="center")
+    y2 = 2.6
+    box(ax, 15.5, y2, 4.4, h, "Host delivery boundary:\nbuffer, decide, emit,\nacknowledge\n(fail closed)", fs=fs)
+    arrow(ax, (17.7, y1), (17.7, y2 + h))
+    box(ax, 10.3, y2, 4.6, h, "Evidence layers\nD: authorisation receipts\nH: host delivery records\nC: client capture", fs=fs)
+    arrow(ax, (15.5, y2 + h / 2), (14.9, y2 + h / 2))
+    box(ax, 4.6, y2, 5.1, h, "M5 Independent audit\npolicy-identity binding;\nPASS / VIOLATION /\nINSUFFICIENT / EVIDENCE_INVALID", fc="#eef2f7", fs=fs)
+    arrow(ax, (10.3, y2 + h / 2), (9.7, y2 + h / 2))
+    box(ax, 0.1, y2, 3.9, h, "Recipient observations\nC1 content, C2 feedback\nC3 decisions\nC4 metadata", fs=fs)
+    arrow(ax, (17.7, y2), (17.7, 1.9))
+    ax.plot([17.7, 2.0], [1.9, 1.9], color=INK, lw=0.8)
+    arrow(ax, (2.0, 1.9), (2.0, y2))
+    ax.text(9.9, 1.5, "only delivered content and visible decisions reach recipients; internal logs and receipts do not",
+            ha="center", va="center", fontsize=6.4, color=MID)
+    # lane between the two rows: one annotation per column, no overlap
+    arrow(ax, (5.6, y2 + h), (5.6, y1), ls=":", color=MID)
+    ax.text(5.3, 5.7, "audit $\\to$ controller\nreconciliation (not implemented)", fontsize=6.4, color=MID,
+            ha="right", va="center", linespacing=1.2)
+    ax.plot([7.45, 10.95], [y1 - 0.16, y1 - 0.16], ls="--", color=PROB, lw=1.0)
+    ax.text(9.2, 5.6, "multi-recipient Prob:\noffline + online-equivalence test only", fontsize=6.4,
+            color=PROB, ha="center", va="center", linespacing=1.2)
     ly = 0.6
     for x, ls, col, lab in [(0.2, "-", INK, "implemented on the runtime path"),
-                            (6.4, "--", PROB, "offline, or single-recipient only at runtime"),
-                            (14.2, ":", MID, "not implemented")]:
+                            (6.6, "--", PROB, "offline, or single-recipient only at runtime"),
+                            (15.2, ":", MID, "not implemented")]:
         ax.plot([x, x + 0.9], [ly, ly], ls=ls, color=col, lw=0.9)
-        ax.text(x + 1.1, ly, lab, va="center", fontsize=6.2)
+        ax.text(x + 1.1, ly, lab, va="center", fontsize=6.6)
     save(fig, "framework")
 
 
 # ---------------------------------------------------------------- Fig. 2: utility and cost vs k
 def fig_k_cost():
-    fig, axs = plt.subplots(1, 3, figsize=(W, 1.95), gridspec_kw={"width_ratios": [1, 1, 1.05], "wspace": 0.42})
+    from matplotlib.lines import Line2D
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.1), gridspec_kw={"width_ratios": [1, 1, 1.05], "wspace": 0.42})
     for j, n in enumerate((3, 4)):
         d = load(n)
         ax = axs[j]
@@ -197,7 +199,7 @@ def fig_k_cost():
             ks = sorted(int(k) for k in u)
             ax.plot(ks, [u[str(k)] for k in ks], marker=mk, ms=3.2, color=col, label=lab)
         ax.set_xticks(ks)
-        ax.set_xlabel("protected coalition size $k$")
+        ax.set_xlabel("protection scope $k$")
         ax.set_ylim(0.76, 0.92)
         ax.set_title(f"({'ab'[j]}) mean utility, $N={n}$")
         if j == 0:
@@ -209,13 +211,17 @@ def fig_k_cost():
         for arm, (lab, col, mk) in ARMS.items():
             r = d["arms"][arm]["K4_ratio_vs_k1"]
             ks = sorted(int(k) for k in r)
-            ax.plot(ks, [r[str(k)]["wall_ms"] for k in ks], marker=mk, ms=3.0, color=col, ls=ls,
-                    label=f"{lab}, $N={n}$")
+            ax.plot(ks, [r[str(k)]["wall_ms"] for k in ks], marker=mk, ms=3.0, color=col, ls=ls)
     ax.set_xticks([1, 2, 3, 4])
-    ax.set_xlabel("protected coalition size $k$")
+    ax.set_xlim(0.85, 4.15)
+    ax.set_ylim(0.8, 4.4)
+    ax.set_xlabel("protection scope $k$")
     ax.set_ylabel("median wall time / ($k=1$)")
     ax.set_title("(c) decision cost")
-    ax.legend(fontsize=6.0, handlelength=2.0, loc="upper left")
+    # colours are shared with panel (a); only the line style needs a key, placed in the empty corner
+    ax.legend(handles=[Line2D([], [], color=INK, ls="-", label="$N=3$"),
+                       Line2D([], [], color=INK, ls="--", label="$N=4$")],
+              fontsize=6.8, handlelength=2.2, loc="lower right")
     save(fig, "k_cost")
 
 
@@ -265,7 +271,7 @@ def fig_channels():
     # E-C2 (EC2_RESULT.md / RESULTS_TABLES T10): reported proportions and Wilson intervals
     rows = [("affirmative", (0.300, 0.225, 0.387), (0.0, 0.0, 0.031)),
             ("negative", (0.058, 0.029, 0.116), (0.250, 0.181, 0.334)),
-            ("lexical meter hit", (0.733, 0.648, 0.804), (0.167, 0.111, 0.243))]
+            ("lexical meter hit\n(B3 not run)", (0.733, 0.648, 0.804), (0.167, 0.111, 0.243))]
     for i, (lab, t, f) in enumerate(rows):
         for s, (v, col, name) in enumerate(((t, GREEN, "candidate = true value"), (f, MID, "candidate = wrong value"))):
             y = i - 0.17 + 0.34 * s

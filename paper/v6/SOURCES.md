@@ -26,7 +26,13 @@
 - G5 与结构化端到端：`V4_PAPER_HANDOFF.md`
 - D1：`REPORT_D1`
 - DS：RESULT
-- rep0 原始结果
+
+## 修订 2 中回到原始记录核对的文件
+
+- `experiments/cgc_e2e_hosts_v1/`：PROTOCOL_OPENMAIC、DEVIATIONS_OPENMAIC、ERRATA_ORACLE、`analyze_openmaic.py`、`runs/main/main/`（在副本上重算分母）、`runs/accum_analysis.json`、PROTOCOL_ACCUM_WB、ACCUM_WB_RESULT、NATURAL_RESULT
+- `experiments/v6/`：ec2/PROTOCOL_EC2 与 EC2_RESULT、ek1/PREREG_EK1 与 EK1_RESULT、ec3a/EC3A_RESULT、ec4a/EC4A_RESULT、V6_METHOD_FREEZE、V6_CHANNEL_SPEC
+- `origin/exp/cogniguard-opd-theory`：METHOD_IDENTITY §2、THEORY、POLICY_AWARE_VALUE（全文）、A3_PROOF、KOPD_RESULT
+- 逐项结果见 `VERIFICATION_REPORT.md`。
 
 ## 图使用的数据
 
@@ -48,8 +54,8 @@ pdflatex main
 pdflatex main
 ```
 
-- 文档类：`elsarticle`，选项 `preprint,12pt`；
-- 引用格式：`\biboptions{authoryear}`，文献样式 `elsarticle-harv`；
+- 文档类：`elsarticle`，选项 `final,5p,twocolumn,authoryear`（ESWA 双栏）；
+- 引用格式：作者—年份，文献样式 `elsarticle-harv`；
 - 交叉引用：使用 `cleveref`，标签前缀为 fig: / tab: / eq: / sec:。
 
 ## 中文版
