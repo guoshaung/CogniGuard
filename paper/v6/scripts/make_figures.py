@@ -687,7 +687,6 @@ def fig_channels():
 if __name__ == "__main__":
     fig_architecture()
     fig_decision()
-    fig_framework()
     fig_k_cost()
     fig_gap()
     fig_channels()
