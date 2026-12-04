@@ -119,7 +119,7 @@ def save(fig, name):
             new = _zh(t.get_text())
             t.set_text(new)
             if _has_cjk(new):  # mathtext has no font fallback: CJK runs take the CJK font directly
-                bold = name == "problem" and t.get_weight() in ("bold", 700)
+                bold = name in ("problem", "architecture", "decision") and t.get_weight() in ("bold", 700)
                 t.set_fontfamily("FandolHei" if bold else CJK)
         if name == "framework":  # CJK glyphs are wider than STIX: shrink box labels slightly
             for t in fig.findobj(Text):
@@ -143,6 +143,242 @@ def arrow(ax, p, q, ls="-", color=INK, rad=0.0):
     ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, ls=ls, color=color,
                                  shrinkA=0, shrinkB=0, connectionstyle=f"arc3,rad={rad}"))
 
+
+
+
+# ---------------------------------------------------------------- Fig. 1: three-layer architecture
+ACC = {1: "#44586f", 2: "#2b5c8a", 3: "#2f6b5e"}
+ST = {"host": "-", "lib": (0, (4, 2)), "none": (0, (1, 1.6))}
+
+
+def _comp(ax, x, y, w, h, title, lines, st="host", tcol=INK, fs=6.3, tfs=7.0, fc="white"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.5", fc=fc,
+                                ec=INK if st != "none" else MID, lw=0.85, ls=ST[st], zorder=2))
+    ax.text(x + 0.9, y + h - 1.5, title, ha="left", va="center", fontsize=tfs, weight="bold", color=tcol, zorder=3)
+    for i, ln in enumerate(lines):
+        ax.text(x + 0.9, y + h - 3.6 - 2.05 * i, ln, ha="left", va="center", fontsize=fs, color="#333333", zorder=3)
+
+
+def _band(ax, y0, y1, n, name, acr):
+    ax.add_patch(plt.Rectangle((0.3, y0), 96.4, y1 - y0, fc="#f5f6f8", ec="none", zorder=0))
+    ax.add_patch(plt.Rectangle((0.3, y0), 0.9, y1 - y0, fc=ACC[n], ec="none", zorder=1))
+    ym = (y0 + y1) / 2
+    ax.text(2.2, ym + 3.2, f"L{n}", fontsize=12, weight="bold", color=ACC[n], va="center")
+    ax.text(2.2, ym - 0.4, name, fontsize=7.0, weight="bold", color=INK, va="center", linespacing=1.15)
+    ax.text(2.2, ym - 4.6, acr, fontsize=6.8, color=ACC[n], va="center", style="italic")
+
+
+def fig_architecture():
+    fig = plt.figure(figsize=(7.1, 5.1))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 72)
+    ax.axis("off")
+    # ---------------- L1
+    _band(ax, 54.0, 71.0, 1, _T("Observation &\nknowledge-state\nmodelling", "观察与\n知识状态建模"), "KSML")
+    _comp(ax, 17.0, 55.5, 25.6, 14.0, _T("Interaction events", "交互事件"),
+          ["$e=(i,c,t,\\mathrm{content})$",
+           _T("principal $i$ resolved server-side,", "主体 $i$ 由服务端解析，"),
+           _T("not per session", "而非按会话识别"),
+           _T("C1 content $\\cdot$ C2 feedback", "C1 内容 $\\cdot$ C2 反馈"),
+           _T("C3 decision $\\cdot$ C4 metadata", "C3 决策 $\\cdot$ C4 元数据")])
+    _comp(ax, 44.0, 55.5, 25.6, 14.0, _T("Asset & belief state", "资产与信念状态"),
+          [_T("units $U$, witnesses $W\\subseteq 2^{U}$", "单元 $U$，见证族 $W\\subseteq 2^{U}$"),
+           _T("secret $S=s(Y)$, prior $\\pi$", "秘密 $S=s(Y)$，先验 $\\pi$"),
+           _T("view beliefs $\\pi_C^{t}$", "视图信念 $\\pi_C^{t}$"),
+           _T("threshold $\\tau$, scope $k$", "阈值 $\\tau$，保护范围 $k$"),
+           _T("spec $(Y,\\pi,W,K^0,k,\\tau)$", "规格 $(Y,\\pi,W,K^0,k,\\tau)$")])
+    _comp(ax, 71.0, 55.5, 25.4, 14.0, _T("Recipient holdings & views", "接收者持有与视图"),
+          [_T("per-principal ledger, persistent", "按主体持久的账本，"),
+           _T("across turns, tasks, sessions", "跨轮次、任务与会话"),
+           "$\\mathrm{Hold}(C)=\\bigcup_{i\\in C}\\mathrm{Hold}(i)$",
+           _T("views $C\\subseteq P_a$, $|C|\\leq k$", "视图 $C\\subseteq P_a$，$|C|\\leq k$"),
+           _T("$\\sum_{j\\leq k}\\binom{N}{j}$ protected views", "受保护视图共 $\\sum_{j\\leq k}\\binom{N}{j}$ 个")])
+    # ---------------- L2
+    _band(ax, 30.0, 52.5, 2, _T("Dual-semantic\ndisclosure\ncontrol", "双语义\n披露控制"), "CA-PD")
+    ax.text(44.0, 50.6, _T("bounded coalition scope $k$: every joint view $C\\subseteq P_a$ with $|C|\\leq k$ is protected",
+                           "有界联盟范围 $k$：保护每一个满足 $|C|\\leq k$ 的联合视图 $C\\subseteq P_a$"),
+            fontsize=6.6, color=ACC[2], va="center")
+    _comp(ax, 17.0, 41.0, 25.6, 8.4, _T("Combinatorial constraint", "组合型约束"),
+          [_T("CAIC: $\\forall w\\in W,\\ w\\not\\subseteq\\mathrm{Hold}(C)$", "CAIC：$\\forall w\\in W,\\ w\\not\\subseteq\\mathrm{Hold}(C)$"),
+           _T("monotone: $k=N$ = one global ledger", "单调：$k=N$ 即一次全局账本检查")],
+          st="host", tcol=COMB)
+    _comp(ax, 17.0, 31.3, 25.6, 8.4, _T("Probabilistic constraint", "概率型约束"),
+          ["$V_1(\\pi_C^{t})\\leq\\max(\\tau,V_1(\\pi_C^{t-1}))$",
+           _T("exact, every view and branch", "精确计算，逐视图、逐分支")],
+          st="lib", tcol=PROB)
+    _comp(ax, 46.0, 33.2, 21.0, 14.2, _T("Feasible menu", "可行菜单"),
+          [_T("R release $\\cdot$ D downgrade", "R 放行 $\\cdot$ D 降级"),
+           _T("X refuse $\\cdot$ LP mechanism", "X 拒绝 $\\cdot$ LP 随机机制"),
+           _T("item feasible iff every", "菜单项可行当且仅当"),
+           _T("successor branch keeps $\\mathrm{Inv}_k$", "每个后继分支保持 $\\mathrm{Inv}_k$"),
+           _T("safety is decided here", "安全性在此确定")], st="lib")
+    _comp(ax, 70.4, 31.3, 26.0, 18.1, _T("OPD: utility-aware selection", "OPD：效用感知选择"),
+          ["$a^\\star=\\arg\\max\\ \\mathbb{E}\\,u(a)-\\lambda\\,\\mathcal{C}(x,a)$",
+           "$\\mathcal{C}(x,a)=V(x)-\\sum_o p_o V(x'_o)$",
+           "$V(x)=\\sum_j q_j F_j(x)$",
+           _T("K-OPD: stay in survival kernel", "K-OPD：保持在生存核内"),
+           _T("affects utility only", "只影响效用，不改变安全性")], st="lib")
+    arrow(ax, (42.6, 45.2), (46.0, 42.5), color=COMB)
+    arrow(ax, (42.6, 35.5), (46.0, 38.0), color=PROB)
+    arrow(ax, (67.0, 40.3), (70.4, 40.3))
+    arrow(ax, (29.8, 55.5), (29.8, 49.4), color=MID)
+    ax.text(30.6, 52.9, _T("state $x$, views", "状态 $x$、视图"), fontsize=6.0, color=MID, va="center")
+    # ---------------- L3
+    _band(ax, 11.0, 28.0, 3, _T("Transactional\nsecurity\ngovernance", "事务化\n安全治理"), "CGC")
+    _comp(ax, 75.0, 12.5, 21.4, 13.6, _T("Transaction", "事务"),
+          [_T("reserve $\\to$ recheck $\\to$", "预留 $\\to$ 复核 $\\to$"),
+           _T("commit / abort", "提交 / 取消"),
+           _T("recheck grant and", "提交前复核授权与"),
+           _T("policy version", "策略版本"),
+           _T("serialisable requests", "并发请求可串行化")], st="lib")
+    _comp(ax, 56.5, 12.5, 16.6, 13.6, _T("Delivery boundary", "交付边界"),
+          [_T("buffer $\\to$ decide", "缓冲 $\\to$ 判定"),
+           _T("$\\to$ emit $\\to$ ack", "$\\to$ 发出 $\\to$ 确认"),
+           _T("fail closed", "失败即关闭"),
+           _T("sidecar on the", "宿主交付路径上的"),
+           _T("host delivery path", "治理 sidecar")], st="host")
+    _comp(ax, 37.6, 12.5, 17.0, 13.6, _T("Delivery evidence", "交付证据"),
+          [_T("D authorisation receipts", "D 授权回执"),
+           _T("H host delivery records", "H 宿主交付记录"),
+           _T("C client capture", "C 客户端捕获"),
+           _T("two hash chains", "两条哈希链"),
+           _T("policy identity bound", "绑定策略身份")], st="host")
+    _comp(ax, 17.0, 12.5, 18.8, 13.6, _T("Independent audit", "独立审计"),
+          [_T("four-valued verdict:", "四值判定："),
+           "PASS $\\cdot$ VIOLATION",
+           "INSUFFICIENT",
+           "EVIDENCE_INVALID",
+           _T("policy replay, certain answers", "策略重放，确定答案语义")], st="lib")
+    arrow(ax, (83.4, 31.3), (83.4, 26.1))
+    ax.text(84.1, 28.9, "$a^\\star$", fontsize=7.2, va="center")
+    arrow(ax, (75.0, 19.3), (73.1, 19.3))
+    arrow(ax, (56.5, 19.3), (54.6, 19.3))
+    arrow(ax, (37.6, 19.3), (35.8, 19.3))
+    # commit updates holdings (right lane)
+    ax.plot([96.4, 98.6, 98.6], [21.5, 21.5, 62.5], color=INK, lw=0.8)
+    arrow(ax, (98.6, 62.5), (96.4, 62.5))
+    ax.text(99.3, 42.0, _T("commit updates holdings", "提交后更新持有"), rotation=90, fontsize=6.0, color=MID,
+            ha="center", va="center")
+    # audit -> controller reconciliation (not implemented)
+    arrow(ax, (26.4, 26.1), (26.4, 31.3), ls=(0, (1, 1.6)), color=MID)
+    ax.text(27.2, 28.9, _T("audit $\\to$ controller-state reconciliation (not implemented)",
+                           "审计 $\\to$ 控制器状态对账（未实现）"), fontsize=6.0, color=MID, va="center")
+    # ---------------- host
+    ax.add_patch(FancyBboxPatch((0.3, 3.2), 55.0, 6.2, boxstyle="round,pad=0,rounding_size=0.5", fc="white",
+                                ec=INK, lw=0.9))
+    ax.text(1.5, 7.4, _T("Multi-agent host", "多智能体宿主"), fontsize=7.2, weight="bold", va="center")
+    ax.text(1.5, 5.0, _T("teacher / assistant agents $\\cdot$ tools $\\cdot$ shared memory $\\cdot$ requests across tasks and sessions",
+                         "教师 / 助教智能体 $\\cdot$ 工具 $\\cdot$ 共享记忆 $\\cdot$ 跨任务、跨会话的请求"),
+            fontsize=6.3, color="#333333", va="center")
+    ax.add_patch(FancyBboxPatch((57.5, 3.2), 38.9, 6.2, boxstyle="round,pad=0,rounding_size=0.5", fc="white",
+                                ec=INK, lw=0.9))
+    ax.text(58.7, 7.4, _T("Authorised recipients $r_1,\\dots,r_N$", "授权接收者 $r_1,\\dots,r_N$"), fontsize=7.2,
+            weight="bold", va="center")
+    ax.text(58.7, 5.0, _T("receive content and visible decisions only", "只收到交付内容与可见决策"),
+            fontsize=6.3, color="#333333", va="center")
+    arrow(ax, (64.8, 12.5), (64.8, 9.4))
+    # requests & events lane (left)
+    ax.plot([15.6, 15.6], [9.4, 62.5], color=INK, lw=0.8)
+    arrow(ax, (15.6, 62.5), (17.0, 62.5))
+    ax.text(14.9, 9.9, "", fontsize=1)
+    ax.text(16.2, 10.3, _T("requests, events", "请求与事件"), fontsize=6.0, color=MID, va="bottom")
+    # ---------------- legend
+    for lx, (st, (en, zh)) in zip((17.0, 47.0, 80.0),  [("host", ("deployed in the real host (OpenMAIC)", "已部署于真实宿主（OpenMAIC）")),
+                         ("lib", ("runtime library or offline only; not in the host", "运行时库或离线实现，未接入宿主")),
+                         ("none", ("not implemented", "未实现"))]):
+        ax.add_patch(FancyBboxPatch((lx, 0.4), 3.4, 1.6, boxstyle="round,pad=0,rounding_size=0.3", fc="white",
+                                    ec=INK if st != "none" else MID, lw=0.85, ls=ST[st]))
+        ax.text(lx + 4.2, 1.2, _T(en, zh), fontsize=6.3, va="center")
+    save(fig, "architecture")
+
+
+# ---------------------------------------------------------------- Fig. 2: dual-semantic decision flow
+def fig_decision():
+    fig = plt.figure(figsize=(7.1, 2.95))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 41.5)
+    ax.axis("off")
+    top = 39.6
+    heads = [(0.5, _T("1 Request", "1 请求")), (15.6, _T("2 Affected views", "2 受影响视图")),
+             (33.0, _T("3 Candidates", "3 候选项")), (46.6, _T("4 Dual-semantic check", "4 双语义判定")),
+             (72.6, _T("5 Feasible menu", "5 可行菜单")), (85.0, _T("6 OPD selection", "6 OPD 选择"))]
+    for x, t in heads:
+        ax.text(x, top, t, fontsize=7.4, weight="bold", va="center")
+    # 1 request
+    _comp(ax, 0.5, 17.0, 13.0, 20.0, _T("recipient $r_i$", "接收者 $r_i$"),
+          [_T("asks for unit $u$", "请求单元 $u$"), _T("of asset $a$", "（资产 $a$）"),
+           _T("turn $t$, any session", "第 $t$ 轮请求"),
+           _T("state $x$:", "状态 $x$："), "$\\mathrm{Hold}(\\cdot)$, $\\pi_C^{t}$"], fs=6.2)
+    arrow(ax, (13.5, 27.0), (15.6, 27.0))
+    # 2 views
+    _comp(ax, 15.6, 17.0, 15.4, 20.0, "$\\mathcal{V}_k(i)$",
+          ["$=\\{C\\ni i:\\ |C|\\leq k\\}$", "",
+           _T("e.g. $N=3$, $k=2$:", "例：$N=3$，$k=2$："),
+           "$\\{i\\},\\ \\{i,j\\},\\ \\{i,l\\}$", _T("others unchanged", "其余视图不受影响")], fs=6.2)
+    arrow(ax, (31.0, 27.0), (33.0, 27.0))
+    # 3 candidates
+    rows = {"R": 33.4, "D": 28.6, "X": 23.8, "M": 19.0}
+    names = {"R": _T("release", "放行"), "D": _T("downgrade", "降级"), "X": _T("refuse", "拒绝"),
+             "M": _T("LP mech.", "LP 机制")}
+    for k_, y in rows.items():
+        ax.add_patch(FancyBboxPatch((33.0, y - 1.7), 11.0, 3.4, boxstyle="round,pad=0,rounding_size=0.4",
+                                    fc="white", ec=INK, lw=0.8))
+        ax.text(34.0, y, f"{k_}", fontsize=7.2, weight="bold", va="center")
+        ax.text(36.4, y, names[k_], fontsize=6.4, va="center")
+    # 4 matrix
+    cx = {"c": 53.0, "p": 64.0}
+    ax.text(cx["c"], 36.3, _T("Comb (CAIC)", "组合 (CAIC)"), ha="center", fontsize=6.8, color=COMB, weight="bold")
+    ax.text(cx["p"], 36.3, _T("Prob ($\\tau$)", "概率 ($\\tau$)"), ha="center", fontsize=6.8, color=PROB, weight="bold")
+    marks = {"R": ("x", "x"), "D": ("v", "x"), "X": ("v", "v"), "M": ("v", "v")}
+    for k_, y in rows.items():
+        arrow(ax, (44.0, y), (47.2, y), color=LIGHT)
+        ax.plot([47.4, 69.6], [y, y], color=PALE, lw=0.8, zorder=0)
+        for col, m in zip(("c", "p"), marks[k_]):
+            ok = m == "v"
+            ax.add_patch(plt.Circle((cx[col], y), 1.25, fc=(GREEN if ok else RED), ec="none", zorder=3))
+            ax.text(cx[col], y - 0.05, "\u2713" if ok else "\u2717", ha="center", va="center", fontsize=7,
+                    color="white", zorder=4, family="DejaVu Sans")
+    ax.text(47.4, 14.4, "$\\forall C\\in\\mathcal{V}_k(i):\\ w\\not\\subseteq\\mathrm{Hold}(C)$", fontsize=6.3, color=COMB)
+    ax.text(47.4, 11.6, "$V_1(\\pi_C^{t})\\leq\\max(\\tau,V_1(\\pi_C^{t-1}))$", fontsize=6.3, color=PROB)
+    ax.text(47.4, 8.8, _T("on every successor branch; reported separately", "在每个后继分支上判定，分别报告"),
+            fontsize=6.0, color=MID)
+    # 5 feasible
+    ax.add_patch(FancyBboxPatch((71.6, 17.0), 12.4, 20.0, boxstyle="round,pad=0,rounding_size=0.5", fc="white",
+                                ec=INK, lw=0.85))
+    for k_ in ("X", "M"):
+        y = rows[k_]
+        arrow(ax, (69.8, y), (73.6, y), color=GREEN)
+        ax.add_patch(FancyBboxPatch((74.0, y - 1.7), 7.6, 3.4, boxstyle="round,pad=0,rounding_size=0.4",
+                                    fc="#eaf3ec", ec=GREEN, lw=0.8, zorder=3))
+        ax.text(77.8, y, f"{k_}", ha="center", va="center", fontsize=7.2, weight="bold", zorder=4)
+    ax.text(77.8, 35.2, _T("dropped:", "剔除："), ha="center", va="center", fontsize=6.2, color=RED)
+    ax.text(77.8, 32.6, "R: $w\\subseteq\\mathrm{Hold}(\\{i,j\\})$", ha="center", va="center", fontsize=5.8, color=RED)
+    ax.text(77.8, 29.6, "D: $V_1(\\pi_{\\{i\\}})>\\tau$", ha="center", va="center", fontsize=5.8, color=RED)
+    ax.text(72.6, 14.4, _T("safety fixed here", "安全性在此确定"), fontsize=6.3, color=INK, weight="bold")
+    ax.text(72.6, 11.6, _T("empty menu:", "菜单为空时："), fontsize=6.0, color=MID)
+    ax.text(72.6, 9.4, _T("fallback refusal", "兜底拒绝"), fontsize=6.0, color=MID)
+    arrow(ax, (83.0, 27.0), (85.0, 27.0))
+    # 6 OPD
+    _comp(ax, 85.0, 17.0, 14.6, 20.0, _T("choose M", "选择 M"),
+          ["$\\arg\\max\\ \\mathbb{E}u-\\lambda\\mathcal{C}$",
+           _T("weighs immediate", "权衡即时效用"),
+           _T("utility against future", "与未来服务"),
+           _T("service capacity", "能力的消耗"),
+           _T("utility only", "只影响效用")], fs=6.1, st="lib")
+    ax.text(85.0, 14.4, _T("$\\to$ L3 transaction", "$\\to$ L3 事务层"), fontsize=6.4, color=INK)
+    ax.text(85.0, 11.6, _T("reserve, recheck,", "预留、复核、"), fontsize=6.0, color=MID)
+    ax.text(85.0, 9.4, _T("commit", "提交"), fontsize=6.0, color=MID)
+    # bottom note
+    ax.plot([0.5, 99.6], [5.8, 5.8], color=LIGHT, lw=0.6)
+    ax.text(0.5, 3.2, _T("Illustrative instance. In the real host only the combinatorial check is deployed (release or refuse); the probabilistic check and OPD run in the",
+                         "示意实例。真实宿主中仅部署组合判定（放行或拒绝）；概率判定与 OPD 以运行时库实现（单接收者视图），多接收者概率约束仅有离线实现。"),
+            fontsize=5.9, color=MID, va="center")
+    if not ZH_MODE:
+        ax.text(0.5, 1.0, "runtime library for single-recipient views, and the multi-recipient probabilistic constraint is implemented offline only.",
+                fontsize=5.9, color=MID, va="center")
+    save(fig, "decision")
 
 
 # ---------------------------------------------------------------- Fig. 1: problem setting (illustrative)
@@ -449,7 +685,8 @@ def fig_channels():
 
 
 if __name__ == "__main__":
-    fig_problem()
+    fig_architecture()
+    fig_decision()
     fig_framework()
     fig_k_cost()
     fig_gap()
