@@ -51,3 +51,10 @@ pdflatex main
 - 文档类：`elsarticle`，选项 `preprint,12pt`；
 - 引用格式：`\biboptions{authoryear}`，文献样式 `elsarticle-harv`；
 - 交叉引用：使用 `cleveref`，标签前缀为 fig: / tab: / eq: / sec:。
+
+## 中文版
+
+- 中文稿 `cn/main.tex` 与英文稿 `main.tex` 逐节对应，数字、证据标签和引用完全相同。
+- 中文图在 `figures/zh/`，由 `python paper/v6/scripts/make_figures.py --zh` 生成，数据来源与英文图相同。
+- 编译：`cd paper/v6/cn && xelatex main && bibtex main && xelatex main && xelatex main`（ctex + Fandol 字体，参考文献共用 `../refs.bib`）。
+- 成品：`CogniGuard_V6_CN.pdf`（英文版为 `CogniGuard_V6_EN.pdf`）。

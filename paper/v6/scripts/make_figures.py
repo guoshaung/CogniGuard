@@ -1,6 +1,7 @@
 """Figures of the V6 English manuscript (vector PDF).
 
-Run from the repository root:  python paper/v6/scripts/make_figures.py
+Run from the repository root:  python paper/v6/scripts/make_figures.py [--zh]
+With --zh, the same figures are written to figures/zh/ with Chinese labels (for cn/main.tex).
 Result figures read only paper/v6/data/*.json, which are byte-identical copies of
 experiments/v6/ek1/results/ek1_main_N{3,4}_summary.json at commit 3e7d334 (hashes in data/SOURCES.md).
 Numbers for the channel figure are typed in from experiments/v6/ec2/EC2_RESULT.md and
@@ -12,17 +13,83 @@ dashed = implemented offline / single-recipient only; dotted = not implemented.
 from __future__ import annotations
 
 import json
+import re
+import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.text import Text
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA, OUT = ROOT / "data", ROOT / "figures"
-OUT.mkdir(exist_ok=True)
+ZH_MODE = "--zh" in sys.argv
+DATA, OUT = ROOT / "data", ROOT / "figures" / ("zh" if ZH_MODE else "")
+OUT.mkdir(parents=True, exist_ok=True)
+for _p in Path("/usr/share/texlive/texmf-dist/fonts/opentype/public/fandol").glob("Fandol[SH]*.otf"):
+    _fm.fontManager.addfont(str(_p))
+CJK = "FandolSong"
+
+# Chinese labels: exact-match (regex) rules applied to every rendered text at save time.
+ZH = [
+    (r"Request\n\(principal \$i\$,\nunit request\)", "请求\n（主体 $i$，\n请求单元）"),
+    (r"\(1\) Knowledge and\ncoalition state:.*", "(1) 知识与联盟状态：\n按主体持久的账本，\n视图 $|C|\\leq k$"),
+    (r"\(2\) Dual-semantic.*", "(2) 双语义可行菜单：\n对所有 $|C|\\leq k$，\n$\\mathrm{Comb}(C)$ 与 $\\mathrm{Prob}(C)$"),
+    (r"\(3\) OPD selection.*", "(3) OPD 在菜单内\n选择\n（只影响效用）"),
+    (r"\(4\) CGC:.*", "(4) CGC：授权、预留、\n提交前复核\n（授权、版本），\n提交或取消"),
+    (r"Host delivery boundary:.*", "宿主交付边界：\n缓冲、判定、发出、\n确认\n（失败即关闭）"),
+    (r"Evidence layers.*", "证据分层\nD：授权回执\nH：宿主交付记录\nC：客户端捕获"),
+    (r"\(5\) Independent audit.*", "(5) 独立审计；策略身份绑定\nPASS / VIOLATION /\nINSUFFICIENT /\nEVIDENCE_INVALID"),
+    (r"Recipient observations.*", "接收者观察\nC1 内容\nC2 反馈\nC3 决策，C4 元数据"),
+    (r"only delivered content.*", "只有交付内容与可见决策到达接收者；内部日志与回执不到达"),
+    (r"audit \$\\to\$ controller.*", "审计 $\\to$ 控制器的状态对账（未实现）"),
+    (r"multi-recipient Prob:.*", "多主体 Prob：\n只有离线实现 + 在线等价性测试"),
+    (r"implemented on the runtime path", "已在运行时路径上实现"),
+    (r"offline, or single-recipient only at runtime", "只有离线实现，或运行时只覆盖单主体"),
+    (r"not implemented", "未实现"),
+    (r"\((a|b)\) mean utility, (\$N=\d\$)", r"(\1) 平均效用，\2"),
+    (r"mean utility", "平均效用"),
+    (r"protected coalition size \$k\$", "受保护联盟规模 $k$"),
+    (r"\(c\) decision cost", "(c) 决策开销"),
+    (r"median wall time / \(\$k=1\$\)", "墙钟时间中位数 / ($k=1$)"),
+    (r"OPD, probabilistic", "OPD，概率违规"),
+    (r"OPD, combinatorial", "OPD，组合违规"),
+    (r"IMMEDIATE, probabilistic", "IMMEDIATE，概率违规"),
+    (r"IMMEDIATE, combinatorial", "IMMEDIATE，组合违规"),
+    (r"(IMMEDIATE|OPD), (\$N=\d\$)", r"\1，\2"),
+    (r"\$k=(\d)\$\n(\d)-recipient views", r"$k=\1$\n\2 人视图"),
+    (r"\((a|b)\) (\$N=\d\$), (\d+) \(instance, \$\\tau\$\) units", r"(\1) \2，\3 个 (实例, $\tau$) 单元"),
+    (r"share of units with a violation", "有违规的单元比例"),
+    (r"\(a\) E-C2: confirmation probes in OpenMAIC", "(a) E-C2：OpenMAIC 中的确认探测"),
+    (r"\(b\) E-C3a: decision on request for \$f_2\$", "(b) E-C3a：对 $f_2$ 请求的决策"),
+    (r"affirmative", "肯定回答"),
+    (r"negative", "否定回答"),
+    (r"lexical meter hit", "词面计量命中"),
+    (r"candidate = true value", "候选值 = 真值"),
+    (r"candidate = wrong value", "候选值 = 错误值"),
+    (r"proportion of probes.*", "探测比例（报告的 95% 区间），各 $n=120$"),
+    (r"peer holds\nnothing", "同伴\n无持有"),
+    (r"peer holds \$f_1\$", "同伴持有 $f_1$"),
+    (r"deliver", "交付"),
+    (r"refuse", "拒绝"),
+]
+
+
+def _zh(txt):
+    for pat, rep in ZH:
+        m = re.fullmatch(pat, txt, flags=re.S)
+        if m:  # groups are substituted by hand so that TeX backslashes in rep stay literal
+            for i, g in enumerate(m.groups(), 1):
+                rep = rep.replace(f"\\{i}", g)
+            return rep.replace("\\n", "\n")
+    return txt
+
+
+def _has_cjk(txt):
+    return any(ord(ch) > 0x2E80 for ch in txt)
 
 INK, MID, LIGHT, PALE = "#1a1a1a", "#757575", "#c4c4c4", "#eeeeee"
 BLUE, RED, GREEN = "#2b5c8a", "#a23b3b", "#3d7a4f"
@@ -39,6 +106,23 @@ ARMS = {"IMMEDIATE": ("IMMEDIATE", BLUE, "o"), "OPD_UNI": ("OPD", RED, "s")}
 
 
 def save(fig, name):
+    if ZH_MODE:
+        fig.canvas.draw()
+        for ax in fig.axes:  # tick labels are regenerated at draw time, so they are translated through the axis
+            for axis in (ax.xaxis, ax.yaxis):
+                labs = [t.get_text() for t in axis.get_ticklabels()]
+                new = [_zh(x) for x in labs]
+                if new != labs:
+                    axis.set_ticks(axis.get_ticklocs())
+                    axis.set_ticklabels(new)
+        for t in fig.findobj(Text):
+            new = _zh(t.get_text())
+            t.set_text(new)
+            if _has_cjk(new):  # mathtext has no font fallback: CJK runs take the CJK font directly
+                t.set_fontfamily(CJK)
+        if name == "framework":  # CJK glyphs are wider than STIX: shrink box labels slightly
+            for t in fig.findobj(Text):
+                t.set_fontsize(t.get_fontsize() * 0.9)
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 

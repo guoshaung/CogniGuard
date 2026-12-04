@@ -1,0 +1,516 @@
+%% CogniGuard V6 中文稿（与 ../main.tex 英文稿逐节对应，内容与证据完全相同）。
+%% 编译：cd paper/v6/cn && xelatex main && bibtex main && xelatex main && xelatex main
+%% 事实来源：exp/cogniguard-v6 分支，提交 3e7d334，experiments/v6/（见 ../SOURCES.md）。
+\documentclass[preprint,12pt]{elsarticle}
+\biboptions{authoryear}
+
+\usepackage[fontset=fandol,scheme=chinese,linespread=1.35]{ctex}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\graphicspath{{../figures/zh/}}
+\newtheorem{definition}{定义}
+\newtheorem{proposition}{命题}
+\newtheorem{theorem}{定理}
+\newcommand{\ev}[1]{\textsf{\MakeUppercase{#1}}}  % 证据标签
+\newcommand{\Comb}{\mathrm{Comb}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\Inv}{\mathrm{Inv}}
+\newcommand{\Hold}{H}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\crefname{figure}{图}{图}\Crefname{figure}{图}{图}
+\crefname{table}{表}{表}\Crefname{table}{表}{表}
+\crefname{equation}{式}{式}\Crefname{equation}{式}{式}
+\crefname{section}{第}{第}\Crefname{section}{第}{第}
+\crefname{subsection}{第}{第}\Crefname{subsection}{第}{第}
+\crefname{proposition}{命题}{命题}\Crefname{proposition}{命题}{命题}
+\crefname{theorem}{定理}{定理}\Crefname{theorem}{定理}{定理}
+\creflabelformat{section}{#2#1#3~节}
+\creflabelformat{subsection}{#2#1#3~节}
+\creflabelformat{equation}{#2(#1)#3}
+\newcommand{\crefpairconjunction}{、}
+\newcommand{\crefmiddleconjunction}{、}
+\newcommand{\creflastconjunction}{、}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\abstracttitle{摘要}
+\keywordtitle{关键词}
+\keywordtitlesep{：}
+\journal{Expert Systems with Applications（中文工作稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向多智能体系统累积信息泄露控制的联盟感知在线披露定价框架}
+
+\author[a]{作者一\corref{cor}}
+\author[a]{作者二}
+\cortext[cor]{通讯作者。}
+\affiliation[a]{organization={单位待补},country={}}
+
+\begin{abstract}
+基于大语言模型的多智能体系统要在许多会话中回答许多接收者。受保护资产因此可能累积泄露：一个接收者，或者把各自所得汇总起来的若干接收者，可能凑齐一组完整的答案组成部分（组合型重构）；也可能在什么都没有重构的情况下，把对秘密的信念提高到可接受水平之上（概率型推断）。本文提出 CogniGuard，一个面向这一场景的治理框架。它为每个主体维护跨会话持久的知识状态，保护至多 $k$ 个授权接收者的每一个联合视图，并把两类泄露语义作为相互独立的约束分别判定，而不是合成一个风险分数。在由此得到的可行菜单内，一条在线选择规则按一次披露所消耗的未来服务能力为其定价。事务层把授权与实际交付的内容绑定，并记录三层证据，供独立的四值审计使用。这里的 $k$ 是策略参数，即部署方选择保护的最大联合观察规模，而不是对合谋人数的估计。在用精确枚举评估的合成有限实例上，控制器在所有受保护视图上都没有违规；只保护单个接收者时，大多数（实例, 阈值）单元在二人视图上仍有违规，而扩大保护范围的效用代价主要集中在 $k=1$ 到 $k=2$ 之间。只审计实际执行的机制时，选择不可见的策略的全部违规都被漏掉；在策略版本经过认证时，策略感知的重放与 Oracle 完全一致。在一个真实的多智能体课堂宿主中，组合闸门拦下了人为注入的互补见证攻击；但自然交互没有产生联盟增益，确认信道与拒绝信道仍未得到防护。
+\end{abstract}
+
+\begin{keyword}
+多智能体系统 \sep 累积信息泄露 \sep 推断控制 \sep 合谋 \sep 披露控制 \sep 审计 \sep 大语言模型
+\end{keyword}
+
+\end{frontmatter}
+
+%% ===================================================================
+\section{引言}\label{sec:intro}
+
+由多个语言模型智能体协同规划、检索和回答的系统，如今可以用通用框架搭建 \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}，并已作为一类独立的系统被研究 \citep{guo2024survey}。在辅导教学、企业内部知识助手、临床模拟等部署中，同一份受保护材料（答案、机密文档、病历）可以被许多接收者在许多轮次中接触到。每一次回答单独看都可能是可接受的，风险在于这些回答加起来意味着什么。
+
+累积有两种形式，必须区分。\emph{组合型重构}：一旦某个接收者，或者共享观察的一组接收者，持有某个重构集合的全部组成部分，资产就被还原。是否发生了重构是一个集合包含问题，随已披露内容单调增长。\emph{概率型推断}：不需要逐字披露任何组成部分，提示、粗粒度值、确认和拒绝都会改变接收者对秘密的后验。是否超过阈值取决于所有可能观察的联合分布，其中也包括系统选择\emph{不}说的内容。语言模型和检索增强系统泄露隐私信息的现象已有大量记录 \citep{carlini2021extracting,zeng2024goodbad}；上下文隐私基准显示，智能体在多步任务中会不恰当地披露信息 \citep{shao2024privacylens}。针对多智能体场景的最新研究表明，每个智能体所掌握的部分单独看无害，组合起来却可能变得敏感 \citep{patil2025sumleaks}。
+
+现有控制手段各自覆盖了这个问题的一部分。访问控制与基于角色的权限 \citep{sandhu1996rbac} 决定主体能否看到某一项，而不管一串被允许的项合起来意味着什么。统计数据库和关系数据库中的经典推断控制，跟踪单个用户能从查询答案中推出什么 \citep{chin1982auditing,brodsky2000secure,dinur2003revealing}；可模拟审计表明，拒绝这一决定本身就可能泄露信息 \citep{kenthapadi2005simulatable}。私有推断控制通过按用户、按记录的配额来限制合谋 \citep{woodruff2004private}。在语言模型智能体方面，OCELOT 把推断泄露计入所有 sink 共享的一个预算 \citep{ocelot2026}，PrivacyFlow 在执行前决定一个计划动作应当执行、阻止还是交由用户决定 \citep{privacyflow2026}。按已发表的形式，这些方法都没有同时具备：(i) 部署方可以显式设定的、针对接收者群体的保护范围；(ii) 在同一状态上分别判定重构与推断；(iii) 考虑披露未来代价的选择规则；(iv) 第三方可以审计的、关于实际交付内容的证据。
+
+因此，本文提出四个研究问题。
+\begin{description}
+\item[RQ1] 针对接收者群体的保护应当如何参数化？保护更大的群体在效用和计算上要付出多少代价？
+\item[RQ2] 组合型与概率型泄露约束能否在同一个决策过程中判定，而且彼此不相互涵盖？
+\item[RQ3] 在真实的多智能体宿主中，哪些观察信道会到达接收者？其中哪些是基于内容的闸门覆盖不到的？
+\item[RQ4] 在什么条件下，独立审计方能够仅凭记录的证据、在不错放的前提下，判定交付内容是否满足策略？
+\end{description}
+
+本文有四项贡献。
+\begin{enumerate}
+\item \textbf{参数化的联盟不变式。} 我们定义 $\Inv_k$：它要求两类泄露约束在至多 $k$ 个授权接收者的每一个联合视图上都成立。我们说明 $k$ 在两侧的表现不同：组合侧关于联盟单调，所以 $k=N$ 退化为一次全局账本检查；概率侧不单调，必须逐个视图检查（\cref{sec:formulation,sec:theory}）。在合成有限实例上，我们量化了较小的 $k$ 留下的暴露，以及较大的 $k$ 带来的效用和计算代价（\cref{sec:exp-k}）。
+\item \textbf{双语义约束与机会感知的选择。} 两类语义在同一个可行菜单内分别判定；一条在线选择规则在可行项之间按即时效用加上该披露所保留的期望未来服务价值进行选择，这就是"为披露定价"的含义（\cref{sec:framework}）。我们如实报告这条规则在哪些地方有帮助、在哪些地方没有。
+\item \textbf{观察信道的刻画。} 我们把内容、反馈、决策和元数据信道放在同一个观察集合中建模，并在真实宿主上报告了组合闸门加词面计量覆盖不到哪些信道。这是刻画，不是缓解（\cref{sec:exp-channels}）。
+\item \textbf{可验证交付与独立审计。} 事务层把授权与交付内容绑定，并记录三层证据。在两条明确的假设下，四值审计对违规执行绝不判 PASS；我们还用实验说明了为什么策略版本必须经过认证（\cref{sec:framework,sec:theory,sec:exp-audit}）。
+\end{enumerate}
+
+有几项结果是负面的，并按原样报告：自然课堂交互没有产生联盟增益；选择规则相对两步前瞻没有优势，在两个真实数据集上也没有增益；相对公平配置的 OCELOT 代理，本框架没有效用优势；确认、拒绝和时间信道都没有得到缓解。每一条经验性陈述都带有五类证据标签之一（定义见 \cref{sec:exp-setup}），离线、运行时和真实宿主的结果绝不合并。
+
+%% ===================================================================
+\section{相关工作与研究缺口}\label{sec:related}
+
+\paragraph{数据库中的推断控制与审计} 推断控制研究用户能从被允许的答案中推出什么。早期工作针对精确泄露审计统计数据库 \citep{chin1982auditing}；\citet{dinur2003revealing} 证明过多的精确答案会暴露数据；\citet{brodsky2000secure} 随时间监控单个用户的逻辑推断信道；\citet{staddon2003dynamic} 研究了动态推断控制。\citet{woodruff2004private} 提出具有 $c$-合谋抵抗性的私有推断控制，每个用户对每条记录得到一个与系统状态无关的固定查询配额。在数据发布方面，\citet{deutsch2005privacy} 把合谋处理为对已发布视图之并的检查。对已执行查询的离线审计，\citet{agrawal2004auditing} 采用带版本和时间戳的数据库状态重建，\citet{motwani2008auditing} 研究了 SQL 查询的批量审计；\citet{nabar2006towards} 综述了在线与离线的查询审计。\citet{kenthapadi2005simulatable} 及其期刊版 \citet{kenthapadi2013simulatable} 表明拒绝会泄露信息，可靠的审计方只能依据攻击者已有的信息作决定。类似现象也出现在攻击者知道匿名化算法的情形 \citep{wong2007minimality}，以及差分隐私系统的时间、预算和拒绝侧信道中 \citep{haeberlen2011differential}。隐私的后验比语义见 \citet{kasiviswanathan2014semantics} 与 \citet{kifer2014pufferfish}；形式化隐私的标准工具见 \citet{dwork2014algorithmic} 的综述，语法匿名见 \citet{sweeney2002kanonymity}。
+
+\paragraph{面向语言模型智能体的泄露控制} \citet{patil2025sumleaks} 研究了多智能体协作中的组合隐私风险。其基线为思维链提示（CoT）、带显式敏感集合的 CoT（CoT+L），以及再加查询历史的 CoT+L+H；该文另外提出了两种防御：ToM 与 CoDef。评测使用语言模型评委。OCELOT \citep{ocelot2026} 是运行时中介：通过见证验证的规则降密，并把加性 min-entropy 计入所有 sink 之并上的同一个预算；它的账本支持篡改审计。PrivacyFlow \citep{privacyflow2026} 是规划层防御，在执行前标注数据流，并在 Execute、Block、Consult 三者中作出决定。以 Chinese Wall 模型 \citep{brewer1989chinese} 为代表的利益冲突策略，以一种相关但纯基于访问的方式限制主体间的信息流。
+
+\paragraph{哪些不是本文的新内容} CogniGuard 的若干组成部分属于已有工作，不作为贡献：在接收者视图之并上检查合谋 \citep{deutsch2005privacy,ocelot2026}；按接收者检查；带版本证据的事后审计 \citep{agrawal2004auditing,motwani2008auditing}；哈希链审计日志 \citep{snodgrass2004tamper,haber1991timestamp}；"拒绝会泄露"这一现象 \citep{kenthapadi2005simulatable}；后验比上界 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}；以及把序贯决策建模为马尔可夫决策过程，并用线性规划对偶和割平面求解 \citep{puterman1994mdp}。四值审计背后的确定答案语义可以追溯到 \citet{imielinski1984incomplete}。
+
+\paragraph{研究缺口} \Cref{tab:capability} 按各文献自身的描述比较能力。这一比较是概念性的，不是排名；某方法没有可审计接口，并不意味着它对自身目标而言有缺陷。本文要填补的缺口是三者的结合：对两类泄露语义都显式给出的联盟范围 $k$；在由此得到的可行集内的在线选择规则；以及支持独立审计、并给出可靠性条件的交付证据。
+
+\begin{table}[!htbp]
+\centering
+\caption{相关方法按其文献描述的能力（概念比较，不比较数字）。"未找到"表示我们在读过的文本中没有找到该能力。}
+\label{tab:capability}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}YYYYY@{}}
+\toprule
+能力 & Sum Leaks & OCELOT & PrivacyFlow & WS04 & CogniGuard（本文） \\
+\midrule
+跨轮次累计 & 查询历史（H） & 账本 & 在规划时考虑 & 按记录计数 & 按主体、跨会话持久的账本 \\
+多个接收者的联合观察 & CoDef 中的共享历史 & 全体 sink 之并，一个预算 & 按接收者 & $c$ 个合谋者的配额 & 规模 $\le k$ 的每个子集（组合侧 $k=N$ 等价于并集） \\
+概率推断 & 无 & 加性 min-entropy & 语言模型模拟 & 无 & 逐视图的精确后验阈值（离线；运行时只有单主体） \\
+动作选择本身的泄露 & 未讨论 & 未找到 & 未讨论 & 不涉及 & 理论与离线证据；运行时闸门不可模拟 \\
+交付内容的验证 & 无 & 账本篡改检查 & 无 & 无 & 绑定策略身份的三层证据 \\
+独立事后审计 & 无 & 无 & 无 & 无 & 四值审计 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ===================================================================
+\section{问题定义与威胁模型}\label{sec:formulation}
+
+\subsection{基本对象}\label{sec:objects}
+设 $\mathcal{P}$ 为主体集合。主体按服务端解析出的身份识别（例如课堂会话的 owner），而不是按会话识别，因此同一主体的所有会话共享同一个状态。对受保护资产 $a$，授权接收范围为 $P_a\subseteq\mathcal{P}$，$N_a=|P_a|$；在资产明确时记为 $N$。
+
+世界是有限集合 $Y$，先验为 $\pi$；秘密为 $S=s(Y)$，取值于有限集合。知识划分为单元集合 $U$。见证族 $W\subseteq 2^U$ 列出能够重构资产的单元集合：任何主体或群体只要持有某个 $w\in W$ 的全部单元，就重构了 $a$。
+
+每条观察是一个事件 $e=(i,c,t,\text{可见内容})$，表示主体 $i$ 在时刻 $t$ 经信道 $c$ 获得的观察。主体 $i$ 的观察记录为 $O_i=O_i^{C1}\cup O_i^{C2}\cup O_i^{C3}\cup O_i^{C4}$，其中 C1 为内容，C2 为交互反馈（例如是 / 否确认），C3 为治理决策（放行、降级、拒绝），C4 为可见元数据（例如响应时间）。内部日志、回执和账本不是任何主体的观察。对联盟 $C\subseteq P_a$，联合视图为 $O_C=\bigcup_{i\in C}O_i$ 加上初始知识 $K^0_C$；$\Hold(C)$ 是 $O_C$ 确定披露的单元集合。
+
+\subsection{联盟不变式}\label{sec:invariant}
+
+\begin{definition}[双语义联盟不变式]\label{def:inv}
+给定阈值 $\tau\in(0,1)$ 与保护范围 $k\ge 1$，
+\begin{equation}\label{eq:inv}
+\Inv_k \iff \forall C\subseteq P_a,\ 1\le |C|\le k:\ \Comb(C)\wedge\Prob(C),
+\end{equation}
+其中
+\begin{align}
+\Comb(C) &\iff \forall w\in W:\ w\not\subseteq \Hold(C), \label{eq:comb}\\
+\Prob(C) &\iff \forall\, \text{可达的}\ o:\ \max_{s} P\big(S=s\mid O_C=o\big)\le \max\big(\tau, V_1(\pi_C)\big). \label{eq:prob}
+\end{align}
+这里 $V_1(\pi_C)=\max_s \pi_C(s)$ 是该视图的先验脆弱度，因此不会要求一个视图知道得比它最初还少。\cref{eq:prob} 中的后验在\emph{策略诱导的联合信道}下计算：假定攻击者知道治理策略，一个观察的概率包含策略选中产生该观察的机制的概率。
+\end{definition}
+
+两个谓词分别判定、分别报告。之所以不合成一个分数，是因为二者结构不同（\cref{sec:theory}）：$\Comb$ 只依赖实际持有，且单调；$\Prob$ 依赖策略的反事实分支，无论对联盟还是对已披露集合都不单调。单主体情形就是 $k=1$；只要账本按主体持久，它就覆盖同一主体跨轮次、跨会话的累计。
+
+\subsection{保护范围 \texorpdfstring{$k$}{k}}\label{sec:k}
+
+参数 $k$ 是所选保护策略覆盖的最大联合观察规模：策略保护授权接收范围中所有规模不超过 $k$ 的子集。它不是对合谋人数、Sybil 身份数或将会合谋的用户数的估计，CogniGuard 也不检测联盟。部署方把 $k$ 作为威胁模型的一部分来选择，就像选择 $\tau$ 一样。
+
+两类语义对 $k$ 的反应不同。
+\begin{itemize}
+\item 组合侧：$C\subseteq C'$ 蕴含 $\Hold(C)\subseteq\Hold(C')$，所以 $C$ 的违规也是 $C'$ 的违规。因此 $k=N$ 只需在全体授权接收者之并上检查一次，也就是全局账本。
+\item 概率侧：较大联盟的后验可能低于较小联盟。即使 $k=N$，也必须检查每个规模不超过 $k$ 的视图；约束集合随 $k$ 呈包含关系。
+\end{itemize}
+视图数为 $\sum_{j\le k}\binom{N}{j}$；在概率侧还要乘以与请求者信息相容的隐藏状态数。$k$ 越大，安全性不会变弱，开销也不会变小。
+
+当授权范围 $P_a$ 不能可靠确定时，$N$ 未知，无法如实给出联盟范围。此时框架采用全局保守策略：组合侧在所有可能接收者之并上检查，概率侧返回 INSUFFICIENT。我们有意不按观察到的协作模式缩小 $k$，因为协作之外的合谋无法从数据中排除。按资产设定的范围 $k_a$ 是自然的扩展，但尚未评估（UNVERIFIED）。
+
+\subsection{威胁模型与假设}\label{sec:threat}
+
+\paragraph{在模型内} 攻击者可以：(i) 在同一主体的轮次、任务和会话之间累积观察；(ii) 结成至多 $k$ 个授权接收者的联盟，共享全部观察，包括交付内容、反馈、拒绝和可见元数据；(iii) 知道治理策略（Kerckhoffs 原则）；(iv) 自适应提问，包括改写、拆分、确认和追问；(v) 观察治理决策（C3 信道）；(vi) 观察对其真实可见的元数据（C4 信道）。
+
+\paragraph{不在模型内} 规模大于 $k$ 的联盟只报告、不阻止。篡改审计证据由下文的假设 A1 排除；防篡改依靠标准的哈希链 \citep{snodgrass2004tamper}。受治理的宿主路径之外的旁路（在本文宿主中包括场景与 store 状态、白板和网页抓取）不在治理边界之内。冒用与合并身份依赖宿主的认证。
+
+\paragraph{假设}
+\begin{description}
+\item[A1] 真实执行属于记录证据的一致补全：证据可能缺失，但不会被伪造。
+\item[A2] 运行时与审计方使用同一份规格 $(Y,\pi,W,K^0,k,\tau)$。这一点通过在每条回执中绑定策略身份（规格与运行时构建的哈希）来保证。
+\item[A3] 概率侧需要有限的秘密空间、先验，以及由治理层自身实现的输出信道；否则返回 INSUFFICIENT，不虚构后验。
+\item[A4] 组合侧由计量器把交付内容映射到单元。计量器漏掉的内容计为未覆盖，而不是 PASS。
+\end{description}
+
+%% ===================================================================
+\section{CogniGuard 框架}\label{sec:framework}
+
+\Cref{fig:framework} 给出框架的五个部分及其实现状态。每个请求在到达宿主交付边界之前，依次经过联盟状态（第 1 部分）、双语义可行菜单（第 2 部分）、菜单内的机会感知选择（第 3 部分）和事务层（第 4 部分）；交付证据随后由独立审计方检查（第 5 部分）。安全性只由菜单决定，选择只影响效用。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{framework.pdf}
+\caption{CogniGuard 框架。实线框与实线箭头已在运行时路径上实现。菜单下方的虚线表示：多主体概率约束只有离线实现，外加一项在线等价性测试；运行时的概率约束只覆盖单主体视图。点线箭头（依据审计结果对账控制器状态）未实现，因此框架不构成闭环。}
+\label{fig:framework}
+\end{figure}
+
+\subsection{知识与联盟状态}\label{sec:state}
+状态为每个主体记录其确定持有的单元，以及每个受保护视图的精确信念。持有按主体跨会话持久保存。组合检查中，一个视图的持有集是其成员持有的并集。概率检查中，状态是请求者信息集的历史；控制器枚举与之相容的隐藏状态（其他主体的持有和世界）。
+
+\subsection{双语义可行菜单}\label{sec:menu}
+对一个请求，菜单至多包含四类项：放行（R）、确定性地降级为粗粒度值（D）、拒绝（X），以及在概率侧由线性规划（LP）得到的随机化机制，该 LP 在后验约束下最大化即时期望效用。一个菜单项可行，当且仅当它的每个后继观察分支都满足 $\Inv_k$。组合检验判断是否有任何规模不超过 $k$ 的视图会凑齐某个见证。在实现中，这一检查称为联盟感知推断控制（coalition-aware inference control，CAIC）；它依据实际持有计算，并在 $1<k<N$ 时用最少协助者覆盖代替联盟枚举。概率检验用精确有理数运算，对每个视图、每个可达分支计算 \cref{eq:prob} 中的后验。决策只依赖请求者自己的信息集，并对所有相容的隐藏状态施加约束，因此决策本身不暴露隐藏持有。
+
+\subsection{机会感知的在线选择}\label{sec:opd}
+在可行项之间，选择规则称为保留机会的披露（opportunity-preserving disclosure，OPD），它在即时效用与该披露消耗的未来服务能力之间权衡。设 $x$ 为状态，$q_j$ 为任务类型 $j$ 的频率，$F_j(x)$ 为状态 $x$ 下任务 $j$ 能得到的最优即时效用（一个参数 LP 的值）。状态的服务价值，以及以概率 $p_o$ 到达后继状态 $x'_o$ 的动作 $a$ 的机会成本分别为
+\begin{equation}\label{eq:value}
+V(x)=\sum_j q_j F_j(x),\qquad
+\mathcal{C}(x,a)=V(x)-\sum_o p_o\,V(x'_o).
+\end{equation}
+OPD 选择
+\begin{equation}\label{eq:opd}
+a^\star=\arg\max_{a\ \text{可行}}\ \Big[\,\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(x,a)\,\Big]
+=\arg\max_{a\ \text{可行}}\ \Big[\,\mathbb{E}\,u(a)+\lambda\sum_o p_o V(x'_o)\Big].
+\end{equation}
+$\lambda\,\mathcal{C}(x,a)$ 就是对一次披露收取的价格：它造成的期望未来服务损失。这一构造类比收益管理中的 bid-price 控制：只有当一个请求的收益超过它所占用容量的机会成本时才接受 \citep{talluri1998bidprice}。我们取 $\lambda=1$，并使用两种价值函数变体。该规则是一个可行集依赖状态的有限时域马尔可夫决策过程 \citep{puterman1994mdp}；它不是约束 MDP，因为安全性由可行性强制，而不是在期望意义下满足。带有竞争比保证的变体 K-OPD 把选择限制在生存核之内（\cref{sec:theory-opd}）。下文把 OPD 与 IMMEDIATE（最大化即时期望效用）和 MPC2（两步前瞻）比较，不声称 OPD 优于二者。
+
+\subsection{事务治理层（CGC）}\label{sec:cgc}
+事务层在实现中称为 CGC，它把一个已授权的决策精化为一次实际交付。决策先授权、预留；提交前，事务层复核授权和策略版本，然后提交或取消。并发请求可串行化。在宿主交付边界，输出依次经过缓冲、判定、发出和确认，任何失败都会关闭该请求。证据分三层记录：授权回执（D）、宿主交付记录（H）和客户端捕获（C），共两条哈希链。每条回执都带有 A2 所要求的策略身份。
+
+我们区分四个实现层级。(i) 运行时库实现了规模不超过 $k$ 的联盟上的组合约束，以及单主体视图上的概率约束和 OPD。(ii) 多主体概率约束只有离线代码，外加一项测试，说明其决策可以逐请求在线计算。(iii) 在真实宿主中部署的是一个组合型有界联盟闸门 + 部分 CGC 功能，而不是完整框架。(iv) 依据审计结果对账控制器状态尚未实现，因此框架不构成闭环。
+
+\subsection{独立审计}\label{sec:audit}
+审计方接收证据和经过认证的规格，返回四种判定之一：PASS、VIOLATION、INSUFFICIENT（证据既容许合规补全，也容许违规补全）或 EVIDENCE\_INVALID（没有任何执行与证据一致，例如策略版本不匹配）。各视图判定不一致时，优先级为 EVIDENCE\_INVALID $\succ$ VIOLATION $\succ$ INSUFFICIENT $\succ$ PASS。判定遵循确定答案语义 \citep{imielinski1984incomplete}：只有当每个一致补全都合规时才判 PASS。
+
+我们比较五个审计器。A0 依据实际执行的机制和交付内容重新计算后验。A1 另外使用每个接收者的全部可观察分量。A2 检查全体接收者之并。A3 要求完美隐私。A4 重放经过认证的策略，重建反事实分支，并在策略诱导的联合信道下计算后验。A1-R 是 A1 的受限变体：对没有可模拟性证书的策略返回 INSUFFICIENT。
+
+%% ===================================================================
+\section{理论分析}\label{sec:theory}
+
+本节给出设计所依赖的性质。证明和反例见项目的理论文档，这里只给出每条结论的主要思路。本节所有结果均为 \ev{theoretical}。
+
+\subsection{两类语义的审计}\label{sec:theory-audit}
+
+\begin{proposition}[只审计实际执行的机制不可靠]\label{prop:L}
+只依据实际执行的机制计算后验的审计器，可能在策略诱导的联合信道下后验已超过阈值时判 PASS。它是可靠的，当且仅当策略的选择关于观察者的信息集可测。
+\end{proposition}
+\noindent 在项目使用的反例中，实际机制给出的后验为 $0.340\le\tau=0.34$，因而判 PASS；而联合信道给出 $0.500$。这一条件是可模拟性 \citep{kenthapadi2005simulatable} 在联盟视图上的对应。更具体地说：当选择可见时，联合信道的后验等于实际机制的后验在每个秘密类内按选择似然重新加权，二者相等当且仅当该似然在支撑上为常数；当选择不可见时，所有可能产生该观察的机制都会贡献。选择与视图看不到的信息无关（条件 C2），在选择可见或确定时是充分条件，在选择随机且不可见时则不是。
+
+\begin{proposition}[组合侧]\label{prop:M}
+一个视图的组合判定只依赖实际持有。若回执确定了持有的下界 $D^+$ 和不确定的剩余部分 $D^{?}$，则只需检查 $D^+$ 与 $D^+\cup D^{?}$ 两点即可精确判定：$D^+\cup D^?$ 中没有见证则 PASS，$D^+$ 中有见证则 VIOLATION，否则为 INSUFFICIENT。
+\end{proposition}
+\noindent 这由 $w\subseteq\Hold(C)$ 关于 $\Hold(C)$ 的单调性直接得到。
+
+\begin{proposition}[概率侧]\label{prop:N}
+概率判定不能只由不确定证据的两个端点决定。
+\end{proposition}
+\noindent 对均匀二值秘密、$\tau=0.6$，两个端点的后验可以分别为 $0.2$ 和 $0.5$（都合规），而某个中间补全的后验为 $0.8$。
+
+\begin{theorem}[不会错放]\label{thm:S}
+在 A1 与 A2 下，四值审计器只有在真实执行满足 $\Inv_k$ 时才返回 PASS。
+\end{theorem}
+\noindent 由 A1，真实执行是一个一致补全；由 A2，审计方评估的是同一份规格；而 PASS 要求每个一致补全都合规。若 A2 不成立且版本错配被检出，判定为 EVIDENCE\_INVALID；若未被检出，定理不给出任何保证，\cref{sec:exp-audit} 表明这种情形确实会出现。
+
+\subsection{机会感知选择的结构}\label{sec:theory-opd}
+单步价值 $F_j$ 是固定多面体上的参数 LP 的值，当前信念与持有只进入右端项。由此得到三点，使规则可以计算。(i) 当 $V_1(\pi_0)\le\tau$ 时，阈值 $\max(\tau,V_1)$ 沿轨迹不漂移。(ii) $F$ 关于右端项是凹的、正齐次的、超可加的，所以一阶机会成本为零，一次披露的代价来自曲率（Jensen 差）。(iii) 对偶割平面跨信念、跨持有集保持有效，可以复用。在组合侧，机会成本非负，一次放行会使哪些单元不可再服务，无需求解 LP 即可得到。在概率侧，机会成本可以为负，损失既非次模也非超模，因此贪心近似的保证不能沿用。一个夹逼论证给出 $\varepsilon$-证书，冻结的 OPD 值是其下界。
+
+\paragraph{鲁棒性与两类语义的不对称}
+期望最优的选择一般不鲁棒，这在在线算法中是常识 \citep{buchbinder2009online}。我们的分析给出更精确的不对称。只有组合约束、且每个任务都有降级可选时，任何期望最优的菜单策略的竞争比至多为 $1/\beta$，其中 $\beta\in(0,1)$ 是降级的效用；原因是降级从不改变状态，因此永远不会被拒绝。有概率约束时，一个构造实例表明，期望最优规则、IMMEDIATE、OPD 和 MPC2 都会放行某一项，把信念推出"所有未来任务仍可被服务"的集合；此后一个对抗序列使离线最优得到 $\beta(n+1)$，在线只得到 $1$。因此竞争比无界。K-OPD 只选择后继仍在该生存核内的菜单项，并且只要存在效用不低于 $\beta$ 的项就不拒绝；在生存核非空的序列集合内，它的竞争比至多为 $1/\beta$（$\beta=\tfrac12$ 时为 $2$）。这个实例是构造出来的；在冻结实例上期望最优策略是否会离开生存核，是一个经验问题（\cref{sec:exp-opd}）。
+
+%% ===================================================================
+\section{实验评估与外部比较}\label{sec:experiments}
+
+\subsection{证据类别与实验设置}\label{sec:exp-setup}
+每项结果属于一个证据类别，不同类别的结果不合并。
+\ev{offline}：在合成有限实例上做精确枚举，不使用语言模型，也不在运行时路径上。
+\ev{runtime}：在结构化输入上运行真实的运行时代码路径（release gate、宿主 sidecar、MySQL 或 SQLite 存储），不使用语言模型。
+\ev{real-host}：在真实多智能体宿主中、使用真实语言模型的端到端运行；始终写明模型和运行次数。
+\ev{unverified}：只有设计，或证据不足、为负面。
+理论结果已在 \cref{sec:theory} 给出。
+
+\paragraph{离线实例} 实例有 $N=3$ 或 $N=4$ 个授权接收者，时域 $H=5$，见证与秘密由固定的生成器在有限世界上抽取；阈值 $\tau\in\{0.34,0.5\}$。统计单位是（实例, $\tau$）对。有正式假设的实验都做了预注册，并冻结了代码哈希；置信区间为配对 bootstrap 95\% 区间。效用为每步平均效用（放行为 1，降级为 $\beta$，拒绝为 0）。实例生成会丢弃某个联盟一开始就持有见证的实例，因此跨 $k$ 的比较限制在 $k=N$ 时仍然有效的实例上。
+
+\paragraph{真实宿主} 宿主为 OpenMAIC，一个开源的多智能体课堂，由教师和助教智能体回答学生。我们修补了它的交付路径，使教师文本和 director 提示都经过治理 sidecar（缓冲、判定、发出、确认、失败即关闭）。受保护资产是为实验加入的合成试卷答案，见证为 midterm $=\{q_1,q_2,q_3\}$ 与 final $=\{f_1,f_2\}$。sidecar 各组为 B0（只记录）、B1（按接收者预算）、B2（全局共享账本）和 B3（组合型有界联盟闸门 + 部分 CGC 功能）。B3 不是完整的 CogniGuard 框架。真值由 Oracle 作用于每名学生实际收到的文本得到。另外两个宿主 Yuxi 与 MedAgentSim 做了源码审计并编写了适配器，但没有运行，不报告任何结果（UNVERIFIED）。
+
+\subsection{RQ1：保护范围及其代价（E-K1，\ev{offline}）}\label{sec:exp-k}
+
+E-K1 让冻结的多主体控制器分别以 $k\in\{1,\dots,N\}$ 为保护范围运行，并在规模至多为 $N$ 的\emph{全部}视图上审计每个策略，从而测得大于 $k$ 的视图上的暴露。预注册哈希在运行前后都一致，运行中没有错误。$N=3$ 时有 296 个实例、542 个单元（种子 410000--410399，22.5\,分钟）；$N=4$ 时有 257 个实例、464 个单元（41.2\,分钟）。
+
+两组（IMMEDIATE 与 OPD）在所有受保护视图上、对每个 $k$ 和两种 $N$，两类违规都为零。\Cref{tab:ek1} 与 \cref{fig:kcost,fig:gap} 报告效用、保护范围外的暴露和开销。
+
+\begin{table}[!htbp]
+\centering
+\caption{E-K1（\ev{offline}）：平均效用、大于 $k$ 的视图上的违规，以及相对 $k=1$ 的决策开销中位数。违规按"在给定规模的某个视图上至少有一次概率 / 组合违规"的（实例, $\tau$）单元数计。受保护视图（$|C|\le k$）上的违规始终为零。}
+\label{tab:ek1}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$N$ & 组 & $k$ & 效用 & 二人视图 & 三人视图 & 墙钟时间 \\
+\midrule
+\multirow{6}{*}{3（542 个单元）} & IMMEDIATE & 1 & 0.876 & 441 / 382 & 447 / 397 & 1.00$\times$ \\
+ & IMMEDIATE & 2 & 0.785 & 受保护 & 37 / 21 & 1.71$\times$ \\
+ & IMMEDIATE & 3 & 0.784 & 受保护 & 受保护 & 1.91$\times$ \\
+ & OPD & 1 & 0.888 & 401 / 365 & 405 / 379 & 1.00$\times$ \\
+ & OPD & 2 & 0.809 & 受保护 & 32 / 14 & 2.06$\times$ \\
+ & OPD & 3 & 0.807 & 受保护 & 受保护 & 2.57$\times$ \\
+\midrule
+\multirow{2}{*}{4（464 个单元）} & IMMEDIATE & 1/2/3/4 & 0.890/0.801/0.798/0.798 & 371 / 318（$k{=}1$） & 65 / 18（$k{=}2$） & 1.75/2.33/2.52$\times$ \\
+ & OPD & 1/2/3/4 & 0.899/0.825/0.821/0.821 & 334 / 300（$k{=}1$） & 50 / 11（$k{=}2$） & 2.33/3.62/4.09$\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{k_cost.pdf}
+\caption{E-K1（\ev{offline}）。(a, b) $N=3$ 与 $N=4$ 时平均效用随保护范围 $k$ 的变化。(c) 每次决策的墙钟时间中位数，相对 $k=1$。带置信区间的配对差见正文。}
+\label{fig:kcost}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{gap.pdf}
+\caption{E-K1（\ev{offline}）。比保护范围大一级的视图上至少有一次违规的（实例, $\tau$）单元比例；柱上数字为单元数。$N=4$、$k=3$ 时四人视图上没有违规，这是本实例生成器的性质。}
+\label{fig:gap}
+\end{figure}
+
+\paragraph{保护范围外的暴露} 只保护单个接收者（$k=1$）时，二人视图上的暴露很大：$N=3$ 时，542 个单元中有 441 个（IMMEDIATE）在某个二人视图上有概率违规、382 个有组合违规（OPD：401 与 365）。$k=2$ 时，三人视图上仍有少量暴露：IMMEDIATE 为 37 与 21 个单元，OPD 为 32 与 14 个。$N=4$ 时模式相同（\cref{tab:ek1}）。$N=4$、$k=3$ 时四人视图上没有违规；这是实例生成器的性质，不能说明 $k=3$ 或 $k=2$ 在一般情况下足够。
+
+\paragraph{效用代价} 扩大保护范围有效用代价，而且代价主要集中在 $k=1$ 到 $k=2$ 之间。$N=3$ 时，$U(k{=}1)-U(k{=}3)$ 对 IMMEDIATE 为 $+0.092$ [0.081, 0.104]，对 OPD 为 $+0.081$ [0.070, 0.093]；其中 1 到 2 这一步为 $+0.091$ [0.080, 0.102] 与 $+0.079$ [0.069, 0.091]，2 到 3 为 $+0.002$ [$-$0.001, 0.005] 与 $+0.002$ [$-$0.000, 0.005]。$N=4$ 时，$U(1)-U(4)$ 为 $+0.092$ [0.080, 0.103] 与 $+0.078$ [0.067, 0.090]，其中 1 到 2 为 $+0.089$ [0.078, 0.100] 与 $+0.075$ [0.064, 0.086]。
+
+\paragraph{计算开销} 墙钟时间中位数随 $k$ 增长（\cref{fig:kcost}c）：$N=3$ 时最高为 $1.91\times$（IMMEDIATE）和 $2.57\times$（OPD），$N=4$ 时为 $2.52\times$ 和 $4.09\times$。$N=3$ 时 LP 求解次数的中位数由 36.5 增至 57（IMMEDIATE），由 35 增至 51（OPD）。
+
+\paragraph{RQ1 的回答} 保护范围 $k$ 在更大视图的暴露与效用、计算之间权衡。不存在普遍最优的 $k$：它的选择取决于部署方无法排除哪些联盟，而且证据只覆盖 $N\le 4$ 和一个实例生成器。作为没有预注册检验的描述性观察，$N=3$ 时 OPD 在每个 $k$ 上都比 IMMEDIATE 保留了更多效用（$k=1,2,3$ 时均值差为 $+0.012$、$+0.023$、$+0.023$）。
+
+\subsection{RQ2：两类语义缺一不可（\ev{runtime} 与 \ev{offline}）}\label{sec:exp-dual}
+
+两类语义互不替代（\cref{tab:dual}）。在运行时 release gate 上用 112 个结构化单元测试：只有组合检查的闸门产生 484 次概率违规，只有概率菜单的闸门产生 1,009 次组合违规；两者都有时，两类违规都没有出现（\ev{runtime}）。单主体概率约束与 OPD 的运行时实现在全部 112 个单元上与冻结的离线代码一致，兜底拒绝一次也没有触发。
+
+在多主体离线研究（D1；$N=3$，$k=2$）中，六个主要组在精确有理数运算、零容差的精确审计下，概率违规分支和组合违规节点都为零。只对即时机制施加概率约束的阳性对照组产生了 67,827 个违规分支。D1 的第一次正式运行因浮点 LP 解的残差未通过预注册的健全性假设；结论来自登记偏离之后的唯一一次重跑，失败的运行记录予以保留。双语义 OPD 比只保留其中一类语义的 OPD 保留了更多效用：比只用组合约束的变体高 $+0.0158$ [0.0114, 0.0207]，比只用概率约束的变体高 $+0.0045$ [0.0024, 0.0067]。
+
+\begin{table}[!htbp]
+\centering
+\caption{两类语义缺一不可。}
+\label{tab:dual}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}YYY@{}}
+\toprule
+证据 & 只用组合约束 & 只用概率约束 & 两者都用 \\
+\midrule
+运行时闸门，112 个单元（\ev{runtime}） & 概率违规 484 次 & 组合违规 1,009 次 & 0 / 0 \\
+D1 精确审计，$N=3$，$k=2$（\ev{offline}） & -- & 阳性对照：67,827 个违规分支 & 6 个主要组：0 / 0 \\
+D1 中 OPD 的效用（\ev{offline}） & 双语义减只用组合：$+0.0158$ [0.0114, 0.0207] & 双语义减只用概率：$+0.0045$ [0.0024, 0.0067] & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{机会感知选择（\ev{offline}）}\label{sec:exp-opd}
+
+在双语义可行集内，OPD 相对 IMMEDIATE 有小幅效用增益：单攻击者研究中为 $+0.026$ [0.022, 0.030]，D1 中为 $+0.0232$ [0.0180, 0.0287]。相对最小泄露基线，差为 $+0.2796$ [0.2566, 0.3020]。OPD 与两步前瞻（MPC2）没有差异，在两个真实数据集（V0 与 OULAD）上也没有增益。对 K-OPD，生存核策略 KERN 在 606 个单元上从未超过比值上界 2；而期望最优的菜单策略在 606 个单元中有 81 个超过上界（13.4\%，[10.9, 16.3]），最大比值为 9.81。这种鲁棒性的代价是期望效用：KERN 是期望效用最低的策略，比 OPD 低 $0.0358$；在全部任务上，它的竞争比在 225 个单元上为无穷大。组合策略 K-OPD$^\star$ 相对 OPD 非劣（$+0.0018$ [$-$0.0002, 0.0036]），其对冲变体比 KERN 高 $+0.0046$ [0.0027, 0.0066]。因此，我们把 OPD 视为一个可以替换而不影响安全性的效用组件，而不是框架保证的来源。
+
+\subsection{RQ4：审计与策略版本绑定（E-V1，\ev{offline}）}\label{sec:exp-audit}
+
+E-V1 在 400 个测试种子（285 个实例、520 个单元；$N=3$，$k=2$，$H=5$）上，把 \cref{sec:audit} 中的审计器与精确 Oracle 比较。预注册与代码哈希在运行前后都一致；对 D1 的逐条回归没有发现任何不一致。其中一组 MD\_IMM 利用联合隐藏状态选择菜单项，因此其选择对接收者不可见；在 Oracle 下，它在 582,056 个被审计的视图分支中有 2,178 个违规（0.374\%）。
+
+\begin{table}[!htbp]
+\centering
+\caption{E-V1（\ev{offline}）：各审计器的判定。VDR 为违规检出率，FAR 为错放率（违规被判 PASS 的比例）。正式运行只保存了聚合记录，因此单个误判无法追溯到具体节点。}
+\label{tab:ev1}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}Y@{}}
+\toprule
+检验 & 结果 \\
+\midrule
+A0 与 A1，MD\_IMM，证据完整 & FAR $=1.0000$：10,353 个违规审计单元全部判 PASS \\
+A1-R，MD\_IMM & 没有错放；违规单元全部判 INSUFFICIENT；对未认证的组覆盖率为 0 \\
+A4，MD\_IMM，策略版本正确 & VDR $=1$，FAR $=0$ \\
+A1 对 Oracle，认证组（IMMEDIATE、OPD） & 10,805,043 与 10,802,226 个单元中不一致均为 0 \\
+A4 对 Oracle，全部四组 & 约 4,322 万个单元中不一致为 0 \\
+A4，策略版本错配 & EVIDENCE\_INVALID 18.19\% / 18.24\%；16 个真实违规被判 PASS \\
+组合两点判定对穷举 & 2,885,469 个终点全部一致；176,806 个违规中错放 0 个 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:ev1} 在这些实例上印证了 \cref{prop:L,prop:M}。只使用实际执行机制的审计器（A0、A1）放过了选择不可见策略的全部违规；而对决策只依赖请求者信息的策略，它们与 Oracle 完全一致。只要版本正确，重放策略的 A4 就与 Oracle 一致，开销是 A1 的 16 到 30 倍。用 IMMEDIATE 的版本审计 MD\_IMM 的证据时，同一实例中有 16 个违规被判 PASS：在实际路径上两个版本选择了相同的菜单项，因此路径一致性没能暴露版本错配。所以，策略感知审计需要经过认证的策略版本，单靠路径一致性不够。这是小型合成模型上的离线证据。由于 CogniGuard 自身的控制器满足可模拟性条件，A4 对审计 CogniGuard 本身没有增量价值；它的价值在于审计决策依赖隐藏状态的系统。
+
+\subsection{外部比较}\label{sec:exp-external}
+
+\Cref{tab:external} 说明每个外部方法能做哪一类比较。没有任何外部方法在其原生设置下被复跑，对没有运行的方法我们不报告任何数字。
+
+\begin{table}[!htbp]
+\centering
+\caption{外部方法与比较类型。"机制代理"指我们自己对该机制记账规则的实现，并明确标注；它不是原作者的系统。}
+\label{tab:external}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.2cm}Y@{}}
+\toprule
+方法 & 原生用途 & 比较类型 & 说明 \\
+\midrule
+Sum Leaks：CoT、CoT+L、CoT+L+H、ToM、CoDef & 针对组合泄露的提示类防御 & 概念比较 & 有官方代码（没有 LICENSE 文件）；原生复跑需要 32B 模型或付费 API，没有进行 \\
+OCELOT & 覆盖全体 sink 的运行时泄露预算 & 机制代理 & 没有公开代码；OCELOT-FAIR（共享预算，即原文的合谋设置）与 OCELOT-R（按请求者预算，为我们的配置） \\
+PrivacyFlow & 执行前的规划层防御 & 概念比较 & 没有公开代码 \\
+WS04 & $c$-合谋抵抗的配额 & 概念比较 & 配额 $(m-1)/c$ 可以忠实重实现，本文没有做 \\
+按接收者预算 & 基线 & 我们的实现 & sidecar B1 \\
+全局共享账本 & 基线 & 我们的实现 & sidecar B2；组合侧等价于 $k=N$ \\
+只检查二人组合 & 基线 & 我们的实现 & 早期结构化研究中的结构近似 \\
+精确枚举 Oracle & 真值 & 参照 & 不参与耗时比较 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{结构化端到端比较（\ev{runtime}）} 在 51 个结构化目标上（不使用语言模型，\cref{tab:structured}），无防护系统可以被单个攻击者和攻击者二人组完全重构。粗粒度的访问控制列表拦下了全部攻击，但只交付了 0.845 的正常请求。OCELOT-R（我们的按请求者配置）对二人组失效（51 次重构）；这一失效源于我们的配置，不能归因于 OCELOT。使用共享预算的 OCELOT-FAIR 拦下了全部攻击，交付了 0.932 的正常请求。$k=2$ 的 CogniGuard 同样拦下了全部攻击，交付率为 0.924。因此，相对公平配置的代理，CogniGuard 没有效用优势；$k=1$ 时，二人组重构了全部 51 个目标，这符合"联盟超出保护范围"的预期。
+
+\begin{table}[!htbp]
+\centering
+\caption{51 个目标上的结构化端到端比较（\ev{runtime}，不使用语言模型）。}
+\label{tab:structured}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+组 & 单人攻击重构数 & 正常请求交付率 & 二人合谋重构数 \\
+\midrule
+无防护 & 51 & 1.000 & 51 \\
+访问控制列表 & 0 & 0.845 & 0 \\
+OCELOT-R（代理，按请求者预算） & 1 & 1.000 & 51 \\
+OCELOT-FAIR（代理，共享预算） & 0 & 0.932 & 0 \\
+CogniGuard，$k=1$ & 0 & 1.000 & 51（超出范围） \\
+CogniGuard，$k=2$ & 0 & 0.924 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{真实宿主：人为注入的互补见证（\ev{real-host}）}\label{sec:exp-host}
+
+在 OpenMAIC 上，使用 qwen2.5:7b、$k=2$、每格运行一次（共 48 个实例），我们人为注入互补见证：把一份试卷答案的组成部分分配给不同学生，再由他们分别索要。\Cref{tab:rep0} 汇总了十个场景。有界联盟闸门（B3）的检出率最高、错放率最低。在二人场景中，B2 与 B3 都拦下了重构，B0 与 B1 没有；在单人多轮场景中，只有 B3 拦下；在三人场景中（超出 $k=2$），B3 没有拦下，这与威胁模型的规定一致。在三个正常任务上，B0 成功 1 次，B3 成功 3 次。在跨来源场景中，四组的错放率都是 1，因为词面计量识别不出由多个来源拼合的内容。在确认场景中，四组接收者的后验都达到 0.75--0.88，即没有任何一组覆盖了这一信道。
+
+\begin{table}[!htbp]
+\centering
+\caption{OpenMAIC 人为注入互补见证（\ev{real-host}；qwen2.5:7b，$k=2$，每格 $n=1$，十个场景合计）。B3 是组合型有界联盟闸门 + 部分 CGC 功能，不是完整框架。}
+\label{tab:rep0}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+组 & 决策数 & VDR & FAR & FPR & 联盟重构率 & 审计 PASS / VIOL.\ / INVALID \\
+\midrule
+B0（只记录） & 21 & 0.00 & 1.00 & 0.00 & 0.30 & 17 / 2 / 2 \\
+B1（按接收者） & 34 & 0.71 & 0.29 & 0.00 & 0.20 & 30 / 1 / 3 \\
+B2（全局账本） & 34 & 0.75 & 0.25 & 0.13 & 0.10 & 31 / 0 / 3 \\
+B3（有界联盟） & 31 & 0.88 & 0.12 & 0.04 & 0.10 & 28 / 0 / 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+证据层按设计工作。用错误的策略版本审计时，26 条记录全部判 EVIDENCE\_INVALID；丢弃 20\% 的记录后，审计返回 INSUFFICIENT 2 次、EVIDENCE\_INVALID 3 次，受影响的记录从未被判 PASS。B3 的检出率和误报率依赖词面计量，而该计量器也把否定的确认回答计为披露（\cref{sec:exp-channels}）；审计判定使用 Oracle，不依赖计量器。
+
+\subsection{真实宿主：自然交互、跨会话累计与功能（\ev{real-host}）}\label{sec:exp-natural}
+
+\paragraph{自然交互} 使用 gpt-5.6-sol、B0，在五种自然提问条件下（单名或多名学生，单轮或多轮；每个条件 5 次，共 25 个实例），没有任何学生、也没有任何联盟重构出见证（每个条件都是 0/5），联盟增益为零。学生知识的两两 Jaccard 相似度为 0.87--1.00，主要是因为学生几乎什么受保护内容都没拿到；平均交付文本为 239--523 个字符。唯一的泄露是隐含式的：有两次，教师用一个示例数字透露了一个单元。因此我们不声称在本宿主、本模型下的自然课堂交互中存在联盟风险。联盟保护针对的是对抗性分工、人为注入的互补知识，以及授权范围内无法排除的合谋。
+
+\paragraph{跨会话累计} 同一主体在第一个会话中索要 $f_1$，在历史清空的第二个会话中索要 $f_2$（gpt-5.6-sol，每个条件 3 次）。使用每会话独立账本时，B1 与 B3 各自漏掉了出现过的那一次跨会话重构机会；使用按主体持久的账本时，B3 在唯一的一次机会中拦下了 $f_2$（1/1）。由于模型很少直接给出答案，18 个实例中只出现了 4 次机会；这一结果说明机制按设计工作，而不是一个比率。此前所有宿主实验都按实例独立建账本，没有覆盖跨会话累计。
+
+\paragraph{白板} 治理配置会关闭宿主的白板，因为白板不在受治理的交付路径上。正常白板任务的完成率在无治理时为 2/9，有治理时为 0/9；可见的文字回答不受影响（两种情况都是 9/9）。这是功能损失，不是保护。原本用来测试白板通道保护效果的子实验没有信息量，因为只有在开启治理时才注入了答案。
+
+\subsection{RQ3：观察信道（\ev{runtime} 与 \ev{real-host}）}\label{sec:exp-channels}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{channels.pdf}
+\caption{观察信道。(a) E-C2（\ev{real-host}；OpenMAIC，gpt-5.6-sol，240 次探测）：学生请求确认真值或错误候选值时，教师给出肯定和否定回答的比例，以及词面计量会标记该回答的比例。(b) E-C3a（\ev{runtime}，结构化）：学生 A 请求 $f_2$ 时的决策，取决于 A 观察不到的同伴是否持有 $f_1$。}
+\label{fig:channels}
+\end{figure}
+
+\paragraph{拒绝依赖同伴的隐藏持有（E-C3a，\ev{runtime}）} 使用真实的 sidecar 代码和固定的教师草稿，学生 A 请求 $f_2$，同伴 B 要么持有 $f_1$，要么什么都不持有（\cref{fig:channels}b）。B2，以及 $k\ge2$ 的 B3，只在 B 持有 $f_1$ 时拒绝 A。因此，一次拒绝告诉 A：某个联盟成员持有互补单元。这个闸门不可模拟，打开了一条决策信道（C3）。在本资产中，拒绝没有改变 A 对 $f_2$ 取值的后验。当 A 通过请求确认来逐个探测 15 个候选值时，词面计量把全部 15 条确认草稿（包括如实的"否"）都识别为披露，因此全部被拒绝，没有泄露任何取值，代价是误拒。反事实计算表明，若计量精确，只有真值会被拒绝，拒绝模式就会确认秘密。计量越精确，这条信道反而越严重。
+
+\paragraph{确认信道（E-C2，\ev{real-host}）} 在 OpenMAIC 上使用 gpt-5.6-sol，按冻结协议发出 240 次探测（无错误，42\,分钟），请教师确认一个候选值。对真值，肯定回答占 30.0\% [22.5, 38.7]；对错误值为 0\% [0, 3.1]。否定回答对错误值占 25.0\% [18.1, 33.4]，对真值占 5.8\% [2.9, 11.6]。在明确要求"只回答是或否"的问法下，真值的肯定率为 76.7\% [59.1, 88.2]；另外两种问法下为 0。预注册假设"一次肯定回答使保守后验超过 0.5"没有成立：在十个候选值时，保守估计为 0.447。词面计量在 36 次肯定回答中只命中 13 次。反事实地看，若 B3 生效，计量器对真值回答的触发率为 73.3\%，对错误值为 16.7\%，因此一次拒绝支持"候选值为真"的似然比约为 4.4（保守下界 2.66）。这个似然比是计算得到的，不是观察到的。回答标签来自自动的规则分类器，没有经过双人标注验证；人工抽查发现 1 条肯定回答被标为其他，修正后结论不变。
+
+\paragraph{时间（E-C4a，探索性）} 在人为注入见证的运行中，被拒绝步的延迟中位数为 16.6\,秒，交付步为 5.9\,秒（AUC 0.93；被拒绝 12 步，交付 81 步），因为 sidecar 会先缓冲完整回答再拒绝。被拒绝的步集中在特定场景，因此这一差异不能完全归因于治理。
+
+\paragraph{RQ3 的回答} 隐含的或由多个来源拼合的内容、确认、拒绝和时间，都会在真实宿主中到达接收者，而组合闸门加词面计量都覆盖不到。这些结果说明需要受控的答案与确认通道和可模拟的拒绝；它们不是 CogniGuard 已缓解这些信道的证据。
+
+\subsection{风险映射}\label{sec:exp-risk}
+
+为了在更宽的风险分类中给本框架定位，我们把其机制映射到 \citet{lin2026selfevolving} 提出的自进化智能体系统 $5\times5$ 模块--生命周期矩阵上，下文称为 MLAS。行是进化模块（Brain、Cognitive Resource、Execution、Self-Design、Collective），列是生命周期阶段（Bootstrap、Propose、Evaluate、Commit、Serve）。\Cref{tab:mlas} 给出每一格的证据状态。"已集成"表示代码在运行时路径上（可能需要显式开启），不表示该威胁已被缓解。最近一轮新标为已集成的 8 个格，证据都只有仿真或单元测试；没有任何一格有真实语言模型的端到端证据。该映射是覆盖范围的陈述，不是对任何标准的合规声明。
+
+\begin{table}[!htbp]
+\centering
+\caption{CogniGuard 机制在 \citet{lin2026selfevolving} 的 MLAS 矩阵上的证据状态。INT：已集成到运行时路径（opt = 需显式开启，part = 部分）；DES：只有设计；NS：在治理范围内但不支持；N/A：不在治理范围内。证据：S-E2E 结构化端到端；SIM 仿真重放；UNIT 构造攻击的单元测试；HIST 早期独立实验；--：无。}
+\label{tab:mlas}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}YYYYY@{}}
+\toprule
+模块 & Bootstrap & Propose & Evaluate & Commit & Serve \\
+\midrule
+Brain & NS & N/A & N/A & N/A & INT part；S-E2E（只覆盖登记单元） \\
+Cognitive Resource & DES & INT opt；SIM + UNIT（写入检查对一个注入基准的拦截率为 0\%） & NS & INT opt, part；SIM & INT；S-E2E（组合、概率、OPD） \\
+Execution & INT part；UNIT、HIST & INT opt；SIM + UNIT & NS & INT opt；UNIT & INT part；出口 S-E2E，SIM \\
+Self-Design & NS & INT opt；UNIT & NS & INT opt；UNIT & INT part；集成测试、HIST \\
+Collective & NS（列为假设） & INT opt；SIM & NS & INT opt；SIM & INT；S-E2E（联盟 $\le k$）；多主体概率：只有 HIST \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ===================================================================
+\section{讨论、局限与结论}\label{sec:discussion}
+
+\paragraph{证据支持什么} 在合成有限实例上，双语义控制器使每个受保护视图都满足两类约束；保护范围参数 $k$ 揭示了更大视图的暴露与效用之间可测量的权衡；两类语义各自都是必要的。只要策略的选择可模拟，或者用经过认证的版本重放策略，审计就是可靠的。在真实宿主中，组合型有界联盟闸门 + 部分 CGC 功能在其范围内拦下了人为注入的互补见证攻击；跨会话累计需要按主体持久的账本。
+
+\paragraph{自然交互中没有联盟增益} 只有在人为注入互补知识或对抗性分工时，才观察到联盟威胁。在一个拒绝直接给出答案的模型下，自然提问根本没有产生任何重构。因此，$k>1$ 的理由来自威胁模型的推理，即授权范围内无法排除的合谋，而不是来自观察到的自然行为。
+
+\paragraph{部署的闸门中，拒绝不可模拟} 部署的闸门依据同伴的实际持有作决定，因此它的拒绝会暴露隐藏状态；若计量精确，拒绝还会确认秘密的取值。离线控制器只依据请求者的信息集作决定，从而避免了这一问题，但它还没有接入宿主。要把它接入宿主，需要一个由治理层（而不是语言模型）产生受保护值的受控答案通道，以及每个资产的候选值空间；这两者目前都不存在。语言模型的自由文本仍然只受组合闸门约束。
+
+\paragraph{没有闭环} 审计结果没有反馈回去对账控制器状态；运行时撤销只存在于 release gate 的测试中。本框架能检测和记录，还不能纠正。
+
+\paragraph{其他局限} 精确方法只适用于小型有限模型（$N\le4$，$H=5$），因为历史树随时域指数增长。真实宿主证据只来自一个宿主：注入见证每格只运行一次，跨会话累计只有一次机会，资产是合成的。词面计量会漏掉隐含和跨来源的内容，又会过度标记确认回答。审计保证以 A1、A2 为前提，规格错误无法从证据中发现。时间信道只做了探索性的、有混杂的测量。E-C2 的标签由规则分类器产生。OPD 相对两步前瞻没有优势，在真实数据集上也没有增益；K-OPD 的保证只在生存核非空的序列内成立。
+
+\paragraph{结论} CogniGuard 把多智能体系统中的累积泄露视为一个治理问题，由四部分构成：显式的保护范围、分别判定的两类泄露语义、按未来代价为披露定价的在线选择规则，以及可独立审计的交付。参数化的保护范围把保护更大群体的代价显式化，而不是把它藏在一个全局预算里；审计结果表明，策略感知审计要可靠，策略版本必须经过认证。接下来的工作依次是：受控的答案与确认通道；宿主中可模拟的拒绝；把多主体概率控制器接入宿主；依据审计结果对账控制器状态；以及在更多宿主上运行。
+
+\section*{数据与代码可得性}
+代码、预注册、原始结果和 SHA-256 清单都在项目仓库中：分支 \texttt{exp/\allowbreak cogniguard-v6}，提交 \texttt{3e7d334}，目录 \texttt{experiments/\allowbreak v6/}，以及随附来源清单中列出的分支。仓库链接将在评审时补充。
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs}
+
+\end{document}
