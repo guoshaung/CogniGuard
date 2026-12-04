@@ -119,7 +119,8 @@ def save(fig, name):
             new = _zh(t.get_text())
             t.set_text(new)
             if _has_cjk(new):  # mathtext has no font fallback: CJK runs take the CJK font directly
-                t.set_fontfamily(CJK)
+                bold = name == "problem" and t.get_weight() in ("bold", 700)
+                t.set_fontfamily("FandolHei" if bold else CJK)
         if name == "framework":  # CJK glyphs are wider than STIX: shrink box labels slightly
             for t in fig.findobj(Text):
                 t.set_fontsize(t.get_fontsize() * 0.9)
@@ -149,110 +150,138 @@ def _T(en, zh):
     return zh if ZH_MODE else en
 
 
-def _person(ax, x, y, col, r=0.34):
-    from matplotlib.patches import Circle, FancyBboxPatch as FB
-    ax.add_patch(Circle((x, y + 0.55), r * 0.62, fc=col, ec="none", zorder=3))
-    ax.add_patch(FB((x - r, y - 0.35), 2 * r, 0.62, boxstyle="round,pad=0,rounding_size=0.25",
-                    fc=col, ec="none", zorder=3))
+C_CONTENT, C_FEED, C_DEC = "#2b5c8a", "#3d7a4f", "#a23b3b"
 
 
-def _chip(ax, x, y, text, fc, ec, tc=INK, w=1.55, h=0.62, fs=6.6, ls="-"):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.14",
-                                fc=fc, ec=ec, lw=0.7, ls=ls, zorder=4))
-    ax.text(x, y, text, ha="center", va="center", fontsize=fs, color=tc, zorder=5)
+def _recipient(ax, x, y, s=1.25):
+    from matplotlib.patches import Circle, Wedge
+    ax.add_patch(Circle((x, y + 0.62 * s), 0.30 * s, fc="#4a4a4a", ec="none", zorder=3))
+    ax.add_patch(Wedge((x, y - 0.18 * s), 0.55 * s, 0, 180, fc="#4a4a4a", ec="none", zorder=3))
+
+
+def _tag(ax, x, y, text, col, w=4.6, h=1.55, fs=7.2, filled=False):
+    """A delivery block: thin coloured outline, coloured text, optional solid fill."""
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.35",
+                                fc=col if filled else "white", ec=col, lw=0.9, zorder=4))
+    ax.text(x, y, text, ha="center", va="center", fontsize=fs, color="white" if filled else col, zorder=5)
+
+
+def _head(ax, x, y, text, w):
+    ax.text(x, y, text, ha="left", va="baseline", fontsize=8.4, weight="bold", color=INK)
+    ax.plot([x, x + w], [y - 0.9, y - 0.9], color=INK, lw=0.6)
 
 
 def fig_problem():
-    fs = 7.0
-    fig = plt.figure(figsize=(7.1, 3.05))
+    fig = plt.figure(figsize=(7.1, 2.75))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 30)
-    ax.set_ylim(0, 12.9)
+    ax.set_xlim(0, 71)
+    ax.set_ylim(0, 27.5)
     ax.axis("off")
-    S_COL = [BLUE, "#4f8a6b", "#8a5a9e"]
-    UNIT, HINT, FEED, DEC = "#f6efe6", "#eef2f7", "#eaf3ec", "#f7e9e9"
+    top = 25.6
 
-    # ---- host
-    ax.add_patch(FancyBboxPatch((0.3, 1.0), 7.0, 10.9, boxstyle="round,pad=0,rounding_size=0.3",
-                                fc="#fafafa", ec=MID, lw=0.8))
-    ax.text(3.8, 11.35, _T("Multi-agent host", "多智能体宿主"), ha="center", va="center", fontsize=7.6, weight="bold")
-    for i, (en, zh) in enumerate([("teacher agent", "教师智能体"), ("assistant agent", "助教智能体"),
-                                  ("retrieval tool", "检索工具")]):
-        box(ax, 0.9, 8.75 - i * 1.55, 5.8, 1.15, _T(en, zh), fs=fs)
-    ax.add_patch(FancyBboxPatch((0.9, 1.6), 5.8, 3.2, boxstyle="round,pad=0,rounding_size=0.2",
-                                fc=UNIT, ec=COMB, lw=0.9))
-    ax.text(3.8, 4.15, _T("protected asset $a$", "受保护资产 $a$"), ha="center", va="center", fontsize=fs, weight="bold")
-    ax.text(3.8, 3.2, _T("witness $w=\\{f_1,f_2\\}$", "见证 $w=\\{f_1,f_2\\}$"), ha="center", va="center", fontsize=fs)
-    ax.text(3.8, 2.3, _T("secret $S$, threshold $\\tau$", "秘密 $S$，阈值 $\\tau$"), ha="center", va="center",
-            fontsize=fs, color=MID)
+    # ------------------------------------------------ (a) setting
+    _head(ax, 0.4, top, _T("(a) Setting", "(a) 场景"), 14.6)
+    ax.text(0.4, 21.9, _T("multi-agent host", "多智能体宿主"), fontsize=7.4, color=MID)
+    nodes = [(3.2, 18.6), (7.7, 18.6), (12.2, 18.6)]
+    for (x1, y1), (x2, y2) in zip(nodes, nodes[1:]):
+        ax.plot([x1, x2], [y1, y2], color=LIGHT, lw=0.9, zorder=1)
+    for (x, y), (en, zh) in zip(nodes, [("tutor", "教师"), ("assistant", "助教"), ("retriever", "检索")]):
+        ax.add_patch(plt.Circle((x, y), 1.05, fc="white", ec=INK, lw=0.9, zorder=2))
+        ax.text(x, y - 2.3, _T(en, zh), ha="center", va="center", fontsize=6.8, color=INK)
+    ax.text(0.4, 13.6, _T("protected asset $a$", "受保护资产 $a$"), fontsize=7.4, color=MID)
+    for i, u in enumerate(["$u_1$", "$u_2$", "$u_3$"]):
+        x = 3.2 + 4.5 * i
+        ax.add_patch(FancyBboxPatch((x - 1.5, 9.6), 3.0, 2.4, boxstyle="round,pad=0,rounding_size=0.3",
+                                    fc="white", ec=INK, lw=0.8))
+        ax.text(x, 10.8, u, ha="center", va="center", fontsize=8)
+    ax.plot([1.7, 9.2], [8.8, 8.8], color=COMB, lw=1.6, solid_capstyle="butt")
+    ax.text(5.45, 7.4, _T("witness $w=\\{u_1,u_2\\}$", "见证 $w=\\{u_1,u_2\\}$"), ha="center", va="center",
+            fontsize=7.2, color=COMB)
+    ax.text(0.4, 4.2, _T("secret $S$, threshold $\\tau$", "秘密 $S$，阈值 $\\tau$"), fontsize=7.2, color=PROB)
+    ax.text(0.4, 1.9, _T("recipients $r_1,r_2,r_3$", "接收者 $r_1,r_2,r_3$"), fontsize=7.2, color=INK)
 
-    # ---- timeline of deliveries
-    x0, dx = 10.6, 2.35
-    rows = [9.1, 6.6, 4.1]
-    ax.text(15.3, 11.35, _T("Deliveries to authorised recipients over tasks and rounds",
-                            "授权接收者在不同任务、不同轮次收到的内容"),
-            ha="center", va="center", fontsize=7.6, weight="bold")
-    for j in range(5):
-        ax.text(x0 + j * dx, 10.45, f"$t_{j + 1}$", ha="center", va="center", fontsize=fs, color=MID)
-    ax.plot([x0 + 2.5 * dx] * 2, [2.75, 10.75], color=LIGHT, lw=0.8, ls="--")
-    ax.text(x0 + 1.0 * dx, 2.35, _T("task 1", "任务 1"), ha="center", fontsize=6.4, color=MID)
-    ax.text(x0 + 3.5 * dx, 2.35, _T("task 2", "任务 2"), ha="center", fontsize=6.4, color=MID)
-    for i, y in enumerate(rows):
-        _person(ax, 8.35, y - 0.15, S_COL[i])
-        ax.text(8.35, y - 0.95, _T(f"recipient {i + 1}", f"接收者 {i + 1}"), ha="center", va="center", fontsize=6.4)
-        ax.plot([x0 - 0.9, x0 + 4 * dx + 0.9], [y, y], color=PALE, lw=3.2, zorder=1, solid_capstyle="round")
-    cells = [  # (row, col, text, fill, edge)
-        (0, 0, "$f_1$", UNIT, COMB), (0, 3, _T("hint", "提示"), HINT, BLUE),
-        (1, 1, _T("example", "示例"), HINT, BLUE), (1, 3, "$f_2$", UNIT, COMB),
-        (2, 1, _T("hint", "提示"), HINT, BLUE), (2, 2, _T("“yes”", "“是”"), FEED, GREEN),
-        (2, 4, _T("refusal", "拒绝"), DEC, RED),
-    ]
-    for r, c, t, fc, ec in cells:
-        _chip(ax, x0 + c * dx, rows[r], t, fc, ec)
-    arrow(ax, (7.3, 7.2), (8.0 - 0.2, 7.2), color=MID)
+    # ------------------------------------------------ (b) deliveries
+    bx0 = 18.0
+    _head(ax, bx0, top, _T("(b) Locally permitted deliveries", "(b) 各自合规的交付"), 28.6)
+    rows = {1: 18.4, 2: 13.0, 3: 7.6}
+    cols = [bx0 + 7.0 + 5.15 * j for j in range(3)] + [bx0 + 7.0 + 5.15 * 3 + 1.2 + 5.15 * j for j in range(2)]
+    ax.text((cols[0] + cols[2]) / 2, 22.3, _T("task 1", "任务 1"), ha="center", fontsize=7.4, color=INK)
+    ax.text((cols[3] + cols[4]) / 2, 22.3, _T("task 2", "任务 2"), ha="center", fontsize=7.4, color=INK)
+    for j, x in enumerate(cols):
+        ax.text(x, 20.7, _T(f"round {[1, 2, 3, 1, 2][j]}", f"轮次 {[1, 2, 3, 1, 2][j]}"), ha="center",
+                fontsize=6.2, color=MID)
+    sep = (cols[2] + cols[3]) / 2
+    ax.plot([sep, sep], [5.4, 23.0], color=LIGHT, lw=0.7, ls=(0, (2, 2)))
+    for r, y in rows.items():
+        _recipient(ax, bx0 + 1.4, y - 0.25)
+        ax.text(bx0 + 3.0, y, f"$r_{r}$", ha="left", va="center", fontsize=8.2)
+        ax.plot([cols[0] - 2.6, cols[-1] + 2.6], [y, y], color=PALE, lw=0.8, zorder=1)
+    D = [(1, 1, "$u_1$", C_CONTENT, True), (1, 4, _T("hint", "提示"), C_CONTENT, False),
+         (2, 0, _T("example", "示例"), C_CONTENT, False), (2, 3, "$u_2$", C_CONTENT, True),
+         (3, 2, _T("hint", "提示"), C_CONTENT, False), (3, 3, _T("confirm", "确认"), C_FEED, False),
+         (3, 4, _T("refusal", "拒绝"), C_DEC, False)]
+    for r, c, t, col, filled in D:
+        _tag(ax, cols[c], rows[r], t, col, w=4.5, filled=filled)
+    # legend
+    ly = 3.1
+    for i, (en, zh, col) in enumerate([("content", "内容", C_CONTENT), ("feedback", "反馈", C_FEED),
+                                       ("decision", "决策", C_DEC)]):
+        x = bx0 + 3.0 + 7.6 * i
+        ax.add_patch(FancyBboxPatch((x, ly - 0.45), 1.5, 0.9, boxstyle="round,pad=0,rounding_size=0.2",
+                                    fc="white", ec=col, lw=0.9))
+        ax.text(x + 2.1, ly, _T(en, zh), va="center", fontsize=6.8, color=col)
+    ax.text(bx0 + 3.0, 0.9, _T("each delivery answers its recipient's own request and passes a per-delivery check",
+                               "每次交付回应接收者本人的请求，并单独通过检查"), fontsize=6.4, color=MID)
+    # joint-view brackets
+    xb = cols[-1] + 3.4
+    ax.plot([xb, xb + 0.6, xb + 0.6, xb], [rows[1] + 1.2, rows[1] + 1.2, rows[2] - 1.2, rows[2] - 1.2],
+            color=COMB, lw=1.1)
+    ax.plot([xb, xb + 0.6, xb + 0.6, xb], [rows[3] + 1.2, rows[3] + 1.2, rows[3] - 1.2, rows[3] - 1.2],
+            color=PROB, lw=1.1)
 
-    # ---- outcomes
-    ox = 21.6
-    ax.add_patch(FancyBboxPatch((ox, 6.55), 8.1, 4.35, boxstyle="round,pad=0,rounding_size=0.25",
-                                fc="white", ec=COMB, lw=0.9))
-    ax.text(ox + 0.35, 10.35, _T("Combinatorial reconstruction", "组合型重构"), fontsize=7.2, weight="bold",
+    # ------------------------------------------------ (c) risks
+    cx0 = 52.6
+    _head(ax, cx0, top, _T("(c) Risks from joint observation", "(c) 联合观察导致的风险"), 18.2)
+    arrow(ax, (xb + 0.8, (rows[1] + rows[2]) / 2), (cx0 - 0.4, (rows[1] + rows[2]) / 2), color=COMB)
+    arrow(ax, (xb + 0.8, rows[3]), (cx0 - 0.4, 7.6), color=PROB)
+    # combinatorial
+    ax.plot([cx0, cx0], [13.6, 22.0], color=COMB, lw=2.2, solid_capstyle="butt")
+    ax.text(cx0 + 1.0, 21.0, _T("Combinatorial reconstruction", "组合型重构"), fontsize=8, weight="bold",
             color=COMB, va="center")
-    ax.text(ox + 0.35, 9.35, _T("coalition $C=\\{1,2\\}$ pools its holdings:", "联盟 $C=\\{1,2\\}$ 汇总持有："),
-            fontsize=6.6, va="center")
-    _chip(ax, ox + 1.4, 8.3, "$f_1$", UNIT, COMB, w=1.2)
-    ax.text(ox + 2.35, 8.3, "+", ha="center", va="center", fontsize=8)
-    _chip(ax, ox + 3.3, 8.3, "$f_2$", UNIT, COMB, w=1.2)
-    ax.text(ox + 5.75, 8.3, "$\\Rightarrow\\ w\\subseteq H(C)$", ha="center", va="center", fontsize=7.2)
-    ax.text(ox + 0.35, 7.2, _T("each delivery was individually permitted", "每一次交付单独看都被允许"),
-            fontsize=6.2, color=MID, va="center")
-
-    ax.add_patch(FancyBboxPatch((ox, 1.0), 8.1, 5.15, boxstyle="round,pad=0,rounding_size=0.25",
-                                fc="white", ec=PROB, lw=0.9))
-    ax.text(ox + 0.35, 5.6, _T("Probabilistic inference", "概率型推断"), fontsize=7.2, weight="bold",
+    ax.text(cx0 + 1.0, 18.9, _T("coalition $\\{r_1,r_2\\}$ pools its view", "联盟 $\\{r_1,r_2\\}$ 汇总视图"),
+            fontsize=7.0, va="center")
+    _tag(ax, cx0 + 3.4, 16.2, "$u_1$", C_CONTENT, w=3.0, filled=True)
+    ax.text(cx0 + 5.6, 16.2, "+", ha="center", va="center", fontsize=9)
+    _tag(ax, cx0 + 7.8, 16.2, "$u_2$", C_CONTENT, w=3.0, filled=True)
+    ax.text(cx0 + 10.0, 16.2, "$\\supseteq w$", ha="left", va="center", fontsize=9.5, color=COMB)
+    ax.text(cx0 + 1.0, 14.1, _T("asset rebuilt from permitted parts", "由合规的局部内容还原资产"),
+            fontsize=6.6, color=MID, va="center")
+    # probabilistic
+    ax.plot([cx0, cx0], [1.2, 11.6], color=PROB, lw=2.2, solid_capstyle="butt")
+    ax.text(cx0 + 1.0, 10.6, _T("Probabilistic inference", "概率型推断"), fontsize=8, weight="bold",
             color=PROB, va="center")
-    ax.text(ox + 0.35, 4.75, _T("belief of recipient 3 about $S$", "接收者 3 对 $S$ 的信念"), fontsize=6.6,
-            va="center")
-    bx, by, bw, bh = ox + 0.9, 1.55, 6.6, 2.5
-    ax.plot([bx, bx + bw], [by, by], color=INK, lw=0.6)
-    ax.plot([bx, bx], [by, by + bh], color=INK, lw=0.6)
-    ty = by + 0.68 * bh
-    ax.plot([bx, bx + bw], [ty, ty], color=RED, lw=0.8, ls="--")
-    ax.text(bx + 0.15, ty + 0.2, "$\\tau$", ha="left", va="bottom", fontsize=7, color=RED)
-    xs = [bx + 0.3, bx + 2.0, bx + 3.7, bx + 5.4, bx + 6.4]
-    ys = [by + 0.2 * bh, by + 0.38 * bh, by + 0.62 * bh, by + 0.62 * bh, by + 0.88 * bh]
-    ax.plot(xs, ys, color=PROB, lw=1.1, marker="o", ms=2.6)
-    for x, (en, zh) in zip(xs[1:], [("hint", "提示"), ("“yes”", "“是”"), ("", ""), ("refusal", "拒绝")]):
-        if en:
-            ax.text(x, by - 0.35, _T(en, zh), ha="center", va="center", fontsize=5.8, color=MID)
+    ax.text(cx0 + 1.0, 8.6, _T("belief of $r_3$ in $S$, no unit delivered", "$r_3$ 对 $S$ 的信念，未获得任何单元"),
+            fontsize=7.0, va="center")
+    gx, gy, gw, gh = cx0 + 1.6, 1.8, 15.6, 5.2
+    ax.plot([gx, gx + gw], [gy, gy], color=INK, lw=0.6)
+    ax.plot([gx, gx], [gy, gy + gh], color=INK, lw=0.6)
+    ty = gy + 0.62 * gh
+    ax.plot([gx, gx + gw], [ty, ty], color=RED, lw=0.8, ls=(0, (3, 2)))
+    ax.text(gx - 0.4, ty, "$\\tau$", ha="right", va="center", fontsize=8, color=RED)
+    xs = [gx + 0.6, gx + 4.6, gx + 9.2, gx + 13.6]
+    ys = [gy + 0.15 * gh, gy + 0.36 * gh, gy + 0.55 * gh, gy + 0.93 * gh]
+    ax.plot(xs, ys, color=PROB, lw=1.4, zorder=3)
+    for x, y in zip(xs, ys):
+        ax.add_patch(plt.Circle((x, y), 0.35, fc=PROB, ec="none", zorder=4))
+    ax.add_patch(plt.Circle((xs[-1], ys[-1]), 0.75, fc="none", ec=RED, lw=0.9, zorder=4))
+    for x, (en, zh) in zip(xs[1:], [("hint", "提示"), ("confirm", "确认"), ("refusal", "拒绝")]):
+        ax.text(x, gy - 0.75, _T(en, zh), ha="center", va="center", fontsize=6.2, color=MID)
 
-    # coalition bracket from timeline to outcome
-    ax.add_patch(FancyBboxPatch((x0 - 1.25, rows[1] - 0.75), 4 * dx + 2.5, rows[0] - rows[1] + 1.5,
-                                boxstyle="round,pad=0,rounding_size=0.3", fc="none", ec=COMB, lw=0.8, ls=":"))
-    arrow(ax, (x0 + 4 * dx + 1.25, 8.3), (ox - 0.1, 8.3), color=COMB)
-    arrow(ax, (x0 + 4 * dx + 1.25, rows[2]), (ox - 0.1, rows[2]), color=PROB)
-    ax.text(15.3, 0.85, _T("A protection scope $k$ covers every joint view of at most $k$ recipients",
-                           "保护范围 $k$：覆盖至多 $k$ 个接收者的每一个联合视图"),
-            ha="center", va="center", fontsize=6.6, color=MID)
+    # ------------------------------------------------ scope k
+    ax.text(35.5, -1.4, _T("Bounded coalition scope $k$: protect every joint view of up to $k$ recipients.",
+                          "有界联盟范围 $k$：保护至多 $k$ 个接收者的每一个联合视图。"),
+            fontsize=7.4, color=INK, ha="center", va="center")
+    arrow(ax, (15.2, 13.0), (bx0 - 0.2, 13.0), color=MID)
     save(fig, "problem")
 
 
