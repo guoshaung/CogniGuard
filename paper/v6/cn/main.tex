@@ -111,13 +111,15 @@ CogniGuard 沿三个并列的安全维度组织多智能体宿主中的保护（
 %% ===================================================================
 \section{相关工作}\label{sec:related}
 
+CogniGuard 的三个维度各有相关研究。本节只回顾与本文评估的两个维度直接相关的工作：受保护知识的推断控制与重构属于版权与知识保护维度，披露的执行、证据与审计属于审计与治理维度。学生画像的最小化披露与输出水印不在本文评估范围内，相关工作不在此展开。
+
 \paragraph{数据库中的推断控制与审计} 推断控制研究用户能从获准答案中推出何种信息。早期工作面向精确泄露审计统计数据库 \citep{chin1982auditing}；\citet{dinur2003revealing} 证明过多的精确答案会暴露数据；\citet{brodsky2000secure} 持续监控单个用户的逻辑推断信道；\citet{staddon2003dynamic} 研究了动态推断控制。\citet{woodruff2004private} 提出具有 $c$-合谋抵抗性的私有推断控制，为每个用户在每条记录上分配与系统状态无关的固定查询配额。数据发布方面，\citet{deutsch2005privacy} 将合谋处理为对已发布视图之并的检查。针对已执行查询的离线审计，\citet{agrawal2004auditing} 采用带版本与时间戳的数据库状态重建，\citet{motwani2008auditing} 研究了 SQL 查询的批量审计，\citet{nabar2006towards} 综述了在线与离线查询审计。\citet{kenthapadi2005simulatable} 及其期刊版本 \citet{kenthapadi2013simulatable} 表明拒绝会泄露信息，可靠的审计方只能依据攻击者已知的信息作出决定。同类现象亦见于攻击者知晓匿名化算法的情形 \citep{wong2007minimality}，以及差分隐私系统的时间、预算与拒绝侧信道 \citep{haeberlen2011differential}。隐私的后验比语义见 \citet{kasiviswanathan2014semantics} 与 \citet{kifer2014pufferfish}，形式化隐私的标准工具见 \citet{dwork2014algorithmic}，语法匿名见 \citet{sweeney2002kanonymity}。
 
 \paragraph{面向语言模型智能体的泄露控制} \citet{patil2025sumleaks} 研究多智能体协作中的组合隐私风险，以思维链提示（CoT）、带显式敏感集合的 CoT（CoT+L）及进一步加入查询历史的 CoT+L+H 为基线，另提出 ToM 与 CoDef 两种防御，并采用语言模型评委进行评测。OCELOT \citep{ocelot2026} 是一种运行时中介，借助见证验证的规则实施降密，并将加性 min-entropy 计入所有 sink 之并上的同一预算，其账本支持篡改审计。PrivacyFlow \citep{privacyflow2026} 是规划层防御，在执行前标注数据流，并在 Execute、Block、Consult 三者中作出决定。以 Chinese Wall 模型 \citep{brewer1989chinese} 为代表的利益冲突策略同样限制主体间的信息流，但其方式纯粹基于访问。
 
 \paragraph{与已有构件的关系} CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋 \citep{deutsch2005privacy,ocelot2026}；按接收者检查；带版本证据的事后审计 \citep{agrawal2004auditing,motwani2008auditing}；哈希链审计日志 \citep{snodgrass2004tamper,haber1991timestamp}；“拒绝会泄露”这一现象 \citep{kenthapadi2005simulatable}；后验比上界 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}；以及将序贯决策建模为马尔可夫决策过程并以线性规划对偶与割平面求解 \citep{puterman1994mdp}。四值审计所依据的确定答案语义可追溯至 \citet{imielinski1984incomplete}。本文的贡献在于将这些构件组织于逐级保护范围与双语义判定之下，并给出审计的可靠性条件。
 
-\paragraph{研究缺口} \Cref{tab:capability} 依据各文献自身的描述比较能力，不比较数值。现有方法分别覆盖跨轮次累计、联合观察或概率推断中的一部分，尚无方法同时提供可逐级设定的保护范围 $k$、在同一状态上分别判定的两类泄露语义，以及支持独立审计且具备可靠性条件的交付证据。CogniGuard 正是针对这一组合而设计。
+\paragraph{研究缺口} \Cref{tab:capability} 依据各文献自身的描述比较能力，不比较数值。现有方法分别覆盖跨轮次累计、联合观察或概率推断中的一部分，尚无方法同时提供可逐级设定的保护范围 $k$、在同一状态上分别判定的两类泄露语义，以及支持独立审计且具备可靠性条件的交付证据。CogniGuard 的版权与知识保护维度与 CGC 正是针对这一组合而设计。
 
 \begin{table*}[!tb]
 \centering
@@ -140,6 +142,8 @@ CogniGuard 沿三个并列的安全维度组织多智能体宿主中的保护（
 
 %% ===================================================================
 \section{问题定义与威胁模型}\label{sec:formulation}
+
+本节形式化版权与知识保护维度中的累计披露问题，并给出 CGC 审计所依据的假设。基本对象与联盟不变式规定了可行菜单须满足的安全条件，保护范围 $k$ 是部署方设定的参数，威胁模型界定攻击者的能力以及审计保证的前提。
 
 \subsection{基本对象}\label{sec:objects}
 设 $\mathcal{P}$ 为主体集合。主体以服务端解析出的身份（如课堂会话的 owner）而非会话来识别，同一主体的全部会话因而共享同一状态。对受保护资产 $a$，授权接收范围为 $P_a\subseteq\mathcal{P}$，$N_a=|P_a|$；资产明确时简记为 $N$。
@@ -266,7 +270,7 @@ CGC 的事务执行负责将已授权的决策精化为一次实际交付。决�
 \section{实验评估}\label{sec:experiments}
 
 \subsection{证据类别与实验设置}\label{sec:exp-setup}
-实验围绕三项贡献展开。\cref{sec:exp-k,sec:exp-dual,sec:exp-opd} 评估有界联盟的双语义治理，依次考察保护范围的逐级权衡、两类语义各自的必要性及菜单内的效用组件；\cref{sec:exp-audit} 评估审计；\cref{sec:exp-external,sec:exp-host,sec:exp-natural,sec:exp-channels} 报告外部比较、真实宿主结果与观察信道刻画。
+实验评估本文聚焦的两个维度，隐私维度与水印扩展不在评估范围内。\cref{sec:exp-k,sec:exp-dual,sec:exp-opd} 评估版权与知识保护维度中有界联盟的双语义披露控制，依次考察保护范围的逐级权衡、两类语义各自的必要性及菜单内的效用组件；\cref{sec:exp-audit} 评估 CGC 的审计及其与策略版本的绑定；\cref{sec:exp-external,sec:exp-host,sec:exp-natural,sec:exp-channels} 报告外部比较、真实宿主结果与观察信道刻画，其中真实宿主部署的是组合型有界联盟闸门 + 部分 CGC 功能。
 
 每项结果归属唯一的证据类别，各类别分别报告。\ev{offline} 指在合成有限实例上进行精确枚举，不使用语言模型；\ev{runtime} 指在结构化输入上运行真实的运行时代码路径（release gate、宿主 sidecar、MySQL 或 SQLite 存储），同样不使用语言模型；\ev{real-host} 指在真实多智能体宿主中使用真实语言模型的端到端运行，均注明模型与运行次数。机制的形式性质（\ev{theoretical}）见 \cref{sec:framework}。
 
@@ -516,7 +520,7 @@ C4 响应时间及其他可见元数据 & 探索性分析（E-C4a，有混杂）
 
 \subsection{结果分析}
 
-\paragraph{主要发现} 在合成有限实例上，双语义控制器使每个受保护视图同时满足两类约束；保护范围 $k$ 的逐级结果量化了暴露、效用与开销之间的权衡；两类语义缺一不可；菜单内的效用组件不改变上述结论。当策略选择可模拟，或以经认证的版本重放策略时，审计是可靠的。在真实宿主中，组合型有界联盟闸门 + 部分 CGC 功能在其覆盖范围内拦截了人为注入的互补见证攻击，按主体持久化的账本拦截了跨会话累计。
+\paragraph{主要发现} 就版权与知识保护维度而言，在合成有限实例上，双语义控制器使每个受保护视图同时满足两类约束；保护范围 $k$ 的逐级结果量化了暴露、效用与开销之间的权衡；两类语义缺一不可；菜单内的效用组件不改变上述结论。就 CGC 而言，当策略选择可模拟，或以经认证的版本重放策略时，审计是可靠的。在真实宿主中，组合型有界联盟闸门 + 部分 CGC 功能在其覆盖范围内拦截了人为注入的互补见证攻击，按主体持久化的账本拦截了跨会话累计。
 
 \paragraph{联盟保护的依据} 联盟重构仅在人为注入互补知识或对抗性分工时出现，自然交互中未出现联盟重构。$k>1$ 的依据因此来自威胁模型：授权范围内的合谋无法由数据排除，治理层须在合谋发生之前划定保护范围，而非在观察到合谋后被动响应。
 

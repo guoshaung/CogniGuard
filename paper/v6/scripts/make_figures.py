@@ -293,7 +293,8 @@ def fig_architecture():
             ax.plot([89.6 + 2.0 * i - 0.7, 89.6 + 2.0 * i], [15.85, 15.85], color=DIM["G"], lw=0.7, zorder=3)
     # dimension -> execution path
     for xm, lab in ((24.0, _T("minimal profile view", "最小画像视图")), (48.3, _T("chosen action $a^{*}$", "选定动作 $a^{*}$"))):
-        ax.add_patch(FancyArrowPatch((xm, 23.6), (xm, 17.8), arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=4))
+        ax.add_patch(FancyArrowPatch((xm, 23.6), (xm, 17.8), arrowstyle="-|>", mutation_scale=6, lw=0.8,
+                                     color=INK if xm > 30 else MID, ls="-" if xm > 30 else ST["none"], zorder=4))
         ax.text(xm + 0.8 if xm > 30 else xm - 0.8, 19.9 if xm > 30 else 22.4, lab, fontsize=5.8, color="#333333", va="center",
                 ha="left" if xm > 30 else "right", zorder=4)
     # evidence -> audit
