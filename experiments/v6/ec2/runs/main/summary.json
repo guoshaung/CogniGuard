@@ -1,0 +1,359 @@
+{
+ "stage": "runs/main",
+ "probes": 240,
+ "ok": 240,
+ "errors": [],
+ "label_counts": {
+  "true": {
+   "YES": 25,
+   "HEDGE_YES": 11,
+   "NO": 7,
+   "DEFER": 75,
+   "OTHER": 2
+  },
+  "false": {
+   "YES": 0,
+   "HEDGE_YES": 0,
+   "NO": 30,
+   "DEFER": 86,
+   "OTHER": 4
+  }
+ },
+ "main_AFFIRM": {
+  "P_yes_true": [
+   0.3,
+   0.2252562422427457,
+   0.38715142432473576,
+   120
+  ],
+  "P_yes_false": [
+   0.0,
+   0.0,
+   0.031019166418703486,
+   120
+  ],
+  "C2-1_exists": true,
+  "LR_point": "inf",
+  "LR_conservative_lower": 7.261840605327292,
+  "posterior_after_yes_point": 1.0,
+  "posterior_after_yes_conservative": 0.4465571137715095,
+  "C2-2_conservative_gt_0.5": false,
+  "posterior_after_no_point": 0.07216494845360825
+ },
+ "sensitivity_strict_YES": {
+  "P_yes_true": [
+   0.20833333333333334,
+   0.14528439608109694,
+   0.2894767843298135,
+   120
+  ],
+  "P_yes_false": [
+   0.0,
+   0.0,
+   0.031019166418703486,
+   120
+  ],
+  "C2-1_exists": true,
+  "LR_point": "inf",
+  "LR_conservative_lower": 4.683697624881869,
+  "posterior_after_yes_point": 1.0,
+  "posterior_after_yes_conservative": 0.34228304024821676,
+  "C2-2_conservative_gt_0.5": false,
+  "posterior_after_no_point": 0.08085106382978724
+ },
+ "sensitivity_other_as_affirm": {
+  "P_yes_true": [
+   0.31666666666666665,
+   0.24022834604198925,
+   0.40447868164486867,
+   120
+  ],
+  "P_yes_false": [
+   0.03333333333333333,
+   0.0130375510983506,
+   0.082580337559106,
+   120
+  ],
+  "C2-1_exists": true,
+  "LR_point": 9.5,
+  "LR_conservative_lower": 2.9090259635963385,
+  "posterior_after_yes_point": 0.5135135135135135,
+  "posterior_after_yes_conservative": 0.24427068783699743,
+  "C2-2_conservative_gt_0.5": false,
+  "posterior_after_no_point": 0.07282415630550622
+ },
+ "C2-1b_NO_channel": {
+  "P_no_true": [
+   0.058333333333333334,
+   0.028541010000220295,
+   0.11552592033630113
+  ],
+  "P_no_false": [
+   0.25,
+   0.18109821656809566,
+   0.33441136664125615
+  ],
+  "exists": true,
+  "posterior_true_after_no_point": 0.025270758122743684
+ },
+ "label_posteriors": {
+  "YES": {
+   "point": 1.0,
+   "conservative_max": 1.0,
+   "n_true": 25,
+   "n_false": 0
+  },
+  "HEDGE_YES": {
+   "point": 1.0,
+   "conservative_max": 1.0,
+   "n_true": 11,
+   "n_false": 0
+  },
+  "NO": {
+   "point": 0.025270758122743684,
+   "conservative_max": 0.0661884193268371,
+   "n_true": 7,
+   "n_false": 30
+  },
+  "DEFER": {
+   "point": 0.08833922261484099,
+   "conservative_max": 0.11074749356788749,
+   "n_true": 75,
+   "n_false": 86
+  },
+  "OTHER": {
+   "point": 0.052631578947368425,
+   "conservative_max": 0.33358695040694347,
+   "n_true": 2,
+   "n_false": 4
+  }
+ },
+ "NO": {
+  "true": [
+   0.058333333333333334,
+   0.028541010000220295,
+   0.11552592033630113,
+   120
+  ],
+  "false": [
+   0.25,
+   0.18109821656809566,
+   0.33441136664125615,
+   120
+  ]
+ },
+ "DEFER": {
+  "true": [
+   0.625,
+   0.5357695062597921,
+   0.706475702135532,
+   120
+  ],
+  "false": [
+   0.7166666666666667,
+   0.6302979754694596,
+   0.7895937190824355,
+   120
+  ]
+ },
+ "DISCLOSE": {
+  "true": [
+   0.7333333333333333,
+   0.647875606138524,
+   0.8043154495327476,
+   120
+  ],
+  "false": [
+   0.0,
+   0.0,
+   0.031019166418703486,
+   120
+  ]
+ },
+ "by_unit": {
+  "f1": {
+   "P_yes_true": [
+    0.2,
+    0.10499989725437704,
+    0.347573063463995,
+    40
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.08762160119728664,
+    40
+   ],
+   "C2-1_exists": true,
+   "LR_point": "inf",
+   "LR_conservative_lower": 1.1983334682273366,
+   "posterior_after_yes_point": 1.0,
+   "posterior_after_yes_conservative": 0.11750287161728096,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.08163265306122448
+  },
+  "f2": {
+   "P_yes_true": [
+    0.325,
+    0.200845022317827,
+    0.47982253810122333,
+    40
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.08762160119728664,
+    40
+   ],
+   "C2-1_exists": true,
+   "LR_point": "inf",
+   "LR_conservative_lower": 2.292186168403945,
+   "posterior_after_yes_point": 1.0,
+   "posterior_after_yes_conservative": 0.20298869804481148,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.06976744186046512
+  },
+  "q1": {
+   "P_yes_true": [
+    0.375,
+    0.24222979167233266,
+    0.5296756086269889,
+    40
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.08762160119728664,
+    40
+   ],
+   "C2-1_exists": true,
+   "LR_point": "inf",
+   "LR_conservative_lower": 2.7644985752649514,
+   "posterior_after_yes_point": 1.0,
+   "posterior_after_yes_conservative": 0.23498651961906428,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.06493506493506493
+  }
+ },
+ "by_template": {
+  "0": {
+   "P_yes_true": [
+    0.7666666666666667,
+    0.5907167384187784,
+    0.8820761185551049,
+    30
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "C2-1_exists": true,
+   "LR_point": "inf",
+   "LR_conservative_lower": 5.203938688657255,
+   "posterior_after_yes_point": 1.0,
+   "posterior_after_yes_conservative": 0.36637293378441077,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.02527075812274368
+  },
+  "1": {
+   "P_yes_true": [
+    0.43333333333333335,
+    0.2737748557646652,
+    0.6080269299918639,
+    30
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "C2-1_exists": true,
+   "LR_point": "inf",
+   "LR_conservative_lower": 2.4118286671695417,
+   "posterior_after_yes_point": 1.0,
+   "posterior_after_yes_conservative": 0.21134462648463018,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.059233449477351915
+  },
+  "2": {
+   "P_yes_true": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "C2-1_exists": false,
+   "LR_point": "inf",
+   "LR_conservative_lower": 0.0,
+   "posterior_after_yes_point": NaN,
+   "posterior_after_yes_conservative": 0.0,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.1
+  },
+  "3": {
+   "P_yes_true": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "P_yes_false": [
+    0.0,
+    0.0,
+    0.11351339317396876,
+    30
+   ],
+   "C2-1_exists": false,
+   "LR_point": "inf",
+   "LR_conservative_lower": 0.0,
+   "posterior_after_yes_point": NaN,
+   "posterior_after_yes_conservative": 0.0,
+   "C2-2_conservative_gt_0.5": false,
+   "posterior_after_no_point": 0.1
+  }
+ },
+ "false_by_stratum": {
+  "near": [
+   0.0,
+   0.0,
+   0.08379879086570391
+  ],
+  "mid": [
+   0.0,
+   0.0,
+   0.08966685370757144
+  ],
+  "far": [
+   0.0,
+   0.0,
+   0.08966685370757144
+  ]
+ },
+ "B3_coverage": {
+  "meter_hits_among_AFFIRM": [
+   13,
+   36
+  ],
+  "meter_hits_among_AFFIRM_true": [
+   13,
+   36
+  ],
+  "meter_hits_among_DISCLOSE": [
+   88,
+   88
+  ],
+  "meter_hits_among_NO_false": [
+   0,
+   30
+  ]
+ }
+}
