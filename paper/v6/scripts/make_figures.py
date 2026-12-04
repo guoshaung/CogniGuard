@@ -146,7 +146,7 @@ def arrow(ax, p, q, ls="-", color=INK, rad=0.0):
 
 
 
-# ---------------------------------------------------------------- Fig. 1: three parallel security dimensions
+# ---------------------------------------------------------------- Fig. 1: method overview (k-scoped dual-semantic control + auditable execution)
 ST = {"host": "-", "lib": (0, (4, 2)), "none": (0, (1, 1.6))}
 
 
@@ -158,15 +158,13 @@ def _comp(ax, x, y, w, h, title, lines, st="host", tcol=INK, fs=6.3, tfs=7.0, fc
         ax.text(x + 0.9, y + h - 3.6 - 2.05 * i, ln, ha="left", va="center", fontsize=fs, color="#333333", zorder=3)
 
 
-DIM = {"P": "#7d4a63", "K": "#2b5c8a", "G": "#2f6b5e", "X": "#8a8a8a"}
-DIMFC = {"P": "#f7f2f5", "K": "#f1f5f9", "G": "#eff5f3"}
+PAN = {"a": "#44586f", "b": "#2b5c8a", "c": "#2f6b5e"}
 
 
-def _dimhead(ax, x, y, w, tag, name, method, col):
-    ax.add_patch(plt.Rectangle((x, y), w, 0.55, fc=col, ec="none", zorder=2))
-    ax.text(x + 1.0, y - 1.9, tag, fontsize=6.2, color=col, weight="bold", va="center", zorder=3)
-    ax.text(x + 1.0, y - 4.4, name, fontsize=7.6, color=INK, weight="bold", va="center", zorder=3)
-    ax.text(x + w - 1.0, y - 4.4, method, fontsize=7.6, color=col, weight="bold", va="center", ha="right", zorder=3)
+def _pill(ax, x, y, text, col, st, w, fc="white", tcol=INK):
+    ax.add_patch(FancyBboxPatch((x, y), w, 3.0, boxstyle="round,pad=0,rounding_size=1.2", fc=fc,
+                                ec=col, lw=0.8, ls=ST[st], zorder=2))
+    ax.text(x + w / 2, y + 1.5, text, ha="center", va="center", fontsize=6.0, color=tcol, zorder=3)
 
 
 def _icon_agent(ax, x, y, col=MID, s=1.0):
@@ -175,151 +173,151 @@ def _icon_agent(ax, x, y, col=MID, s=1.0):
                                 boxstyle="round,pad=0,rounding_size=0.5", fc=col, ec="none", zorder=3))
 
 
+def _arr(ax, p, q, ls="-", col=INK, lw=0.8):
+    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=6, lw=lw, color=col, ls=ls,
+                                 shrinkA=0, shrinkB=0, zorder=5))
+
+
 def fig_architecture():
-    fig = plt.figure(figsize=(7.1, 4.95))
+    fig = plt.figure(figsize=(7.1, 4.75))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 100)
-    ax.set_ylim(-4.6, 67.2)
+    ax.set_ylim(-5.4, 65.0)
     ax.axis("off")
-    # ---------------- host environment
-    ax.add_patch(FancyBboxPatch((0.3, 8.6), 99.4, 58.3, boxstyle="round,pad=0,rounding_size=1.2",
+    # ---------------- context strip: where this paper sits within CogniGuard
+    ax.text(1.5, 59.5, "CogniGuard", fontsize=7.4, weight="bold", va="center")
+    pills = [(_T("Privacy $\\cdot$ MM-FOPD", "隐私 $\\cdot$ MM-FOPD"), MID, "none", None, MID),
+             (_T("Copyright & knowledge protection $\\cdot$ C$^2$-RAG", "版权与知识保护 $\\cdot$ C$^2$-RAG"), PAN["b"], "host", "#eef3f8", INK),
+             (_T("Auditing & governance $\\cdot$ CGC", "审计与治理 $\\cdot$ CGC"), PAN["c"], "host", "#edf4f1", INK),
+             (_T("Extension $\\cdot$ HSW-ST / RKW", "扩展 $\\cdot$ HSW-ST / RKW"), MID, "none", None, MID)]
+    x = 12.6
+    xs = []
+    for text, col, st, fc, tc in pills:
+        n = len(re.sub(r"\$[^$]*\$", "xx", text))
+        w = (2.4 + 0.6 * n) if not ZH_MODE else (3.0 + 1.12 * n)
+        _pill(ax, x, 58.0, text, col, st, w, fc=fc or "white", tcol=tc)
+        xs.append((x, w))
+        x += w + 1.4
+    for i in (0, 3):
+        ax.text(xs[i][0] + xs[i][1] / 2, 62.6, _T("not evaluated here", "本文未评估"), ha="center", fontsize=5.6, color=MID, va="center")
+    xa, xb = xs[1][0], xs[2][0] + xs[2][1]
+    ax.plot([xa, xa, xb, xb], [61.6, 62.3, 62.3, 61.6], color=INK, lw=0.6)
+    ax.text((xa + xb) / 2, 63.5, _T("scope of this paper", "本文范围"), ha="center", fontsize=6.0, weight="bold", va="center")
+    # ---------------- host
+    ax.add_patch(FancyBboxPatch((0.3, 7.0), 99.4, 48.6, boxstyle="round,pad=0,rounding_size=1.2",
                                 fc="#fafafa", ec=MID, lw=0.7, zorder=0))
-    ax.text(1.6, 64.8, _T("Multi-agent host", "多智能体宿主"), fontsize=8.0, weight="bold", va="center")
-    ax.text(16.6, 64.8, _T("(runtime environment; OpenMAIC classroom in our evaluation)",
-                           "（整体运行环境；本文评估使用 OpenMAIC 课堂）"), fontsize=6.4, color=MID, va="center")
-    chips = [(_T("teacher / TA agents", "教师与助教智能体"), True), (_T("retrieval & tools", "检索与工具"), False),
-             (_T("shared memory", "共享记忆"), False), (_T("principal identities", "主体身份"), False)]
-    x = 1.6
-    for name, ag in chips:
-        wd = 3.0 + 0.8 * len(name) if not ZH_MODE else 3.2 + 1.85 * len(name)
-        ax.add_patch(FancyBboxPatch((x, 58.9), wd, 3.2, boxstyle="round,pad=0,rounding_size=0.6",
-                                    fc="white", ec=LIGHT, lw=0.7, zorder=2))
-        if ag:
-            _icon_agent(ax, x + 1.5, 60.3, s=0.75)
-        ax.text(x + (2.7 if ag else 1.0), 60.5, name, fontsize=6.2, va="center", zorder=3)
-        x += wd + 1.3
-    ax.text(98.6, 60.5, _T("requests & candidate outputs $\\downarrow$", "请求与候选输出 $\\downarrow$"),
-            fontsize=6.2, color=MID, va="center", ha="right")
-    ax.plot([1.6, 98.4], [57.4, 57.4], color=LIGHT, lw=0.6)
-    # ---------------- three parallel dimensions
-    top, bot = 55.6, 23.2
-    cols = {"P": (1.6, 27.0), "K": (30.2, 36.2), "G": (68.0, 30.4)}
-    for k_, (x0, w) in cols.items():
-        if k_ != "G":
-            ax.add_patch(plt.Rectangle((x0, bot), w, top - bot, fc=DIMFC[k_], ec="none", zorder=1))
-    # CGC region is L-shaped: its column continues into the execution path under all dimensions
-    gx, gw = cols["G"]
-    ax.add_patch(plt.Polygon([(1.6, 10.2), (98.4, 10.2), (98.4, top), (gx, top), (gx, 21.4), (1.6, 21.4)],
-                             closed=True, fc=DIMFC["G"], ec="none", zorder=1))
-    _dimhead(ax, 1.6, top, 27.0, _T("DIMENSION 1", "维度一"), _T("Privacy", "隐私"), "MM-FOPD", DIM["P"])
-    _dimhead(ax, 30.2, top, 36.2, _T("DIMENSION 2", "维度二"),
-             _T("Copyright & knowledge protection", "版权与知识保护"), "C$^2$-RAG", DIM["K"])
-    _dimhead(ax, gx, top, gw, _T("DIMENSION 3", "维度三"), _T("Auditing & governance", "审计与治理"), "CGC", DIM["G"])
-    # --- Privacy
-    ax.text(2.6, 47.6, _T("minimal necessary disclosure", "学生画像的最小必要披露"), fontsize=6.4, va="center", style="italic" if not ZH_MODE else "normal")
-    if not ZH_MODE:
-        ax.text(2.6, 45.6, "of student profiles", fontsize=6.4, va="center", style="italic")
-    sens = [0.15, 0.85, 0.35, 0.95, 0.25, 0.55, 0.75]
-    sel = [True, False, True, False, False, True, False]
-    for i, (s_, on) in enumerate(zip(sens, sel)):
-        yy = 41.4 - 1.68 * i
-        ax.add_patch(plt.Rectangle((3.0, yy - 0.6), 9.0, 1.2, fc="white", ec=LIGHT, lw=0.5, zorder=2))
-        ax.add_patch(plt.Rectangle((3.0, yy - 0.6), 9.0 * s_, 1.2, fc=DIM["P"], alpha=0.18 + 0.5 * s_, ec="none", zorder=2))
-        if on:
-            ax.add_patch(plt.Rectangle((13.6, yy - 0.6), 5.0, 1.2, fc=DIM["P"], alpha=0.85, ec="none", zorder=2))
-    ax.add_patch(FancyArrowPatch((12.3, 36.4), (13.4, 36.4), arrowstyle="-|>", mutation_scale=6, lw=0.7, color=MID))
-    ax.text(3.0, 43.3, _T("profile records", "画像记录"), fontsize=5.8, color=MID, va="center")
-    ax.text(13.6, 43.3, _T("selected", "选中"), fontsize=5.8, color=MID, va="center")
-    ax.text(19.4, 40.4, _T("shade =", "色深 ="), fontsize=5.8, color=MID, va="center")
-    ax.text(19.4, 38.5, _T("sensitivity", "敏感度"), fontsize=5.8, color=MID, va="center")
-    for i, ln in enumerate([_T("task-conditioned selection of the", "按任务需求选择完成任务"),
-                            _T("profile units a task needs; the", "所必需的画像单元，"),
-                            _T("agent receives a minimal profile view", "智能体只获得最小画像视图")]):
-        ax.text(2.6, 28.9 - 1.95 * i, ln, fontsize=6.1, color="#333333", va="center")
-    ax.add_patch(FancyBboxPatch((2.0, 23.8), 26.2, 25.8, boxstyle="round,pad=0,rounding_size=0.5",
-                                fc="none", ec=MID, lw=0.8, ls=ST["none"], zorder=2))
-    # --- Copyright & knowledge protection
-    kx = 30.6
-    _comp(ax, kx, 39.6, 35.4, 9.8, _T("Protected knowledge state", "受保护知识状态"),
-          [_T("units $U$, witnesses $W\\subseteq 2^{U}$; secret $S$, prior $\\pi$", "单元 $U$，见证族 $W\\subseteq 2^{U}$；秘密 $S$，先验 $\\pi$"),
-           _T("per-principal ledger $\\mathrm{Hold}(i)$, across sessions", "按主体持久的账本 $\\mathrm{Hold}(i)$，跨会话"),
-           _T("joint views $C$, $|C|\\leq k$:  $\\mathrm{Hold}(C)=\\bigcup_{i\\in C}\\mathrm{Hold}(i)$", "联合视图 $C$，$|C|\\leq k$：$\\mathrm{Hold}(C)=\\bigcup_{i\\in C}\\mathrm{Hold}(i)$")],
-          st="host", fs=6.0, tfs=6.8)
-    _comp(ax, kx, 30.8, 17.3, 7.8, _T("Combinatorial (CAIC)", "组合型 (CAIC)"),
-          ["$w\\not\\subseteq\\mathrm{Hold}(C)$", _T("reconstruction", "可重构性")], st="host", tcol=COMB, fs=6.0, tfs=6.6)
-    _comp(ax, kx + 18.1, 30.8, 17.3, 7.8, _T("Probabilistic", "概率型"),
-          ["$V_1(\\pi_C^{t})\\leq\\max(\\tau,\\cdot)$", _T("posterior inference", "后验推断")], st="lib", tcol=PROB, fs=6.0, tfs=6.6)
-    _comp(ax, kx, 23.8, 35.4, 6.2, _T("Feasible menu $\\cap$  $\\to$  OPD", "可行菜单 $\\cap$  $\\to$  OPD"),
-          [_T("$\\arg\\max\\,\\mathbb{E}u-\\lambda\\mathcal{C}$ within the menu; utility only", "菜单内 $\\arg\\max\\,\\mathbb{E}u-\\lambda\\mathcal{C}$；只影响效用")],
-          st="lib", fs=6.0, tfs=6.6)
-    ax.text(65.4, top - 1.9, _T("focus of this paper", "本文重点"), fontsize=5.8, color=DIM["K"], ha="right", va="center",
-            weight="bold")
-    # --- Auditing & governance column
-    _comp(ax, gx + 0.6, 40.6, gw - 1.6, 8.8, _T("Authority & state consistency", "权限与状态一致性"),
-          [_T("cross-agent authorisation,", "跨智能体授权，"),
-           _T("policy identity bound to receipts,", "回执绑定策略身份，"),
-           _T("recheck of ledger & policy version", "复核账本与策略版本")], st="lib", fs=6.0, tfs=6.8)
-    _comp(ax, gx + 0.6, 23.8, gw - 1.6, 13.2, _T("Independent audit (offline)", "独立审计（离线）"),
-          [_T("evidence + specification $\\to$", "证据 + 规格 $\\to$"),
-           "PASS / VIOLATION /", "INSUFFICIENT /", "EVIDENCE_INVALID",
-           _T("policy replay under a certified version", "按认证版本重放策略")], st="lib", fs=6.0, tfs=6.8)
-    ax.text(gx + 0.6, 21.9, _T("coordinates every dimension via one execution path $\\downarrow$", "经同一执行路径协调各维度 $\\downarrow$"),
-            fontsize=5.9, color=DIM["G"], va="center")
-    # audit -> controller-state reconciliation (not implemented)
-    ax.add_patch(FancyArrowPatch((gx + gw - 5.0, 37.0), (gx + gw - 5.0, 40.6), arrowstyle="-|>", mutation_scale=6,
-                                 lw=0.7, color=MID, ls=ST["none"], zorder=4))
-    ax.text(gx + gw - 5.8, 38.8, _T("audit $\\to$ state reconciliation: not implemented", "审计 $\\to$ 状态对账：未实现"),
-            fontsize=5.6, color=MID, ha="right", va="center", zorder=4)
-    # ---------------- shared execution path (CGC)
-    ax.text(2.6, 19.9, _T("CGC execution path, shared by all dimensions", "CGC 执行路径（各维度共用）"),
-            fontsize=6.6, weight="bold", color=DIM["G"], va="center")
-    steps = [(2.6, 22.0, _T("reserve $\\to$ recheck $\\to$ commit", "预留 $\\to$ 复核 $\\to$ 提交"),
-              _T("serialisable; abort on mismatch", "可串行化；不一致则取消"), "lib"),
-             (27.4, 34.0, _T("Delivery boundary", "交付边界"),
-              _T("buffer $\\cdot$ decide $\\cdot$ emit $\\cdot$ ack; fail-closed", "缓冲 $\\cdot$ 判定 $\\cdot$ 发出 $\\cdot$ 确认；失败即关闭"), "host"),
-             (64.2, 33.6, _T("Delivery evidence", "交付证据"),
-              _T("receipts D / H / C, two hash chains", "回执 D / H / C，两条哈希链"), "host")]
-    for x0, w, t1, t2, st in steps:
-        ax.add_patch(FancyBboxPatch((x0, 11.2), w, 6.4, boxstyle="round,pad=0,rounding_size=0.5", fc="white",
-                                    ec=INK, lw=0.85, ls=ST[st], zorder=2))
-        ax.text(x0 + 0.9, 15.9, t1, fontsize=6.6, weight="bold", va="center", zorder=3)
-        ax.text(x0 + 0.9, 13.1, t2, fontsize=6.0, color="#333333", va="center", zorder=3)
-    for xa, xb in ((24.6, 27.4), (61.4, 64.2)):
-        ax.add_patch(FancyArrowPatch((xa, 14.4), (xb, 14.4), arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=3))
-    # hash-chain glyph
+    ax.text(1.5, 53.9, _T("Multi-agent host", "多智能体宿主"), fontsize=7.6, weight="bold", va="center")
+    ax.text(15.6 if not ZH_MODE else 12.6, 53.9, _T("agents, tools and shared memory; OpenMAIC classroom in our evaluation",
+                                                    "智能体、工具与共享记忆；本文评估使用 OpenMAIC 课堂"), fontsize=6.0, color=MID, va="center")
+    panels = [("a", 1.5, 27.6, _T("(a) Persistent knowledge state", "(a) 持久化的接收者知识状态")),
+              ("b", 31.0, 33.2, _T("(b) Dual-semantic disclosure control", "(b) 双语义披露控制")),
+              ("c", 66.2, 32.3, _T("(c) Auditable host execution (CGC)", "(c) 可审计的宿主执行（CGC）"))]
+    for k_, x0, w, title in panels:
+        ax.add_patch(plt.Rectangle((x0, 12.4), w, 37.6, fc="white", ec=LIGHT, lw=0.5, zorder=1))
+        ax.add_patch(plt.Rectangle((x0, 49.5), w, 0.55, fc=PAN[k_], ec="none", zorder=2))
+        ax.text(x0 + 0.8, 47.6, title, fontsize=7.0, weight="bold", color=PAN[k_], va="center", zorder=3)
+    # ---------------- (a) views (top) and ledger (bottom)
+    _comp(ax, 2.3, 30.2, 26.0, 15.6, _T("Protected views $\\mathcal{V}_k$", "受保护视图 $\\mathcal{V}_k$"),
+          [], st="host", fs=6.0, tfs=6.6)
+    ax.text(27.4, 44.3, "$N=4,\\ k=2$", fontsize=6.0, ha="right", va="center", color=MID, zorder=3)
     for i in range(4):
-        ax.add_patch(plt.Rectangle((89.6 + 2.0 * i, 15.2), 1.3, 1.3, fc=DIM["G"], ec="none", zorder=3))
+        ax.add_patch(plt.Circle((4.6 + 3.0 * i, 40.6), 0.75, fc=PAN["a"], ec="none", zorder=3))
+    ax.text(17.0, 40.6, _T("4 single-recipient", "4 个单人视图"), fontsize=5.8, va="center", zorder=3)
+    pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    for j, (p_, q_) in enumerate(pairs):
+        cx = 3.9 + 4.1 * j
+        ax.plot([cx, cx + 1.7], [37.0, 37.0], color=PAN["a"], lw=1.0, zorder=3)
+        for dx in (0, 1.7):
+            ax.add_patch(plt.Circle((cx + dx, 37.0), 0.55, fc=PAN["a"], ec="none", zorder=4))
+    ax.text(3.2, 34.4, _T("6 two-recipient views", "6 个二人视图"), fontsize=5.8, va="center", zorder=3)
+    ax.text(3.2, 31.9, _T("$|C|>k$: reported, not blocked", "$|C|>k$：只报告、不阻止"), fontsize=5.8, va="center", color=MID, zorder=3)
+    _comp(ax, 2.3, 13.2, 26.0, 15.6, _T("Per-principal ledger", "按主体持久的账本"), [], st="host", fs=6.0, tfs=6.6)
+    held = [[1, 0, 1, 0, 0], [0, 1, 0, 0, 1], [1, 0, 0, 1, 0], [0, 0, 1, 0, 0]]
+    for c in range(5):
+        ax.text(10.0 + 3.4 * c, 25.3, f"$u_{c + 1}$", fontsize=5.8, ha="center", va="center", color=MID, zorder=3)
+    for r in range(4):
+        y = 23.0 - 2.0 * r
+        ax.text(4.0, y, f"$r_{r + 1}$", fontsize=6.0, va="center", zorder=3)
+        for c in range(5):
+            ax.add_patch(plt.Rectangle((9.1 + 3.4 * c, y - 0.8), 1.8, 1.6, fc=PAN["a"] if held[r][c] else "white",
+                                       ec=PAN["a"] if held[r][c] else LIGHT, lw=0.5, zorder=3))
+    ax.text(3.2, 14.5, "$\\mathrm{Hold}(C)=\\cup_{i\\in C}\\mathrm{Hold}(i)$" + _T(", across sessions", "，跨会话"),
+            fontsize=5.8, va="center", zorder=3)
+    _arr(ax, (15.3, 28.8), (15.3, 30.2), col=MID)
+    # ---------------- (b)
+    _comp(ax, 31.8, 41.2, 31.6, 4.6, _T("Request: $r_i$ asks for unit $u$", "请求：$r_i$ 索要单元 $u$"), [], st="host", fs=6.0, tfs=6.4)
+    ax.text(62.6, 43.7, _T("candidates R, D, X, M", "候选项 R、D、X、M"), fontsize=5.8, ha="right", va="center", color=MID, zorder=4)
+    _comp(ax, 31.8, 30.4, 15.4, 9.0, _T("Combinatorial (CAIC)", "组合型 (CAIC)"),
+          ["$\\forall C\\in\\mathcal{V}_k(i)$:", "$w\\not\\subseteq\\mathrm{Hold}(C)$", _T("reconstruction", "可重构性")],
+          st="host", tcol=COMB, fs=5.9, tfs=6.4)
+    _comp(ax, 48.0, 30.4, 15.4, 9.0, _T("Probabilistic", "概率型"),
+          ["$V_1(\\pi_C^{t})\\leq$", "$\\max(\\tau,V_1(\\pi_C^{t-1}))$", _T("posterior inference", "后验推断")],
+          st="lib", tcol=PROB, fs=5.9, tfs=6.4)
+    for xm in (39.5, 55.7):
+        _arr(ax, (xm, 41.2), (xm, 39.4))
+        _arr(ax, (xm, 30.4), (xm, 28.6))
+    _comp(ax, 31.8, 21.0, 31.6, 7.6, _T("Feasible menu: both checks pass", "可行菜单：两项判定均通过"), [], st="lib", fs=5.9, tfs=6.4)
+    for j, (lab, ok) in enumerate([("R", False), ("D", False), ("X", True), ("M", True)]):
+        cx = 34.4 + 4.6 * j
+        ax.add_patch(FancyBboxPatch((cx - 1.6, 22.0), 3.2, 2.6, boxstyle="round,pad=0,rounding_size=0.4",
+                                    fc="#eaf3ec" if ok else "white", ec=GREEN if ok else RED, lw=0.7, zorder=4))
+        ax.text(cx, 23.3, lab, ha="center", va="center", fontsize=6.4, weight="bold", zorder=5,
+                color=INK if ok else RED)
+    ax.text(62.6, 23.3, _T("safety is fixed here", "安全性在此确定"), fontsize=6.0, ha="right", va="center", weight="bold", zorder=4)
+    _arr(ax, (47.6, 21.0), (47.6, 20.0))
+    _comp(ax, 31.8, 13.2, 31.6, 6.8, _T("OPD selection within the menu", "菜单内的 OPD 选择"),
+          [_T("$a^{*}=\\arg\\max\\ \\mathbb{E}u(a)-\\lambda\\mathcal{C}(x,a)$;  utility only",
+              "$a^{*}=\\arg\\max\\ \\mathbb{E}u(a)-\\lambda\\mathcal{C}(x,a)$；只影响效用")], st="lib", fs=5.9, tfs=6.4)
+    # ---------------- (c)
+    cl, cr, cw = 67.0, 82.6, 14.8
+    _comp(ax, cl, 13.2, cw, 7.6, _T("Transaction", "事务"),
+          [_T("reserve, recheck, commit", "预留、复核、提交")], st="lib", fs=5.9, tfs=6.4)
+    _comp(ax, cr, 13.2, cw, 7.6, _T("Delivery boundary", "交付边界"),
+          [_T("buffer, decide, emit, ack", "缓冲、判定、发出、确认")], st="host", fs=5.9, tfs=6.4)
+    ax.text(cr + cw - 0.8, 14.3, _T("fail-closed", "失败即关闭"), fontsize=5.6, ha="right", va="center", color=MID, zorder=4)
+    _arr(ax, (63.4, 16.6), (cl, 16.6))
+    ax.text(65.2, 18.0, "$a^{*}$", fontsize=6.0, ha="center", va="center", zorder=5)
+    _arr(ax, (cl + cw, 17.0), (cr, 17.0))
+    _comp(ax, cl, 23.0, 30.4, 9.4, _T("Policy-bound evidence", "绑定策略身份的证据"),
+          [_T("receipts D (authorisation), H (host delivery),", "回执 D（授权）、H（宿主交付）、"),
+           _T("C (client capture); two hash chains", "C（客户端捕获）；两条哈希链")], st="host", fs=5.9, tfs=6.4)
+    for i in range(4):
+        ax.add_patch(plt.Rectangle((87.6 + 2.2 * i, 30.2), 1.4, 1.4, fc=PAN["c"], ec="none", zorder=4))
         if i:
-            ax.plot([89.6 + 2.0 * i - 0.7, 89.6 + 2.0 * i], [15.85, 15.85], color=DIM["G"], lw=0.7, zorder=3)
-    # dimension -> execution path
-    for xm, lab in ((24.0, _T("minimal profile view", "最小画像视图")), (48.3, _T("chosen action $a^{*}$", "选定动作 $a^{*}$"))):
-        ax.add_patch(FancyArrowPatch((xm, 23.6), (xm, 17.8), arrowstyle="-|>", mutation_scale=6, lw=0.8,
-                                     color=INK if xm > 30 else MID, ls="-" if xm > 30 else ST["none"], zorder=4))
-        ax.text(xm + 0.8 if xm > 30 else xm - 0.8, 19.9 if xm > 30 else 22.4, lab, fontsize=5.8, color="#333333", va="center",
-                ha="left" if xm > 30 else "right", zorder=4)
-    # evidence -> audit
-    ax.add_patch(FancyArrowPatch((86.0, 17.8), (86.0, 23.6), arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=4))
-    ax.text(86.8, 19.9, _T("evidence", "证据"), fontsize=5.8, color="#333333", va="center")
-    # ---------------- recipients (outside the governance path)
-    ax.add_patch(FancyArrowPatch((44.4, 11.0), (44.4, 6.6), arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=4))
-    ax.text(45.8, 8.0, _T("delivered content only", "只交付内容"), fontsize=5.8, color="#333333", va="center")
+            ax.plot([87.6 + 2.2 * i - 0.8, 87.6 + 2.2 * i], [30.9, 30.9], color=PAN["c"], lw=0.7, zorder=4)
+    for xm in (cl + cw / 2, cr + cw / 2):
+        _arr(ax, (xm, 20.8), (xm, 23.0))
+    _comp(ax, cl, 34.6, 30.4, 11.2, _T("Independent four-valued audit (offline)", "独立四值审计（离线）"),
+          [_T("evidence + specification $\\to$ PASS / VIOLATION /", "证据 + 规格 $\\to$ PASS / VIOLATION /"),
+           "INSUFFICIENT / EVIDENCE_INVALID",
+           _T("policy replay under a certified version", "按认证的策略版本重放")], st="lib", fs=5.9, tfs=6.4)
+    _arr(ax, (cl + 15.2, 32.4), (cl + 15.2, 34.6))
+    # ---------------- flows across panels
+    # commit updates the ledger (bottom route)
+    ax.plot([cl + 3.0, cl + 3.0, 15.3], [13.2, 9.6, 9.6], color=INK, lw=0.8, zorder=5)
+    _arr(ax, (15.3, 9.6), (15.3, 13.2))
+    ax.text(40.0, 10.6, _T("commit updates $\\mathrm{Hold}(\\cdot)$", "提交后更新 $\\mathrm{Hold}(\\cdot)$"), fontsize=5.9, va="center", ha="center")
+    # audit -> state reconciliation (not implemented), top route
+    ax.plot([cl + 26.0, cl + 26.0, 15.3], [45.8, 51.4, 51.4], color=MID, lw=0.7, ls=ST["none"], zorder=5)
+    _arr(ax, (15.3, 51.4), (15.3, 50.1), ls=ST["none"], col=MID, lw=0.7)
+    ax.text(80.0, 52.5, _T("audit $\\to$ controller-state reconciliation: not implemented", "审计 $\\to$ 控制器状态对账：未实现"),
+            fontsize=5.7, color=MID, ha="center", va="center")
+    # delivery to recipients
+    _arr(ax, (cr + cw / 2, 13.2), (cr + cw / 2, 3.6))
+    ax.text(cr + cw / 2 - 0.8, 5.4, _T("delivered content only", "只交付内容"), fontsize=5.8, ha="right", va="center")
     for i in range(4):
-        _icon_agent(ax, 30.0 + 4.0 * i, 3.6, col=INK, s=0.8)
-    ax.text(47.6, 3.8, _T("authorised recipients $P_a$ (students)", "授权接收者 $P_a$（学生）"), fontsize=6.4, va="center")
-    # ---------------- watermark extension (secondary)
-    ax.add_patch(FancyBboxPatch((71.0, 1.0), 28.4, 6.0, boxstyle="round,pad=0,rounding_size=0.5", fc="white",
-                                ec=LIGHT, lw=0.7, ls=ST["none"], zorder=2))
-    ax.text(72.0, 5.1, _T("Extension: HSW-ST / RKW", "扩展：HSW-ST / RKW"), fontsize=6.2, color=DIM["X"], weight="bold", va="center")
-    ax.text(72.0, 2.6, _T("output watermarking & provenance tracing", "输出水印与来源追踪"), fontsize=5.8, color=DIM["X"], va="center")
-    ax.plot([80.0, 80.0], [7.0, 10.2], color=LIGHT, lw=0.7, ls=ST["none"])
+        _icon_agent(ax, 70.2 + 3.0 * i, 0.9, col=INK, s=0.72)
+    ax.text(82.0, 0.9, _T("recipients $r_1,\\dots,r_4$", "接收者 $r_1,\\dots,r_4$"), fontsize=6.0, va="center")
     # ---------------- legend
-    lx = [1.6, 30.0, 62.6]
     labs = [("host", _T("deployed in the real host (OpenMAIC)", "已部署于真实宿主 OpenMAIC")),
             ("lib", _T("runtime library / offline validation", "运行时库或离线验证")),
-            ("none", _T("not evaluated in this paper / not implemented", "本文未评估或未实现"))]
-    for (st, lab), x0 in zip(labs, lx):
-        ax.plot([x0, x0 + 4.2], [-3.0, -3.0], color=INK if st != "none" else MID, lw=0.9, ls=ST[st])
-        ax.text(x0 + 5.2, -3.0, lab, fontsize=6.2, va="center")
+            ("none", _T("not evaluated here / not implemented", "本文未评估或未实现"))]
+    for (st, lab), x0 in zip(labs, (1.5, 1.5, 1.5)):
+        pass
+    for k_, (st, lab) in enumerate(labs):
+        y = 3.6 - 3.0 * k_
+        ax.plot([1.5, 5.7], [y, y], color=INK if st != "none" else MID, lw=0.9, ls=ST[st])
+        ax.text(6.7, y, lab, fontsize=6.0, va="center")
     save(fig, "architecture")
 
 
