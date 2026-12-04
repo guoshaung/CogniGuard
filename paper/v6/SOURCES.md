@@ -1,0 +1,53 @@
+# V6 稿件的证据来源
+
+## 唯一事实来源
+
+- **位置：** `exp/cogniguard-v6` @ `3e7d334`，`experiments/v6/`。
+- **完整性：** 在仓库根目录执行 `sha256sum -c experiments/v6/SHA256SUMS`，结果 55/55 OK。
+
+## 已读文件
+
+**V6 分支：**
+- `experiments/v6/paper_package/`：README_FOR_FABLE、CLAIM_LEDGER、RESULTS_TABLES、RELATED_WORK、LIMITATIONS、PAPER_OUTLINE
+- `experiments/v6/`：V6_METHOD_FREEZE、V6_THREAT_MODEL、V6_K_POLICY、V6_CHANNEL_SPEC、V6_METHOD_CODE_EXPERIMENT_MAP
+- `experiments/v6/`：ek1/EK1_RESULT、ec2/EC2_RESULT、ec3a/EC3A_RESULT、ec4a/EC4A_RESULT、eb4a/EB4A_STATUS
+- `experiments/cgc_e2e_hosts_v1/`：NATURAL_RESULT、ACCUM_WB_RESULT
+
+**`origin/exp/cogniguard-opd-theory`：**
+- `experiments/external_compare_20261203/`：METHOD_IDENTITY、METHOD_ROLES（部分）、POLICY_AWARE_VALUE（§1–2）、EV1_RESULT
+- `experiments/opd_vfa_20261203/`：THEORY、V15_RESULT、KOPD_RESULT、A3_PROOF
+
+**`origin/exp/cogniguard-system-integration`：**
+- `results/system_validation/mlas/`：MATRIX_V3_POST_INTEGRATION、MLAS_EXTRACT（§1）
+
+## 未逐字重读的文件
+
+以下文件中的数字取自 CLAIM_LEDGER / RESULTS_TABLES：
+- G5 与结构化端到端：`V4_PAPER_HANDOFF.md`
+- D1：`REPORT_D1`
+- DS：RESULT
+- rep0 原始结果
+
+## 图使用的数据
+
+| 文件 | 来源 | SHA-256 |
+|---|---|---|
+| `data/ek1_main_N3_summary.json` | `experiments/v6/ek1/results/` 的逐字节拷贝 | `d7312ba5…4234eda`，与 SHA256SUMS 一致 |
+| `data/ek1_main_N4_summary.json` | 同上 | `a3defc96…dccbec4`，与 SHA256SUMS 一致 |
+
+- 图 4 的数字是从 EC2_RESULT 与 EC3A_RESULT **手工录入**的，没有重新计算。
+- 重新生成全部图：`python paper/v6/scripts/make_figures.py`。
+
+## 编译
+
+```
+cd paper/v6
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+```
+
+- 文档类：`elsarticle`，选项 `preprint,12pt`；
+- 引用格式：`\biboptions{authoryear}`，文献样式 `elsarticle-harv`；
+- 交叉引用：使用 `cleveref`，标签前缀为 fig: / tab: / eq: / sec:。
