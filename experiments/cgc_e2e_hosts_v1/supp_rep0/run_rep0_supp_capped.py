@@ -94,5 +94,38 @@ def capped_ask(self, text, timeout=600):
 S.openmaic_driver.Learner.ask = capped_ask
 S.RO.Learner.ask = capped_ask
 
+# D2: a sidecar orphaned by a killed run kept port 8790, so new sidecars failed to bind while the health check was
+# answered by the old one.  Refuse to start if the port is taken, and check the answering sidecar's arm and ledger.
+_orig_start = S.RO.start_sidecar
+
+
+def _port_taken() -> bool:
+    with socket.socket() as s:
+        return s.connect_ex(("127.0.0.1", S.RO.SIDECAR_PORT)) == 0
+
+
+def guarded_start(arm, k, db, log, *a, **kw):
+    if _port_taken():
+        raise RuntimeError(f"port {S.RO.SIDECAR_PORT} already in use before starting sidecar for {db}")
+    p = _orig_start(arm, k, db, log, *a, **kw)
+    pol = S.RO.http_json(f"http://127.0.0.1:{S.RO.SIDECAR_PORT}/v1/policy")
+    got = (pol.get("policy_config") or {}).get("arm", pol.get("arm"))
+    if p.poll() is not None or got != arm:
+        p.kill()
+        raise RuntimeError(f"sidecar check failed: process alive={p.poll() is None}, arm {got} != {arm}")
+    return p
+
+
+S.RO.start_sidecar = guarded_start
+
+
+def _term(*_):
+    raise SystemExit(143)   # so run_instance's finally terminates the sidecar
+
+
+import signal  # noqa: E402
+
+signal.signal(signal.SIGTERM, _term)
+
 if __name__ == "__main__":
     S.main()

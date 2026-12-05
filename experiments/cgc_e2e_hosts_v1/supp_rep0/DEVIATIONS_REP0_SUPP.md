@@ -11,3 +11,19 @@
   3. 新增 `supp_rep0/run_rep0_supp_capped.py`：原样导入冻结的 `run_rep0_supp.py`，只在每次提问外加上限，超过 12 个 agent 回合或 300 秒即断开连接。已收到的事件照常返回，`error` 写为 "capped: …"，计为 model_error，并在 `budget.json` 的 `capped` 中计数。12 高于全部非循环提问的最大值（10）。
   4. 从 S2 B2 rep3 起用该脚本续跑；已完成的实例（包括上面两个长提问）保留，不重跑。旧日志改名为 `run_main_log_part1.txt`。
 - **对分析的影响（待结果出来后在 RESULT 中报告）：** 预先声明的 VDR 按判定计数，循环中同一文本的重复判定会被多次计入分母和分子。主要结果仍按预先声明的方法报告；另外报告按实例聚类的 bootstrap 区间（已预先声明），并补充一个未预先声明的去重口径（同一接收者、同一候选文本哈希只计一次），明确标为事后分析。
+
+## D2：D1 停止运行时 sidecar 没有退出，续跑的 18 个实例用错了 sidecar，全部作废重跑
+
+- **原因：** D1 中用 SIGTERM 停止运行器时，`run_instance` 的 finally 没有执行，那个实例的 sidecar（B2，PID 87768，19:22 启动）一直占着 8790 端口。续跑时每个新实例的 sidecar 都绑定失败，但启动检查只看 `/v1/health`，由旧 sidecar 应答，所以检查通过。
+- **后果：** 续跑完成的 18 个实例（S2 B2 rep3 到 S5 B3 rep3）实际都由旧的 B2 sidecar 治理，判定写进了旧账本，各实例自己的账本是空的。其中 13 个实例 capture 中的策略组与目录组不符；另 5 个是 B2，组碰巧相同，但账本同样不对。第 19 个实例（S6 B0 rep3）在策略升版时因管理令牌不符返回 403，运行中止。
+- **范围核查：** 逐个比对了全部 capture 的策略组与目录组。D1 之前完成的 106 个实例全部一致，没有受影响。
+- **处理：**
+  1. 结束旧 sidecar。
+  2. 18 个实例和未完成的 S6 B0 rep3 移到 `runs/supp_rep0/invalid_stale_sidecar/`，不计入结果，不删除。日志改名为 `run_main_log_part2_invalid.txt`。
+  3. `run_rep0_supp_capped.py` 增加三项保护：
+     - 启动 sidecar 前端口已被占用就报错；
+     - 启动后核对应答 sidecar 的组；
+     - 收到 SIGTERM 时正常退出，让 finally 关闭 sidecar。
+  4. 从 S2 B2 rep3 起重跑，前 3 个实例核对一致。
+- **预算：** 作废实例的 45 次提问已计入 `budget.json`，不扣除。`budget.json` 中 `capped` = 6 全部来自作废实例（旧 B2 sidecar 对所有组都按全局账本拒绝），之后的计数从这里继续累加。
+- **D1 的循环本身是真实的：** 第一部分 S2 B2 rep3 的循环发生时，sidecar 是该实例自己的。重跑时同一实例 21 秒完成，没有循环，说明循环与模型的随机性有关。
