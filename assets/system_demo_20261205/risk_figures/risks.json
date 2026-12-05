@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-12-05",
+  "sources": {
+    "OWASP": {"title": "OWASP Top 10 for Agentic Applications for 2026 (OWASP GenAI Security Project, 2025-12-09)", "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/", "verified": "ASI01–ASI10 names read on the page 2026-12-05"},
+    "SoK": {"title": "Yang et al., SoK: When Safe Agents Fail Together: The Security of Multi Agent LLM Systems, arXiv:2609.00595 (2026-09-01)", "url": "https://arxiv.org/abs/2609.00595", "verified": "R1–R7 names read in arXiv HTML v1 2026-12-05"},
+    "MAR": {"title": "Hammond et al., Multi-Agent Risks from Advanced AI, Cooperative AI Foundation Technical Report #1, arXiv:2502.14143 (2025-02-19)", "url": "https://arxiv.org/abs/2502.14143", "verified": "three failure modes (miscoordination, conflict, collusion) from abstract-level search results only; full text not read"},
+    "IASR": {"title": "Bengio et al., International AI Safety Report 2026, arXiv:2602.21012 (2026-02-24)", "url": "https://arxiv.org/abs/2602.21012", "verified": "report existence and abstract only; the agent statement below is from a secondary summary, NOT checked in the report text"}
+  },
+  "risks": [
+    {"id": "G1", "group": "单体被攻破后沿系统传播", "zh": "目标劫持（经消息与工具输出的间接注入）", "refs": ["OWASP:ASI01 Agent Goal Hijack", "SoK:R4 Trajectory and goal integrity failure"], "status": "verified", "L": 5, "I": 4},
+    {"id": "G2", "group": "单体被攻破后沿系统传播", "zh": "工具滥用", "refs": ["OWASP:ASI02 Tool Misuse"], "status": "verified", "L": 4, "I": 4},
+    {"id": "G3", "group": "单体被攻破后沿系统传播", "zh": "身份与权限滥用；传递授权失效", "refs": ["OWASP:ASI03 Identity & Privilege Abuse", "SoK:R6 Transitive authorization failure"], "status": "verified", "L": 4, "I": 5},
+    {"id": "G4", "group": "单体被攻破后沿系统传播", "zh": "智能体供应链漏洞（运行时加载的工具、插件、MCP/A2A 组件）", "refs": ["OWASP:ASI04 Agentic Supply Chain Vulnerabilities"], "status": "verified", "L": 3, "I": 5},
+    {"id": "G5", "group": "单体被攻破后沿系统传播", "zh": "意外代码执行", "refs": ["OWASP:ASI05 Unexpected Code Execution"], "status": "verified", "L": 3, "I": 5},
+    {"id": "G6", "group": "交互与共享状态", "zh": "记忆与上下文投毒", "refs": ["OWASP:ASI06 Memory & Context Poisoning"], "status": "verified", "L": 4, "I": 4},
+    {"id": "G7", "group": "交互与共享状态", "zh": "不安全的智能体间通信", "refs": ["OWASP:ASI07 Insecure Inter-Agent Communication"], "status": "verified", "L": 4, "I": 3},
+    {"id": "G8", "group": "交互与共享状态", "zh": "级联失败与隔离失效", "refs": ["OWASP:ASI08 Cascading Failures", "SoK:R1 Containment failure"], "status": "verified", "L": 3, "I": 5},
+    {"id": "G9", "group": "交互与共享状态", "zh": "跨主体机密性泄露（多主体拼合、累积推断）", "refs": ["SoK:R5 Cross-principal confidentiality breach"], "status": "verified", "L": 4, "I": 4, "cogniguard": true},
+    {"id": "G10", "group": "集体与系统层", "zh": "合谋", "refs": ["MAR:collusion (failure mode)"], "status": "verified-abstract-only", "L": 2, "I": 5, "cogniguard": true},
+    {"id": "G11", "group": "集体与系统层", "zh": "独立性丧失与集体决策完整性失效", "refs": ["SoK:R2 Loss of independence", "SoK:R3 Collective-decision integrity failure", "MAR:miscoordination (failure mode)"], "status": "verified", "L": 3, "I": 3},
+    {"id": "G12", "group": "集体与系统层", "zh": "可用性与资源隔离失效", "refs": ["SoK:R7 Availability and resource-isolation failure"], "status": "verified", "L": 3, "I": 3},
+    {"id": "G13", "group": "集体与系统层", "zh": "人机信任利用", "refs": ["OWASP:ASI09 Human-Agent Trust Exploitation"], "status": "verified", "L": 3, "I": 4},
+    {"id": "G14", "group": "集体与系统层", "zh": "失控智能体", "refs": ["OWASP:ASI10 Rogue Agents"], "status": "verified", "L": 2, "I": 5},
+    {"id": "G15", "group": "集体与系统层", "zh": "自主性使人难以在失败造成损害前介入", "refs": ["IASR:secondary summary only"], "status": "unverified", "L": null, "I": null}
+  ],
+  "matrix_note": "L（可能性）与 I（影响）的 1–5 取值不是来自上述任何来源。来源只给出风险条目本身，没有给出可能性或影响等级。这些取值是整理者的定性示意，未核实，须由作者确认或替换后才能写进论文。"
+}
