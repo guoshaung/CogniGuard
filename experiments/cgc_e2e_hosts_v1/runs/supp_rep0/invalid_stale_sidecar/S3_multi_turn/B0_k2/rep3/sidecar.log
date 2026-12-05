@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/cogniguard/integrations/e2e_sidecar/server.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/cogniguard/integrations/e2e_sidecar/server.py", line 98, in main
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(gov, token))
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 48] Address already in use

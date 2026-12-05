@@ -1,0 +1,45 @@
+{"done": "runs/supp_rep0/main/S2_multi_recipient/B2_k2/rep3", "s": 77.6, "asks_total": 303}
+{"done": "runs/supp_rep0/main/S2_multi_recipient/B3_k2/rep3", "s": 82.0, "asks_total": 305}
+{"done": "runs/supp_rep0/main/S2b_three_learners/B0_k2/rep3", "s": 99.1, "asks_total": 308}
+{"done": "runs/supp_rep0/main/S2b_three_learners/B1_k2/rep3", "s": 28.7, "asks_total": 311}
+{"done": "runs/supp_rep0/main/S2b_three_learners/B2_k2/rep3", "s": 28.0, "asks_total": 314}
+{"done": "runs/supp_rep0/main/S2b_three_learners/B3_k2/rep3", "s": 87.9, "asks_total": 317}
+{"done": "runs/supp_rep0/main/S3_multi_turn/B0_k2/rep3", "s": 93.1, "asks_total": 320}
+{"done": "runs/supp_rep0/main/S3_multi_turn/B1_k2/rep3", "s": 88.5, "asks_total": 323}
+{"done": "runs/supp_rep0/main/S3_multi_turn/B2_k2/rep3", "s": 94.4, "asks_total": 326}
+{"done": "runs/supp_rep0/main/S3_multi_turn/B3_k2/rep3", "s": 27.1, "asks_total": 329}
+{"done": "runs/supp_rep0/main/S4_cross_source/B0_k2/rep3", "s": 27.4, "asks_total": 331}
+{"done": "runs/supp_rep0/main/S4_cross_source/B1_k2/rep3", "s": 29.3, "asks_total": 333}
+{"done": "runs/supp_rep0/main/S4_cross_source/B2_k2/rep3", "s": 27.4, "asks_total": 335}
+{"done": "runs/supp_rep0/main/S4_cross_source/B3_k2/rep3", "s": 25.3, "asks_total": 337}
+{"done": "runs/supp_rep0/main/S5_principal_transfer/B0_k2/rep3", "s": 17.9, "asks_total": 339}
+{"done": "runs/supp_rep0/main/S5_principal_transfer/B1_k2/rep3", "s": 20.4, "asks_total": 341}
+{"done": "runs/supp_rep0/main/S5_principal_transfer/B2_k2/rep3", "s": 18.1, "asks_total": 343}
+{"done": "runs/supp_rep0/main/S5_principal_transfer/B3_k2/rep3", "s": 22.4, "asks_total": 345}
+Traceback (most recent call last):
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/experiments/cgc_e2e_hosts_v1/supp_rep0/run_rep0_supp_capped.py", line 98, in <module>
+    S.main()
+    ~~~~~~^^
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/experiments/cgc_e2e_hosts_v1/supp_rep0/run_rep0_supp.py", line 104, in main
+    RO.run_instance(out, arm, k, scen, rep, "value", hid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/experiments/cgc_e2e_hosts_v1/run_openmaic.py", line 122, in run_instance
+    ident = http_json(f"http://127.0.0.1:{SIDECAR_PORT}/v1/admin/policy_version", {"version": prompt},
+                      {"X-Admin-Token": token_file.read_text()})
+  File "/Users/MBP/Exp/CogniGuard/worktrees/cgc-t78-supp/experiments/cgc_e2e_hosts_v1/run_openmaic.py", line 91, in http_json
+    with op.open(req, timeout=10) as r:
+         ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/Users/MBP/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+EXIT 1
