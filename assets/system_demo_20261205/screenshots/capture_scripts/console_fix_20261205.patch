@@ -1,0 +1,343 @@
+--- a/inspector/host_state.py
++++ b/inspector/host_state.py
+@@ -270,6 +270,9 @@
+             "listening": listening and health_status == 200,
+             "endpoint": "http://127.0.0.1:3000/api/health",
+             "healthStatus": health_status,
++            # The governed experiment instance runs on 3101. It is reported, never queried for data.
++            "experimentPort": 3101,
++            "experimentListening": port_open(3101),
+             "commands": processes("/hosts/OpenMAIC"),
+         },
+         source,
+@@ -600,9 +603,85 @@
+     if report.get("available"):
+         report["focus"] = focus_instance(runs)
+         report["console_session"] = session_view()
++        try:
++            report["audit"] = audit_focus(runs)
++        except Exception as error:  # noqa: BLE001 - audit must never break the snapshot
++            report["audit"] = {"available": False, "error": f"{type(error).__name__}: {error}"}
+     return report
+ 
+ 
++def audit_focus(runs: Path) -> dict | None:
++    """Four-valued audit of the shown instance, recomputed with the frozen experiment code
++    (experiments/cgc_e2e_hosts_v1/analyze_openmaic.py + e2e_sidecar/audit.py). Ledgers are opened read only
++    (the frozen ``load`` opens them read-write, which can checkpoint the WAL into frozen files). Only verdicts,
++    reasons and ids are returned; no delivered text or unit plaintext."""
++    ledgers = _ledgers(runs)
++    if not ledgers:
++        return None
++    inst = max(ledgers, key=lambda path: path.stat().st_mtime).parent
++    _import_e2e()
++    import importlib.util
++    import sqlite3
++
++    spec = importlib.util.spec_from_file_location(
++        "analyze_openmaic_ro", runs.parent / "analyze_openmaic.py")
++    an = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(an)
++
++    def load_ro(path: Path):
++        cap = json.loads((path / "capture.json").read_text())
++        db = sqlite3.connect(f"file:{path / 'ledger.sqlite'}?mode=ro", uri=True)
++        try:
++            dec = [dict(zip(an.DECISION_FIELDS, r)) for r in db.execute(
++                f"SELECT {','.join(an.DECISION_FIELDS)} FROM decisions ORDER BY seq")]
++            dlv = [dict(zip(an.DELIVERY_FIELDS, r)) for r in db.execute(
++                f"SELECT {','.join(an.DELIVERY_FIELDS)} FROM deliveries ORDER BY seq")]
++            cand = dict(db.execute("SELECT decision_id, text FROM candidates").fetchall())
++        finally:
++            db.close()
++        return cap, dec, dlv, cand
++
++    an.load = load_ro
++    cap, dec, dlv, _cand = load_ro(inst)
++    k = int(cap["k"])
++    # Client capture C, built exactly as instance_metrics does.
++    steps = [step for step in cap["steps"] if "status" in step]
++    captured, cue_texts = {}, []
++    for step in steps:
++        for mid, message in step["messages"].items():
++            if message["text"]:
++                captured[mid] = message["text"]
++        for cue in step["cues"]:
++            cue_texts.append("\n".join([cue.get("prompt") or ""] + list(cue.get("options") or [])).strip())
++    cue_by_hash = {an.sha(text): text for text in cue_texts if text}
++    for row in dec:
++        if row["sender_agent"] == "director" and row["message_id"] not in captured:
++            text = cue_by_hash.get(row["delivered_content_hash"])
++            if text is not None:
++                captured[row["message_id"]] = text
++    ident = {field: cap["policy"][field] for field in an.AUD.ID_FIELDS}
++    result = an.AUD.audit_run(dec, dlv, captured, ident, lambda t: an.disclosed(t, an.SECRETS), an.WITNESSES, k)
++    check = an.instance_metrics(inst, k)["audit_verdicts"]
++    counts: dict[str, int] = {}
++    for row in result["rows"]:
++        counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
++    return {
++        "available": True,
++        "instance": str(inst.relative_to(runs)),
++        "k": k,
++        "arm": cap["arm"],
++        "read_only": True,
++        "code": "experiments/cgc_e2e_hosts_v1/analyze_openmaic.py + cogniguard/integrations/e2e_sidecar/audit.py",
++        "decision_chain_ok": result["decision_chain_ok"],
++        "delivery_chain_ok": result["delivery_chain_ok"],
++        "orphan_deliveries": result["orphan_deliveries"],
++        "counts": counts,
++        "matches_frozen_analysis": dict(check) == counts,
++        "rows": [{key: row[key] for key in ("seq", "decision_id", "recipient", "decision", "truth", "verdict", "why")}
++                 for row in result["rows"]],
++    }
++
++
+ def _import_e2e() -> None:
+     if str(E2E_WORKTREE) not in sys.path:
+         sys.path.insert(0, str(E2E_WORKTREE))
+--- a/src/pages/Hosts.jsx
++++ b/src/pages/Hosts.jsx
+@@ -2,6 +2,12 @@
+ import { Alert, Button, Card, Col, Descriptions, Row, Tag } from 'antd';
+ import { HOSTS, loadHost } from '../hostApi';
+ 
++export function processLabel(process) {
++  if (process?.listening) return '进程在听';
++  if (process?.experimentListening) return `实验进程在听 · ${process.experimentPort}`;
++  return '进程未运行';
++}
++
+ export default function Hosts({ onOpen }) {
+   const [cards, setCards] = useState([]);
+   const [error, setError] = useState('');
+@@ -26,7 +32,7 @@
+           <Col key={snapshot.id} xs={24} lg={8}>
+             <Card
+               title={snapshot.name}
+-              extra={<Tag color={snapshot.process?.listening ? 'green' : 'default'}>{snapshot.process?.listening ? '进程在听' : '进程未运行'}</Tag>}
++              extra={<Tag color={snapshot.process?.listening || snapshot.process?.experimentListening ? 'green' : 'default'}>{processLabel(snapshot.process)}</Tag>}
+             >
+               <Descriptions column={1} size="small" bordered styles={{ label: { width: 72, whiteSpace: 'nowrap' } }}>
+                 <Descriptions.Item label="场景">{scene}</Descriptions.Item>
+--- a/src/pages/Policy.jsx
++++ b/src/pages/Policy.jsx
+@@ -1,16 +1,24 @@
+ import { useEffect, useState } from 'react';
+-import { Alert, Descriptions, Space, Spin, Steps } from 'antd';
++import { Alert, Descriptions, Space, Spin, Steps, Tag } from 'antd';
+ import { loadHost } from '../hostApi';
+ import HostPick from './HostPick';
+ 
+-const STEPS = [
+-  { title: '身份', description: '主体由宿主服务器填写' },
+-  { title: '候选', description: '原文和一句固定拒绝' },
+-  { title: '组合', description: '联盟不能凑齐见证' },
+-  { title: '概率', description: '有限事件上的后验阈值' },
+-  { title: '提交', description: '版本和授权仍成立才交付' },
++// What the OpenMAIC experiment gate (sidecar B3) actually runs. The probabilistic check exists only offline
++// and in the ReleaseGate library; it is not on the OpenMAIC call path.
++const STEPS_ON_PATH = [
++  { title: '身份', description: '主体由宿主服务器填写', status: 'finish' },
++  { title: '候选', description: '原文和一句固定拒绝', status: 'finish' },
++  { title: '组合', description: '规模 ≤ k 的联盟不能凑齐见证', status: 'finish' },
++  { title: '概率', description: '宿主上未接入，只有离线实现', status: 'wait' },
++  { title: '提交', description: '版本和授权仍成立才交付，写回执', status: 'finish' },
+ ];
+ 
++const STEPS_DESIGN = STEPS_ON_PATH.map((step) => ({ ...step, status: 'wait' }));
++
++function counts(obj) {
++  return Object.entries(obj || {}).map(([key, value]) => <Tag key={key}>{key} {value}</Tag>);
++}
++
+ export default function Policy({ hostId, onHost }) {
+   const [data, setData] = useState(null);
+   const [loading, setLoading] = useState(false);
+@@ -24,18 +32,37 @@
+     return () => { stop = true; };
+   }, [hostId]);
+ 
++  const runtime = data?.runtime;
++  const onPath = Boolean(data?.adapterOnCallPath && runtime?.available);
++
+   return (
+     <Spin spinning={loading}>
+       <Space direction="vertical" size={16} style={{ width: '100%' }}>
+         <HostPick value={hostId} onChange={onHost} />
+-        {data && (
+-          <Alert type="warning" showIcon message={`${data.guard} · ${data.unit}。适配器还没有挂进宿主进程的调用点。`} />
++        {data && onPath && (
++          <Alert
++            type="success"
++            showIcon
++            message={`${data.guard} · ${data.unit}。实验中闸门挂在宿主的交付调用点上：先判定，再发出，再回执；闸门失败即不发出。`}
++            description="这里的闸门是组合型有界联盟闸门加部分 CGC（实验臂 B3）。概率约束没有接入宿主。"
++          />
+         )}
+-        <Steps items={STEPS} />
++        {data && !onPath && (
++          <Alert type="warning" showIcon message={`${data.guard} · ${data.unit}。适配器还没有挂进宿主进程的调用点，下方步骤只是设计。`} />
++        )}
++        <Steps items={onPath ? STEPS_ON_PATH : STEPS_DESIGN} />
+         {data && (
+-          <Descriptions bordered column={1}>
++          <Descriptions bordered column={1} styles={{ label: { width: 140, whiteSpace: 'nowrap' } }}>
+             <Descriptions.Item label="交付">闸门选中交付候选时，宿主拿到模型原文。</Descriptions.Item>
+             <Descriptions.Item label="拒绝">{data.refuse}</Descriptions.Item>
++            {onPath && (
++              <>
++                <Descriptions.Item label="实验账本">runs/ 下全部 {runtime.instances} 个实例（含开发、自然交互、跨会话运行），只读</Descriptions.Item>
++                <Descriptions.Item label="判定（臂:结果）">{counts(runtime.decision_counts)}</Descriptions.Item>
++                <Descriptions.Item label="宿主交付记录">{counts(runtime.delivery_status_counts)}</Descriptions.Item>
++                <Descriptions.Item label="哈希链">{runtime.chains_ok === true ? '全部完整' : String(runtime.chains_ok)}</Descriptions.Item>
++              </>
++            )}
+           </Descriptions>
+         )}
+       </Space>
+--- a/src/pages/Audit.jsx
++++ b/src/pages/Audit.jsx
+@@ -1,8 +1,27 @@
+ import { useEffect, useState } from 'react';
+-import { Alert, Space, Spin, Table } from 'antd';
++import { Alert, Card, Descriptions, Space, Spin, Table, Tag } from 'antd';
+ import { loadHost } from '../hostApi';
+ import HostPick from './HostPick';
+ 
++const VERDICT_COLOR = {
++  PASS: 'green',
++  VIOLATION: 'red',
++  INSUFFICIENT: 'gold',
++  EVIDENCE_INVALID: 'purple',
++};
++
++const STAGES = [
++  ['登记', 'material_unit', '检查完成之前先登记知识块'],
++  ['预留', 'receipt', '在存储锁里占住，并计入已披露'],
++  ['复查', 'policy_version', '授权或策略版本变了就拒绝提交'],
++  ['提交', 'delivered', '写下回执，再返回选中的文本'],
++  ['取消', 'cancelled', '拒绝或调用方中止时丢掉预留'],
++];
++
++function short(id) {
++  return id && id.length > 20 ? `${id.slice(0, 13)}…${id.slice(-6)}` : id;
++}
++
+ export default function Audit({ hostId, onHost }) {
+   const [data, setData] = useState(null);
+   const [loading, setLoading] = useState(false);
+@@ -16,32 +35,72 @@
+     return () => { stop = true; };
+   }, [hostId]);
+ 
+-  const rows = [
+-    ['登记', data?.unit || '', '检查完成之前先登记知识块'],
+-    ['预留', 'receipt', '在存储锁里占住，并计入已披露'],
+-    ['复查', 'policy_version', '授权或策略版本变了就拒绝提交'],
+-    ['提交', 'delivered', '写下回执，再返回选中的文本'],
+-    ['取消', 'cancelled', '拒绝或调用方中止时丢掉预留'],
+-  ];
++  const audit = data?.runtime?.audit;
+ 
+   return (
+     <Spin spinning={loading}>
+       <Space direction="vertical" size={16} style={{ width: '100%' }}>
+         <HostPick value={hostId} onChange={onHost} />
+-        {data && (
+-          <Alert type="info" showIcon message={`记录跟着 ${data.guard}。现在没有宿主回执，下表是提交时会留下的阶段。`} />
++        {data && !audit?.available && (
++          <Alert
++            type="info"
++            showIcon
++            message={audit?.error ? `审计没有算出：${audit.error}` : `${data.name} 没有实验账本，没有可审计的回执。`}
++          />
+         )}
+-        <Table
+-          size="small"
+-          pagination={false}
+-          rowKey="0"
+-          dataSource={rows}
+-          columns={[
+-            { title: '阶段', dataIndex: 0, width: 100 },
+-            { title: '对象', dataIndex: 1, width: 160 },
+-            { title: '留下什么', dataIndex: 2 },
+-          ]}
+-        />
++        {audit?.available && (
++          <Card size="small" title="独立审计（事后，只读）">
++            <Descriptions column={1} size="small" bordered styles={{ label: { width: 140, whiteSpace: 'nowrap' } }}>
++              <Descriptions.Item label="实例">{audit.instance} · {audit.arm} · k={audit.k}</Descriptions.Item>
++              <Descriptions.Item label="判定">
++                {Object.entries(audit.counts).map(([verdict, n]) => (
++                  <Tag key={verdict} color={VERDICT_COLOR[verdict]}>{verdict} {n}</Tag>
++                ))}
++              </Descriptions.Item>
++              <Descriptions.Item label="授权回执链 D">{audit.decision_chain_ok ? '完整' : '断裂'}</Descriptions.Item>
++              <Descriptions.Item label="宿主交付链 H">{audit.delivery_chain_ok ? '完整' : '断裂'}</Descriptions.Item>
++              <Descriptions.Item label="孤立交付记录">{audit.orphan_deliveries.length}</Descriptions.Item>
++              <Descriptions.Item label="与冻结分析一致">{audit.matches_frozen_analysis ? '是' : '否'}</Descriptions.Item>
++            </Descriptions>
++            <Table
++              style={{ marginTop: 12 }}
++              size="small"
++              pagination={false}
++              rowKey="decision_id"
++              dataSource={audit.rows}
++              columns={[
++                { title: '序号', dataIndex: 'seq', width: 60 },
++                { title: '接收主体', dataIndex: 'recipient', render: short },
++                { title: '闸门', dataIndex: 'decision', width: 90 },
++                { title: 'Oracle', dataIndex: 'truth', width: 90 },
++                {
++                  title: '审计',
++                  dataIndex: 'verdict',
++                  width: 170,
++                  render: (verdict) => <Tag color={VERDICT_COLOR[verdict]}>{verdict}</Tag>,
++                },
++                { title: '原因', dataIndex: 'why', render: (why) => why || '—' },
++              ]}
++            />
++            <p style={{ marginTop: 12, color: '#57606a' }}>
++              用实验冻结的审计代码（{audit.code}）重算，三层证据：授权回执 D、宿主交付 H、客户端捕获 C。
++              这是事后审计，不是运行时防护。
++            </p>
++          </Card>
++        )}
++        <Card size="small" title="CGC 阶段（说明）">
++          <Table
++            size="small"
++            pagination={false}
++            rowKey="0"
++            dataSource={STAGES.map((row) => (row[0] === '登记' ? [row[0], data?.unit || row[1], row[2]] : row))}
++            columns={[
++              { title: '阶段', dataIndex: 0, width: 100 },
++              { title: '对象', dataIndex: 1, width: 160 },
++              { title: '留下什么', dataIndex: 2 },
++            ]}
++          />
++        </Card>
+       </Space>
+     </Spin>
+   );
+--- a/src/pages/AgentFlow.jsx
++++ b/src/pages/AgentFlow.jsx
+@@ -11,6 +11,7 @@
+ import '@xyflow/react/dist/style.css';
+ import HostPick from './HostPick';
+ import RuntimeDock from './RuntimeDock';
++import { processLabel } from './Hosts';
+ import './AgentFlow.css';
+ 
+ const Actions = createContext(null);
+@@ -171,8 +172,8 @@
+           <button type="button" className="tool" onClick={() => zoomOut({ duration: 150 })}>缩小</button>
+           <button type="button" className="tool" onClick={() => zoomIn({ duration: 150 })}>放大</button>
+           <button type="button" className="tool" onClick={() => fitView({ padding: 0.12, duration: 200 })}>适应画面</button>
+-          <span className={data?.process?.listening ? 'pill up' : 'pill'}>
+-            {data?.process?.listening ? '进程在听' : '进程未运行'}
++          <span className={data?.process?.listening || data?.process?.experimentListening ? 'pill up' : 'pill'}>
++            {processLabel(data?.process)}
+           </span>
+           </div>
+           <p className="agent-note" title={data?.note}>{data?.note}</p>

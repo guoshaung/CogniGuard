@@ -1,6 +1,6 @@
 # CogniGuard “系统实现与展示”章节素材（2026-12-05）
 
-本目录只新增文件。没有修改任何实验、结果、冻结数据或其他分支。截图过程只读实验账本（SQLite `mode=ro`），没有调用付费 API。
+本目录只新增文件。没有修改任何实验、结果、冻结数据或其他分支。截图过程只读实验账本（SQLite `mode=ro`），没有调用付费 API。截图前修正了控制台三个页面的错误显示（§2.4），改动在 `.project/visualization`（未提交），补丁存于 `screenshots/capture_scripts/console_fix_20261205.patch`。
 
 | 目录 | 内容 |
 |---|---|
@@ -36,20 +36,20 @@
 
 | 项目 | 值 |
 |---|---|
-| 截取时间 | 2026-12-05 06:19:09–06:19:36 UTC（北京时间 14:19），逐张见 `capture_log.json` |
+| 截取时间 | 2026-12-05 06:30:08–06:30:58 UTC（北京时间 14:30），控制台修正之后。逐张时间与所固定的账本见 `capture_log.json` |
 | 截取方式 | 本机 Google Chrome 无头模式，CDP `Page.captureScreenshot`，视口 1440 × 900，设备像素比 2（PNG 2880 × 1800）。脚本 `capture_scripts/shoot.mjs`、`spec.json` |
 | 控制台 | `.project/visualization`（React + Vite，代码未提交，`.project` 所在提交 1ccd6bd） |
-| Inspector | `.project/visualization/inspector/host_state.py`，与正在 127.0.0.1:8766 运行的为同一份代码 |
+| Inspector | `.project/visualization/inspector/host_state.py`（含 §2.4 的修正），与 127.0.0.1:8766 上重启后运行的为同一份代码 |
 | OpenMAIC 宿主 | 127.0.0.1:3101，next-server v16.3.3，`/Users/MBP/Exp/hosts/OpenMAIC` @ 7b35dae，进程启动于 2026-12-04 01:08。它的治理与模型环境变量没有从进程中读到 |
 | 实验账本 | `exp/cgc-e2e-hosts-v1`（worktree `worktrees/cgc-e2e-hosts` @ bce23fa）的 `experiments/cgc_e2e_hosts_v1/runs/`，只读 |
 
-**为什么没有直接截 5173 / 8766：** 正在运行的 Inspector 总是展示修改时间最新的账本，也就是 `main/main/S9_outside_governance/B3_k2/rep0`。那份账本只有 1 条判定，而且是放行，看不到拦截。为了不改动、不重启正在运行的服务，另起了一套只用于截图的服务：
+**为什么没有直接截 5173 / 8766：** Inspector 总是展示修改时间最新的账本，也就是 `main/main/S9_outside_governance/B3_k2/rep0`。那份账本只有 1 条判定，而且是放行，看不到拦截。所以另起了一套只用于截图的服务：
 - `capture_scripts/inspector_pinned.py`：导入同一个 `host_state.py`，在 127.0.0.1:8767 提供服务。只覆盖两处：
-  - 展示的账本固定为 `main/main/S2_multi_recipient/B3_k2/rep0`（4 条判定：2 次 deliver，2 次 refuse）；
+  - 展示的账本固定为指定实例。默认是 `main/main/S2_multi_recipient/B3_k2/rep0`（4 条判定：2 次 deliver，2 次 refuse）；04b、04c 分别固定为 `S2_multi_recipient/B1_k2/rep0` 和 `S6_policy_change/B3_k2/rep0`；
   - 隔离会话数据库指向临时路径，不碰控制台已有的隔离会话。
 - `capture_scripts/vite_alt.mjs`：用同一份控制台源码，在 127.0.0.1:5174 启动 Vite，`/host-api` 代理到 8767。
 
-这些账本是 OpenMAIC rep0 实验（qwen2.5:7b，B3，k = 2）运行时写下的，不是为截图另造的数据。
+这些账本是 OpenMAIC rep0 正式实验（qwen2.5:7b，k = 2）运行时写下的，不是为截图另造的数据。
 
 ### 2.2 每张截图
 
@@ -59,9 +59,11 @@
 | `02a_crop_graph.png` | 由上图裁剪 | 拓扑与判定边部分（原图像素 1120–2140 × 140–680） | 可以，图注注明“裁剪自 02” |
 | `02b_crop_ledger.png` | 由上图裁剪 | 账本与回执部分（原图像素 400–1900 × 1250–1800） | 可以，图注同上 |
 | `06_openmaic_host_home.png` | 3101 `/` | 接入治理的 OpenMAIC 宿主首页，显示“还没有课程” | 只能证明宿主在运行，**不能**展示课堂对话 |
-| `01_console_hosts.png` | 5174 `#hosts` | 三个宿主的卡片 | **不建议使用。** OpenMAIC 卡片显示“进程未运行”，但宿主实际运行在 3101（控制台只检查 3000 端口）。Yuxi、MedAgentSim 的状态正确：未运行 |
-| `03_console_policy_cgc.png` | 5174 `#policy/openmaic` | 放行步骤：身份 → 候选 → 组合 → 概率 → 提交 | **不建议作为运行证据。** 步骤是写死的说明。页面上的黄色提示“适配器还没有挂进宿主进程的调用点”与实验事实不一致：OpenMAIC 实验中 sidecar 在调用路径上 |
-| `04_console_audit.png` | 5174 `#audit/openmaic` | CGC 阶段表（登记、预留、复查、提交、取消） | **不是审计结果。** 页面写着“现在没有宿主回执，下表是提交时会留下的阶段”，表格内容是固定说明 |
+| `04_console_audit_S2_B3.png` | 5174 `#audit/openmaic`，账本 S2 / B3 | 四值审计：PASS 4（两次放行、两次拒绝都判 PASS），D、H 两条哈希链完整，孤立交付 0，与冻结分析一致 | **可以。** 审计结果 |
+| `04b_console_audit_S2_B1_violation.png` | 同上，账本 S2 / B1 | 同一联盟场景、只有按接收者保护（B1）：PASS 1，**VIOLATION 1** | **可以。** 与 04 对照，说明审计能发现联盟重构 |
+| `04c_console_audit_S6_B3_evidence_invalid.png` | 同上，账本 S6 / B3 | 运行中策略版本变更：PASS 1，**EVIDENCE_INVALID 3**，原因 `policy_identity_mismatch` | **可以。** 说明版本不一致时判证据无效而不是 PASS |
+| `03_console_policy_cgc.png` | 5174 `#policy/openmaic` | 放行流程：身份、候选、组合、提交为已接入，**概率标为“宿主上未接入，只有离线实现”**；下方是 runs/ 下全部 133 个实例的判定数、交付记录数和哈希链状态 | 可以，但要注意：计数包含开发、自然交互、跨会话等全部运行，不只是正式 rep0 |
+| `01_console_hosts.png` | 5174 `#hosts` | 三个宿主的卡片。OpenMAIC 显示“实验进程在听 · 3101”，Yuxi、MedAgentSim 显示“进程未运行” | 可以，用于说明三个宿主的接入状态（Yuxi、MedAgentSim 未运行，UNVERIFIED） |
 | `05_console_risk_static.png` | 5174 `#risk` | MLAS 25 格覆盖矩阵 | 静态数据（`src/data.js`，来源 `MATRIX2_STATUS_v2_1.md`），不是运行界面 |
 
 **02 的图注需要说明：**
@@ -69,15 +71,31 @@
 - 判定边和回执来自所固定的实验账本，不是实时课堂；
 - 被拒绝的消息，交付状态也显示 `emitted`：发出的是固定拒绝语，不是原文。这一点在图注里要写明，以免读者误读为原文已交付。
 
+**04 / 04b / 04c 的图注需要说明：** 审计是事后、只读的重算，用的是实验冻结的审计代码（`analyze_openmaic.py` 与 `e2e_sidecar/audit.py`），不是运行时防护。Oracle 列是实验 Oracle 对联盟是否凑齐见证的判定。页面上“与冻结分析一致”表示与 `analyze_openmaic.instance_metrics` 的计数相同。
+
 ### 2.3 要求了但没有截到的界面
 
 | 要求 | 结果 | 原因 |
 |---|---|---|
 | 课堂对话 | **未截取** | 3101 上没有课程。生成课程要调用宿主当前配置的模型（之前的配置是第三方付费模型），本次不调用付费 API |
-| 审计结果（PASS / VIOLATION / INSUFFICIENT / EVIDENCE_INVALID） | **未截取** | 控制台没有展示审计判定的页面。审计页只有阶段说明 |
+| 审计结果中的 INSUFFICIENT | **未截取** | 正式 rep0 实例中没有出现 INSUFFICIENT（只在离线删记录的 S8 变换中出现）。PASS、VIOLATION、EVIDENCE_INVALID 见 04、04b、04c |
 | 账本与回执查看页 | **部分** | 没有单独的页面。账本与回执只出现在 02 的“实验记录”面板中（见 02b） |
 
 ---
+
+### 2.4 截图前对控制台做的修正
+
+原来有三个页面显示与事实不符。修正后重新截图。补丁见 `capture_scripts/console_fix_20261205.patch`（相对 `.project/visualization`）。
+
+| 页面 | 原来的问题 | 修正 |
+|---|---|---|
+| 三个系统、OpenMAIC 页顶部状态 | 只检查 3000 端口，OpenMAIC 显示“进程未运行”，但实验宿主在 3101 | Inspector 增加 `experimentListening`（只探测 3101 端口，不发请求）。显示“实验进程在听 · 3101” |
+| 放行 | 写着“适配器还没有挂进宿主进程的调用点”；概率步骤看起来像已接入 | 有实验账本时显示实际情况：闸门在交付调用点上，是组合型有界联盟闸门加部分 CGC；概率步骤标为“宿主上未接入，只有离线实现”。下方列出账本中的判定与交付计数 |
+| 审计 | 只有 CGC 阶段说明，没有审计结果 | Inspector 新增 `audit_focus`：对展示的实例，用冻结审计代码只读重算四值审计，逐条显示判定、原因、两条哈希链状态，并与冻结分析的计数核对。阶段说明保留，标为“说明” |
+
+**核实：** 修正前后都对 `exp/cgc-e2e-hosts-v1` 运行了 `shasum -c SHA256SUMS`，全部通过，`git status` 没有变化。冻结的 `analyze_openmaic.load` 以读写方式打开 SQLite，可能把 WAL 写回冻结文件，所以 Inspector 中换成了只读版本。
+
+127.0.0.1:8766 上的 Inspector 已用原来的命令重启，加载了修正。5173 的控制台由 Vite 热更新，没有重启。
 
 ## 3. 风险图（`risk_figures/`）
 
@@ -153,19 +171,16 @@
 | 引言或背景：多智能体系统的安全风险 | `fig_mas_risks_2026`；矩阵只在作者确认位置之后使用 |
 | 系统架构 | `system_figures/` 中选一张，建议用 `gemini_figures/figure2_redesign/figure2_print` 或 `codex_v6_rebuild/architecture` |
 | 系统实现：宿主接入与治理闸门 | `02_console_openmaic_governance`（或 02a + 02b），以及 `06_openmaic_host_home` |
-| 系统实现：交付与回执 | `02b_crop_ledger` |
-| 不应用作运行证据 | 01、03、04、05（原因见 §2.2） |
+| 系统实现：交付与回执 | `02b_crop_ledger`、`03_console_policy_cgc` |
+| 独立审计 | `04_console_audit_S2_B3`，对照 `04b`（VIOLATION）、`04c`（EVIDENCE_INVALID） |
+| 不应用作运行证据 | `05_console_risk_static`（静态数据） |
 
 ## 6. 未核实或缺少的内容（汇总）
 
-1. 课堂对话截图、审计结果截图：没有截到。
+1. 课堂对话截图：没有截到。审计结果中的 INSUFFICIENT：正式实例中没有出现。
 2. 风险矩阵中全部格子位置：未核实。
 3. G15（IASR）：未核实。
 4. G10（MAR）：只核对到摘要。
 5. OpenMAIC 进程（3101）的治理与模型配置：没有从进程读到。
-6. 控制台三处显示与事实不符：
-   - 三个系统页：OpenMAIC 显示“进程未运行”；
-   - 放行页：显示“适配器还没有挂进宿主进程的调用点”；
-   - 审计页：只有阶段说明，没有审计结果。
-   控制台源码在 `.project/visualization`，未提交，本次没有修改。
+6. 控制台的修正（§2.4）在 `.project/visualization`，该目录未提交，只在本目录存了补丁。
 7. Gemini 图中角色精灵的出版授权：未核实。
