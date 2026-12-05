@@ -20,5 +20,8 @@ Inputs: qwen2.5:7b rep0 (`runs/main/main`, 48 instances) and gpt-5.6-sol rep1–
 - Median ms, size 8: W=1000 → B2 6.7 (A=2) … 110.0 (A=32); B3 4.8 … 77.8.  W=10 → both ≤ 1.1 ms.
 - Observed scaling: both arms roughly linear in accounts × witnesses × size.
   The task sheet expected B2 to be independent of the account count and B3 to grow quadratically; neither holds
-  for the current implementation: B2 reads every account's holdings to form the global set, and B3's k = 2 check
-  does not enumerate pairs explicitly. Reported as measured.
+  in this benchmark. Code facts: B2 (`governor._ledger_rule`) unions every account's delivered units on each
+  decision; B3 goes through `ReleaseGate._reconstruction` -> `check_release` over the holders of the units of the
+  witnesses the release touches (a minimum-helper cover, not explicit pair enumeration). The benchmark times the whole
+  `Governor.decide`, so it does not isolate which part (rule, ledger reads, decision log) drives the growth in W and A;
+  not decomposed further. Reported as measured.
