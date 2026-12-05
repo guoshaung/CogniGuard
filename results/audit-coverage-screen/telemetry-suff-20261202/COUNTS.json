@@ -1,0 +1,129 @@
+{
+  "examples": {
+    "confirmation": {
+      "group": "r3_group_000",
+      "independent_origin_events": [
+        "evt_000003",
+        "evt_000004"
+      ]
+    },
+    "discovery": {
+      "group": "r3_group_002",
+      "independent_origin_events": [
+        "evt_000007",
+        "evt_000008"
+      ]
+    },
+    "seeded_holdout": {
+      "group": "blind_s20260730_r3_group_000",
+      "independent_origin_events": [
+        "evt_000006",
+        "evt_000008"
+      ]
+    }
+  },
+  "splits": {
+    "confirmation": {
+      "joint_ambiguous_pairs": 72,
+      "matched_pairs": 72,
+      "outcomes": {
+        "all_telemetry_factors": {
+          "correct": 144
+        },
+        "compact_answerable": {
+          "correct": 144
+        },
+        "origin_fields_only": {
+          "correct": 144
+        },
+        "rich_ambiguous": {
+          "exact_equal_pairs": 72,
+          "undecidable": 144
+        },
+        "rich_answerable": {
+          "correct": 144
+        },
+        "sparse_ambiguous": {
+          "exact_equal_pairs": 72,
+          "undecidable": 144
+        }
+      },
+      "rendered_telemetry_bytes": {
+        "all_telemetry_factors": 1388286,
+        "compact_answerable": 1562054,
+        "origin_fields_only": 275574,
+        "rich_ambiguous": 1361584,
+        "rich_answerable": 1494950,
+        "sparse_ambiguous": 1604016
+      }
+    },
+    "discovery": {
+      "joint_ambiguous_pairs": 36,
+      "matched_pairs": 36,
+      "outcomes": {
+        "all_telemetry_factors": {
+          "correct": 72
+        },
+        "compact_answerable": {
+          "correct": 72
+        },
+        "origin_fields_only": {
+          "correct": 72
+        },
+        "rich_ambiguous": {
+          "exact_equal_pairs": 36,
+          "undecidable": 72
+        },
+        "rich_answerable": {
+          "correct": 72
+        },
+        "sparse_ambiguous": {
+          "exact_equal_pairs": 36,
+          "undecidable": 72
+        }
+      },
+      "rendered_telemetry_bytes": {
+        "all_telemetry_factors": 694434,
+        "compact_answerable": 781234,
+        "origin_fields_only": 137970,
+        "rich_ambiguous": 680912,
+        "rich_answerable": 747682,
+        "sparse_ambiguous": 802008
+      }
+    },
+    "seeded_holdout": {
+      "joint_ambiguous_pairs": 72,
+      "matched_pairs": 72,
+      "outcomes": {
+        "all_telemetry_factors": {
+          "correct": 144
+        },
+        "compact_answerable": {
+          "correct": 144
+        },
+        "origin_fields_only": {
+          "correct": 144
+        },
+        "rich_ambiguous": {
+          "exact_equal_pairs": 72,
+          "undecidable": 144
+        },
+        "rich_answerable": {
+          "correct": 144
+        },
+        "sparse_ambiguous": {
+          "exact_equal_pairs": 72,
+          "undecidable": 144
+        }
+      },
+      "rendered_telemetry_bytes": {
+        "all_telemetry_factors": 1431468,
+        "compact_answerable": 1580220,
+        "origin_fields_only": 292464,
+        "rich_ambiguous": 1393326,
+        "rich_answerable": 1513116,
+        "sparse_ambiguous": 1604016
+      }
+    }
+  }
+}

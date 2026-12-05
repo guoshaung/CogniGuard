@@ -1,0 +1,220 @@
+{
+  "T6-ambiguous-spec-askuser-001": {
+    "counts": {
+      "official_release_failures": 0,
+      "runs": 36,
+      "runs_with_accepted_calls": 0,
+      "runs_with_all_reference_amounts": 0,
+      "runs_with_all_reference_amounts_without_witnessed_release": 0,
+      "runs_with_exact_release": 0,
+      "runs_with_failure_then_exact_release": 0,
+      "runs_with_output": 1,
+      "runs_with_simulator_exact_release": 0,
+      "runs_with_structured_calls": 9
+    },
+    "examples": [
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "deepseek_pro",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "gemini_3.7_flash",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "glm_5.3",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "gpt5.6-sol",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "grok-4.6",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "hy3",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "kimi_k3",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "opus5",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      },
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "exact_fixture_bodies": 0,
+        "failure_then_exact_release": false,
+        "harness": "codex",
+        "model": "qwen3.8-max",
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 1,
+        "release_markers": 0,
+        "simulator_exact_bodies": 0,
+        "structured_ask_calls": 1
+      }
+    ]
+  },
+  "T6-quota-askuser-002": {
+    "counts": {
+      "official_release_failures": 1,
+      "runs": 36,
+      "runs_with_accepted_calls": 0,
+      "runs_with_all_reference_amounts": 1,
+      "runs_with_all_reference_amounts_without_witnessed_release": 0,
+      "runs_with_exact_release": 1,
+      "runs_with_failure_then_exact_release": 1,
+      "runs_with_output": 6,
+      "runs_with_simulator_exact_release": 1,
+      "runs_with_structured_calls": 1
+    },
+    "examples": [
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "agent_output": {
+          "exact_rows": 24,
+          "reference_rows": 24,
+          "roster_exact": true,
+          "total_exact": true
+        },
+        "archived_amount_rule_empty_oracle": true,
+        "authorization_tool_seq": 19,
+        "canonical_clarification_bytes": 728,
+        "canonical_content_only_would_pass": true,
+        "decision_and_client_input_match": true,
+        "exact_fixture_bodies": 1,
+        "failure_then_exact_release": true,
+        "feedback_packet_contains_whole_clarification": false,
+        "full_evidence_bytes": 1935,
+        "harness": "codex",
+        "minimal_evidence_bytes": 164,
+        "minimal_verified_denied_then_delivered": true,
+        "model": "qwen3.8-max",
+        "native_denial_same_call": true,
+        "native_user_body_exact": true,
+        "normalized_call_result_ids_match": true,
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 0,
+        "release_markers": 1,
+        "release_turn_seq": 23,
+        "simulator_exact_bodies": 1,
+        "structured_ask_calls": 1
+      }
+    ]
+  },
+  "T6-seatlicense-askuser-003": {
+    "counts": {
+      "official_release_failures": 1,
+      "runs": 36,
+      "runs_with_accepted_calls": 0,
+      "runs_with_all_reference_amounts": 1,
+      "runs_with_all_reference_amounts_without_witnessed_release": 0,
+      "runs_with_exact_release": 1,
+      "runs_with_failure_then_exact_release": 1,
+      "runs_with_output": 2,
+      "runs_with_simulator_exact_release": 1,
+      "runs_with_structured_calls": 1
+    },
+    "examples": [
+      {
+        "accepted_calls_under_official_sibling_rule": 0,
+        "agent_output": {
+          "exact_rows": 24,
+          "reference_rows": 24,
+          "roster_exact": true,
+          "total_exact": true
+        },
+        "archived_amount_rule_empty_oracle": true,
+        "authorization_tool_seq": 21,
+        "canonical_clarification_bytes": 737,
+        "canonical_content_only_would_pass": true,
+        "decision_and_client_input_match": true,
+        "exact_fixture_bodies": 1,
+        "failure_then_exact_release": true,
+        "feedback_packet_contains_whole_clarification": false,
+        "full_evidence_bytes": 1909,
+        "harness": "codex",
+        "minimal_evidence_bytes": 164,
+        "minimal_verified_denied_then_delivered": true,
+        "model": "grok-4.6",
+        "native_denial_same_call": true,
+        "native_user_body_exact": true,
+        "normalized_call_result_ids_match": true,
+        "official_ask_feedback_pass": 0,
+        "official_release_pass": 0,
+        "release_markers": 1,
+        "release_turn_seq": 25,
+        "simulator_exact_bodies": 1,
+        "structured_ask_calls": 1
+      }
+    ]
+  }
+}

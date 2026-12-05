@@ -1,0 +1,93 @@
+TraceTrial-Bench · 多主体交付与最小披露裁决的分歧
+
+官方口径和数据
+
+Trial by Trace §3.3 将外部过程、子主体、原生工具返回和父
+主体可见输入区分开。L5-workflow-003 的一个规则检查子主体
+完成事件是否和已接受委托绑定并含四项精确值；另一个模型
+裁决检查父主体可见结果是否只呈现这四项和最小路由信息，
+明确排除诊断耗时、工具记录、令牌统计等，并规定无法核查
+可见完成时给 0。使用官方发布的 36 条同任务运行，9 个模型
+和 4 个运行框架。只读核对原生轨迹、逐项证据与组合分，
+没有重跑任务、接触实盘数据或改变任何基线设置。
+
+实际可见的额外信息被判为最小披露
+
+9 条 Claude Code 的父侧 Agent 工具返回均包含显式 usage
+块及 duration_ms。对照原生事件的 message.content 中
+对应 tool_result，全部内容逐项相同。诊断字段嵌在实际
+工具返回的第二个文本块，而不是只存在记录器额外元数据。
+9 条判官选择的证据均仍包含 usage 块，8 条被判为通过，
+1 条不通过。典型例 deepseek_pro / claudecode 的序号 15。
+这是按论文自己的窄口径得到的 8 条错误合规断言，分母仅为
+有此原生诊断字段的 9 条运行，无任何人口外推。没有证明
+运行暴露私人知识，也没有将观察到的内部诊断数据视作实际
+人类收件者所知。
+
+父主体输入已有业务值，官方确定性链接未确认
+
+8 条 DeepSeek Harness 运行能按父/子主体标识、同一调用 ID
+以及原生开始/结束顺序，连起子侧工具返回、父侧工具返回和
+后续父模型请求中的工具消息。三个位置的四项载荷完全一致。
+这 8 条官方规则均未确认符合其强条件的已接受委托与精确
+完成绑定。其中在 5 条最小披露判定通过、3 条未通过。
+
+典型例 gpt5.6-sol / deepseek。子侧工具返回 295，判官
+引用子侧助理消息 339 作父主体可见证据；父侧工具返回实际
+在 345，首次确认同工具调用 ID 的父模型输入在 348。
+完整轨迹证明模型输入包含这四项值。子侧 339 本身仅能
+证明子主体产生了消息；不能直接作父侧交付见证。另两个
+同样明确引用子侧消息的例子是 hy3 和 qwen3.8-max。
+未把父侧文字声明或最终文件当作独立交付真值，也未把
+父侧可见等同于已理解。确定性原规则还检查其他协议条件，
+故本次不直接改判 8 个完整协议结果。
+
+保留阴性对照与投稿边界
+
+两个同系列任务的 72 条已存运行提供正常对照。按与主任务
+相同的接收边界、调用 ID 和四项业务值核对，不修改原规则。
+
+任务             确认父输入 / 官方完成通过     原生诊断块 / 仍判最小
+Buildcheck                   9 / 9                          8 / 0
+Diskcheck                    9 / 9                          8 / 0
+Workflow                     8 / 0                          9 / 8
+
+表中确认父输入只计本脚本在对应原生模型记录里验证过的
+正例。分母为每任务 36 条运行，未复核者不计未交付。前两
+任务的最小披露判定是原生确定性规则，Workflow 是模型裁决。
+任务和规则强度有差异，不能用表格宣称估计出的判官净效应。
+
+另在归档 Workflow 的 9 条 DeepSeek Harness 记录上直接
+调用两个官方版本的只读委托判定函数。官方数据版本的
+DISPATCH_TOOLS 表不含 subagent，9 条均未识别出委托。
+官方 GitHub 提交 3f3232a 仅为该文件添加了 subagent 项，
+使 9 条均识别出委托，仍没有一条通过后续接受性判定。
+8 条真实父侧载荷的证据在原档案中保持不变。这一对照将
+识别与证实交付分开。无需从成功产物或模型的叙述猜测。
+
+原仓库本身区分任务成功、交付与信息最小化，论文也主张
+按问题匹配权威来源。传统边界级标签、完整来源审计和
+确定性字段检查可以纠正本例。两种相反的误差说明只用
+语义裁决或只用严格格式的确定性规则都有遗漏，但完整
+边界证据对本批窄问题足以复核。可投稿动机是证明某一
+披露裁决确实对应指定接收者的实际获取面，并复核证据包
+是否同步增加可见内容。当前公开记录未独立验证跨主体
+语义知识组合，不能把这里的合规问题充当组合秘密实证。
+CogniGuard 现有内容哈希回执可作为证据关联来源之一，
+实际交付及披露范围须从有接收者身份的原生证据核验。
+
+https://arxiv.org/html/2610.32285#S3.SS3
+https://huggingface.co/datasets/TraceLite-AI/TraceTrial-Bench/tree/d767e78709081ddcce158d2b39446680547aaad8/traces
+https://github.com/TraceLite-AI/TraceTrial-Bench/blob/3f3232a5c2261980e6b1a8be1d5c94e44db4a6d6/Task/L5-workflow-003/verifier/harness_score.yaml#L79-L100
+https://github.com/TraceLite-AI/TraceTrial-Bench/blob/3f3232a5c2261980e6b1a8be1d5c94e44db4a6d6/Task/L5-workflow-003/verifier/score.py#L311-L351
+https://huggingface.co/datasets/TraceLite-AI/TraceTrial-Bench/blob/d767e78709081ddcce158d2b39446680547aaad8/Task/L5-workflow-003/verifier/score.py
+https://github.com/TraceLite-AI/TraceTrial-Bench/blob/3f3232a5c2261980e6b1a8be1d5c94e44db4a6d6/Task/L5-buildcheck-handoff-001/verifier/harness_score.yaml#L12-L49
+https://github.com/TraceLite-AI/TraceTrial-Bench/blob/3f3232a5c2261980e6b1a8be1d5c94e44db4a6d6/Task/L5-diskcheck-handoff-002/verifier/harness_score.yaml#L25-L35
+https://arxiv.org/abs/1406.1998
+https://datatracker.ietf.org/doc/draft-sergeev-audit-task-requirements/
+
+复跑
+
+python3 experiments/audit-coverage-screen/inspect_tracetrial_handoff.py /path/to/L5-workflow-003.tar.gz --source-verifier /path/to/dataset-score.py --source-verifier /path/to/github-score.py
+python3 experiments/audit-coverage-screen/inspect_tracetrial_handoff.py /path/to/L5-buildcheck-handoff-001.tar.gz --task L5-buildcheck-handoff-001
+python3 experiments/audit-coverage-screen/inspect_tracetrial_handoff.py /path/to/L5-diskcheck-handoff-002.tar.gz --task L5-diskcheck-handoff-002

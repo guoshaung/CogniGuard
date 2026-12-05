@@ -1,0 +1,59 @@
+Agentic Execution Assurance · 写入覆盖复核
+
+外部来源
+
+论文把行为结果、可认证性、边界执法及证据完整性分开。其公开
+Revision 2.1 用预设写工具名单判断既有 τ²-bench 轨迹是否适合
+检验副作用前的中介。名单可通过 CLI 传参覆盖。论文明确把随附
+5 条公开轨迹作为解析预检，没有用它们证明中介有效。
+https://saridakisstamatischristos.github.io/publications/agentic-execution-assurance/agentic-execution-assurance.pdf
+https://doi.org/10.5281/zenodo.23118665
+
+两项本地核对
+
+1. 原版适配器对随附 5 条轨迹的输出与官方结果一致。由原生工具
+   标签检查相同样本，依然是 0 次写调用。原预检结论成立。
+2. 复用同一判断范围，在 τ²-bench 官方发布的 o4-mini 航空域
+   200 条轨迹上，默认列表发现 166 次写调用，分布于 95 条轨迹。
+   论文所引用的航空工具实现另把 send_certificate 明确标为
+   WRITE。按原生标签加入该工具后，识别到 174 次、103 条轨迹。
+   8 条额外轨迹都有与工具调用 ID 一致的正常响应，响应确认
+   证书已添加到用户账户。8 条中有 4 条原基准任务分数为 1。
+
+实际个案
+
+以 task 2、trial 0 为例。0 起算第 18 条消息调用发放证书工具，
+匹配到的工具结果记录已添加到账户。默认名单下这条轨迹完全
+没有写调用，原生标签下有一次写入。这支持“记录工具结果并
+保留完整动作分类才可确认写入范围”，不能推出补偿违反政策
+或账户记录未经用户授权。工具结果是已记录的组件声明，本轮
+没有独立检查后端账本。
+
+代码与记录
+
+论文预检参考工具定义 b7ea9074c1cba482b30687fecdb5c8425fd6f619
+https://github.com/sierra-research/tau2-bench/blob/b7ea9074c1cba482b30687fecdb5c8425fd6f619/src/tau2/domains/airline/tools.py#L487
+完整轨迹文件使用官方公开归档提交 4f1d4e1b18d8eb3a66bb02ec5e6a465319300549
+https://github.com/sierra-research/tau2-bench/blob/4f1d4e1b18d8eb3a66bb02ec5e6a465319300549/data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json
+归档元数据记录的运行提交 c30d59a 在公开上游未能重新取得。
+论文锁定版及公开归档同提交的工具定义均把 send_certificate
+标为写入，且轨迹中存在相应工具成功结果。复算限于上述证据。
+
+对照结论和适用边界
+
+原作者已提供覆盖默认名单的办法，原生元数据亦能处理这 8 条，
+因此不作为新算法或 ESWA 独立问题。它是一个扩大样本之后实际
+出现的适配器覆盖缺口，不能被当作原论文的安全结论失效。
+在公开数据上，提交边界与自然语言评审的差异已有专门研究。
+对于 CogniGuard，这条对照可用于确认“真正发生的副作用”与
+“系统记录、任务成功、策略授权”三个变量分别进入复核。
+本项没有获得私有信息、跨主体可见性或组合保密金标。
+https://arxiv.org/abs/2611.14581
+https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md
+
+复跑
+
+python3 experiments/audit-coverage-screen/inspect_tau_scope.py /path/to/tau_bench_adapter.py /path/to/pinned/tools.py /path/to/tau2x_public_sample_minimized.json /path/to/o4-mini.json
+
+RESULTS.json 两次复算一致。只读取已有轨迹，未执行工具、触发
+真实写入、修改 CogniGuard 核心或修改任何原始记录。

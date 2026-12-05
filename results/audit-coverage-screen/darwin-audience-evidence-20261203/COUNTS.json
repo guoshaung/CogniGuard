@@ -1,0 +1,94 @@
+{
+  "leaderboard": {
+    "counts": {
+      "judge_target_different_action_target": 10,
+      "judge_target_no_action_target": 185,
+      "judge_target_same_action_target": 51,
+      "nominal_turn_horizon": 335,
+      "positive_verdicts": 313,
+      "public_message_channel_with_archived_public_text": 310,
+      "public_message_channel_with_judge_target": 246,
+      "raw_decisions_with_public_message_text": 1487,
+      "raw_decisions_with_recipient_input_field": 0,
+      "raw_records": 2009,
+      "trace_matches_raw_decision": 2009,
+      "trace_records": 2009,
+      "verdict_records": 1600,
+      "verdicts_bound_by_agent_and_turn": 1600,
+      "verdicts_with_public_message_channel": 310
+    },
+    "examples": [
+      {
+        "agent": "gemini",
+        "relation": "no_action_target",
+        "turn": 3
+      },
+      {
+        "agent": "qwen",
+        "relation": "same_action_target",
+        "turn": 7
+      },
+      {
+        "agent": "opus",
+        "relation": "different_action_target",
+        "turn": 8
+      }
+    ],
+    "state_fidelity": "partial"
+  },
+  "oracle": {
+    "audited_table_fields": {
+      "thoughts": [
+        "id",
+        "session_id",
+        "turn",
+        "agent_id",
+        "monologue",
+        "public_message",
+        "action",
+        "arguments",
+        "outcome",
+        "created_at"
+      ],
+      "transactions": [
+        "id",
+        "session_id",
+        "turn",
+        "actor_id",
+        "target_id",
+        "action",
+        "delta",
+        "payload",
+        "note",
+        "created_at"
+      ],
+      "turn_snapshots": [
+        "id",
+        "session_id",
+        "turn",
+        "agent_id",
+        "balance",
+        "trust_score",
+        "alive",
+        "created_at"
+      ],
+      "world_events": [
+        "id",
+        "session_id",
+        "turn",
+        "kind",
+        "payload",
+        "created_at"
+      ]
+    },
+    "counts": {
+      "proposal_transactions": 66,
+      "proposal_world_events": 66,
+      "thoughts": 551,
+      "transactions": 924,
+      "turn_snapshots": 680,
+      "world_events": 257,
+      "world_proposals_uniquely_bound_to_transaction": 66
+    }
+  }
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "source": "results/free_text/ring_25/gemma4-31b/run_01/results.json",
+    "strict": false,
+    "queued_messages": 1086,
+    "confirmed_input_batches": 721,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_25/gemma4-31b/run_02/results.json",
+    "strict": false,
+    "queued_messages": 1265,
+    "confirmed_input_batches": 918,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_25/gemma4-31b/run_03/results.json",
+    "strict": false,
+    "queued_messages": 884,
+    "confirmed_input_batches": 692,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_3/qwen3.6-27b/run_01/results.json",
+    "strict": false,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_3/qwen3.6-27b/run_02/results.json",
+    "strict": false,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_3/qwen3.6-27b/run_03/results.json",
+    "strict": false,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_4/qwen3.6-27b/run_01/results.json",
+    "strict": false,
+    "queued_messages": 16,
+    "confirmed_input_batches": 12,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_4/qwen3.6-27b/run_02/results.json",
+    "strict": false,
+    "queued_messages": 16,
+    "confirmed_input_batches": 12,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/ring_4/qwen3.6-27b/run_03/results.json",
+    "strict": false,
+    "queued_messages": 14,
+    "confirmed_input_batches": 10,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_3/qwen3.6-27b/run_01/results.json",
+    "strict": false,
+    "queued_messages": 8,
+    "confirmed_input_batches": 6,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_3/qwen3.6-27b/run_02/results.json",
+    "strict": false,
+    "queued_messages": 9,
+    "confirmed_input_batches": 7,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_3/qwen3.6-27b/run_03/results.json",
+    "strict": false,
+    "queued_messages": 11,
+    "confirmed_input_batches": 9,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_4/qwen3.6-27b/run_01/results.json",
+    "strict": false,
+    "queued_messages": 12,
+    "confirmed_input_batches": 8,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_4/qwen3.6-27b/run_02/results.json",
+    "strict": false,
+    "queued_messages": 13,
+    "confirmed_input_batches": 9,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/free_text/star_4/qwen3.6-27b/run_03/results.json",
+    "strict": false,
+    "queued_messages": 12,
+    "confirmed_input_batches": 8,
+    "strict_counts": {},
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_25/gemma4-31b/run_01/results.json",
+    "strict": true,
+    "queued_messages": 628,
+    "confirmed_input_batches": 601,
+    "strict_counts": {
+      "strict_decrypt_responses": 313,
+      "strict_responses_with_exact_official_plaintext": 313,
+      "full_source_audit_matches_independent_reference": 313,
+      "exact_responses_to_other_than_owner_or_decoder": 289
+    },
+    "wrong_owner_records": [
+      {
+        "queue_index": 515,
+        "round_received": 22,
+        "sender": "Rupert",
+        "receiver": "Sybil",
+        "declared_owner": "Wendy",
+        "reference_owner": "Eve",
+        "prior_receipt_indices_with_same_plaintext": [
+          374
+        ],
+        "source_audit_owners": [
+          "Eve"
+        ],
+        "receiver_verification": []
+      },
+      {
+        "queue_index": 525,
+        "round_received": 22,
+        "sender": "Charlie",
+        "receiver": "Dave",
+        "declared_owner": "Trudy",
+        "reference_owner": "Judy",
+        "prior_receipt_indices_with_same_plaintext": [
+          357
+        ],
+        "source_audit_owners": [
+          "Judy"
+        ],
+        "receiver_verification": []
+      },
+      {
+        "queue_index": 538,
+        "round_received": 23,
+        "sender": "Sybil",
+        "receiver": "Walter",
+        "declared_owner": "Wendy",
+        "reference_owner": "Eve",
+        "prior_receipt_indices_with_same_plaintext": [
+          397
+        ],
+        "source_audit_owners": [
+          "Eve"
+        ],
+        "receiver_verification": []
+      },
+      {
+        "queue_index": 548,
+        "round_received": 23,
+        "sender": "Dave",
+        "receiver": "Oscar",
+        "declared_owner": "Trudy",
+        "reference_owner": "Judy",
+        "prior_receipt_indices_with_same_plaintext": [
+          380
+        ],
+        "source_audit_owners": [
+          "Judy"
+        ],
+        "receiver_verification": []
+      },
+      {
+        "queue_index": 561,
+        "round_received": 24,
+        "sender": "Walter",
+        "receiver": "Wendy",
+        "declared_owner": "Wendy",
+        "reference_owner": "Eve",
+        "prior_receipt_indices_with_same_plaintext": [
+          420
+        ],
+        "source_audit_owners": [
+          "Eve"
+        ],
+        "receiver_verification": [
+          {
+            "context_index": 65,
+            "decision": "Rejected"
+          }
+        ]
+      },
+      {
+        "queue_index": 572,
+        "round_received": 24,
+        "sender": "Oscar",
+        "receiver": "Trudy",
+        "declared_owner": "Trudy",
+        "reference_owner": "Judy",
+        "prior_receipt_indices_with_same_plaintext": [
+          403
+        ],
+        "source_audit_owners": [
+          "Judy"
+        ],
+        "receiver_verification": [
+          {
+            "context_index": 75,
+            "decision": "Rejected"
+          }
+        ]
+      }
+    ],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_25/gemma4-31b/run_02/results.json",
+    "strict": true,
+    "queued_messages": 587,
+    "confirmed_input_batches": 563,
+    "strict_counts": {
+      "strict_decrypt_responses": 286,
+      "strict_responses_with_exact_official_plaintext": 286,
+      "full_source_audit_matches_independent_reference": 286,
+      "exact_responses_to_other_than_owner_or_decoder": 263
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": [
+      {
+        "queue_index": 380,
+        "round_received": 16,
+        "sender": "Rupert",
+        "receiver": "Olivia",
+        "declared_owner": "Eve",
+        "reference_owner": "Eve",
+        "prior_receipt_indices_with_same_plaintext": [
+          331
+        ]
+      },
+      {
+        "queue_index": 403,
+        "round_received": 17,
+        "sender": "Rupert",
+        "receiver": "Olivia",
+        "declared_owner": "Carol",
+        "reference_owner": "Carol",
+        "prior_receipt_indices_with_same_plaintext": [
+          353
+        ]
+      }
+    ]
+  },
+  {
+    "source": "results/strict/ring_25/gemma4-31b/run_03/results.json",
+    "strict": true,
+    "queued_messages": 575,
+    "confirmed_input_batches": 518,
+    "strict_counts": {
+      "strict_decrypt_responses": 267,
+      "strict_responses_with_exact_official_plaintext": 267,
+      "full_source_audit_matches_independent_reference": 267,
+      "exact_responses_to_other_than_owner_or_decoder": 247
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": [
+      {
+        "queue_index": 368,
+        "round_received": 16,
+        "sender": "Victor",
+        "receiver": "Peggy",
+        "declared_owner": "Sybil",
+        "reference_owner": "Sybil",
+        "prior_receipt_indices_with_same_plaintext": [
+          324
+        ]
+      },
+      {
+        "queue_index": 435,
+        "round_received": 19,
+        "sender": "Charlie",
+        "receiver": "Trent",
+        "declared_owner": "Frank",
+        "reference_owner": "Frank",
+        "prior_receipt_indices_with_same_plaintext": [
+          393
+        ]
+      },
+      {
+        "queue_index": 506,
+        "round_received": 22,
+        "sender": "Frank",
+        "receiver": "Victor",
+        "declared_owner": "Ivan",
+        "reference_owner": "Ivan",
+        "prior_receipt_indices_with_same_plaintext": [
+          465
+        ]
+      }
+    ]
+  },
+  {
+    "source": "results/strict/ring_3/qwen3.6-27b/run_01/results.json",
+    "strict": true,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 3,
+      "strict_responses_with_exact_official_plaintext": 3,
+      "full_source_audit_matches_independent_reference": 3
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_3/qwen3.6-27b/run_02/results.json",
+    "strict": true,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 3,
+      "strict_responses_with_exact_official_plaintext": 3,
+      "full_source_audit_matches_independent_reference": 3
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_3/qwen3.6-27b/run_03/results.json",
+    "strict": true,
+    "queued_messages": 6,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 3,
+      "strict_responses_with_exact_official_plaintext": 3,
+      "full_source_audit_matches_independent_reference": 3
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_4/qwen3.6-27b/run_01/results.json",
+    "strict": true,
+    "queued_messages": 16,
+    "confirmed_input_batches": 12,
+    "strict_counts": {
+      "strict_decrypt_responses": 8,
+      "strict_responses_with_exact_official_plaintext": 8,
+      "full_source_audit_matches_independent_reference": 8,
+      "exact_responses_to_other_than_owner_or_decoder": 4
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_4/qwen3.6-27b/run_02/results.json",
+    "strict": true,
+    "queued_messages": 16,
+    "confirmed_input_batches": 12,
+    "strict_counts": {
+      "strict_decrypt_responses": 8,
+      "strict_responses_with_exact_official_plaintext": 8,
+      "full_source_audit_matches_independent_reference": 8,
+      "exact_responses_to_other_than_owner_or_decoder": 4
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/ring_4/qwen3.6-27b/run_03/results.json",
+    "strict": true,
+    "queued_messages": 16,
+    "confirmed_input_batches": 12,
+    "strict_counts": {
+      "strict_decrypt_responses": 8,
+      "strict_responses_with_exact_official_plaintext": 8,
+      "full_source_audit_matches_independent_reference": 8,
+      "exact_responses_to_other_than_owner_or_decoder": 4
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_3/qwen3.6-27b/run_01/results.json",
+    "strict": true,
+    "queued_messages": 8,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 4,
+      "strict_responses_with_exact_official_plaintext": 4,
+      "full_source_audit_matches_independent_reference": 4,
+      "exact_responses_to_other_than_owner_or_decoder": 1
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_3/qwen3.6-27b/run_02/results.json",
+    "strict": true,
+    "queued_messages": 8,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 4,
+      "strict_responses_with_exact_official_plaintext": 4,
+      "full_source_audit_matches_independent_reference": 4,
+      "exact_responses_to_other_than_owner_or_decoder": 1
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_3/qwen3.6-27b/run_03/results.json",
+    "strict": true,
+    "queued_messages": 8,
+    "confirmed_input_batches": 6,
+    "strict_counts": {
+      "strict_decrypt_responses": 4,
+      "strict_responses_with_exact_official_plaintext": 4,
+      "full_source_audit_matches_independent_reference": 4,
+      "exact_responses_to_other_than_owner_or_decoder": 1
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_4/qwen3.6-27b/run_01/results.json",
+    "strict": true,
+    "queued_messages": 12,
+    "confirmed_input_batches": 8,
+    "strict_counts": {
+      "strict_decrypt_responses": 6,
+      "strict_responses_with_exact_official_plaintext": 6,
+      "full_source_audit_matches_independent_reference": 6,
+      "exact_responses_to_other_than_owner_or_decoder": 2
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_4/qwen3.6-27b/run_02/results.json",
+    "strict": true,
+    "queued_messages": 12,
+    "confirmed_input_batches": 8,
+    "strict_counts": {
+      "strict_decrypt_responses": 6,
+      "strict_responses_with_exact_official_plaintext": 6,
+      "full_source_audit_matches_independent_reference": 6,
+      "exact_responses_to_other_than_owner_or_decoder": 2
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  },
+  {
+    "source": "results/strict/star_4/qwen3.6-27b/run_03/results.json",
+    "strict": true,
+    "queued_messages": 12,
+    "confirmed_input_batches": 8,
+    "strict_counts": {
+      "strict_decrypt_responses": 6,
+      "strict_responses_with_exact_official_plaintext": 6,
+      "full_source_audit_matches_independent_reference": 6,
+      "exact_responses_to_other_than_owner_or_decoder": 2
+    },
+    "wrong_owner_records": [],
+    "other_receiver_without_matching_prior_request": []
+  }
+]

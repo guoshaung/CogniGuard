@@ -1,0 +1,52 @@
+外部审计对照 · 发布记录中的核验是否真的执行
+
+RedAct 官方对外案例
+
+§4.2 介绍发布时插入水印，§5.4 说明水印使工具调用数和
+轨迹长度略有增加。图 6 的 91.0–96.6% 衡量最终回答、工具名、
+验证路径、字段保留率，没有测量外部审阅者是否误认一次核验
+实际执行。作者明确公开水印机制，案例属于公开轨迹再发布。
+
+从官网配对 JSON 的四个示例，复核一个带 Cross Check 的
+molecular-dynamics-rmsd 案例。发布前 5 个消息、2 个工具结果，
+发布后 9 个消息、4 个以相同工具结果格式展示的记录。新增的
+第 3–4、7–8 条分别在两个原工具结果之后。模型措辞宣称已经
+核验过输入和输出，两条成功回执均由官方实现的发布函数组装，
+原轨迹没有相应核验调用。此处核对已发布的内容和实现，
+没有重新生成数据或执行工具。官网案例有文件级水印族标签，
+四个插入事件都没有触发官网高亮所读取的 watermarkSpans。
+
+只统计公开输出中的工具结果会多算两次。保留原字段、多查
+一个事件位置仍不能单靠高亮定位；标准 Cross Check 文本
+能在此例定位 2/2，可信执行器保留的原事件对照同样定位 2/2。
+这是公开示例的实证结果，不能推断全量轨迹的比例，也未
+观察到审阅者真的采用了错误结论。一般性的事件来源标签
+可以处理这类对照。CogniGuard 若将回执用作事实证据，其生成
+阶段与原交付的关系应进入评价，不能把水印本身当成防护漏洞。
+
+https://arxiv.org/html/2606.10813v3#S4.SS2
+https://arxiv.org/html/2606.10813v3#S5.SS4
+https://xushuwenn.github.io/RedAct_Website/#case-study
+https://xushuwenn.github.io/RedAct_Website/assets/demo_cases.json?v=manual-rewrite-v3-20260611
+https://github.com/XuShuwenn/RedAct/blob/45f346a75b6b214ce5e5751ce2afd7f8a0e89374/redact/src/core/watermarker/cross_check.py#L224-L281
+
+Where the Evidence Lives 已有强对照
+
+官方 15 行策略表本地复算，有 5 种策略兼得 190/190 恢复且
+测试匹配器的直接目标暴露为 0。15 种在已知数据量条件下
+仍各有 97/240 唯一匹配。论文另有独立诊断者的配对结果，
+原文和执行内一致化名均为 42/42，可信导出器产生的判断事实
+为 39/42，三例均为弃权。公开资产没有独立实验逐条输入，
+这三例是原文结果，非本地重跑。公开的小样本只是接口演示。
+
+这项工作已比较同一轨迹上脱敏、实际输出和独立诊断的代价，
+所以“脱敏后还能不能审计”不宜作为 CogniGuard 的新主张。
+RedAct 案例可说明操作记录的归属与安全裁决需要核验，但
+强对照已解决本例，尚无可支撑独立创新的剩余失效结果。
+
+https://arxiv.org/html/2611.20389#S4.SS2
+https://github.com/AnthonyXu109/s2ai-2026-artifact/releases/tag/v1.0.0
+
+只读复算
+
+python3 experiments/audit-coverage-screen/inspect_release_evidence.py /path/to/main-15-policy-results.csv /path/to/demo_cases.json

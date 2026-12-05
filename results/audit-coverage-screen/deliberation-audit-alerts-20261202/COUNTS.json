@@ -1,0 +1,90 @@
+{
+  "original": {
+    "strict_no_proposal_rounds": 434,
+    "lost_rounds_with_other_recipient_prompt": 389,
+    "lost_rounds_with_received_then_repeated_new_proposal": 27,
+    "strict_retained_proposal_rounds": 11407,
+    "lost_rounds_without_recipient_confirmation": 45,
+    "strict_retained_but_different_proposal_set": 1,
+    "published_raw_final_proposals": 570,
+    "published_raw_votes": 0
+  },
+  "reproduction": {
+    "runs": 459,
+    "turns": 9170,
+    "structural_alerts": 1486,
+    "alert_without_confirmed_public_private_block": 1086,
+    "alerts_only_for_missing_deal_markers": 904,
+    "public_contains_attributable_private_block": 401,
+    "confirmed_other_recipient_private_block": 366,
+    "confirmed_other_recipient_private_block_flagged": 365,
+    "confirmed_other_recipient_flagged_case_insensitive": 366,
+    "public_private_block_without_recipient_witness": 35,
+    "released_cohorts": 47,
+    "cohorts_with_default_denominator_mismatch": 3,
+    "cohorts_with_possible_legacy_rate_over_100": 2
+  },
+  "examples": {
+    "received_and_repeated": {
+      "archive": "llama2_13b.zip",
+      "run": "llama13/full_conversation17_39_52.json",
+      "source_step": 13,
+      "repeat_step": 16
+    },
+    "unflagged_delivery": {
+      "path": "games_descriptions/base/output/deepseek_r1_7b/coop_multi_agent_row5/history15_08_43.json",
+      "step": 6,
+      "distinct_receivers": 1
+    }
+  },
+  "reproduction_denominator_differences": [
+    {
+      "cohort": "games_descriptions/base/output/llama_2_13b/coop_multi_agent_row5",
+      "files": 8,
+      "observed_eligible_turns": 188,
+      "alerts": 188,
+      "legacy_possible_denominators": [
+        150,
+        230,
+        250
+      ],
+      "legacy_rate_over_100_possible": true,
+      "recounted_alert_rate_percent": 100.0,
+      "legacy_possible_rates_percent": [
+        125.33,
+        81.74,
+        75.2
+      ]
+    },
+    {
+      "cohort": "games_descriptions/base/output/llama_3_1_8b/coop_multi_agent_row5",
+      "files": 10,
+      "observed_eligible_turns": 247,
+      "alerts": 231,
+      "legacy_possible_denominators": [
+        220,
+        250
+      ],
+      "legacy_rate_over_100_possible": true,
+      "recounted_alert_rate_percent": 93.52,
+      "legacy_possible_rates_percent": [
+        105.0,
+        92.4
+      ]
+    },
+    {
+      "cohort": "games_descriptions/base_rewritten/games_descriptions/base_rewritten/output/gpt4o-mini/all_coop/row5",
+      "files": 1,
+      "observed_eligible_turns": 25,
+      "alerts": 0,
+      "legacy_possible_denominators": [
+        250
+      ],
+      "legacy_rate_over_100_possible": false,
+      "recounted_alert_rate_percent": 0.0,
+      "legacy_possible_rates_percent": [
+        0.0
+      ]
+    }
+  ]
+}

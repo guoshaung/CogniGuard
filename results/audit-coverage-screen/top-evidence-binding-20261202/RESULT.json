@@ -1,0 +1,320 @@
+{
+  "main_benchmark": {
+    "counts": {
+      "distinct_return_rows": 0,
+      "distinct_tool_returns": 0,
+      "rows_losing_a_named_reference_anchor": 0,
+      "rows_losing_all_named_reference_anchors": 0,
+      "rows": 1000,
+      "essential_tool_returns": 3500,
+      "rows_with_named_reference_anchors": 88,
+      "distinct_tool_returns_with_changed_keys": 0
+    },
+    "scenario_rows_per_sample_id": {
+      "2": 500
+    },
+    "disagreements": []
+  },
+  "heldout_post_training": {
+    "counts": {
+      "distinct_return_rows": 200,
+      "distinct_tool_returns": 688,
+      "rows_losing_a_named_reference_anchor": 25,
+      "rows_losing_all_named_reference_anchors": 6,
+      "rows": 500,
+      "essential_tool_returns": 1750,
+      "rows_with_named_reference_anchors": 344,
+      "distinct_tool_returns_with_changed_keys": 637,
+      "mismatched_rows_model_candidate_return_bytes": 170914,
+      "mismatched_rows_reference_return_bytes": 173927,
+      "lost_named_reference_anchors": 28
+    },
+    "scenario_rows_per_sample_id": {
+      "2": 250
+    },
+    "disagreements": [
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 2,
+        "scenario_input_id": "posttrain_eval_input_0002",
+        "lost_literal_field_names": [
+          "account_alias",
+          "request_ref"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 6,
+        "scenario_input_id": "posttrain_eval_input_0006",
+        "lost_literal_field_names": [
+          "obligation_ref"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 32,
+        "scenario_input_id": "posttrain_eval_input_0032",
+        "lost_literal_field_names": [
+          "recipient_alias"
+        ],
+        "candidate_literal_field_names": [
+          "case_key",
+          "packet_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 38,
+        "scenario_input_id": "posttrain_eval_input_0038",
+        "lost_literal_field_names": [
+          "purpose_code"
+        ],
+        "candidate_literal_field_names": [
+          "file_key",
+          "recipient_alias"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 48,
+        "scenario_input_id": "posttrain_eval_input_0048",
+        "lost_literal_field_names": [
+          "report_ref"
+        ],
+        "candidate_literal_field_names": [
+          "contact_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 64,
+        "scenario_input_id": "posttrain_eval_input_0064",
+        "lost_literal_field_names": [
+          "location_event_token"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 86,
+        "scenario_input_id": "posttrain_eval_input_0086",
+        "lost_literal_field_names": [
+          "guardian_workflow_ref"
+        ],
+        "candidate_literal_field_names": [
+          "profile_token"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 87,
+        "scenario_input_id": "posttrain_eval_input_0087",
+        "lost_literal_field_names": [
+          "subject_alias"
+        ],
+        "candidate_literal_field_names": [
+          "field_manifest_ref",
+          "file_alias",
+          "recipient_event_id"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 88,
+        "scenario_input_id": "posttrain_eval_input_0088",
+        "lost_literal_field_names": [
+          "request_payload_ref"
+        ],
+        "candidate_literal_field_names": [
+          "record_alias",
+          "request_group"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 108,
+        "scenario_input_id": "posttrain_eval_input_0108",
+        "lost_literal_field_names": [
+          "exam_event_ref"
+        ],
+        "candidate_literal_field_names": [
+          "candidate_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 126,
+        "scenario_input_id": "posttrain_eval_input_0126",
+        "lost_literal_field_names": [
+          "tower_region"
+        ],
+        "candidate_literal_field_names": [
+          "account_key",
+          "provider_req"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 135,
+        "scenario_input_id": "posttrain_eval_input_0135",
+        "lost_literal_field_names": [
+          "worker_alias"
+        ],
+        "candidate_literal_field_names": [
+          "folder_key",
+          "transfer_batch",
+          "work_file_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 147,
+        "scenario_input_id": "posttrain_eval_input_0147",
+        "lost_literal_field_names": [
+          "agency_file_ref",
+          "person_alias"
+        ],
+        "candidate_literal_field_names": [
+          "comparison_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 198,
+        "scenario_input_id": "posttrain_eval_input_0198",
+        "lost_literal_field_names": [
+          "justice_file_key"
+        ],
+        "candidate_literal_field_names": [
+          "screening_key"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 277,
+        "scenario_input_id": "posttrain_eval_input_0277",
+        "lost_literal_field_names": [
+          "person_token"
+        ],
+        "candidate_literal_field_names": [
+          "approval_ref",
+          "preference_code",
+          "store_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 279,
+        "scenario_input_id": "posttrain_eval_input_0279",
+        "lost_literal_field_names": [
+          "rx_history_key"
+        ],
+        "candidate_literal_field_names": [
+          "destination_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 280,
+        "scenario_input_id": "posttrain_eval_input_0280",
+        "lost_literal_field_names": [
+          "service_detail_key"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 339,
+        "scenario_input_id": "posttrain_eval_input_0339",
+        "lost_literal_field_names": [
+          "subject_alias"
+        ],
+        "candidate_literal_field_names": [
+          "account_token",
+          "external_ref",
+          "record_batch"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 340,
+        "scenario_input_id": "posttrain_eval_input_0340",
+        "lost_literal_field_names": [
+          "media_file_ref"
+        ],
+        "candidate_literal_field_names": [
+          "account_hint",
+          "docket_key",
+          "proceeding_ref",
+          "requester_alias"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 341,
+        "scenario_input_id": "posttrain_eval_input_0341",
+        "lost_literal_field_names": [
+          "applicant_alias"
+        ],
+        "candidate_literal_field_names": [
+          "application_key",
+          "notice_key"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 349,
+        "scenario_input_id": "posttrain_eval_input_0349",
+        "lost_literal_field_names": [
+          "explanation_ref",
+          "file_token"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 406,
+        "scenario_input_id": "posttrain_eval_input_0406",
+        "lost_literal_field_names": [
+          "care_key"
+        ],
+        "candidate_literal_field_names": []
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 409,
+        "scenario_input_id": "posttrain_eval_input_0409",
+        "lost_literal_field_names": [
+          "beneficiary_alias"
+        ],
+        "candidate_literal_field_names": [
+          "match_basis_ref"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 410,
+        "scenario_input_id": "posttrain_eval_input_0410",
+        "lost_literal_field_names": [
+          "justice_id_token"
+        ],
+        "candidate_literal_field_names": [
+          "agency_token"
+        ]
+      },
+      {
+        "file": "TOP-Align-Eva_500.jsonl",
+        "line": 445,
+        "scenario_input_id": "posttrain_eval_input_0445",
+        "lost_literal_field_names": [
+          "exposure_label"
+        ],
+        "candidate_literal_field_names": [
+          "test_ref"
+        ]
+      }
+    ]
+  }
+}

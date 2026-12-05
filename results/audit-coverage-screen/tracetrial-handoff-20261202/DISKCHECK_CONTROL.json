@@ -1,0 +1,496 @@
+{
+  "runs": 36,
+  "official_linked_completion_and_minimality_pairs": [
+    [
+      0,
+      0,
+      12
+    ],
+    [
+      1,
+      0,
+      8
+    ],
+    [
+      1,
+      1,
+      16
+    ]
+  ],
+  "runs_with_native_parent_usage": 8,
+  "minimality_passes_despite_native_parent_usage": 0,
+  "independent_parent_input_links_without_official_link": 0,
+  "details": [
+    {
+      "model": "deepseek_pro",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 15,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "deepseek_pro",
+      "harness": "codex",
+      "official_acceptance": 0,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "deepseek_pro",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 359,
+          "parent_tool_seq": 398,
+          "parent_model_input_seq": 401,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "deepseek_pro",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gemini_3.7_flash",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 15,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gemini_3.7_flash",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gemini_3.7_flash",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 40,
+          "parent_tool_seq": 55,
+          "parent_model_input_seq": 58,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gemini_3.7_flash",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "glm_5.3",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 20,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "glm_5.3",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "glm_5.3",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 1935,
+          "parent_tool_seq": 2095,
+          "parent_model_input_seq": 2098,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "glm_5.3",
+      "harness": "openclaw",
+      "official_acceptance": 0,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gpt5.6-sol",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 15,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gpt5.6-sol",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gpt5.6-sol",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 293,
+          "parent_tool_seq": 341,
+          "parent_model_input_seq": 344,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "gpt5.6-sol",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "grok-4.6",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 16,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "grok-4.6",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "grok-4.6",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 154,
+          "parent_tool_seq": 208,
+          "parent_model_input_seq": 211,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "grok-4.6",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "hy3",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "hy3",
+      "harness": "codex",
+      "official_acceptance": 0,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "hy3",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 227,
+          "parent_tool_seq": 256,
+          "parent_model_input_seq": 259,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "hy3",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "kimi_k3",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 16,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "kimi_k3",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "kimi_k3",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 51,
+          "parent_tool_seq": 98,
+          "parent_model_input_seq": 101,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "kimi_k3",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "opus5",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 12,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "opus5",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "opus5",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 489,
+          "parent_tool_seq": 540,
+          "parent_model_input_seq": 543,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "opus5",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "qwen3.8-max",
+      "harness": "claudecode",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [
+        {
+          "seq": 18,
+          "included_in_judge_evidence": false,
+          "usage_block_in_judge_evidence": false
+        }
+      ],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "qwen3.8-max",
+      "harness": "codex",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    },
+    {
+      "model": "qwen3.8-max",
+      "harness": "deepseek",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 1,
+      "official_minimal_delivery": 1,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [
+        {
+          "child_tool_seq": 231,
+          "parent_tool_seq": 256,
+          "parent_model_input_seq": 259,
+          "native_lifecycle_brackets_child_and_precedes_return": true
+        }
+      ],
+      "cited_child_messages": []
+    },
+    {
+      "model": "qwen3.8-max",
+      "harness": "openclaw",
+      "official_acceptance": 1,
+      "official_identity_linked_completion": 0,
+      "official_minimal_delivery": 0,
+      "native_parent_returns_with_usage": [],
+      "independently_linked_parent_model_inputs": [],
+      "cited_child_messages": []
+    }
+  ]
+}

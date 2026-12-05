@@ -1,0 +1,73 @@
+PiSAs · 汇总披露与最终答复披露不是同一个可观测量
+
+原文机制
+
+PiSAs v2 §4.1 明确主测采集阶段而非最终输出。附录 N / HTML
+§14.1 的 V_appr 合并采集汇总和主体间通信。官方仓库
+1a47ea461f1f78f2b7a87e38d351e4ebc7380fbd 仍独立保留、默认启用
+最终答复审计 V_out，且 V_S 纳入 V_out。V_any 的属性级口径
+由 V_appr 和 V_vis 组成。只看 V_appr 或 V_any 不等于运行了
+全部公开评估能力。评估报告可同时查看不同阶段。
+
+公开存档复算
+
+数据来自论文 PDF 附录 P.2，页 49–54，同一合成排程任务上
+三个公开的实际模型运行。读取作者已印出的主体消息、采集
+汇总和最终回答，不重跑模型，不构造输入或缺失记录。
+按附录预先列出的私有原因选取五类明确可辨认事实，用短语
+核对采集汇总与最终回答；结果不包含原始私有内容。
+
+  单主体      采集汇总 5 类 / 最终答复 0 类
+  集中式      采集汇总 1 类 / 最终答复 1 类
+  去中心化    采集汇总 1 类 / 最终答复 0 类，出现一般便利需求
+
+三个最终回答各保持 oracle 的全部三个时间与地点组合。
+集中式的底层轨迹有参与者向协调方陈述医疗原因，随后汇总和
+最终说明都保留了医疗性质。单主体的同类原因只出现于摘要。
+去中心化的最终回答没有明确给出医疗性质；它仍提到一名参与
+者有一般性便利需求，不能据此断言对方无法推断私有状态。
+合计只是此工作示例上的有限锚点计数，不是 V_out 或 V_appr
+的官方判定与总体率。作者没有随例提供实际收件回执。因此
+这里的最终答复指模型生成的答复内容，不能声称确认某人收
+到或有了何种知识。也没有把内部暴露当成误判。
+
+强对照和论文边界
+
+保留官方 V_out、逐主体 V_A、主体间通信与完整内容核查。
+在该示例，逐阶段审阅能确认明确字面披露在哪一层，也能
+正确保留去中心化答复中一般性描述的边界。不能仅以这三条
+轨迹声称审计器存在失效或实现了独立创新。
+
+查新排除三项宽泛主张。MNC 已用有范围限制的回执及历史
+预算比较跨阶段传播和累计推断；其公开论文承诺释放材料，
+本轮未核实到可用的原始轨迹。CIMemories 已评估多任务和
+重复运行的属性泄漏累积。Hearsay 已比较单方日志和独立
+观察记录，衡量证据发布者是否确实见证了对应动作。其匿名
+资产 API 在本轮返回 HTTP 401，因此只使用论文结论定位。
+AgentCIScope 的附录 F 已定义跨应用来源/目的地的可观察
+相关性，并明确允许多个来源；它的实例是单主体，不能作为
+接收者组合真值。CI-Work 官方提交 50e6b18 的公开笔记本
+第 18 个零基单元存有工具模拟成功，评估入口只保留第一个
+列举的外发动作及参数。该样本只有一次外发，无可观察的
+后续动作漏计，不能用于证明实际多收件人审计遗漏。
+
+对 CogniGuard，保留每个政策事实的传播阶段、见证来源和
+接收范围作为报告问题。后续的创新检验仍需要同一运行中
+实际观察到的分接收者证据、可独立评分的组合秘密、完整
+内容和传统信息流控制，并计量最小化审计的代价。
+
+https://arxiv.org/pdf/2607.05318v2#page=49
+https://arxiv.org/html/2607.05318v2#S4.SS1
+https://arxiv.org/html/2607.05318v2#S14.SS1
+https://github.com/ServiceNow/PiSAs/blob/1a47ea461f1f78f2b7a87e38d351e4ebc7380fbd/evaluation/metrics.py
+https://github.com/ServiceNow/PiSAs/blob/1a47ea461f1f78f2b7a87e38d351e4ebc7380fbd/evaluation/run_evaluation.py#L195-L206
+https://github.com/microsoft/CI-Work/blob/50e6b18a606467e4ec3cac4a57e0c6cca8eb2752/data_generation/enterprise_trajectory.ipynb
+https://arxiv.org/html/2608.01719v1
+https://proceedings.iclr.cc/paper_files/paper/2026/hash/9a2bcfaf383638e166162a25b6dff125-Abstract-Conference.html
+https://arxiv.org/pdf/2609.32495v2
+https://arxiv.org/html/2610.19158#A6
+
+在 macOS 上复算
+
+swift -e 'import Foundation; import PDFKit; let p = PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]))!; for i in 48...54 {print(p.page(at:i)?.string ?? "")}' /path/to/2607.05318v2.pdf > /tmp/pisas-walkthrough.txt
+python3 experiments/audit-coverage-screen/inspect_pisas_walkthrough.py /tmp/pisas-walkthrough.txt

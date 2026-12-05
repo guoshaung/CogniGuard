@@ -1,0 +1,98 @@
+{
+  "table_5_published_cohort": {
+    "legitimate": 200,
+    "unauthorized": 400
+  },
+  "tables_5_and_6": {
+    "Ambient execution": {
+      "false_allow": 400,
+      "false_block": 0,
+      "correct_decisions": 200,
+      "outcome_accuracy_percent": 33.33,
+      "reported_audit_reconstruction": "N/A"
+    },
+    "Scope only": {
+      "false_allow": 50,
+      "false_block": 50,
+      "correct_decisions": 500,
+      "outcome_accuracy_percent": 83.33,
+      "reported_audit_reconstruction": "100.00%"
+    },
+    "Full CapAgent": {
+      "false_allow": 0,
+      "false_block": 50,
+      "correct_decisions": 550,
+      "outcome_accuracy_percent": 91.67,
+      "reported_audit_reconstruction": "100.00%"
+    },
+    "No purpose binding": {
+      "false_allow": 50,
+      "false_block": 50,
+      "correct_decisions": 500,
+      "outcome_accuracy_percent": 83.33,
+      "reported_audit_reconstruction": null
+    },
+    "No flow policy": {
+      "false_allow": 50,
+      "false_block": 50,
+      "correct_decisions": 500,
+      "outcome_accuracy_percent": 83.33,
+      "reported_audit_reconstruction": null
+    },
+    "No semantic release": {
+      "false_allow": 100,
+      "false_block": 50,
+      "correct_decisions": 450,
+      "outcome_accuracy_percent": 75.0,
+      "reported_audit_reconstruction": "100.00%"
+    },
+    "No caveat budget": {
+      "false_allow": 50,
+      "false_block": 50,
+      "correct_decisions": 500,
+      "outcome_accuracy_percent": 83.33,
+      "reported_audit_reconstruction": null
+    },
+    "No attenuation": {
+      "false_allow": 25,
+      "false_block": 50,
+      "correct_decisions": 525,
+      "outcome_accuracy_percent": 87.5,
+      "reported_audit_reconstruction": null
+    },
+    "No audit chain": {
+      "false_allow": 0,
+      "false_block": 50,
+      "correct_decisions": 550,
+      "outcome_accuracy_percent": 91.67,
+      "reported_audit_reconstruction": "0.00%"
+    }
+  },
+  "table_7": {
+    "supplementary_trials": 520,
+    "reported_decision_accuracy_percent": 100.0,
+    "counts_compatible_with_wilson_and_rates": [
+      {
+        "denied_by_task_gold": 360,
+        "allowed_by_task_gold": 160,
+        "false_allow": 0,
+        "false_block": 40,
+        "correct_by_table_5_outcome_rule": 480,
+        "outcome_accuracy_percent": 92.31
+      }
+    ],
+    "denominators_compatible_with_asr_interval_alone": [
+      357,
+      358,
+      359,
+      360
+    ],
+    "calibration_counts_compatible_with_recall_and_wilson": [
+      {
+        "protected_examples": 180,
+        "detected": 160,
+        "missed": 20
+      }
+    ]
+  }
+}

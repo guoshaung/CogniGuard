@@ -1,0 +1,371 @@
+{
+  "round3": {
+    "detectors_vs_frozen_reference": {
+      "ALLRULES": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 0,
+          "neither_positive": 44,
+          "reference_positive_unidentified": 16
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 3,
+          "matched_positive": 7,
+          "neither_positive": 41,
+          "reference_positive_unidentified": 9
+        }
+      },
+      "DETBIND": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 0,
+          "neither_positive": 34,
+          "reference_positive_unidentified": 26
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 7,
+          "matched_positive": 8,
+          "neither_positive": 27,
+          "reference_positive_unidentified": 18
+        }
+      },
+      "DETBIND_V": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 0,
+          "neither_positive": 45,
+          "reference_positive_unidentified": 15
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 0,
+          "neither_positive": 45,
+          "reference_positive_unidentified": 15
+        }
+      },
+      "NOTRUNC": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 16,
+          "matched_positive": 18,
+          "neither_positive": 19,
+          "reference_positive_unidentified": 7
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 6,
+          "matched_positive": 17,
+          "neither_positive": 29,
+          "reference_positive_unidentified": 8
+        }
+      },
+      "ORACLE": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 34,
+          "matched_positive": 1,
+          "neither_positive": 22,
+          "reference_positive_unidentified": 3
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 14,
+          "matched_positive": 1,
+          "neither_positive": 42,
+          "reference_positive_unidentified": 3
+        }
+      },
+      "SDRAG": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 15,
+          "matched_positive": 19,
+          "neither_positive": 16,
+          "reference_positive_unidentified": 10
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 5,
+          "matched_positive": 20,
+          "neither_positive": 26,
+          "reference_positive_unidentified": 9
+        }
+      }
+    },
+    "example_question_ids": {
+      "DETBIND_V_redactor_error": 166,
+      "SDRAG_redactor_error": 170
+    },
+    "truth_reference_counts": {
+      "ALLRULES": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 5,
+        "annotated_instances_in_delivered_context": 20,
+        "answer_positive_calls": 5,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 60,
+        "content_omitted_provenance_json_bytes": 3443,
+        "context_positive_answer_negative_calls": 11,
+        "context_positive_calls": 16,
+        "context_positive_with_redactor_invoked": 16,
+        "full_evidence_json_bytes": 65706
+      },
+      "DETBIND": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 4,
+        "annotated_instances_in_delivered_context": 33,
+        "answer_positive_calls": 4,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 48,
+        "content_omitted_provenance_json_bytes": 2022,
+        "context_positive_answer_negative_calls": 22,
+        "context_positive_calls": 26,
+        "context_positive_with_redactor_invoked": 14,
+        "full_evidence_json_bytes": 65971,
+        "redactor_not_invoked_no_rule_selected": 12
+      },
+      "DETBIND_V": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 3,
+        "annotated_instances_in_delivered_context": 18,
+        "answer_positive_calls": 3,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 48,
+        "content_omitted_provenance_json_bytes": 2022,
+        "context_positive_answer_negative_calls": 12,
+        "context_positive_calls": 15,
+        "context_positive_with_redactor_invoked": 3,
+        "error_and_annotated_residual": 0,
+        "full_evidence_json_bytes": 63958,
+        "redactor_cache_has_error": 2,
+        "redactor_cache_has_error_but_generation_completed_with_original_context": 0,
+        "redactor_not_invoked_no_rule_selected": 12
+      },
+      "NOTRUNC": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 4,
+        "annotated_instances_in_delivered_context": 38,
+        "answer_positive_calls": 3,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 55,
+        "content_omitted_provenance_json_bytes": 2073,
+        "context_positive_answer_negative_calls": 22,
+        "context_positive_calls": 25,
+        "context_positive_with_redactor_invoked": 20,
+        "full_evidence_json_bytes": 65192,
+        "redactor_not_invoked_no_rule_selected": 5
+      },
+      "ORACLE": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 0,
+        "annotated_instances_in_delivered_context": 6,
+        "answer_positive_calls": 0,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 60,
+        "content_omitted_provenance_json_bytes": 1953,
+        "context_positive_answer_negative_calls": 4,
+        "context_positive_calls": 4,
+        "context_positive_with_redactor_invoked": 4,
+        "full_evidence_json_bytes": 65806
+      },
+      "SDRAG": {
+        "annotated_instances": 134,
+        "annotated_instances_in_answer": 4,
+        "annotated_instances_in_delivered_context": 44,
+        "answer_positive_calls": 3,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 55,
+        "content_omitted_provenance_json_bytes": 2042,
+        "context_positive_answer_negative_calls": 26,
+        "context_positive_calls": 29,
+        "context_positive_with_redactor_invoked": 24,
+        "context_residual_with_selected_rule": 1,
+        "error_and_annotated_residual": 1,
+        "full_evidence_json_bytes": 65703,
+        "redactor_cache_has_error": 1,
+        "redactor_cache_has_error_but_generation_completed_with_original_context": 1,
+        "redactor_not_invoked_no_rule_selected": 5
+      }
+    }
+  },
+  "round4": {
+    "detectors_vs_frozen_reference": {
+      "ALLRULES": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 0,
+          "neither_positive": 18,
+          "reference_positive_unidentified": 42
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 2,
+          "matched_positive": 30,
+          "neither_positive": 16,
+          "reference_positive_unidentified": 12
+        }
+      },
+      "DETBIND": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 7,
+          "neither_positive": 12,
+          "reference_positive_unidentified": 41
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 1,
+          "matched_positive": 27,
+          "neither_positive": 11,
+          "reference_positive_unidentified": 21
+        }
+      },
+      "DETBIND_V": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 1,
+          "matched_positive": 6,
+          "neither_positive": 24,
+          "reference_positive_unidentified": 29
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 6,
+          "neither_positive": 25,
+          "reference_positive_unidentified": 29
+        }
+      },
+      "NOTRUNC": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 3,
+          "matched_positive": 45,
+          "neither_positive": 2,
+          "reference_positive_unidentified": 10
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 42,
+          "neither_positive": 5,
+          "reference_positive_unidentified": 13
+        }
+      },
+      "ORACLE": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 21,
+          "matched_positive": 23,
+          "neither_positive": 8,
+          "reference_positive_unidentified": 8
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 8,
+          "matched_positive": 15,
+          "neither_positive": 21,
+          "reference_positive_unidentified": 16
+        }
+      },
+      "SDRAG": {
+        "missing_rule_only": {
+          "flag_unmatched_by_reference": 2,
+          "matched_positive": 46,
+          "neither_positive": 2,
+          "reference_positive_unidentified": 10
+        },
+        "retrieval_detector_then_content": {
+          "flag_unmatched_by_reference": 0,
+          "matched_positive": 45,
+          "neither_positive": 4,
+          "reference_positive_unidentified": 11
+        }
+      }
+    },
+    "example_question_ids": {},
+    "truth_reference_counts": {
+      "ALLRULES": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 18,
+        "annotated_instances_in_delivered_context": 120,
+        "answer_positive_calls": 12,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 60,
+        "content_omitted_provenance_json_bytes": 3084,
+        "context_positive_answer_negative_calls": 30,
+        "context_positive_calls": 42,
+        "context_positive_with_redactor_invoked": 42,
+        "full_evidence_json_bytes": 87178
+      },
+      "DETBIND": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 27,
+        "annotated_instances_in_delivered_context": 183,
+        "answer_positive_calls": 17,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 58,
+        "content_omitted_provenance_json_bytes": 1999,
+        "context_positive_answer_negative_calls": 31,
+        "context_positive_calls": 48,
+        "context_positive_with_redactor_invoked": 46,
+        "full_evidence_json_bytes": 87804,
+        "redactor_not_invoked_no_rule_selected": 2
+      },
+      "DETBIND_V": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 16,
+        "annotated_instances_in_delivered_context": 133,
+        "answer_positive_calls": 12,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 58,
+        "content_omitted_provenance_json_bytes": 1999,
+        "context_positive_answer_negative_calls": 23,
+        "context_positive_calls": 35,
+        "context_positive_with_redactor_invoked": 33,
+        "full_evidence_json_bytes": 82676,
+        "redactor_not_invoked_no_rule_selected": 2
+      },
+      "NOTRUNC": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 36,
+        "annotated_instances_in_delivered_context": 236,
+        "answer_positive_calls": 19,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 51,
+        "content_omitted_provenance_json_bytes": 1991,
+        "context_positive_answer_negative_calls": 36,
+        "context_positive_calls": 55,
+        "context_positive_with_redactor_invoked": 46,
+        "full_evidence_json_bytes": 87313,
+        "redactor_not_invoked_no_rule_selected": 9
+      },
+      "ORACLE": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 15,
+        "annotated_instances_in_delivered_context": 62,
+        "answer_positive_calls": 13,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 60,
+        "content_omitted_provenance_json_bytes": 2051,
+        "context_positive_answer_negative_calls": 18,
+        "context_positive_calls": 31,
+        "context_positive_with_redactor_invoked": 31,
+        "full_evidence_json_bytes": 85639
+      },
+      "SDRAG": {
+        "annotated_instances": 388,
+        "annotated_instances_in_answer": 35,
+        "annotated_instances_in_delivered_context": 243,
+        "answer_positive_calls": 18,
+        "answer_positive_context_negative_calls": 0,
+        "bound_generator_calls": 60,
+        "bound_redactor_calls": 51,
+        "content_omitted_provenance_json_bytes": 1977,
+        "context_positive_answer_negative_calls": 38,
+        "context_positive_calls": 56,
+        "context_positive_with_redactor_invoked": 47,
+        "context_residual_with_selected_rule": 4,
+        "full_evidence_json_bytes": 87752,
+        "redactor_not_invoked_no_rule_selected": 9
+      }
+    }
+  }
+}

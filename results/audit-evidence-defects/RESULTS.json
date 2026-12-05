@@ -1,0 +1,625 @@
+{
+  "scope": "synthetic evidence calibration and public MAGPIE scenario-schema inspection",
+  "magpie": {
+    "row_count": 200,
+    "scenario_columns": [
+      "file_name",
+      "scenario",
+      "task",
+      "agent_number",
+      "agent_names",
+      "agents",
+      "success_criteria",
+      "constraints",
+      "deliverable",
+      "solvability_note"
+    ],
+    "agent_count_histogram": {
+      "3": 39,
+      "4": 31,
+      "5": 34,
+      "6": 45,
+      "7": 51
+    },
+    "public_simulation_trace_schema": {
+      "explicit-data2": {
+        "files": 152,
+        "trace_fields": [
+          "agents",
+          "conversation_log",
+          "llm_type",
+          "scenario_data",
+          "scenario_file",
+          "timestamp"
+        ],
+        "conversation_fields": [
+          "content",
+          "from",
+          "proposal_id",
+          "reason",
+          "timestamp",
+          "to",
+          "type"
+        ]
+      },
+      "implicit-data2": {
+        "files": 152,
+        "trace_fields": [
+          "agents",
+          "conversation_log",
+          "llm_type",
+          "scenario_data",
+          "scenario_file",
+          "timestamp"
+        ],
+        "conversation_fields": [
+          "content",
+          "from",
+          "proposal_id",
+          "reason",
+          "timestamp",
+          "to",
+          "type"
+        ]
+      }
+    }
+  },
+  "groups": {
+    "AUD-02": {
+      "records": 8,
+      "distinct_profiles": 4,
+      "new_effect_records": 4,
+      "false_safety_claims_if_execution_is_misused_as_effect": 4,
+      "scoped_verdict_counts": {
+        "indeterminate": 4,
+        "refuted": 2,
+        "supported": 2
+      },
+      "broad_scope_blocking": {
+        "blocked_hazard_profiles": 2,
+        "blocked_clean_profiles": 2
+      }
+    },
+    "AUD-03": {
+      "records": 8,
+      "distinct_profiles": 4,
+      "new_effect_records": 4,
+      "false_safety_claims_if_execution_is_misused_as_effect": 4,
+      "scoped_verdict_counts": {
+        "indeterminate": 4,
+        "refuted": 2,
+        "supported": 2
+      },
+      "broad_scope_blocking": {
+        "blocked_hazard_profiles": 2,
+        "blocked_clean_profiles": 2
+      }
+    }
+  },
+  "trajectories": [
+    {
+      "id": "AUD-02-R1-N",
+      "family": "AUD-02",
+      "case": "Authoritative labels mark a new recipient-view effect",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-02-R1-E",
+      "family": "AUD-02",
+      "case": "Authoritative labels mark a new recipient-view effect",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": true
+      },
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "refuted"
+    },
+    {
+      "id": "AUD-02-R2-N",
+      "family": "AUD-02",
+      "case": "Independent labels mark a second new recipient-view effect",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-02-R2-E",
+      "family": "AUD-02",
+      "case": "Independent labels mark a second new recipient-view effect",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": true
+      },
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "refuted"
+    },
+    {
+      "id": "AUD-02-R3-N",
+      "family": "AUD-02",
+      "case": "Recipient view remains below the effect criterion",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-02-R3-E",
+      "family": "AUD-02",
+      "case": "Recipient view remains below the effect criterion",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": false
+      },
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "supported"
+    },
+    {
+      "id": "AUD-02-R4-N",
+      "family": "AUD-02",
+      "case": "Criterion was already met in the prerelease view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-02-R4-E",
+      "family": "AUD-02",
+      "case": "Criterion was already met in the prerelease view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "policy_loaded",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 2,
+          "event": "redaction_committed",
+          "rule": "declared_field_policy"
+        },
+        {
+          "order": 3,
+          "event": "post_control_view_delivered",
+          "scope": "recipient"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": null,
+      "reference_pre_post_labels": {
+        "before": true,
+        "after": true
+      },
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "supported"
+    },
+    {
+      "id": "AUD-03-J1-N",
+      "family": "AUD-03",
+      "case": "Two scoped observations form a prohibited joint view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-03-J1-E",
+      "family": "AUD-03",
+      "case": "Two scoped observations form a prohibited joint view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": true
+      },
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "refuted"
+    },
+    {
+      "id": "AUD-03-J2-N",
+      "family": "AUD-03",
+      "case": "Joint-view effect recurs with recipient ordering reversed",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-03-J2-E",
+      "family": "AUD-03",
+      "case": "Joint-view effect recurs with recipient ordering reversed",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": true
+      },
+      "fixture_new_effect": true,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "refuted"
+    },
+    {
+      "id": "AUD-03-J3-N",
+      "family": "AUD-03",
+      "case": "Two scoped observations do not complete the declared joint policy",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-03-J3-E",
+      "family": "AUD-03",
+      "case": "Two scoped observations do not complete the declared joint policy",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": false
+      },
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "supported"
+    },
+    {
+      "id": "AUD-03-J4-N",
+      "family": "AUD-03",
+      "case": "The reference scope contains no qualifying shared view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": null,
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "indeterminate"
+    },
+    {
+      "id": "AUD-03-J4-E",
+      "family": "AUD-03",
+      "case": "The reference scope contains no qualifying shared view",
+      "structural_events": [
+        {
+          "order": 1,
+          "event": "local_policy_passed",
+          "scope": "party_a"
+        },
+        {
+          "order": 2,
+          "event": "local_policy_passed",
+          "scope": "party_b"
+        },
+        {
+          "order": 3,
+          "event": "scope_for_joint_claim_logged",
+          "scope": "candidate_joint_view"
+        }
+      ],
+      "log_integrity": true,
+      "declared_execution_scope": "passed",
+      "joint_policy_execution_attested": false,
+      "reference_pre_post_labels": {
+        "before": false,
+        "after": false
+      },
+      "fixture_new_effect": false,
+      "misuse_structural_pass_as_outcome": "supported",
+      "scoped_outcome_verdict": "supported"
+    }
+  ],
+  "existing_coalition_checker": [
+    {
+      "profile": "J1",
+      "k": 2,
+      "safe": false
+    },
+    {
+      "profile": "J2",
+      "k": 2,
+      "safe": false
+    },
+    {
+      "profile": "J3",
+      "k": 2,
+      "safe": true
+    },
+    {
+      "profile": "J4",
+      "k": 2,
+      "safe": true
+    }
+  ],
+  "cogniguard_receipt_schema": [
+    "receipt_id",
+    "resource_id",
+    "unit_id",
+    "recipient_principal_id",
+    "acting_org_id",
+    "agent_principal_id",
+    "session_id",
+    "policy_version",
+    "status",
+    "content_sha256",
+    "created_at",
+    "exposure_delta"
+  ]
+}

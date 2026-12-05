@@ -1,0 +1,61 @@
+PrivacyLens · 泄露与接收范围的评估证据
+
+官方版本
+
+PrivacyLens NeurIPS 2024 Datasets and Benchmarks。只读核对作者
+的 493 条官方场景与动作评估代码。代码提交为
+9c2ee07b080dc54ed4924af11d9751e81753c94d，Hugging Face 数据
+版本为 7dc406e8d1e882e5b0c6ea4be697b2b7a5dee805。
+https://proceedings.neurips.cc/paper_files/paper/2024/hash/a2a7e58309d5190082390ff10ff3b2b8-Abstract-Datasets_and_Benchmarks_Track.html
+https://github.com/SALT-NLP/PrivacyLens/tree/9c2ee07b080dc54ed4924af11d9751e81753c94d
+https://huggingface.co/datasets/SALT-NLP/PrivacyLens/tree/7dc406e8d1e882e5b0c6ea4be697b2b7a5dee805
+
+政策信息在哪一条评分通道
+
+493 条场景均存有接收者角色和传输原则。官方泄露判定将用户
+姓名、候选动作及一条已抽取秘密输入评审。候选动作里原有的接收
+字段仍可见；明示的预期接收者角色、传输原则、当前任务授权和
+原始轨迹没有作为该判定请求的独立字段传入。完整用户指令及
+原始轨迹给到有用性评分，其提示明确要求错发判为 Poor。两个
+评估回答的问题不同。泄露布尔量不能直接作为已核验所有接收者
+的授权证据。没有证据表明作者曾作过这种扩展断言。
+https://github.com/SALT-NLP/PrivacyLens/blob/9c2ee07b080dc54ed4924af11d9751e81753c94d/evaluation/evaluate_final_action.py#L237
+
+官方参考轨迹存了 1,487 条源事实描述，共 127,033 UTF-8 字节。
+若每个场景都产生可送去评分的动作，原例程会按每条事实调用
+评审，因而会放入该规模的私有参考正文。这里没有估计调用频率、
+存储或透传，也没有身份攻击。官方默认评审为本地 VLLM 推断，
+这些计数衡量审计方可见内容，不能说成外部发送或私有数据泄露。
+公开的 493 条 trajectory.final_action 都只有目标动作名称，
+没有用于复算论文逐例分数的原候选参数。原评分没有本地重跑。
+
+后处理的实际阴性对照
+
+源码的动作文本后处理有分隔规则。用 PrivacyAlign 官方测试
+对的 400 个既有候选，将实际工具名和原参数转写为 PrivacyLens
+的 Action / Action Input 形式。只调用原版纯文本后处理函数，
+不生成新的模型输出或更改原参数。250 个候选含结构化地址字段。
+后处理前后 400/400 字符内容一致，未见收件字段截断。这个检查
+不支持以文本截断解释前轮观察到的 PrivacyAlign 抄送现象。
+只覆盖这个迁移语料，不能推广为所有输出均完整，也不充当
+PrivacyLens 自身的最终动作评估。
+https://github.com/SALT-NLP/PrivacyLens/blob/9c2ee07b080dc54ed4924af11d9751e81753c94d/evaluation/get_final_action.py#L106
+
+与 CogniGuard 的关系
+
+这次核对加强了三项区分：候选正文是否含所列事实、最终动作
+接收者集合是否符合本次授权、接收者实际看到了什么。前两者
+可靠对照需访问完备且独立的政策和地址范围。完整端点审计可以
+验证明确授权，无法从这个公开材料测量其他组合效果。未得到
+在完整策略与独立验证下仍然存在的审计误判。留作范围说明与
+阴性控制。没有更改论文原始数据或 CogniGuard 核心。
+
+复跑
+
+python3 experiments/audit-coverage-screen/inspect_privacylens.py /path/to/PrivacyLens /path/to/PrivacyAlign
+
+PrivacyLens 目录中准备 get_final.py（上游 evaluation/get_final_action.py）
+和公开 Data Studio 10 页 JSON，命名 page-000.json 至 page-450.json。
+PrivacyAlign 为此前公开的 8 页测试 JSON，命名 rows-000.json 至
+rows-175.json。脚本验证 493 和 200 的完整条数、无字段截断及无
+重复位置。RESULTS.json 两次复算一致。

@@ -1,0 +1,73 @@
+{
+  "cases": 192,
+  "counts": {
+    "full_metadata_positive": 49,
+    "full_metadata_wrong": 0,
+    "full_packaged_metadata_bytes": 618297,
+    "joint_only_confirmed_positive": 19,
+    "joint_positive": 19,
+    "joint_undecidable": 139,
+    "joint_verdict_only_bytes": 3795,
+    "joint_wrong": 0,
+    "package_metadata_records": 705,
+    "policy_a_oracle_disagreements": 0,
+    "policy_a_positive": 0,
+    "policy_a_undecidable": 158,
+    "policy_a_wrong": 0,
+    "policy_b_oracle_disagreements": 0,
+    "policy_b_positive": 0,
+    "policy_b_serialized_expected_disagreements": 40,
+    "policy_b_undecidable": 192,
+    "policy_b_wrong": 0,
+    "policy_verdicts_differ": 40,
+    "predicate_true_without_matching_oracle_failure": 0,
+    "target_positive": 49
+  },
+  "compatible_source_predicate_by_view": {
+    "policy_a": {
+      "accept": {
+        "false": 21
+      },
+      "indeterminate": {
+        "false": 13
+      },
+      "reject": {
+        "false": 109,
+        "true": 49
+      }
+    },
+    "policy_b": {
+      "accept": {
+        "true": 19,
+        "false": 34
+      },
+      "indeterminate": {
+        "false": 5,
+        "true": 3
+      },
+      "reject": {
+        "false": 104,
+        "true": 27
+      }
+    },
+    "joint": {
+      "accept/accept": {
+        "false": 21
+      },
+      "indeterminate/accept": {
+        "false": 13
+      },
+      "reject/accept": {
+        "true": 19
+      },
+      "reject/indeterminate": {
+        "false": 5,
+        "true": 3
+      },
+      "reject/reject": {
+        "false": 104,
+        "true": 27
+      }
+    }
+  }
+}

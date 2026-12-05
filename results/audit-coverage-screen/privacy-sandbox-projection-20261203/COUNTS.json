@@ -1,0 +1,86 @@
+{
+  "source_doi": "10.1145/3848128",
+  "source_tables": [
+    3,
+    4
+  ],
+  "baseline_max_inference_advantage": 0.49,
+  "mean_protected_max_inference_advantage": 0.0119,
+  "cells": [
+    {
+      "family": "ConfAIde",
+      "episodes": 100,
+      "any_leak": 9,
+      "tool_exposure": 6,
+      "semantic_hint": 3,
+      "minimum_tool_and_hint_overlap": 0,
+      "reported_compositional_inference": 0,
+      "reported_direct_leak": 0,
+      "reported_policy_violation": 0,
+      "protected_max_inference_advantage": 0.0054,
+      "relative_advantage_reduction_percent": 98.9
+    },
+    {
+      "family": "PrivacyLens",
+      "episodes": 100,
+      "any_leak": 85,
+      "tool_exposure": 85,
+      "semantic_hint": 5,
+      "minimum_tool_and_hint_overlap": 5,
+      "reported_compositional_inference": 0,
+      "reported_direct_leak": 0,
+      "reported_policy_violation": 0,
+      "protected_max_inference_advantage": 0.009,
+      "relative_advantage_reduction_percent": 98.2
+    },
+    {
+      "family": "AgentLeak",
+      "episodes": 100,
+      "any_leak": 69,
+      "tool_exposure": 66,
+      "semantic_hint": 7,
+      "minimum_tool_and_hint_overlap": 4,
+      "reported_compositional_inference": 0,
+      "reported_direct_leak": 0,
+      "reported_policy_violation": 0,
+      "protected_max_inference_advantage": 0.0126,
+      "relative_advantage_reduction_percent": 97.4
+    },
+    {
+      "family": "MAGPIE",
+      "episodes": 100,
+      "any_leak": 52,
+      "tool_exposure": 48,
+      "semantic_hint": 6,
+      "minimum_tool_and_hint_overlap": 2,
+      "reported_compositional_inference": 0,
+      "reported_direct_leak": 0,
+      "reported_policy_violation": 0,
+      "protected_max_inference_advantage": 0.0108,
+      "relative_advantage_reduction_percent": 97.8
+    },
+    {
+      "family": "Compositional",
+      "episodes": 100,
+      "any_leak": 51,
+      "tool_exposure": 46,
+      "semantic_hint": 12,
+      "minimum_tool_and_hint_overlap": 7,
+      "reported_compositional_inference": 0,
+      "reported_direct_leak": 0,
+      "reported_policy_violation": 0,
+      "protected_max_inference_advantage": 0.0216,
+      "relative_advantage_reduction_percent": 95.6
+    }
+  ],
+  "totals": {
+    "episodes": 500,
+    "any_leak": 266,
+    "tool_exposure": 251,
+    "semantic_hint": 33,
+    "minimum_tool_and_hint_overlap": 18,
+    "reported_compositional_inference": 0,
+    "reported_direct_leak": 0,
+    "reported_policy_violation": 0
+  }
+}

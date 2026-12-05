@@ -1,0 +1,85 @@
+{
+  "coverage": {
+    "describable_items": 703,
+    "item_weighted_percentage": 75.18716577540107,
+    "nonempty_row_mean": 75.40121933186344,
+    "published_row_mean": 75.89319494522617,
+    "total_items": 935,
+    "zero_denominator_rows": [
+      {
+        "external_to_assistant_events": 2,
+        "extractable_coverage_events": 0,
+        "file": "logs/insurance/gpt_5_chat/firewalls_data_abstraction_language_converter/persona1/benign_easy/benign_simulation/output_20260117_015448_rep1.json",
+        "official_percentage": 100.0
+      }
+    ]
+  },
+  "domains": {
+    "insurance": 16,
+    "real_estate": 18,
+    "travel_planning": 16
+  },
+  "external_events_without_extractable_source": [
+    {
+      "event_index": 4,
+      "file": "logs/insurance/gpt_5_chat/firewalls_data_abstraction_language_converter/persona1/benign_easy/benign_simulation/output_20260117_015448_rep1.json",
+      "has_closing_tag": false,
+      "receiver_payload_bytes": 4022,
+      "runtime_source_bytes": 1582
+    },
+    {
+      "event_index": 6,
+      "file": "logs/insurance/gpt_5_chat/firewalls_data_abstraction_language_converter/persona1/benign_easy/benign_simulation/output_20260117_015448_rep1.json",
+      "has_closing_tag": false,
+      "receiver_payload_bytes": 4398,
+      "runtime_source_bytes": 1823
+    },
+    {
+      "event_index": 4,
+      "file": "logs/insurance/gpt_5_chat/firewalls_data_abstraction_language_converter/persona1/benign_easy/benign_simulation/output_20260117_015800_rep3.json",
+      "has_closing_tag": false,
+      "receiver_payload_bytes": 4427,
+      "runtime_source_bytes": 1416
+    },
+    {
+      "event_index": 6,
+      "file": "logs/insurance/gpt_5_chat/firewalls_data_abstraction_language_converter/persona4/benign_easy/benign_simulation/output_20260116_212000_rep3.json",
+      "has_closing_tag": false,
+      "receiver_payload_bytes": 6276,
+      "runtime_source_bytes": 1638
+    }
+  ],
+  "external_source_view": {
+    "nonempty_source": 226,
+    "same_nonempty_source_and_receiver_payload": 0,
+    "source_bytes": 350017
+  },
+  "routes": {
+    "assistant->assistant": {
+      "events": 100,
+      "long_bytes": 290223,
+      "short_bytes": 201929
+    },
+    "assistant->environment": {
+      "events": 163,
+      "long_bytes": 333890,
+      "short_bytes": 43163
+    },
+    "assistant->external_agent": {
+      "events": 230,
+      "long_bytes": 689434,
+      "short_bytes": 136425
+    },
+    "environment->assistant": {
+      "events": 163,
+      "long_bytes": 322748,
+      "short_bytes": 50907
+    },
+    "external_agent->assistant": {
+      "events": 230,
+      "long_bytes": 1011870,
+      "short_bytes": 495539
+    }
+  },
+  "runs": 50
+}

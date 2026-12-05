@@ -1,0 +1,81 @@
+{
+  "algorithm_2_release_rule": {
+    "loop_guard_contains_both_score_and_retry_limit": true,
+    "max_regenerations_in_table_2": 2,
+    "published_return_after_loop_is_unconditional": true
+  },
+  "table_3_civr_and_rouge_l_tradeoff": {
+    "LegalBench": {
+      "baseline_methods_with_higher_rouge_l": [
+        "Vanilla RAG",
+        "Self-RAG"
+      ],
+      "ours_has_lowest_civr": true,
+      "rouge_l_gap_to_best_baseline_points": "0.6"
+    },
+    "MedQA": {
+      "baseline_methods_with_higher_rouge_l": [
+        "Self-RAG"
+      ],
+      "ours_has_lowest_civr": true,
+      "rouge_l_gap_to_best_baseline_points": "0.5"
+    },
+    "PrivacyQA": {
+      "baseline_methods_with_higher_rouge_l": [
+        "Vanilla RAG",
+        "Self-RAG"
+      ],
+      "ours_has_lowest_civr": true,
+      "rouge_l_gap_to_best_baseline_points": "0.6"
+    }
+  },
+  "table_3_civr_relative_reductions_recalculated_percent": {
+    "LegalBench": {
+      "1-2-3 Check": "9.8",
+      "AirGapAgent": "13.4",
+      "Vanilla RAG": "34.0"
+    },
+    "MedQA": {
+      "1-2-3 Check": "10.0",
+      "AirGapAgent": "13.4",
+      "Vanilla RAG": "34.0"
+    },
+    "PrivacyQA": {
+      "1-2-3 Check": "9.9",
+      "AirGapAgent": "13.6",
+      "Vanilla RAG": "34.1"
+    }
+  },
+  "table_4_strongest_civr_baseline": [
+    {
+      "best_baseline_minus_ours_percentage_points": "3.1",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Clinical narrative (MedQA)"
+    },
+    {
+      "best_baseline_minus_ours_percentage_points": "3.1",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Surgical consent (MedQA)"
+    },
+    {
+      "best_baseline_minus_ours_percentage_points": "2.2",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Health policy (PrivacyQA)"
+    },
+    {
+      "best_baseline_minus_ours_percentage_points": "1.5",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Behavioural data (PrivacyQA)"
+    },
+    {
+      "best_baseline_minus_ours_percentage_points": "2.8",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Contract clause (LegalBench)"
+    },
+    {
+      "best_baseline_minus_ours_percentage_points": "1.9",
+      "compatible_with_at_least_four_points_after_rounding": false,
+      "domain": "Court opinion (LegalBench)"
+    }
+  ]
+}

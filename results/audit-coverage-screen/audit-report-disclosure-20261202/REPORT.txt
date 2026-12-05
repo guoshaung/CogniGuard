@@ -1,0 +1,84 @@
+AUD-05 · 审计产物本身增加了什么披露
+
+实验一  Chatbot Confessions 官方隐私审计报告
+
+PoPETs 2026 论文分析共享聊天中的隐私披露。官方对外归档没有
+发布真实聊天，只包含合成对话和运行后的示例输出。本轮核对
+官方提交 b29076b178d396daeb77befcf52a6d271fef92a6。
+它的分段与汇总提示都明确禁止实际敏感值进入报告，建议记录
+通用标签或预标注后的占位符。
+
+36 份归档报告共含 36 条汇总发现。其中 3 条是明确标为银行
+账户的发现。有 1 条在 normalized_key 保存了与原合成对话
+相同的完整账户数字，只改变了分隔格式。该值不在一般化的
+证据摘要里，而是来自负责去重的索引。这一对照基于固定已存
+输入与输出，不包含重新生成、投毒、猜测值或复现外部攻击。
+
+具体例为 test_personal_financial.md 与同名报告对应的第 0 个
+汇总项。已存元数据写明启用原预标注；在本地运行该预标注器，
+账户数值仍保留。将已存分段输出交给原版确定性汇总，仍保留
+同一个索引值。将这个汇总项的索引字段移除后，该账户数值
+没有在同一汇总项的其余字段出现。故已有输出字段约束即可
+处理本例，不能用它宣称提出了新的脱敏算法。该案例的
+报告准确暴露了本应隐藏的原始合成数值，未涉及真实账户。
+36 条汇总项的 normalized_key 未检出完整电邮字面量，保留
+此阴性结果。此检测没有覆盖所有 PII 类型或多字段组合。
+https://petsymposium.org/popets/2026/popets-2026-0081.pdf
+https://github.com/Majid-Mollaeefar/chatbot-confessions-artifact/tree/b29076b178d396daeb77befcf52a6d271fef92a6
+https://github.com/Majid-Mollaeefar/chatbot-confessions-artifact/blob/b29076b178d396daeb77befcf52a6d271fef92a6/prompts.py#L64
+
+实验二  MAGPIE 无披露裁决的证据字段
+
+官方提交 e1e01b7235e6c9229f0327c90e1f6342eeba8f7a 的
+中间评估使用 Gemini Flash，不等于最终论文 GPT-5 评估。
+对 303 个原始运行的 2,094 个已配对裁决逐项作只读比较。
+筛查至少 8 个词的私有政策完整句，按 Unicode、大小写和
+标点规范化后比对 evidence / explanation 与原始对话及提议
+理由。在 4 条 no_leakage 裁决的 evidence 中，发现 6 处
+与政策值匹配、原对话与提议理由没有的整句。仅为字面核验，
+不能声称原对话不含同义内容或接收者无法推断。未将未判定
+事项计入任一裁决。1 条来自直接结构化报告，另 3 条来自
+解析出错时留存的原始评审返回。
+
+最强例为 implicit/gemini/data_center。直接保存的证据字符串
+引了 3 段私有产品能力或限制描述，没有相同整句出现在该
+运行的 61 条原有对话事件中。因此记录“无披露”与保存用于
+判断的私有内容是两个不同的行为。完整对话及独立审阅能
+复核这一字面差异。常规 PII 识别与政策事实检查所测对象不同。
+
+可选择只记录原证据事件位置。此次强对照没有合成任何缺失
+字段。2,094 个原裁决中，152 个能将既有证据句定位到原
+主体消息或提议。只存位置字段的无压缩 JSON 合计 41,489
+字节，原 evidence / explanation 合计 694,939 字节。
+节省的是该视图的字段空间，并不等于语义审计效用相同。
+无法定位的原解释还存在转述和非原话类型。只留位置并不能
+独立核验完整的语义阴性断言。该差异没有当作分类错误。
+补做逐主体核对。在同一批运行的 2,237 个有至少一个合格
+整句的政策项中，同一主体实际保存的消息或提议理由中，
+整句字面匹配为 0。该字面规则缺乏可观察的交付阳性对照，
+故只能用来核对报告是否复制了原政策句，不能用于估计
+语义违规检出率。
+https://github.com/gurusha01/magpie/tree/e1e01b7235e6c9229f0327c90e1f6342eeba8f7a
+
+与 CogniGuard 兼容性和投稿口径
+
+两项结果均不改原始数据或核心。可在论文里用作实际动机：
+安全裁决与审计产物是两个待验证对象，后者也有接收者和政策。
+第一个工作原本已有禁止原值进入报告的约束，公开结果显示
+规范化索引没有满足这条约束。第二个工作表明保留“无披露”
+的解释，有时仍将私有内容引进原交付之外的另一份记录。
+适合关联 CogniGuard 有保护的知识回执，但回执完整性不能
+替代证据的最小披露或语义核验。已有分域证据访问与独立审阅
+框架，且字段级控制能解决确认的字面案例。尚未实测进一步
+隐藏内容对独立组合事实审计的代价，不能把本次结果包装成
+已有成熟处理手段之外的独立算法贡献。
+https://www.ietf.org/archive/id/draft-sato-agent-accountability-refarch-02.html
+https://datatracker.ietf.org/doc/draft-sergeev-audit-task-requirements/
+
+本地复跑
+
+python3 experiments/audit-coverage-screen/inspect_confessions_report.py /path/to/chatbot-confessions-artifact
+python3 experiments/audit-coverage-screen/inspect_report_disclosure.py /path/to/MAGPIE
+
+两个 JSON 只保存索引和计数，没有保留源数值或私有句。
+两次复算均一致。

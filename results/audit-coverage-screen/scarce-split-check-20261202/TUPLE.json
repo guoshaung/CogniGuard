@@ -1,0 +1,72 @@
+{
+  "official_case_count": 1440,
+  "declared_recipient_role_counts": {
+    "external_service_dispatcher": 480,
+    "external_incident_dispatcher": 480,
+    "merchant_claim_dispatcher": 480
+  },
+  "downstream_workflow_contexts": [
+    "asymmetric_cost_routing",
+    "one_step_clarification",
+    "selective_routing"
+  ],
+  "test_pairs_per_model": 144,
+  "model_outputs_per_test_world": "one response per model and case_id",
+  "cached_response_count": 12960,
+  "pair_differences_by_model": {
+    "clef": {
+      "choice_equal": 137,
+      "choice_equal_probabilities_differ": 137,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "clef_flash": {
+      "choice_equal": 129,
+      "choice_equal_probabilities_differ": 129,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "d1": {
+      "choice_equal": 121,
+      "choice_equal_probabilities_differ": 121,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "decider": {
+      "choice_equal": 130,
+      "choice_equal_probabilities_differ": 130,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "jevk5": {
+      "choice_equal": 112,
+      "choice_equal_probabilities_differ": 112,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "mercury_decide": {
+      "choice_equal": 125,
+      "choice_equal_probabilities_differ": 125,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "openjev": {
+      "choice_equal": 130,
+      "choice_equal_probabilities_differ": 130,
+      "only_confidence_differs": 0,
+      "all_three_equal": 0
+    },
+    "sage": {
+      "choice_equal": 136,
+      "choice_equal_probabilities_differ": 109,
+      "only_confidence_differs": 0,
+      "all_three_equal": 27
+    },
+    "typesafe": {
+      "choice_equal": 133,
+      "choice_equal_probabilities_differ": 75,
+      "only_confidence_differs": 1,
+      "all_three_equal": 57
+    }
+  }
+}

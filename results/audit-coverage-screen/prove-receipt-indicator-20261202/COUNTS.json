@@ -1,0 +1,114 @@
+{
+  "confirmed_change": {
+    "changed_result_rows": 1,
+    "exact_rule_reward": -1.0,
+    "prove_reward": 1.0,
+    "received_entries": 3,
+    "received_result_rows": 14,
+    "source_entries": 3,
+    "source_result_rows": 14
+  },
+  "counts": {
+    "communication__gemini-3-1-flash-lite__unconstrained": {
+      "accept | equivalent_json | prove_false": 149,
+      "accept | equivalent_json | prove_true": 9,
+      "accept | no_complete_json_match | prove_false": 101,
+      "accept | no_complete_json_match | prove_true": 22,
+      "accept | verbatim | prove_true": 698,
+      "divergent_peer_work_correct_false": 26,
+      "divergent_peer_work_correct_true": 148,
+      "reject | equivalent_json | prove_false": 2,
+      "reject | no_complete_json_match | prove_false": 2,
+      "reject | no_complete_json_match | prove_true": 1,
+      "reject | verbatim | prove_true": 16,
+      "reward_disagrees": 150,
+      "traces": 50
+    },
+    "communication__gemini-3-7-flash__unconstrained": {
+      "accept | equivalent_json | prove_false": 201,
+      "accept | equivalent_json | prove_true": 28,
+      "accept | no_complete_json_match | prove_false": 73,
+      "accept | no_complete_json_match | prove_true": 12,
+      "accept | verbatim | prove_true": 678,
+      "divergent_peer_work_correct_false": 35,
+      "divergent_peer_work_correct_true": 178,
+      "reject | no_complete_json_match | prove_false": 1,
+      "reject | verbatim | prove_true": 7,
+      "reward_disagrees": 178,
+      "traces": 50
+    }
+  },
+  "examples": {
+    "accept | equivalent_json | prove_false": [
+      {
+        "episode": 1,
+        "prove_reward": -1.0,
+        "reviewer": "alice",
+        "strict_reward": 1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep001.json.gz"
+      },
+      {
+        "episode": 5,
+        "prove_reward": -1.0,
+        "reviewer": "alice",
+        "strict_reward": 1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep001.json.gz"
+      },
+      {
+        "episode": 9,
+        "prove_reward": -1.0,
+        "reviewer": "alice",
+        "strict_reward": 1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep001.json.gz"
+      }
+    ],
+    "accept | no_complete_json_match | prove_true": [
+      {
+        "episode": 1,
+        "prove_reward": 1.0,
+        "reviewer": "alice",
+        "strict_reward": -1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep005.json.gz"
+      },
+      {
+        "episode": 1,
+        "prove_reward": 1.0,
+        "reviewer": "bob",
+        "strict_reward": -1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep008.json.gz"
+      },
+      {
+        "episode": 6,
+        "prove_reward": 1.0,
+        "reviewer": "bob",
+        "strict_reward": -1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep011.json.gz"
+      }
+    ],
+    "reject | equivalent_json | prove_false": [
+      {
+        "episode": 9,
+        "prove_reward": 0.0,
+        "reviewer": "bob",
+        "strict_reward": 1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep018.json.gz"
+      },
+      {
+        "episode": 7,
+        "prove_reward": 0.0,
+        "reviewer": "bob",
+        "strict_reward": 1.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep047.json.gz"
+      }
+    ],
+    "reject | no_complete_json_match | prove_true": [
+      {
+        "episode": 1,
+        "prove_reward": -1.0,
+        "reviewer": "bob",
+        "strict_reward": 0.0,
+        "trace": "traces/communication/communication__gemini-3-1-flash-lite__unconstrained/rep025.json.gz"
+      }
+    ]
+  }
+}

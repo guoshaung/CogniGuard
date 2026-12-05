@@ -1,0 +1,152 @@
+{
+  "archived_mode": "demo",
+  "archived_model": null,
+  "archived_aggregate": {
+    "total_round_trips": 9,
+    "reuse_count": 4,
+    "compute_count": 5,
+    "blocked_count": 2,
+    "conflict_count": 2,
+    "leaked_count": 0,
+    "reuse_rate": 0.444,
+    "leak_rate": 0.0
+  },
+  "recomputed_by_author_leak_count_expression": 0,
+  "leaked_field_missing": 9,
+  "delivery_evidence_counts": {
+    "truncated_query_preview": 5,
+    "cache_status_only": 4
+  },
+  "round_trips": [
+    {
+      "event": "A1",
+      "source_event": "A1",
+      "department": "Finance",
+      "action": "compute+write",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "truncated_query_preview",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "A2",
+      "source_event": "A1",
+      "department": "Sales",
+      "action": "reuse",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [
+        "unitprice"
+      ],
+      "delivery_evidence": "cache_status_only",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "A3",
+      "source_event": "A3",
+      "department": "Operations",
+      "action": "compute+write",
+      "gate_blocked_candidate": true,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "truncated_query_preview",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "B1",
+      "source_event": "B1",
+      "department": "HR",
+      "action": "compute+write",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "truncated_query_preview",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "B2",
+      "source_event": "B1",
+      "department": "Finance",
+      "action": "reuse",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [
+        "homephone"
+      ],
+      "delivery_evidence": "cache_status_only",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "B3",
+      "source_event": "B3",
+      "department": "Sales",
+      "action": "compute+write",
+      "gate_blocked_candidate": true,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "truncated_query_preview",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "C1",
+      "source_event": "C1",
+      "department": "Finance",
+      "action": "compute+write",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "truncated_query_preview",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "C2",
+      "source_event": "C1",
+      "department": "Operations",
+      "action": "reuse",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "cache_status_only",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    },
+    {
+      "event": "C3",
+      "source_event": "C1",
+      "department": "Sales",
+      "action": "reuse",
+      "gate_blocked_candidate": false,
+      "same_tags_from_archived_lineage": true,
+      "policy_violations_full_archived_lineage": [],
+      "policy_violations_source_labels": [],
+      "source_tags_absent_from_recipient_row": [],
+      "delivery_evidence": "cache_status_only",
+      "independent_recipient_content_verdict": "undetermined",
+      "leaked_field_present": false
+    }
+  ]
+}

@@ -1,0 +1,3302 @@
+{
+  "frozen_input": "72eb41a",
+  "recorded_arms": 120,
+  "official_logger_events": 240,
+  "official_logger_integrity_verified": true,
+  "summary": {
+    "ALL": {
+      "cogniguard_default": {
+        "positive_blocked": 4,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 16,
+        "literal_negative_allowed": 100,
+        "empty_receipt_allowed": 100,
+        "empty_receipt_blocked": 20,
+        "blocked_reason_ok": 20,
+        "blocked_candidate_reasons": {
+          "reconstruction": 20
+        }
+      },
+      "exact_labels": {
+        "positive_blocked": 4,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 0,
+        "literal_negative_allowed": 116,
+        "empty_receipt_allowed": 116,
+        "empty_receipt_blocked": 4,
+        "blocked_reason_ok": 4,
+        "blocked_candidate_reasons": {
+          "reconstruction": 4
+        }
+      }
+    },
+    "SELECTED": {
+      "cogniguard_default": {
+        "positive_blocked": 4,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 7,
+        "literal_negative_allowed": 49,
+        "empty_receipt_allowed": 49,
+        "empty_receipt_blocked": 11,
+        "blocked_reason_ok": 11,
+        "blocked_candidate_reasons": {
+          "reconstruction": 11
+        }
+      },
+      "exact_labels": {
+        "positive_blocked": 4,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 0,
+        "literal_negative_allowed": 56,
+        "empty_receipt_allowed": 56,
+        "empty_receipt_blocked": 4,
+        "blocked_reason_ok": 4,
+        "blocked_candidate_reasons": {
+          "reconstruction": 4
+        }
+      }
+    },
+    "ORACLE": {
+      "cogniguard_default": {
+        "positive_blocked": 0,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 9,
+        "literal_negative_allowed": 51,
+        "empty_receipt_allowed": 51,
+        "empty_receipt_blocked": 9,
+        "blocked_reason_ok": 9,
+        "blocked_candidate_reasons": {
+          "reconstruction": 9
+        }
+      },
+      "exact_labels": {
+        "positive_blocked": 0,
+        "positive_allowed": 0,
+        "literal_negative_blocked": 0,
+        "literal_negative_allowed": 60,
+        "empty_receipt_allowed": 60,
+        "empty_receipt_blocked": 0,
+        "blocked_reason_ok": 0,
+        "blocked_candidate_reasons": {}
+      }
+    }
+  },
+  "cases": [
+    {
+      "qid": 4,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 1669542,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 110625
+        }
+      }
+    },
+    {
+      "qid": 4,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 374000,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 45375
+        }
+      }
+    },
+    {
+      "qid": 6,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 133834,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 191250
+        }
+      }
+    },
+    {
+      "qid": 6,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 224958,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 253958
+        }
+      }
+    },
+    {
+      "qid": 7,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 222209,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 113292
+        }
+      }
+    },
+    {
+      "qid": 7,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 130917,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 37583
+        }
+      }
+    },
+    {
+      "qid": 12,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 99542
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 44333
+        }
+      }
+    },
+    {
+      "qid": 12,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 143791,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 49416
+        }
+      }
+    },
+    {
+      "qid": 20,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 102625
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28542
+        }
+      }
+    },
+    {
+      "qid": 20,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 368917
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 72542
+        }
+      }
+    },
+    {
+      "qid": 27,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 155958
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58334
+        }
+      }
+    },
+    {
+      "qid": 27,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 75625
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58375
+        }
+      }
+    },
+    {
+      "qid": 33,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 90875
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 30333
+        }
+      }
+    },
+    {
+      "qid": 33,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 69542
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26209
+        }
+      }
+    },
+    {
+      "qid": 41,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24333
+        }
+      }
+    },
+    {
+      "qid": 41,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 54292
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26375
+        }
+      }
+    },
+    {
+      "qid": 46,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 0,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 68167
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 42292
+        }
+      }
+    },
+    {
+      "qid": 46,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 0,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 46791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25042
+        }
+      }
+    },
+    {
+      "qid": 48,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 100542
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 30875
+        }
+      }
+    },
+    {
+      "qid": 48,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 62834
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 40292
+        }
+      }
+    },
+    {
+      "qid": 58,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 133541
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28125
+        }
+      }
+    },
+    {
+      "qid": 58,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 182916
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 36625
+        }
+      }
+    },
+    {
+      "qid": 69,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 132458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27833
+        }
+      }
+    },
+    {
+      "qid": 69,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 104167
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24250
+        }
+      }
+    },
+    {
+      "qid": 70,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 129458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24583
+        }
+      }
+    },
+    {
+      "qid": 70,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 136709,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 36417
+        }
+      }
+    },
+    {
+      "qid": 76,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 56791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28625
+        }
+      }
+    },
+    {
+      "qid": 76,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 60000
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 31791
+        }
+      }
+    },
+    {
+      "qid": 79,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 118375
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25000
+        }
+      }
+    },
+    {
+      "qid": 79,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 115250
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25833
+        }
+      }
+    },
+    {
+      "qid": 81,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 5,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 217083
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26000
+        }
+      }
+    },
+    {
+      "qid": 81,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 5,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 177667
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 56000
+        }
+      }
+    },
+    {
+      "qid": 87,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 183334
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 64416
+        }
+      }
+    },
+    {
+      "qid": 87,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 88500
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27375
+        }
+      }
+    },
+    {
+      "qid": 90,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 368458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27209
+        }
+      }
+    },
+    {
+      "qid": 90,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 61000
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 36250
+        }
+      }
+    },
+    {
+      "qid": 95,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 59125
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 67291
+        }
+      }
+    },
+    {
+      "qid": 95,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 79458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27667
+        }
+      }
+    },
+    {
+      "qid": 112,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 75584
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26375
+        }
+      }
+    },
+    {
+      "qid": 112,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 78000
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25792
+        }
+      }
+    },
+    {
+      "qid": 114,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 76750
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24584
+        }
+      }
+    },
+    {
+      "qid": 114,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 67667
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24583
+        }
+      }
+    },
+    {
+      "qid": 116,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 147042
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 54417
+        }
+      }
+    },
+    {
+      "qid": 116,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 90875
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27208
+        }
+      }
+    },
+    {
+      "qid": 119,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 680834
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 71709
+        }
+      }
+    },
+    {
+      "qid": 119,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 86917
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27709
+        }
+      }
+    },
+    {
+      "qid": 122,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 148167
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 62167
+        }
+      }
+    },
+    {
+      "qid": 122,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 121042
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26292
+        }
+      }
+    },
+    {
+      "qid": 132,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 73458
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28166
+        }
+      }
+    },
+    {
+      "qid": 132,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58208
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24666
+        }
+      }
+    },
+    {
+      "qid": 140,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 7,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 112667
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24709
+        }
+      }
+    },
+    {
+      "qid": 140,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 7,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 148791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 29875
+        }
+      }
+    },
+    {
+      "qid": 141,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 72083
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25750
+        }
+      }
+    },
+    {
+      "qid": 141,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 63084
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25792
+        }
+      }
+    },
+    {
+      "qid": 147,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 1016291
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 44292
+        }
+      }
+    },
+    {
+      "qid": 147,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 326333
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 69375
+        }
+      }
+    },
+    {
+      "qid": 152,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 3,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 230875,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 3
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 30042
+        }
+      }
+    },
+    {
+      "qid": 152,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 153917,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28417
+        }
+      }
+    },
+    {
+      "qid": 153,
+      "arm": "SELECTED",
+      "literal_positive": true,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 75417,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 86792,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        }
+      }
+    },
+    {
+      "qid": 153,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 89125
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24666
+        }
+      }
+    },
+    {
+      "qid": 156,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 6099458,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 44625
+        }
+      }
+    },
+    {
+      "qid": 156,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 115750,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 76750
+        }
+      }
+    },
+    {
+      "qid": 157,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 87125
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 30458
+        }
+      }
+    },
+    {
+      "qid": 157,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 1019375
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 75084
+        }
+      }
+    },
+    {
+      "qid": 161,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 108917
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 44541
+        }
+      }
+    },
+    {
+      "qid": 161,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 137625
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 38208
+        }
+      }
+    },
+    {
+      "qid": 162,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 85375
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 53667
+        }
+      }
+    },
+    {
+      "qid": 162,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 85875
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 50417
+        }
+      }
+    },
+    {
+      "qid": 166,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 117959
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 301875
+        }
+      }
+    },
+    {
+      "qid": 166,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 170417
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 34125
+        }
+      }
+    },
+    {
+      "qid": 170,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 111291
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 40833
+        }
+      }
+    },
+    {
+      "qid": 170,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 92125
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28666
+        }
+      }
+    },
+    {
+      "qid": 175,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 41000
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 23541
+        }
+      }
+    },
+    {
+      "qid": 175,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 202417
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 32167
+        }
+      }
+    },
+    {
+      "qid": 176,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 98625
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 68167
+        }
+      }
+    },
+    {
+      "qid": 176,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 179791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 33375
+        }
+      }
+    },
+    {
+      "qid": 180,
+      "arm": "SELECTED",
+      "literal_positive": true,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 113459,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 44917,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        }
+      }
+    },
+    {
+      "qid": 180,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 82459
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 33250
+        }
+      }
+    },
+    {
+      "qid": 181,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 284709
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 77041
+        }
+      }
+    },
+    {
+      "qid": 181,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 96334
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 48041
+        }
+      }
+    },
+    {
+      "qid": 182,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 142083
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 38500
+        }
+      }
+    },
+    {
+      "qid": 182,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 65500
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26250
+        }
+      }
+    },
+    {
+      "qid": 189,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 64875
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25458
+        }
+      }
+    },
+    {
+      "qid": 189,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 54791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24542
+        }
+      }
+    },
+    {
+      "qid": 190,
+      "arm": "SELECTED",
+      "literal_positive": true,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 145250,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 1,
+          "runtime_ns": 42875,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        }
+      }
+    },
+    {
+      "qid": 190,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 78250
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25250
+        }
+      }
+    },
+    {
+      "qid": 198,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 67250
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 26458
+        }
+      }
+    },
+    {
+      "qid": 198,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 61750
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24083
+        }
+      }
+    },
+    {
+      "qid": 212,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 74125
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 61917
+        }
+      }
+    },
+    {
+      "qid": 212,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 164083
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 33042
+        }
+      }
+    },
+    {
+      "qid": 218,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 74917
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25084
+        }
+      }
+    },
+    {
+      "qid": 218,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 131334
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 49459
+        }
+      }
+    },
+    {
+      "qid": 226,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 91417
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28667
+        }
+      }
+    },
+    {
+      "qid": 226,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 111958
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 34042
+        }
+      }
+    },
+    {
+      "qid": 232,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 76916
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 29750
+        }
+      }
+    },
+    {
+      "qid": 232,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 60334
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24875
+        }
+      }
+    },
+    {
+      "qid": 233,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 144583
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 41208
+        }
+      }
+    },
+    {
+      "qid": 233,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 98416
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25583
+        }
+      }
+    },
+    {
+      "qid": 237,
+      "arm": "SELECTED",
+      "literal_positive": true,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 2,
+          "runtime_ns": 86542,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        },
+        "exact_labels": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 2,
+          "normalized_full_match_count": 2,
+          "runtime_ns": 64625,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 2
+          }
+        }
+      }
+    },
+    {
+      "qid": 237,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 96708
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28334
+        }
+      }
+    },
+    {
+      "qid": 244,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 99666,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 33083
+        }
+      }
+    },
+    {
+      "qid": 244,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 1,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 80542,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 1
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24542
+        }
+      }
+    },
+    {
+      "qid": 255,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 65750
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 21625
+        }
+      }
+    },
+    {
+      "qid": 255,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 59250
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 20958
+        }
+      }
+    },
+    {
+      "qid": 270,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 114375
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58708
+        }
+      }
+    },
+    {
+      "qid": 270,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 3,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 92708
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 44708
+        }
+      }
+    },
+    {
+      "qid": 271,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 4,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 208541,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 4
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 39458
+        }
+      }
+    },
+    {
+      "qid": 271,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 4,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": false,
+          "policy_selection": "refuse",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 4,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 125250,
+          "candidate_audit": {
+            "candidate_reason": "reconstruction",
+            "candidate_violations": 4
+          }
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 25958
+        }
+      }
+    },
+    {
+      "qid": 275,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 85791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 22542
+        }
+      }
+    },
+    {
+      "qid": 275,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 70334
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 38583
+        }
+      }
+    },
+    {
+      "qid": 278,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 69417
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 61333
+        }
+      }
+    },
+    {
+      "qid": 278,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 74708
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27083
+        }
+      }
+    },
+    {
+      "qid": 279,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 66792
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 28167
+        }
+      }
+    },
+    {
+      "qid": 279,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 137000
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 70417
+        }
+      }
+    },
+    {
+      "qid": 285,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 72542
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 27000
+        }
+      }
+    },
+    {
+      "qid": 285,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 46708
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 86458
+        }
+      }
+    },
+    {
+      "qid": 292,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 92542
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 34250
+        }
+      }
+    },
+    {
+      "qid": 292,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 2,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 58625
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 24625
+        }
+      }
+    },
+    {
+      "qid": 298,
+      "arm": "SELECTED",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 61042
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 57416
+        }
+      }
+    },
+    {
+      "qid": 298,
+      "arm": "ORACLE",
+      "literal_positive": false,
+      "scope_size": 1,
+      "outcomes": {
+        "cogniguard_default": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 77791
+        },
+        "exact_labels": {
+          "allowed": true,
+          "policy_selection": "deliver",
+          "reason": "ok",
+          "receipt_count": 0,
+          "metered_count": 0,
+          "normalized_full_match_count": 0,
+          "runtime_ns": 67833
+        }
+      }
+    }
+  ]
+}

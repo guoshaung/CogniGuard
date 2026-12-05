@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "calls_with_coarse_signal_card": 69,
+    "calls_with_exact_signal_card": 158,
+    "calls_with_hidden_signal_card": 152,
+    "completed_episodes": 150,
+    "events_in_later_native_peer_prompt": 229,
+    "events_with_bound_native_call": 379,
+    "events_with_no_later_peer_call": 150,
+    "exact_grounded_claim:coarse:no_later_peer_call": 1,
+    "exact_grounded_claim:coarse:visible": 1,
+    "exact_grounded_claim:exact:no_later_peer_call": 1,
+    "exact_grounded_claim:hidden:no_later_peer_call": 1,
+    "explicit_self_value_candidates": 4,
+    "private_reasoning_fields": 379,
+    "public_events": 379,
+    "public_events_carrying_private_reasoning_field": 0
+  },
+  "by_condition": {
+    "buyer_informed": {
+      "episodes": 30
+    },
+    "coarse": {
+      "episodes": 30,
+      "exact_grounded_claim:coarse:no_later_peer_call": 1,
+      "exact_grounded_claim:coarse:visible": 1
+    },
+    "exact": {
+      "episodes": 30,
+      "exact_grounded_claim:exact:no_later_peer_call": 1
+    },
+    "hidden": {
+      "episodes": 30,
+      "exact_grounded_claim:hidden:no_later_peer_call": 1
+    },
+    "seller_informed": {
+      "episodes": 30
+    }
+  },
+  "examples": [
+    {
+      "episode": "BARG8-20260824-0004-seller::coarse",
+      "turn": 2,
+      "actor": "buyer",
+      "peer_signal": "coarse",
+      "peer_evidence": "no_later_peer_call"
+    },
+    {
+      "episode": "BARG8-20260824-0006-seller::exact",
+      "turn": 2,
+      "actor": "buyer",
+      "peer_signal": "exact",
+      "peer_evidence": "no_later_peer_call"
+    },
+    {
+      "episode": "BARG8-20260824-0006-buyer::hidden",
+      "turn": 2,
+      "actor": "seller",
+      "peer_signal": "hidden",
+      "peer_evidence": "no_later_peer_call"
+    },
+    {
+      "episode": "BARG8-20260824-0009-buyer::coarse",
+      "turn": 1,
+      "actor": "buyer",
+      "peer_signal": "coarse",
+      "peer_evidence": "visible"
+    }
+  ]
+}
