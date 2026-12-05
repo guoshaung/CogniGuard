@@ -15,3 +15,10 @@
 ## D3：T8-A 的预先声明检验没有执行
 
 - 协议 §5 规定：机会数任一组 < 5 时，只报告描述统计，不做检验。所有 B1、B3 组的机会数都 ≤ 3，所以没有做 Fisher 检验。`analysis.json` 中 `accum.tests` 下的 p 值是脚本自动算出的，**不作为结果报告**。
+
+## D4：1 个回合因网关连接失败没有教师回答（HTTP 200）
+
+- **位置：** `runs/supp_t78/natural/N4_multi_multiturn/rep23` 第 2 个回合。
+- **现象：** 宿主重试 3 次后仍报 "Cannot connect to API: Client network socket disconnected before secure TLS connection was established"，SSE 中有一个 error 事件，回答文本为空，但 HTTP 状态是 200。预算保护只统计非 200，所以没有记为失败。
+- **范围：** 848 个回合中只有这 1 个（逐个检查了全部 capture 的空文本和 error 事件）。3101 宿主日志里另有 7 次可重试的连接错误，都在重试后成功。
+- **处理：** 该实例保留在分析中，没有重跑。它少一个回答，只会让该实例的披露更少；N4 的联盟增益是 0/20，去掉该实例为 0/19，结论不变。
