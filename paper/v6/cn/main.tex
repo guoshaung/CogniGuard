@@ -443,7 +443,11 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \subsubsection{状态的组成}
 双语义披露控制与 CGC 共用同一份状态 $x_t$，由三部分组成：
 \begin{equation}\label{eq:state}
-x_t=\Big(\ \{e_k\}_{k\le t},\ \ (\cU,\cW,S,\pi,\tau,\{\pi_C^t\}_C),\ \ \{\Hold_i^t\}_{i\in P_a}\ \Big).
+\begin{aligned}
+x_t=\Big(\,&\{e_k\}_{k\le t},\\
+&(\cU,\cW,S,\pi,\tau,\{\pi_C^t\}_C),\\
+&\{\Hold_i^t\}_{i\in P_a}\,\Big).
+\end{aligned}
 \end{equation}
 \begin{itemize}
 \item 交互事件 $\{e_k\}$：按\cref{eq:event}记录，主体 $i$ 由服务端解析而非按会话识别，事件按 C1 至 C4 归类。

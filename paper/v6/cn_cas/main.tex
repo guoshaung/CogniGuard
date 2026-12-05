@@ -1,6 +1,6 @@
 %% 由 scripts/make_cas.py 自动生成，请勿直接编辑；正文来源为 ../cn/main.tex。
 %% 编译：cd paper/v6/cn_cas && xelatex main && bibtex main && xelatex main && xelatex main
-\documentclass[a4paper,fleqn]{cas-dc}
+\documentclass[a4paper]{cas-dc}
 
 \usepackage[fontset=fandol,scheme=plain,linespread=1.08]{ctex}
 \usepackage[authoryear]{natbib}
@@ -15,7 +15,6 @@
 \ExplSyntaxOn
 \cs_if_exist:NF \vbox_unpack_clear:N { \cs_new_eq:NN \vbox_unpack_clear:N \vbox_unpack_drop:N }
 \ExplSyntaxOff
-\setlength{\mathindent}{0.5em}  % fleqn 默认缩进会使双栏中的长公式溢出
 \renewcommand{\printorcid}{}  % 未提供 ORCID 时不输出空行
 
 \newcommand{\articleinfoname}{\textbf{文章信息}}
@@ -456,7 +455,11 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \subsubsection{状态的组成}
 双语义披露控制与 CGC 共用同一份状态 $x_t$，由三部分组成：
 \begin{equation}\label{eq:state}
-x_t=\Big(\ \{e_k\}_{k\le t},\ \ (\cU,\cW,S,\pi,\tau,\{\pi_C^t\}_C),\ \ \{\Hold_i^t\}_{i\in P_a}\ \Big).
+\begin{aligned}
+x_t=\Big(\,&\{e_k\}_{k\le t},\\
+&(\cU,\cW,S,\pi,\tau,\{\pi_C^t\}_C),\\
+&\{\Hold_i^t\}_{i\in P_a}\,\Big).
+\end{aligned}
 \end{equation}
 \begin{itemize}
 \item 交互事件 $\{e_k\}$：按\cref{eq:event}记录，主体 $i$ 由服务端解析而非按会话识别，事件按 C1 至 C4 归类。

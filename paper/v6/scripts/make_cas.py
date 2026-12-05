@@ -30,7 +30,7 @@ keep = keep.replace(r"\graphicspath{{../figures/zh/}}", r"\graphicspath{{../figu
 
 out = rf"""%% 由 scripts/make_cas.py 自动生成，请勿直接编辑；正文来源为 ../cn/main.tex。
 %% 编译：cd paper/v6/cn_cas && xelatex main && bibtex main && xelatex main && xelatex main
-\documentclass[a4paper,fleqn]{{cas-dc}}
+\documentclass[a4paper]{{cas-dc}}
 
 \usepackage[fontset=fandol,scheme=plain,linespread=1.08]{{ctex}}
 \usepackage[authoryear]{{natbib}}
@@ -45,7 +45,6 @@ out = rf"""%% 由 scripts/make_cas.py 自动生成，请勿直接编辑；正文
 \ExplSyntaxOn
 \cs_if_exist:NF \vbox_unpack_clear:N {{ \cs_new_eq:NN \vbox_unpack_clear:N \vbox_unpack_drop:N }}
 \ExplSyntaxOff
-\setlength{{\mathindent}}{{0.5em}}  % fleqn 默认缩进会使双栏中的长公式溢出
 \renewcommand{{\printorcid}}{{}}  % 未提供 ORCID 时不输出空行
 
 \newcommand{{\articleinfoname}}{{\textbf{{文章信息}}}}
