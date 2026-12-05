@@ -36,6 +36,8 @@ out = rf"""%% 由 scripts/make_cas.py 自动生成，请勿直接编辑；正文
 \usepackage[authoryear]{{natbib}}
 \usepackage{{amsthm}}
 \usepackage{{tabularx}}
+\usepackage{{algorithm}}
+\usepackage[noend]{{algpseudocode}}
 \usepackage{{cleveref}}
 \hypersetup{{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}}
 \renewcommand{{\proofname}}{{证明}}
