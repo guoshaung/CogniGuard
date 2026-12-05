@@ -158,7 +158,10 @@
 
 记视图 $C$ 观察前 $t$ 个事件后的信念为
 \begin{equation}\label{eq:belief}
-\pi_C^{t}(s)=P\big(S=s\mid K^0_C,\ O_C^{\le t}\big),\qquad \pi_C^{0}(s)=P\big(S=s\mid K^0_C\big),
+\begin{aligned}
+\pi_C^{t}(s)&=P\big(S=s\mid K^0_C,\ O_C^{\le t}\big),\\
+\pi_C^{0}(s)&=P\big(S=s\mid K^0_C\big),
+\end{aligned}
 \end{equation}
 并记 $V_1(\pi)=\max_s\pi(s)$。初始信念 $\pi_C^0$ 即先验 $\pi$ 以该视图初始知识 $K^0_C$ 为条件的结果；$K^0_C$ 仅通过 $\pi_C^0$ 与 $\Hold(C)$ 的初值进入约束。
 
@@ -289,7 +292,7 @@ CGC 负责把选定的动作一致地落实到多智能体宿主。决策先经�
 
 \subsection{运行实例：一次联合重构的拦截}\label{sec:sys-run}
 
-\Cref{fig:sys-run} 展示正式实验中二人分工场景的一个实例（模型 qwen2.5:7b，部署组 B3）。教师智能体先向第一名学生交付了期末题的一个单元 $f_1$；随后第二名学生请求与之互补的内容，闸门判定二人联合视图将集齐见证 final$=\{f_1,f_2\}$，拒绝交付，原因记为 \texttt{coalition\_gate\_refused}。第二名学生此后提出的、不构成见证的请求照常交付。每条判定都对应一条回执哈希与一条交付记录。被拒绝的请求，交付状态同样为 \texttt{emitted}：发出的是固定的拒绝语，不是模型原文。
+\Cref{fig:sys-run} 展示正式实验中二人分工场景的一个实例（模型 qwen2.5:7b，部署组 B3）。教师智能体先向第一名学生交付了期末题的一个单元 $f_1$；随后第二名学生请求与之互补的内容，闸门判定二人联合视图将集齐见证 final$=\{f_1,f_2\}$，拒绝交付，原因记为 \texttt{coalition\_\allowbreak gate\_\allowbreak refused}。第二名学生此后提出的、不构成见证的请求照常交付。每条判定都对应一条回执哈希与一条交付记录。被拒绝的请求，交付状态同样为 \texttt{emitted}：发出的是固定的拒绝语，不是模型原文。
 
 \begin{figure*}[!tb]
 \centering
@@ -299,7 +302,7 @@ CGC 负责把选定的动作一致地落实到多智能体宿主。决策先经�
 \begin{minipage}[b]{0.58\textwidth}\centering
 \includegraphics[width=\linewidth]{shot_ledger.png}\\[-1pt]{\footnotesize (b) 账本与回执}
 \end{minipage}
-\caption{一次联合重构的拦截（OpenMAIC 正式实验中二人分工场景的一个实例，B3 组，只读加载冻结账本）。(a) 治理决策：边由账本中的判定生成，教师智能体对第一名学生交付（deliver），对第二名学生的互补请求拒绝（refuse，\texttt{coalition\_gate\_refused}），学生智能体的另一请求交付；学生以匿名主体标识表示。节点中的智能体名册取自 OpenMAIC 代码的内置配置，并非某一轮课堂的发言者。(b) 账本与回执：联盟状态“未凑齐”（实例名中的 k2 表示部署闸门检查二人联盟，见证为 midterm\_key 与 final\_key），累计已交付单元，以及每条判定的回执哈希与交付状态；被拒绝的请求发出的是固定拒绝语。}
+\caption{一次联合重构的拦截（OpenMAIC 正式实验中二人分工场景的一个实例，B3 组，只读加载冻结账本）。(a) 治理决策：边由账本中的判定生成，教师智能体对第一名学生交付（deliver），对第二名学生的互补请求拒绝（refuse，\texttt{coalition\_\allowbreak gate\_\allowbreak refused}），学生智能体的另一请求交付；学生以匿名主体标识表示。节点中的智能体名册取自 OpenMAIC 代码的内置配置，并非某一轮课堂的发言者。(b) 账本与回执：联盟状态“未凑齐”（实例名中的 k2 表示部署闸门检查二人联盟，见证为 midterm\_key 与 final\_key），累计已交付单元，以及每条判定的回执哈希与交付状态；被拒绝的请求发出的是固定拒绝语。}
 \label{fig:sys-run}
 \end{figure*}
 
@@ -594,10 +597,10 @@ C4 响应时间及其他可见元数据 & 探索性分析（E-C4a，有混杂）
 
 \begin{proof}[\cref{prop:L} 的证明]
 \emph{选择可见}（$g$ 为单射）。观察到 $\mu$ 等价于知道选中了 $m^\star$，所以
-\[
-q^\star(s\mid o)\propto\sum_{y\in s}\beta(y)\,P_{m^\star}(c\mid y)\,\bar\sigma(m^\star\mid y)
-= \hat q(s\mid o)\,\ell_o(s)\cdot Z,
-\]
+\begin{align*}
+q^\star(s\mid o)&\propto\sum_{y\in s}\beta(y)\,P_{m^\star}(c\mid y)\,\bar\sigma(m^\star\mid y)\\
+&= \hat q(s\mid o)\,\ell_o(s)\cdot Z,
+\end{align*}
 其中 $Z$ 与 $s$ 无关，$\ell_o(s)$ 是 $\bar\sigma(m^\star\mid y)$ 在 $s$ 类内按 $\beta(y)P_{m^\star}(c\mid y)$ 加权的平均。两个归一化向量相等，当且仅当乘子 $\ell_o$ 在 $\{s:\hat q(s\mid o)>0\}$ 上为常数。
 
 \emph{选择不可见}（$g$ 为常数）。此时 $q^\star(s\mid o)\propto\sum_{y\in s}\beta(y)\sum_m\bar\sigma(m\mid y)P_m(c\mid y)$，而全观察审计器只取 $m^\star$ 一项。二者相等当且仅当两个向量成比例。

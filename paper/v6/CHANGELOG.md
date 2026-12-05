@@ -1,5 +1,14 @@
 # V6 修改记录
 
+## 修订 11 排版版（2026-12-05）：中文稿改套 Elsevier CAS 双栏模板
+
+| # | 位置 | 修改 | 理由 |
+|---|---|---|---|
+| 1 | cn_cas/（新） | 采用 Elsevier els-cas-templates v2.4 的 cas-dc 双栏版式（标题、文章信息/摘要两栏框、页脚）。正文由 scripts/make_cas.py 从 cn/main.tex 自动生成，内容不重复维护；参考文献改用 cas-model2-names | 作者要求版式接近 ESWA 正式文章 |
+| 2 | cn_cas/cas-common.sty | 两处写死的英文（ARTICLE INFO、Preprint submitted to Elsevier）改为宏，设为“文章信息”“投稿至 Expert Systems with Applications（中文工作稿）”；为新版 expl3 补 \vbox_unpack_clear:N 兼容定义；不输出空的 ORCID 行 | 中文化与编译兼容 |
+| 3 | cn/main.tex | 式 (belief) 与附录中一处后验公式改为两行对齐，coalition_gate_refused 允许断行（只改排版，不改内容） | 双栏下溢出栏宽 |
+| 4 | 页眉 | 不仿制出版社的正式页眉（Elsevier 标志、期刊封面、卷号与文章号）：这些由出版社在录用后添加，稿件阶段伪造卷期会被误认为已发表 | 诚实性 |
+
 ## 修订 11（2026-12-05）：去掉 k；主线改为隐私、受保护知识、审计；新增系统实现章（仅中文稿）
 
 | # | 位置 | 修改 | 理由 |
