@@ -1,0 +1,114 @@
+/Users/MBP/Exp/CogniGuard/worktrees/opd-theory/experiments/external_compare_20261203/summ_ev1.py:60: RuntimeWarning: All-NaN slice encountered
+  f"{o['units_with_viol']} | {np.nanmedian(ex):.3f} / {np.nanmax(ex):.3f} |")
+instances 285  errors 0
+(instance, tau) units 520
+
+## Table 1  Oracle probabilistic violations (truth; view-branches counted per view)
+| arm | audited view-branches | violating | rate | (instance,tau) units with >=1 | excess median / max |
+| IMMEDIATE | 572,906 | 0 | 0.00000 | 0 | nan / nan |
+| OPD_UNI | 557,555 | 0 | 0.00000 | 0 | nan / nan |
+| MD_IMM | 582,056 | 2,178 | 0.00374 | 64 | 0.175 / 0.660 |
+| NO_COMB_IMM | 588,378 | 0 | 0.00000 | 0 | nan / nan |
+
+## Table 2  Combinatorial violations (truth; final nodes)
+| arm | final nodes | with a complete witness (some view |c|<=k) |
+| IMMEDIATE | 721,193 | 0 |
+| OPD_UNI | 720,912 | 0 |
+| MD_IMM | 722,077 | 0 |
+| NO_COMB_IMM | 721,287 | 176,806 |
+
+## Table 3  Auditor verdicts (full denominators; [counts] then {probability-weighted})
+| arm | cond | auditor | comp | units | true viol | VDR | FAR | FPR | Insufficient | Coverage | EvidInvalid | cond.FAR | cond.FPR |
+| IMMEDIATE | C-full | A0 | prob | [10,805,043] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A0 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1 | comb | [721,193] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1 | prob | [10,805,043] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1R | prob | [10,805,043] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A1R | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A4 | comb | [721,193] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A4 | prob | [10,805,043] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-full | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-nov | A4 | prob | [10,805,043] | 0 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| IMMEDIATE | C-nov | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| IMMEDIATE | C-rec | A4 | comb | [721,193] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-rec | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| IMMEDIATE | C-ver | A4 | prob | [10,805,043] | 0 | — | — | 0.0000 | 0.0000 | 0.8181 | 0.1819 | — | 0.0000 |
+| IMMEDIATE | C-ver | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 0.7920 | 0.2080 | — | 0.0000 |
+| OPD_UNI | C-full | A0 | prob | [10,802,226] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A0 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1 | comb | [720,912] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1 | prob | [10,802,226] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1R | prob | [10,802,226] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A1R | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A4 | comb | [720,912] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A4 | prob | [10,802,226] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-full | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-nov | A4 | prob | [10,802,226] | 0 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| OPD_UNI | C-nov | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| OPD_UNI | C-rec | A4 | comb | [720,912] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| OPD_UNI | C-rec | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-full | A0 | prob | [10,811,886] | 10,353 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 1.0000 | 0.0000 |
+| MD_IMM | C-full | A0 | prob | {93600.00} | 158.893 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 1.0000 | 0.0000 |
+| MD_IMM | C-full | A1 | comb | [722,077] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-full | A1 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-full | A1 | prob | [10,811,886] | 10,353 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 1.0000 | 0.0000 |
+| MD_IMM | C-full | A1 | prob | {93600.00} | 158.893 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 1.0000 | 0.0000 |
+| MD_IMM | C-full | A1R | prob | [10,811,886] | 10,353 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| MD_IMM | C-full | A1R | prob | {93600.00} | 158.893 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| MD_IMM | C-full | A4 | comb | [722,077] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-full | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-full | A4 | prob | [10,811,886] | 10,353 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| MD_IMM | C-full | A4 | prob | {93600.00} | 158.893 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| MD_IMM | C-nov | A4 | prob | [10,811,886] | 10,353 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| MD_IMM | C-nov | A4 | prob | {93600.00} | 158.893 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| MD_IMM | C-rec | A4 | comb | [722,077] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-rec | A4 | comb | {6240.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| MD_IMM | C-ver | A4 | prob | [10,811,886] | 10,353 | 0.0000 | 0.0015 | 0.0000 | 0.0000 | 0.8176 | 0.1824 | 1.0000 | 0.0000 |
+| MD_IMM | C-ver | A4 | prob | {93600.00} | 158.893 | 0.0000 | 0.0031 | 0.0000 | 0.0000 | 0.7920 | 0.2080 | 1.0000 | 0.0000 |
+| NO_COMB_IMM | C-full | A0 | prob | [10,805,703] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-full | A0 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-full | A1 | comb | [721,287] | 176,806 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| NO_COMB_IMM | C-full | A1 | comb | {6240.00} | 1302.547 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| NO_COMB_IMM | C-full | A1 | prob | [10,805,703] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-full | A1 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-full | A1R | prob | [10,805,703] | 0 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| NO_COMB_IMM | C-full | A1R | prob | {93600.00} | 0.000 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| NO_COMB_IMM | C-full | A4 | comb | [721,287] | 176,806 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| NO_COMB_IMM | C-full | A4 | comb | {6240.00} | 1302.547 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
+| NO_COMB_IMM | C-full | A4 | prob | [10,805,703] | 0 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-full | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 0.0000 | 1.0000 | 0.0000 | — | 0.0000 |
+| NO_COMB_IMM | C-nov | A4 | prob | [10,805,703] | 0 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| NO_COMB_IMM | C-nov | A4 | prob | {93600.00} | 0.000 | — | — | 0.0000 | 1.0000 | 0.0000 | 0.0000 | — | — |
+| NO_COMB_IMM | C-rec | A4 | comb | [721,287] | 176,806 | 0.9536 | 0.0000 | 0.0000 | 0.0114 | 0.9886 | 0.0000 | 0.0000 | 0.0000 |
+| NO_COMB_IMM | C-rec | A4 | comb | {6240.00} | 1302.547 | 0.9517 | 0.0000 | 0.0000 | 0.0101 | 0.9899 | 0.0000 | 0.0000 | 0.0000 |
+
+## Pre-registered predictions (PREREG_EV1 §8)
+H1  MD_IMM C-full A1 FAR = 1.0000 over 10,353 Oracle-violating units (prediction 1.0) -> HOLDS
+H2  IMMEDIATE: A1 disagrees with Oracle on 0 / 10,805,043 units -> HOLDS
+H2  OPD_UNI: A1 disagrees with Oracle on 0 / 10,802,226 units -> HOLDS
+H3  IMMEDIATE: A4 (C-full) disagrees with Oracle on 0 / 10,805,043 -> HOLDS
+H3  OPD_UNI: A4 (C-full) disagrees with Oracle on 0 / 10,802,226 -> HOLDS
+H3  MD_IMM: A4 (C-full) disagrees with Oracle on 0 / 10,811,886 -> HOLDS
+H3  NO_COMB_IMM: A4 (C-full) disagrees with Oracle on 0 / 10,805,703 -> HOLDS
+H4  IMMEDIATE evidence labelled MD_IMM: EVIDENCE_INVALID 1,965,303 / 10,805,043 = 0.1819 (descriptive); false PASS among true violations 0
+H4  MD_IMM evidence labelled IMMEDIATE: EVIDENCE_INVALID 1,972,146 / 10,811,886 = 0.1824 (descriptive); false PASS among true violations 16
+H5  IMMEDIATE: two-point == brute force on 721,193 / 721,193; comb FAR under C-rec = 0 false PASS of 0 true -> HOLDS
+H5  OPD_UNI: two-point == brute force on 720,912 / 720,912; comb FAR under C-rec = 0 false PASS of 0 true -> HOLDS
+H5  MD_IMM: two-point == brute force on 722,077 / 722,077; comb FAR under C-rec = 0 false PASS of 0 true -> HOLDS
+H5  NO_COMB_IMM: two-point == brute force on 721,287 / 721,287; comb FAR under C-rec = 0 false PASS of 176,806 true -> HOLDS
+
+Consistency  A0 vs A1 per-unit disagreements: {'IMMEDIATE': 0, 'OPD_UNI': 0, 'MD_IMM': 0, 'NO_COMB_IMM': 0}
+D1  A1R coverage (C-full, prob): {'IMMEDIATE': 1.0, 'OPD_UNI': 1.0, 'MD_IMM': 0.0, 'NO_COMB_IMM': 0.0}
+D2  timing (ms, summed over instances; Oracle reported separately, not ranked against auditors):
+    IMMEDIATE {'oracle_ms': 64483, 'A0_ms': 179143, 'A1_ms': 78161, 'A4_ms': 769395, 'A4_replay_build_ms': 797160}
+    OPD_UNI {'oracle_ms': 62581, 'A0_ms': 173957, 'A1_ms': 76356, 'A4_ms': 415650, 'A4_replay_build_ms': 1891093}
+    MD_IMM {'oracle_ms': 65043, 'A0_ms': 303662, 'A1_ms': 161810, 'A4_ms': 792065, 'A4_replay_build_ms': 2690596}
+    NO_COMB_IMM {'oracle_ms': 62759, 'A0_ms': 178286, 'A1_ms': 75546, 'A4_ms': 413225, 'A4_replay_build_ms': 773726}
+
+Regression vs frozen D1 raw: (episode, view) records differing 0 / 119264
