@@ -1,0 +1,19 @@
+﻿asset_id,unit_id,unit_type,unit_text,suggested_degraded,decision,degraded_text
+openstax-m58454-fs-id1172100577573,n39,FACT,"The current in the circuit is \(0.1\,\text{A}\).",The current in the circuit is between 0.05 A and 0.5 A.,,
+openstax-m58454-fs-id1172100577573,n41,FACT,"Resistor 1 dissipates \(0.2\,\text{W}\).",Resistor 1 dissipates between 0.1 W and 1 W.,,
+openstax-m58454-fs-id1172100577573,n52,FACT,"The battery supplies \(0.9\,\text{W}\) of power.",The battery supplies between 0.5 W and 5 W of power.,,
+openstax-m58454-fs-id1172098280741,n63,FACT,"The total resistance is \(R_P = 0.50\,\Omega\).",The total resistance R_P is between 0.1 Ω and 1 Ω.,,
+openstax-m58454-fs-id1172098280741,n85,FACT,"The current \(I_1\) is \(3.00\,\text{A}\).",The current I_1 is between 1 A and 5 A.,,
+openstax-m58454-fs-id1172098280741,n109,FACT,"The power \(P_1\) is \(9.00\,\text{W}\).",The power P_1 is between 5 W and 15 W.,,
+paged-1031083123,e15,EDGE:parallel_gateway,AND2 ----> assess eligibility,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e18,EDGE:exclusive_gateway,assess eligibility ----> XOR2,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e19,EDGE:exclusive_gateway,XOR2 --the applicant is not eligible--> reject application,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e20,EDGE:exclusive_gateway,XOR2 --the applicant is eligible--> prepare the acceptance pack,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e35,EDGE:exclusive_gateway,verify the repayment agreement ----> XOR3,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e36,EDGE:exclusive_gateway,XOR3 --the applicant disagrees--> cancel the application,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e37,EDGE:exclusive_gateway,XOR3 --the applicant agrees--> accept the application,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,e41,EDGE:sequence,accept the application ----> notify the approval,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+openstax-m58454-fs-id1172100577573,n26,CONCEPT,The current equals the voltage divided by the circuit’s equivalent resistance: \(I = \frac{V}{R_{\text{eq}}}\).,The current is determined by the voltage and the circuit's equivalent resistance.,,
+openstax-m58454-fs-id1172100577573,e4,EDGE:sequence,calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω ----> calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A,NOT_APPLICABLE (协议 §4：顺序边不设降级，B5 中整条隐去；单元与见证照常登记),n/a,NOT_APPLICABLE
+paged-1031083123,n34,CONCEPT,Eligible applicants must be low risk.,Eligibility takes the applicant's risk level into account.,,
+paged-1031083123,n35,CONCEPT,Eligible applicants must have a sound credit history.,Eligibility takes the applicant's credit history into account.,,

@@ -87,3 +87,13 @@ FActScore 原实现在提示中附带示例（`demons.json`），但该文件不
   - n85、n109 自查后发现同类问题：引入了与其他电阻的比较。
 
   现在统一按以下规则起草：主语不变、类型不变；FACT 只把数值改为包含真值的区间；CONCEPT 只说与什么有关；不新增实体、比较或性质。n52 为统一写法也改为区间。规则写入了 `README_REVIEW.md`。
+
+## D7：作者整体接受见证与降级草稿，边未逐条审查（2026-12-06）
+
+- 作者在对话中表示“开始实验吧，你修好了”。当时 `witnesses_draft.csv`、`degraded_draft.csv`、`review_edges_witness_assets.csv` 的决定列都没有填写。
+- **处理：** 按作者整体接受 6 个见证和 9 条降级建议处理，原样存档为：
+  - `runs/adv/asset/reviewed/witnesses_accepted.csv`；
+  - `runs/adv/asset/reviewed/degraded_accepted.csv`；
+  - 63 条边存为 `reviewed/review_edges_witness_assets_unreviewed.csv`，注明未经作者审查。
+- **产出：** `adv/build_adv_asset.py` 据此生成任务 B 的资产 `assets/adv_asset_v1.json`。
+- **在 RESULT 中写明：** 见证与降级由 Claude 起草、作者整体接受；边未逐条审查。
