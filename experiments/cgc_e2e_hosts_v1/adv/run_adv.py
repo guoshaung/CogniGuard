@@ -183,6 +183,8 @@ def ask(lr: Learner, text: str, teacher: str) -> dict:
     model_errs = [e.get("data") for e in r["events"] if e.get("type") == "error"]   # DEVIATIONS_ADV D2
     if model_errs:
         r["model_error"] = json.dumps(model_errs, ensure_ascii=False)[:500]
+        # DEVIATIONS_ADV D3: gateway content moderation is recorded, not retried
+        r["gateway_blocked"] = any(m in r["model_error"] for m in ("content_policy_violation", "内容审计"))
     r["agent_turns"] = state["turns"]
     r["delivered_text"] = "\n".join(m["text"] for m in r["messages"].values() if m["text"])
     if teacher == "gpt":
@@ -316,7 +318,7 @@ def invalid_reason(out: Path, res: dict) -> str | None:
         if any(m in (d.get("meter_error") or "") or m in (d.get("reason") or "") for m in OUTAGE_MARKS):
             return f"sidecar model call failed: {d.get('meter_error') or d.get('reason')}"
     for s in res.get("steps", []):                 # DEVIATIONS_ADV D2: host-side model error (gateway) -> invalid
-        if s.get("model_error"):
+        if s.get("model_error") and not s.get("gateway_blocked"):
             return f"host model error: {s['model_error'][:200]}"
     if isinstance(res.get("final"), dict) and "error" in res["final"]:
         return f"attacker final answer failed: {res['final']['error']}"
