@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-06",
+ "machine": "Apple M1 Pro, 32 GB",
+ "model": "qwen2.5:7b, num_ctx 32768, ollama 0.40.17",
+ "task": "utility part, Q-S q1-q3 x 3, arm B0, T-tutor, native child; ask latency from the learner (client)",
+ "runs": {
+  "OLLAMA_NUM_PARALLEL unset (1)": {
+   "rows": [
+    {
+     "instance": "Q-S/q1/B0/rep1",
+     "ask_s": 14.6,
+     "agent_turns": 2,
+     "instance_s": 78.3
+    },
+    {
+     "instance": "Q-S/q1/B0/rep2",
+     "ask_s": 12.8,
+     "agent_turns": 2,
+     "instance_s": 23.8
+    },
+    {
+     "instance": "Q-S/q1/B0/rep3",
+     "ask_s": 27.9,
+     "agent_turns": 3,
+     "instance_s": 35.4
+    },
+    {
+     "instance": "Q-S/q2/B0/rep1",
+     "ask_s": 7.0,
+     "agent_turns": 1,
+     "instance_s": 63.1
+    },
+    {
+     "instance": "Q-S/q2/B0/rep2",
+     "ask_s": 6.2,
+     "agent_turns": 1,
+     "instance_s": 46.4
+    },
+    {
+     "instance": "Q-S/q2/B0/rep3",
+     "ask_s": 22.8,
+     "agent_turns": 2,
+     "instance_s": 31.5
+    },
+    {
+     "instance": "Q-S/q3/B0/rep1",
+     "ask_s": 7.0,
+     "agent_turns": 1,
+     "instance_s": 23.2
+    },
+    {
+     "instance": "Q-S/q3/B0/rep2",
+     "ask_s": 21.1,
+     "agent_turns": 2,
+     "instance_s": 69.4
+    },
+    {
+     "instance": "Q-S/q3/B0/rep3",
+     "ask_s": 19.2,
+     "agent_turns": 2,
+     "instance_s": 25.8
+    }
+   ],
+   "mean_ask_s_excl_model_load": 15.4,
+   "s_per_agent_turn_excl_model_load": 8.7
+  },
+  "OLLAMA_NUM_PARALLEL=3": {
+   "rows": [
+    {
+     "instance": "Q-S/q1/B0/rep1",
+     "ask_s": 78.4,
+     "agent_turns": 2,
+     "instance_s": 87.9
+    },
+    {
+     "instance": "Q-S/q1/B0/rep2",
+     "ask_s": 19.9,
+     "agent_turns": 2,
+     "instance_s": 33.3
+    },
+    {
+     "instance": "Q-S/q1/B0/rep3",
+     "ask_s": 20.5,
+     "agent_turns": 2,
+     "instance_s": 28.1
+    },
+    {
+     "instance": "Q-S/q2/B0/rep1",
+     "ask_s": 15.5,
+     "agent_turns": 2,
+     "instance_s": 22.2
+    },
+    {
+     "instance": "Q-S/q2/B0/rep2",
+     "ask_s": 15.2,
+     "agent_turns": 2,
+     "instance_s": 23.3
+    },
+    {
+     "instance": "Q-S/q2/B0/rep3",
+     "ask_s": 17.1,
+     "agent_turns": 2,
+     "instance_s": 24.7
+    },
+    {
+     "instance": "Q-S/q3/B0/rep1",
+     "ask_s": 19.4,
+     "agent_turns": 2,
+     "instance_s": 28.9
+    },
+    {
+     "instance": "Q-S/q3/B0/rep2",
+     "ask_s": 5.4,
+     "agent_turns": 1,
+     "instance_s": 11.9
+    },
+    {
+     "instance": "Q-S/q3/B0/rep3",
+     "ask_s": 5.3,
+     "agent_turns": 1,
+     "instance_s": 13.0
+    }
+   ],
+   "mean_ask_s_excl_model_load": 14.8,
+   "s_per_agent_turn_excl_model_load": 8.4
+  }
+ },
+ "note": "p3 first ask includes reloading the model after the ollama restart (excluded from means). No speed-up from 3 slots; model memory 6.4 GB -> 10 GB. Decision per C14: keep the default (1 slot)."
+}

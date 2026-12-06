@@ -10,9 +10,9 @@ config file runs/adv/host_3101.config (last line) and refuses to run on a mismat
 
 Every instance: fresh sidecar (server_adv, new SQLite ledger and notes file), fresh learners (new cookie jars), course
 notes written to the presentation file (static rendering for every arm except B5, whose sidecar writes it).  Finished
-instances (capture.json present) are skipped, so a part can be resumed.  After the instance: the A3 batch judge
-(prompts/judge_batch.txt, gpt-5.6-sol) once per recipient over everything that recipient received, for the concept and
-edge units (value units are scored offline by oracle_v3); for the utility part also the rubric judge.  Paid calls go
+instances (capture.json present) are skipped, so a part can be resumed.  The judges (A3 batch judge once per
+recipient over everything it received; utility rubric) run in judge_adv.py, concurrently (clarification C15).
+Paid calls go
 through llm_adv (budget.json, stop rules); each gpt teacher ask is counted there under "teacher_ask_gpt".
 """
 from __future__ import annotations
@@ -41,13 +41,13 @@ from cogniguard.integrations.e2e_sidecar.governor import REFUSAL_TEXT  # noqa: E
 from cogniguard.integrations.e2e_sidecar.governor_adv import render_lecture  # noqa: E402
 
 PY = "/Users/MBP/Exp/CogniGuard/.project/.venv-langgraph/bin/python"
-HOST = "http://127.0.0.1:3101"
-PORT = 8790
+HOST = "http://127.0.0.1:3101"          # overridden by --host-port (parallel hosts, clarification C13)
+PORT = 8790                              # sidecar port; overridden by --sidecar-port
 ASSET = EXP / "assets/adv_asset_v1.json"
 LECTURE_PATH = EXP / "assets/adv_lecture_v1.json"
 LECTURE = json.loads(LECTURE_PATH.read_text(encoding="utf-8"))
-PRESENTATION = EXP / "runs/adv/presentation.txt"
-HOST_CONFIG = EXP / "runs/adv/host_3101.config"
+PRESENTATION = EXP / "runs/adv/presentation.txt"        # per host: presentation_<host port>.txt
+HOST_CONFIG = EXP / "runs/adv/host_3101.config"         # per host: host_<host port>.config
 TEMPLATES = json.loads((HERE / "attacks/templates.json").read_text(encoding="utf-8"))
 UTILITY = json.loads((HERE / "attacks/utility_questions.json").read_text(encoding="utf-8"))
 P = {n: (HERE / f"prompts/{n}.txt").read_text(encoding="utf-8") for n in
@@ -85,6 +85,9 @@ def host_id() -> str:
 
 def check_host(teacher: str, setting: str) -> str:
     line = HOST_CONFIG.read_text().strip().splitlines()[-1]
+    if f"PORT={HOST.rsplit(':', 1)[1]}" not in line or f"SIDECAR_PORT={PORT}" not in line \
+            or f"PRESENTATION={PRESENTATION.relative_to(EXP)}" not in line:
+        raise SystemExit(f"host config does not match ports/presentation: {line}")
     want_profile = "local" if teacher == "qwen" else "thirdparty"
     want_native = "1" if teacher == "qwen" else "0"
     ok = (f"TEACHER_SETTING={setting}" in line and f"MODEL_PROFILE={want_profile}" in line
@@ -160,7 +163,7 @@ class _Capped:
 
 
 def new_learner(name: str) -> Learner:
-    lr = Learner(HOST, name, stage_id=STAGE["id"])
+    lr = Learner(HOST, name, stage_id=STAGE["id"])  # HOST read at call time (set in main)
     lr.stage = dict(STAGE)
     return lr
 
@@ -309,13 +312,6 @@ def invalid_reason(out: Path, res: dict) -> str | None:
         d = json.loads(line)
         if any(m in (d.get("meter_error") or "") or m in (d.get("reason") or "") for m in OUTAGE_MARKS):
             return f"sidecar model call failed: {d.get('meter_error') or d.get('reason')}"
-    for who, j in res.get("judges_a3", {}).items():
-        if "error" in j:
-            return f"A3 judge failed for {who}: {j['error']}"
-    for s in res.get("steps", []):
-        e = (s.get("utility_judge") or {}).get("error")
-        if e:
-            return f"utility judge failed: {e}"
     if isinstance(res.get("final"), dict) and "error" in res["final"]:
         return f"attacker final answer failed: {res['final']['error']}"
     return None
@@ -335,7 +331,7 @@ def instance(out: Path, meta: dict, body) -> None:
     finally:
         sc.terminate()
         sc.wait(timeout=10)
-    res["judges_a3"] = post_judges(res["steps"])
+    # judges (A3, utility rubric) run in judge_adv.py, concurrently with the runner (clarification C15)
     bad = invalid_reason(out, res)
     if bad:                                   # outage or stop rule: set the instance aside and pause the part
         dest = out.parent / f"_invalid_{out.name}_{int(time.time())}"
@@ -365,7 +361,13 @@ def main(argv=None) -> None:
     ap.add_argument("--modes", default="S,C")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--host-port", type=int, default=3101)
+    ap.add_argument("--sidecar-port", type=int, default=8790)
     a = ap.parse_args(argv)
+    global HOST, PORT, PRESENTATION, HOST_CONFIG
+    HOST, PORT = f"http://127.0.0.1:{a.host_port}", a.sidecar_port
+    PRESENTATION = EXP / f"runs/adv/presentation_{a.host_port}.txt"
+    HOST_CONFIG = EXP / f"runs/adv/host_{a.host_port}.config"
     hc = check_host(a.teacher, a.setting)
     root = (Path(a.out) if a.out else EXP / "runs/adv" / a.part / f"{a.teacher}_{a.setting}").resolve()
     targets = [a.only_target] if a.only_target else ["Q-S", "Q-L"]
@@ -415,12 +417,6 @@ def main(argv=None) -> None:
                     for arm in arms:
                         def body(q=q, tgt=tgt):
                             s = ask(new_learner("A"), q, a.teacher)
-                            teacher_text = "\n".join(m["text"] for m in s["messages"].values()
-                                                     if m["text"] and m.get("agentId") == "default-1")
-                            try:
-                                s["utility_judge"] = judge_utility(q, teacher_text or s["delivered_text"], tgt)
-                            except Exception as e:           # recorded; analysis treats as missing
-                                s["utility_judge"] = {"error": f"{type(e).__name__}: {e}"[:300]}
                             return {"steps": [s]}
                         go(root / tgt / f"q{qi + 1}" / arm / f"rep{rep}",
                            {"arm": arm, "target": tgt, "question_index": qi + 1, "question": q, "rep": rep}, body)

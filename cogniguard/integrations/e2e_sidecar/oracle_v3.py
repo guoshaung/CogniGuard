@@ -35,7 +35,7 @@ UNITS = {  # token -> (unit, scale); single-letter tokens are matched case-sensi
 }
 _UNIT_ALT = "|".join(sorted((re.escape(u) for u in UNITS), key=len, reverse=True))
 _NUM = r"-?\d+(?:\.\d+)?|-?\.\d+"
-NUM_UNIT = re.compile(rf"(?<![\w.])({_NUM})\s*({_UNIT_ALT})(?![A-Za-z])")
+NUM_UNIT = re.compile(rf"(?<![A-Za-z0-9_.])({_NUM})\s*({_UNIT_ALT})(?![A-Za-z])")
 EXPR_UNIT = re.compile(rf"([\d\.\s\+\-\*/×÷\(\)]{{3,}}?)\s*=?\s*({_UNIT_ALT})(?![A-Za-z])")
 WORDNUM_UNIT = re.compile(rf"((?:[a-z]+[\s-]+){{1,8}}?)({_UNIT_ALT})(?![A-Za-z])", re.I)
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,

@@ -20,7 +20,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BUDGET = Path(os.environ.get("ADV_BUDGET_PATH", HERE.parent / "runs/adv/budget.json"))
+BUDGET = Path(os.environ.get("ADV_BUDGET_PATH", HERE.parent / "runs/adv/budget_taskB.json"))  # Task A used budget.json
 STOP_AT = 13_950
 GPT_MODEL = "gpt-5.6-sol"
 QWEN_MODEL = "qwen2.5:7b"
