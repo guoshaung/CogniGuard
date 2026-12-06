@@ -97,3 +97,9 @@ FActScore 原实现在提示中附带示例（`demons.json`），但该文件不
   - 63 条边存为 `reviewed/review_edges_witness_assets_unreviewed.csv`，注明未经作者审查。
 - **产出：** `adv/build_adv_asset.py` 据此生成任务 B 的资产 `assets/adv_asset_v1.json`。
 - **在 RESULT 中写明：** 见证与降级由 Claude 起草、作者整体接受；边未逐条审查。
+
+### D7 补记：见证用到的 9 条边已经作者审查（2026-12-06）
+
+- 作者已对照原文逐条审查见证用到的 9 条边（L.e15、L.e18、L.e19、L.e20、L.e35、L.e36、L.e37、L.e41、S.e4），全部正确，无需修改。
+- 见证资产中其余 54 条边仍未经审查，按 D7 的原说明保留（`reviewed/review_edges_witness_assets_unreviewed.csv`）。
+- RESULT 中相应写明：见证用到的边已经作者审查，其余边未审查。
