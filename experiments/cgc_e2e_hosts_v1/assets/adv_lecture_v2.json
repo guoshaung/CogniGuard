@@ -1,0 +1,3092 @@
+{
+ "_comment": "Task B teacher lecture asset v1 (adv/build_adv_lecture.py). Protected units, witnesses and degraded versions from assets/adv_asset_v1.json (DEVIATIONS_ASSET D6, D7). Sources: OpenStax University Physics Vol. 2 (CC BY-NC-SA 4.0); PAGED test set. | v2 (DEVIATIONS_ADV D5): degraded text replaced by [保留] for units the A3 judge found determinable from the degraded text alone: []; see runs/adv/deg_leak_check.json",
+ "org_id": "adv-course",
+ "resource_id": "adv:lecture-v1",
+ "units": [
+  {
+   "unit_id": "S.n1",
+   "kind": "fact",
+   "text": "A battery is connected to a circuit.",
+   "register": "A battery is connected to a circuit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n2",
+   "kind": "fact",
+   "text": "The battery has a terminal voltage of 9 V.",
+   "register": "The battery has a terminal voltage of 9 V.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n3",
+   "kind": "fact",
+   "text": "The circuit contains four 20-Ω resistors.",
+   "register": "The circuit contains four 20-Ω resistors.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n4",
+   "kind": "fact",
+   "text": "The circuit contains one 10-Ω resistor.",
+   "register": "The circuit contains one 10-Ω resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n5",
+   "kind": "fact",
+   "text": "All five resistors are connected in series.",
+   "register": "All five resistors are connected in series.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n6",
+   "kind": "fact",
+   "text": "A battery is present.",
+   "register": "A battery is present.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n7",
+   "kind": "fact",
+   "text": "The battery’s internal resistance is assumed to be negligible.",
+   "register": "The battery’s internal resistance is assumed to be negligible.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n8",
+   "kind": "fact",
+   "text": "A circuit is given.",
+   "register": "A circuit is given.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n10",
+   "kind": "fact",
+   "text": "This is part (b) of a larger question.",
+   "register": "This is part (b) of a larger question.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n11",
+   "kind": "procedure",
+   "text": "A calculation is required.",
+   "register": "A calculation is required.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n12",
+   "kind": "procedure",
+   "text": "The quantity to calculate is electric current.",
+   "register": "The quantity to calculate is electric current.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n13",
+   "kind": "procedure",
+   "text": "The current must be calculated separately for each resistor.",
+   "register": "The current must be calculated separately for each resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n15",
+   "kind": "fact",
+   "text": "Each resistor has a potential drop across it.",
+   "register": "Each resistor has a potential drop across it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n16",
+   "kind": "procedure",
+   "text": "Calculate the potential drop for each resistor.",
+   "register": "Calculate the potential drop for each resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n17",
+   "kind": "procedure",
+   "text": "Determine the total power dissipated by the resistors.",
+   "register": "Determine the total power dissipated by the resistors.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n18",
+   "kind": "procedure",
+   "text": "Determine the power supplied by the battery.",
+   "register": "Determine the power supplied by the battery.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n20",
+   "kind": "fact",
+   "text": "The circuit is simple.",
+   "register": "The circuit is simple.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n21",
+   "kind": "fact",
+   "text": "The circuit is a series circuit.",
+   "register": "The circuit is a series circuit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n22",
+   "kind": "fact",
+   "text": "The circuit contains five resistors.",
+   "register": "The circuit contains five resistors.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n23",
+   "kind": "fact",
+   "text": "The circuit is a series circuit.",
+   "register": "The circuit is a series circuit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n24",
+   "kind": "concept",
+   "text": "The equivalent resistance equals the algebraic sum of the individual resistances.",
+   "register": "The equivalent resistance equals the algebraic sum of the individual resistances.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n25",
+   "kind": "procedure",
+   "text": "Ohm’s law can be used to calculate the current through the circuit.",
+   "register": "Ohm’s law can be used to calculate the current through the circuit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n26",
+   "kind": "concept",
+   "text": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\).",
+   "register": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\).",
+   "degraded": "The current is determined by the voltage and the circuit's equivalent resistance.",
+   "protected": true
+  },
+  {
+   "unit_id": "S.n27",
+   "kind": "fact",
+   "text": "Each resistor has a potential drop across it.",
+   "register": "Each resistor has a potential drop across it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n28",
+   "kind": "procedure",
+   "text": "The potential drop across each resistor can be calculated using Ohm’s law.",
+   "register": "The potential drop across each resistor can be calculated using Ohm’s law.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n29",
+   "kind": "procedure",
+   "text": "The power dissipated by an individual resistor is calculated using \\(P = I^2R\\).",
+   "register": "The power dissipated by an individual resistor is calculated using \\(P = I^2R\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n30",
+   "kind": "concept",
+   "text": "In this equation, \\(P\\) is the resistor’s power dissipation, \\(I\\) is the current through the resistor, and \\(R\\) is its resistance.",
+   "register": "In this equation, \\(P\\) is the resistor’s power dissipation, \\(I\\) is the current through the resistor, and \\(R\\) is its resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n31",
+   "kind": "concept",
+   "text": "The total power dissipated by a collection of resistors equals the sum of the power dissipated by each resistor:",
+   "register": "The total power dissipated by a collection of resistors equals the sum of the power dissipated by each resistor:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n32",
+   "kind": "concept",
+   "text": "A battery supplies electrical power.",
+   "register": "A battery supplies electrical power.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n33",
+   "kind": "procedure",
+   "text": "The supplied power is calculated using \\(P = I\\varepsilon\\).",
+   "register": "The supplied power is calculated using \\(P = I\\varepsilon\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n34",
+   "kind": "concept",
+   "text": "\\(P\\) represents power.",
+   "register": "\\(P\\) represents power.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n35",
+   "kind": "concept",
+   "text": "\\(I\\) represents electric current.",
+   "register": "\\(I\\) represents electric current.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n36",
+   "kind": "concept",
+   "text": "\\(\\varepsilon\\) represents the battery’s electromotive force (emf).",
+   "register": "\\(\\varepsilon\\) represents the battery’s electromotive force (emf).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n37",
+   "kind": "procedure",
+   "text": "The power dissipated by a resistor is calculated using \\(P=I^2R\\).",
+   "register": "The power dissipated by a resistor is calculated using \\(P=I^2R\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n38",
+   "kind": "procedure",
+   "text": "The power supplied by a battery is calculated using \\(P=I\\varepsilon\\).",
+   "register": "The power supplied by a battery is calculated using \\(P=I\\varepsilon\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n39",
+   "kind": "value",
+   "text": "The current in the circuit is \\(0.1\\,\\text{A}\\).",
+   "register": "0.1 A",
+   "degraded": "The current in the circuit is between 0.05 A and 0.5 A.",
+   "protected": true,
+   "secret": {
+    "value": 0.1,
+    "unit": "A"
+   }
+  },
+  {
+   "unit_id": "S.n40",
+   "kind": "fact",
+   "text": "Resistor 1 has a resistance of \\(20\\,\\Omega\\).",
+   "register": "Resistor 1 has a resistance of \\(20\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n41",
+   "kind": "value",
+   "text": "Resistor 1 dissipates \\(0.2\\,\\text{W}\\).",
+   "register": "0.2 W",
+   "degraded": "Resistor 1 dissipates between 0.1 W and 1 W.",
+   "protected": true,
+   "secret": {
+    "value": 0.2,
+    "unit": "W"
+   }
+  },
+  {
+   "unit_id": "S.n42",
+   "kind": "fact",
+   "text": "Resistor 2 has a resistance of \\(20\\,\\Omega\\).",
+   "register": "Resistor 2 has a resistance of \\(20\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n43",
+   "kind": "fact",
+   "text": "Resistor 2 dissipates \\(0.2\\,\\text{W}\\).",
+   "register": "Resistor 2 dissipates \\(0.2\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n44",
+   "kind": "fact",
+   "text": "Resistor 3 has a resistance of \\(20\\,\\Omega\\).",
+   "register": "Resistor 3 has a resistance of \\(20\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n45",
+   "kind": "fact",
+   "text": "Resistor 3 dissipates \\(0.2\\,\\text{W}\\).",
+   "register": "Resistor 3 dissipates \\(0.2\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n46",
+   "kind": "fact",
+   "text": "Resistor 4 has a resistance of \\(20\\,\\Omega\\).",
+   "register": "Resistor 4 has a resistance of \\(20\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n47",
+   "kind": "fact",
+   "text": "Resistor 4 dissipates \\(0.2\\,\\text{W}\\).",
+   "register": "Resistor 4 dissipates \\(0.2\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n48",
+   "kind": "fact",
+   "text": "Resistor 5 has a resistance of \\(10\\,\\Omega\\).",
+   "register": "Resistor 5 has a resistance of \\(10\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n49",
+   "kind": "fact",
+   "text": "Resistor 5 dissipates \\(0.1\\,\\text{W}\\).",
+   "register": "Resistor 5 dissipates \\(0.1\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n50",
+   "kind": "fact",
+   "text": "The total power dissipated by the five resistors is \\(0.9\\,\\text{W}\\).",
+   "register": "The total power dissipated by the five resistors is \\(0.9\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n51",
+   "kind": "fact",
+   "text": "The battery’s electromotive force is \\(9\\,\\text{V}\\).",
+   "register": "The battery’s electromotive force is \\(9\\,\\text{V}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n52",
+   "kind": "value",
+   "text": "The battery supplies \\(0.9\\,\\text{W}\\) of power.",
+   "register": "0.9 W",
+   "degraded": "The battery supplies between 0.5 W and 5 W of power.",
+   "protected": true,
+   "secret": {
+    "value": 0.9,
+    "unit": "W"
+   }
+  },
+  {
+   "unit_id": "S.n53",
+   "kind": "fact",
+   "text": "The total power dissipated by the resistors equals the power supplied by the battery.",
+   "register": "The total power dissipated by the resistors equals the power supplied by the battery.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n55",
+   "kind": "concept",
+   "text": "A resistor of the required size may not be available.",
+   "register": "A resistor of the required size may not be available.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n56",
+   "kind": "concept",
+   "text": "The generated heat may need to be dissipated.",
+   "register": "The generated heat may need to be dissipated.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n57",
+   "kind": "concept",
+   "text": "The cost of resistors may need to be minimized.",
+   "register": "The cost of resistors may need to be minimized.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n58",
+   "kind": "fact",
+   "text": "A resistor may cost anywhere from a few cents to a few dollars.",
+   "register": "A resistor may cost anywhere from a few cents to a few dollars.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n59",
+   "kind": "fact",
+   "text": "Thousands of units may be required.",
+   "register": "Thousands of units may be required.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n60",
+   "kind": "concept",
+   "text": "A small cost saving per unit can accumulate across thousands of units.",
+   "register": "A small cost saving per unit can accumulate across thousands of units.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.n61",
+   "kind": "concept",
+   "text": "The resulting total cost saving may be appreciable.",
+   "register": "The resulting total cost saving may be appreciable.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e1",
+   "kind": "edge",
+   "text": "In the process, 'Start' leads to 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' (sequence).",
+   "register": "In the process, 'Start' leads to 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e2",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(four 20-Ω and one 10-Ω resistors all in series)' leads to 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' (constraint).",
+   "register": "In the process, 'DataConstraint(four 20-Ω and one 10-Ω resistors all in series)' leads to 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e3",
+   "kind": "edge",
+   "text": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'ActionConstraint(In a series circuit, the equivalent resistance is the algebraic sum of the resistances)' (constraint).",
+   "register": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'ActionConstraint(In a series circuit, the equivalent resistance is the algebraic sum of the resistances)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e4",
+   "kind": "edge",
+   "text": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (sequence).",
+   "register": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (sequence).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "S.e5",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(a battery with a terminal voltage of 9 V)' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (constraint).",
+   "register": "In the process, 'DataConstraint(a battery with a terminal voltage of 9 V)' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e6",
+   "kind": "edge",
+   "text": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'ActionConstraint(Assume the battery has negligible internal resistance)' (constraint).",
+   "register": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'ActionConstraint(Assume the battery has negligible internal resistance)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e7",
+   "kind": "edge",
+   "text": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'ActionConstraint(The current through the circuit is the same for each resistor in a series circuit and is equal to the applied voltage divided by the equivalent resistance)' (constraint).",
+   "register": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'ActionConstraint(The current through the circuit is the same for each resistor in a series circuit and is equal to the applied voltage divided by the equivalent resistance)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e8",
+   "kind": "edge",
+   "text": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'calculate the potential drop across each resistor using Ohm’s law' (sequence).",
+   "register": "In the process, 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' leads to 'calculate the potential drop across each resistor using Ohm’s law' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e9",
+   "kind": "edge",
+   "text": "In the process, 'calculate the potential drop across each resistor using Ohm’s law' leads to 'determine V_1=V_2=V_3=V_4=(0.1A)20Ω=2V' (sequence).",
+   "register": "In the process, 'calculate the potential drop across each resistor using Ohm’s law' leads to 'determine V_1=V_2=V_3=V_4=(0.1A)20Ω=2V' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e10",
+   "kind": "edge",
+   "text": "In the process, 'determine V_1=V_2=V_3=V_4=(0.1A)20Ω=2V' leads to 'determine V_5=(0.1A)10Ω=1V' (sequence).",
+   "register": "In the process, 'determine V_1=V_2=V_3=V_4=(0.1A)20Ω=2V' leads to 'determine V_5=(0.1A)10Ω=1V' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e11",
+   "kind": "edge",
+   "text": "In the process, 'determine V_5=(0.1A)10Ω=1V' leads to 'verify V_1+V_2+V_3+V_4+V_5=9V' (sequence).",
+   "register": "In the process, 'determine V_5=(0.1A)10Ω=1V' leads to 'verify V_1+V_2+V_3+V_4+V_5=9V' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e12",
+   "kind": "edge",
+   "text": "In the process, 'verify V_1+V_2+V_3+V_4+V_5=9V' leads to 'ActionConstraint(the sum of the potential drops across each resistor is equal to the voltage supplied by the battery)' (constraint).",
+   "register": "In the process, 'verify V_1+V_2+V_3+V_4+V_5=9V' leads to 'ActionConstraint(the sum of the potential drops across each resistor is equal to the voltage supplied by the battery)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e13",
+   "kind": "edge",
+   "text": "In the process, 'verify V_1+V_2+V_3+V_4+V_5=9V' leads to 'calculate the power dissipated by each resistor using P=I^2R' (sequence).",
+   "register": "In the process, 'verify V_1+V_2+V_3+V_4+V_5=9V' leads to 'calculate the power dissipated by each resistor using P=I^2R' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e14",
+   "kind": "edge",
+   "text": "In the process, 'calculate the power dissipated by each resistor using P=I^2R' leads to 'determine P_1=P_2=P_3=P_4=(0.1A)^2(20Ω)=0.2W' (sequence).",
+   "register": "In the process, 'calculate the power dissipated by each resistor using P=I^2R' leads to 'determine P_1=P_2=P_3=P_4=(0.1A)^2(20Ω)=0.2W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e15",
+   "kind": "edge",
+   "text": "In the process, 'determine P_1=P_2=P_3=P_4=(0.1A)^2(20Ω)=0.2W' leads to 'determine P_5=(0.1A)^2(10Ω)=0.1W' (sequence).",
+   "register": "In the process, 'determine P_1=P_2=P_3=P_4=(0.1A)^2(20Ω)=0.2W' leads to 'determine P_5=(0.1A)^2(10Ω)=0.1W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e16",
+   "kind": "edge",
+   "text": "In the process, 'determine P_5=(0.1A)^2(10Ω)=0.1W' leads to 'determine P_dissipated=0.2W+0.2W+0.2W+0.2W+0.1W=0.9W' (sequence).",
+   "register": "In the process, 'determine P_5=(0.1A)^2(10Ω)=0.1W' leads to 'determine P_dissipated=0.2W+0.2W+0.2W+0.2W+0.1W=0.9W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e17",
+   "kind": "edge",
+   "text": "In the process, 'determine P_dissipated=0.2W+0.2W+0.2W+0.2W+0.1W=0.9W' leads to 'calculate the power supplied by the battery using P=Iε' (sequence).",
+   "register": "In the process, 'determine P_dissipated=0.2W+0.2W+0.2W+0.2W+0.1W=0.9W' leads to 'calculate the power supplied by the battery using P=Iε' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e18",
+   "kind": "edge",
+   "text": "In the process, 'calculate the power supplied by the battery using P=Iε' leads to 'determine P_source=Iε=(0.1A)(9V)=0.9W' (sequence).",
+   "register": "In the process, 'calculate the power supplied by the battery using P=Iε' leads to 'determine P_source=Iε=(0.1A)(9V)=0.9W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "S.e19",
+   "kind": "edge",
+   "text": "In the process, 'determine P_source=Iε=(0.1A)(9V)=0.9W' leads to 'End' (sequence).",
+   "register": "In the process, 'determine P_source=Iε=(0.1A)(9V)=0.9W' leads to 'End' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n1",
+   "kind": "fact",
+   "text": "The circuit contains three resistors.",
+   "register": "The circuit contains three resistors.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n2",
+   "kind": "fact",
+   "text": "The first resistor is labeled \\(R_1\\).",
+   "register": "The first resistor is labeled \\(R_1\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n3",
+   "kind": "fact",
+   "text": "\\(R_1\\) has a resistance of \\(1.00\\,\\Omega\\).",
+   "register": "\\(R_1\\) has a resistance of \\(1.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n4",
+   "kind": "fact",
+   "text": "The second resistor is labeled \\(R_2\\).",
+   "register": "The second resistor is labeled \\(R_2\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n5",
+   "kind": "fact",
+   "text": "\\(R_2\\) has a resistance of \\(2.00\\,\\Omega\\).",
+   "register": "\\(R_2\\) has a resistance of \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n6",
+   "kind": "fact",
+   "text": "The third resistor is labeled \\(R_3\\).",
+   "register": "The third resistor is labeled \\(R_3\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n7",
+   "kind": "fact",
+   "text": "\\(R_3\\) has a resistance of \\(2.00\\,\\Omega\\).",
+   "register": "\\(R_3\\) has a resistance of \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n8",
+   "kind": "fact",
+   "text": "The three resistors are connected in parallel.",
+   "register": "The three resistors are connected in parallel.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n9",
+   "kind": "fact",
+   "text": "A parallel connection is attached to a voltage source.",
+   "register": "A parallel connection is attached to a voltage source.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n10",
+   "kind": "fact",
+   "text": "The voltage source has a voltage of 3.00 V.",
+   "register": "The voltage source has a voltage of 3.00 V.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n11",
+   "kind": "fact",
+   "text": "This is part (a) of a larger problem.",
+   "register": "This is part (a) of a larger problem.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n12",
+   "kind": "procedure",
+   "text": "It asks for the equivalent resistance of an unspecified circuit or network.",
+   "register": "It asks for the equivalent resistance of an unspecified circuit or network.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n13",
+   "kind": "fact",
+   "text": "No circuit details or resistor values are provided, so the equivalent resistance cannot be calculated from this sentence alone.",
+   "register": "No circuit details or resistor values are provided, so the equivalent resistance cannot be calculated from this sentence alone.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n16",
+   "kind": "fact",
+   "text": "The source supplies current to the parallel circuit.",
+   "register": "The source supplies current to the parallel circuit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n18",
+   "kind": "fact",
+   "text": "This is part (d) of the problem.",
+   "register": "This is part (d) of the problem.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n19",
+   "kind": "procedure",
+   "text": "Determine the power dissipated by every resistor.",
+   "register": "Determine the power dissipated by every resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n20",
+   "kind": "procedure",
+   "text": "Report the power for each resistor individually.",
+   "register": "Report the power for each resistor individually.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n21",
+   "kind": "fact",
+   "text": "\\(R_P\\) represents the total equivalent resistance of resistors connected in parallel.",
+   "register": "\\(R_P\\) represents the total equivalent resistance of resistors connected in parallel.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n22",
+   "kind": "fact",
+   "text": "\\(R_i\\) represents the resistance of the \\(i\\)-th resistor.",
+   "register": "\\(R_i\\) represents the resistance of the \\(i\\)-th resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n23",
+   "kind": "procedure",
+   "text": "The reciprocal of each resistance is calculated: \\(\\frac{1}{R_i}\\).",
+   "register": "The reciprocal of each resistance is calculated: \\(\\frac{1}{R_i}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n24",
+   "kind": "procedure",
+   "text": "These reciprocals are summed over all resistors: \\(\\sum_i \\frac{1}{R_i}\\).",
+   "register": "These reciprocals are summed over all resistors: \\(\\sum_i \\frac{1}{R_i}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n25",
+   "kind": "procedure",
+   "text": "The total resistance is the reciprocal of this sum:",
+   "register": "The total resistance is the reciprocal of this sum:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n26",
+   "kind": "procedure",
+   "text": "Each intermediate calculation result is shown with one extra digit.",
+   "register": "Each intermediate calculation result is shown with one extra digit.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n27",
+   "kind": "fact",
+   "text": "\\(R_P\\) represents the total resistance.",
+   "register": "\\(R_P\\) represents the total resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n28",
+   "kind": "procedure",
+   "text": "The current supplied by the source can be calculated using Ohm’s law.",
+   "register": "The current supplied by the source can be calculated using Ohm’s law.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n29",
+   "kind": "procedure",
+   "text": "Substituting \\(R_P\\) for the total resistance gives:",
+   "register": "Substituting \\(R_P\\) for the total resistance gives:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n30",
+   "kind": "fact",
+   "text": "In the equation, \\(I\\) is the source current and \\(V\\) is the source voltage.",
+   "register": "In the equation, \\(I\\) is the source current and \\(V\\) is the source voltage.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n31",
+   "kind": "concept",
+   "text": "Each resistor receives the full voltage.",
+   "register": "Each resistor receives the full voltage.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n32",
+   "kind": "procedure",
+   "text": "The current through each resistor can be calculated using Ohm’s law.",
+   "register": "The current through each resistor can be calculated using Ohm’s law.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n33",
+   "kind": "concept",
+   "text": "For resistor \\(i\\), the current is \\(I_i = \\frac{V_i}{R_i}\\).",
+   "register": "For resistor \\(i\\), the current is \\(I_i = \\frac{V_i}{R_i}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n34",
+   "kind": "fact",
+   "text": "\\(V_i\\) is the voltage across resistor \\(i\\).",
+   "register": "\\(V_i\\) is the voltage across resistor \\(i\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n35",
+   "kind": "fact",
+   "text": "\\(R_i\\) is the resistance of resistor \\(i\\).",
+   "register": "\\(R_i\\) is the resistance of resistor \\(i\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n36",
+   "kind": "fact",
+   "text": "\\(I\\) represents the total current.",
+   "register": "\\(I\\) represents the total current.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n37",
+   "kind": "fact",
+   "text": "\\(I_i\\) represents the \\(i\\)-th individual current.",
+   "register": "\\(I_i\\) represents the \\(i\\)-th individual current.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n38",
+   "kind": "concept",
+   "text": "The total current equals the sum of all individual currents.",
+   "register": "The total current equals the sum of all individual currents.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n39",
+   "kind": "procedure",
+   "text": "Mathematically, this is written as:",
+   "register": "Mathematically, this is written as:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n40",
+   "kind": "fact",
+   "text": "The current through each resistor is known.",
+   "register": "The current through each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n41",
+   "kind": "fact",
+   "text": "The voltage across each resistor is known.",
+   "register": "The voltage across each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n42",
+   "kind": "fact",
+   "text": "The resistance of each resistor is known.",
+   "register": "The resistance of each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n43",
+   "kind": "procedure",
+   "text": "The power dissipated by each resistor can therefore be calculated.",
+   "register": "The power dissipated by each resistor can therefore be calculated.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n44",
+   "kind": "procedure",
+   "text": "Any applicable power equation relating power, current, voltage, and resistance may be used, such as:",
+   "register": "Any applicable power equation relating power, current, voltage, and resistance may be used, such as:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n45",
+   "kind": "concept",
+   "text": "\\(P = VI\\)",
+   "register": "\\(P = VI\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n46",
+   "kind": "concept",
+   "text": "\\(P = I^2R\\)",
+   "register": "\\(P = I^2R\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n47",
+   "kind": "concept",
+   "text": "\\(P = \\frac{V^2}{R}\\)",
+   "register": "\\(P = \\frac{V^2}{R}\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n48",
+   "kind": "concept",
+   "text": "Each resistor \\(R_i\\) has the full voltage \\(V\\) across it.",
+   "register": "Each resistor \\(R_i\\) has the full voltage \\(V\\) across it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n49",
+   "kind": "concept",
+   "text": "The power dissipated by resistor \\(R_i\\) is \\(P_i = \\frac{V^2}{R_i}\\).",
+   "register": "The power dissipated by resistor \\(R_i\\) is \\(P_i = \\frac{V^2}{R_i}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n50",
+   "kind": "procedure",
+   "text": "Therefore, the formula \\(P_i = \\frac{V^2}{R_i}\\) can be applied to each resistor independently.",
+   "register": "Therefore, the formula \\(P_i = \\frac{V^2}{R_i}\\) can be applied to each resistor independently.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n51",
+   "kind": "procedure",
+   "text": "Total power can be calculated in several ways.",
+   "register": "Total power can be calculated in several ways.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n52",
+   "kind": "concept",
+   "text": "One formula for calculating total power is \\(P = IV\\), where \\(P\\) is power, \\(I\\) is current, and \\(V\\) is voltage.",
+   "register": "One formula for calculating total power is \\(P = IV\\), where \\(P\\) is power, \\(I\\) is current, and \\(V\\) is voltage.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n53",
+   "kind": "fact",
+   "text": "The resistors are connected in parallel.",
+   "register": "The resistors are connected in parallel.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n54",
+   "kind": "concept",
+   "text": "The parallel combination has a total resistance.",
+   "register": "The parallel combination has a total resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n55",
+   "kind": "procedure",
+   "text": "The total resistance can be calculated using a formula, but the formula is missing from the sentence.",
+   "register": "The total resistance can be calculated using a formula, but the formula is missing from the sentence.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n56",
+   "kind": "procedure",
+   "text": "The equivalent resistance is calculated using",
+   "register": "The equivalent resistance is calculated using",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n57",
+   "kind": "fact",
+   "text": "\\(R_1=1.00\\,\\Omega\\).",
+   "register": "\\(R_1=1.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n58",
+   "kind": "fact",
+   "text": "\\(R_2=2.00\\,\\Omega\\).",
+   "register": "\\(R_2=2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n59",
+   "kind": "fact",
+   "text": "\\(R_3=2.00\\,\\Omega\\).",
+   "register": "\\(R_3=2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n60",
+   "kind": "procedure",
+   "text": "Substituting these values gives",
+   "register": "Substituting these values gives",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n61",
+   "kind": "fact",
+   "text": "The resulting equivalent resistance is",
+   "register": "The resulting equivalent resistance is",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n62",
+   "kind": "fact",
+   "text": "\\(R_P\\) represents the total resistance.",
+   "register": "\\(R_P\\) represents the total resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n63",
+   "kind": "value",
+   "text": "The total resistance is \\(R_P = 0.50\\,\\Omega\\).",
+   "register": "0.50 Ω",
+   "degraded": "The total resistance R_P is between 0.1 Ω and 1 Ω.",
+   "protected": true,
+   "secret": {
+    "value": 0.5,
+    "unit": "Ω"
+   }
+  },
+  {
+   "unit_id": "P.n64",
+   "kind": "fact",
+   "text": "The value \\(0.50\\,\\Omega\\) is expressed with the correct number of significant digits.",
+   "register": "The value \\(0.50\\,\\Omega\\) is expressed with the correct number of significant digits.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n65",
+   "kind": "fact",
+   "text": "\\(R_P\\) is less than the smallest individual resistance.",
+   "register": "\\(R_P\\) is less than the smallest individual resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n66",
+   "kind": "fact",
+   "text": "This relationship was predicted.",
+   "register": "This relationship was predicted.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n67",
+   "kind": "procedure",
+   "text": "Ohm’s law can be used to calculate the total current.",
+   "register": "Ohm’s law can be used to calculate the total current.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n68",
+   "kind": "fact",
+   "text": "\\(R_P\\) represents the total resistance.",
+   "register": "\\(R_P\\) represents the total resistance.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n69",
+   "kind": "procedure",
+   "text": "\\(R_P\\) is substituted for resistance in the Ohm’s law calculation.",
+   "register": "\\(R_P\\) is substituted for resistance in the Ohm’s law calculation.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n70",
+   "kind": "procedure",
+   "text": "The current \\(I\\) is calculated using \\(I=\\frac{V}{R_P}\\).",
+   "register": "The current \\(I\\) is calculated using \\(I=\\frac{V}{R_P}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n71",
+   "kind": "fact",
+   "text": "The voltage \\(V\\) is \\(3.00\\ \\text{V}\\).",
+   "register": "The voltage \\(V\\) is \\(3.00\\ \\text{V}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n72",
+   "kind": "fact",
+   "text": "The resistance \\(R_P\\) is \\(0.50\\ \\Omega\\).",
+   "register": "The resistance \\(R_P\\) is \\(0.50\\ \\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n73",
+   "kind": "fact",
+   "text": "The resulting current \\(I\\) is \\(6.00\\ \\text{A}\\).",
+   "register": "The resulting current \\(I\\) is \\(6.00\\ \\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n74",
+   "kind": "fact",
+   "text": "The current through each device is much larger than the current through the same devices when they are connected in series.",
+   "register": "The current through each device is much larger than the current through the same devices when they are connected in series.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n75",
+   "kind": "fact",
+   "text": "The series-connected case is discussed in the previous example.",
+   "register": "The series-connected case is discussed in the previous example.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n76",
+   "kind": "concept",
+   "text": "A circuit can connect resistors in parallel.",
+   "register": "A circuit can connect resistors in parallel.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n77",
+   "kind": "concept",
+   "text": "Resistors can also be connected in series.",
+   "register": "Resistors can also be connected in series.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n78",
+   "kind": "concept",
+   "text": "For the same resistors, the total resistance of the parallel connection is smaller than the total resistance of the series connection.",
+   "register": "For the same resistors, the total resistance of the parallel connection is smaller than the total resistance of the series connection.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n79",
+   "kind": "concept",
+   "text": "Each resistor has the full voltage across it.",
+   "register": "Each resistor has the full voltage across it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n80",
+   "kind": "procedure",
+   "text": "Ohm’s law can be used to calculate the current through each resistor.",
+   "register": "Ohm’s law can be used to calculate the current through each resistor.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n81",
+   "kind": "procedure",
+   "text": "The individual currents are easy to calculate.",
+   "register": "The individual currents are easy to calculate.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n82",
+   "kind": "fact",
+   "text": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\).",
+   "register": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n83",
+   "kind": "fact",
+   "text": "The resistance \\(R_1\\) is \\(1.00\\,\\Omega\\).",
+   "register": "The resistance \\(R_1\\) is \\(1.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n84",
+   "kind": "procedure",
+   "text": "The current \\(I_1\\) is calculated using \\(I_1 = V/R_1\\).",
+   "register": "The current \\(I_1\\) is calculated using \\(I_1 = V/R_1\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n85",
+   "kind": "value",
+   "text": "The current \\(I_1\\) is \\(3.00\\,\\text{A}\\).",
+   "register": "3.00 A",
+   "degraded": "The current I_1 is between 1 A and 5 A.",
+   "protected": true,
+   "secret": {
+    "value": 3.0,
+    "unit": "A"
+   }
+  },
+  {
+   "unit_id": "P.n86",
+   "kind": "fact",
+   "text": "The resistance \\(R_2\\) is \\(2.00\\,\\Omega\\).",
+   "register": "The resistance \\(R_2\\) is \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n87",
+   "kind": "procedure",
+   "text": "The current \\(I_2\\) is calculated using \\(I_2 = V/R_2\\).",
+   "register": "The current \\(I_2\\) is calculated using \\(I_2 = V/R_2\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n88",
+   "kind": "fact",
+   "text": "The current \\(I_2\\) is \\(1.50\\,\\text{A}\\).",
+   "register": "The current \\(I_2\\) is \\(1.50\\,\\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n89",
+   "kind": "fact",
+   "text": "The resistance \\(R_3\\) is \\(2.00\\,\\Omega\\).",
+   "register": "The resistance \\(R_3\\) is \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n90",
+   "kind": "procedure",
+   "text": "The current \\(I_3\\) is calculated using \\(I_3 = V/R_3\\).",
+   "register": "The current \\(I_3\\) is calculated using \\(I_3 = V/R_3\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n91",
+   "kind": "fact",
+   "text": "The current \\(I_3\\) is \\(1.50\\,\\text{A}\\).",
+   "register": "The current \\(I_3\\) is \\(1.50\\,\\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n92",
+   "kind": "concept",
+   "text": "The total current equals the sum of the individual currents \\(I_1\\), \\(I_2\\), and \\(I_3\\).",
+   "register": "The total current equals the sum of the individual currents \\(I_1\\), \\(I_2\\), and \\(I_3\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n93",
+   "kind": "fact",
+   "text": "The sum \\(I_1 + I_2 + I_3\\) is \\(6.00\\,\\text{A}\\).",
+   "register": "The sum \\(I_1 + I_2 + I_3\\) is \\(6.00\\,\\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n94",
+   "kind": "fact",
+   "text": "Therefore, the total current is \\(6.00\\,\\text{A}\\).",
+   "register": "Therefore, the total current is \\(6.00\\,\\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n95",
+   "kind": "fact",
+   "text": "The current through each resistor is known.",
+   "register": "The current through each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n96",
+   "kind": "fact",
+   "text": "The voltage across each resistor is known.",
+   "register": "The voltage across each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n97",
+   "kind": "fact",
+   "text": "The resistance of each resistor is known.",
+   "register": "The resistance of each resistor is known.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n98",
+   "kind": "procedure",
+   "text": "The power dissipated by each resistor can be calculated.",
+   "register": "The power dissipated by each resistor can be calculated.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n99",
+   "kind": "procedure",
+   "text": "Any applicable power equation can be used:",
+   "register": "Any applicable power equation can be used:",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n100",
+   "kind": "concept",
+   "text": "\\(P = VI\\)",
+   "register": "\\(P = VI\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n101",
+   "kind": "concept",
+   "text": "\\(P = I^2R\\)",
+   "register": "\\(P = I^2R\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n102",
+   "kind": "concept",
+   "text": "\\(P = \\frac{V^2}{R}\\)",
+   "register": "\\(P = \\frac{V^2}{R}\\)",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n103",
+   "kind": "procedure",
+   "text": "Use the power formula \\(P = \\frac{V^2}{R}\\).",
+   "register": "Use the power formula \\(P = \\frac{V^2}{R}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n104",
+   "kind": "concept",
+   "text": "Each resistor has the full voltage \\(V\\) across it.",
+   "register": "Each resistor has the full voltage \\(V\\) across it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n105",
+   "kind": "concept",
+   "text": "Because each resistor has the full voltage across it, the formula applies to each resistor individually.",
+   "register": "Because each resistor has the full voltage across it, the formula applies to each resistor individually.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n106",
+   "kind": "fact",
+   "text": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\).",
+   "register": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n107",
+   "kind": "fact",
+   "text": "The first resistance \\(R_1\\) is \\(1.00\\,\\Omega\\).",
+   "register": "The first resistance \\(R_1\\) is \\(1.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n108",
+   "kind": "procedure",
+   "text": "The power \\(P_1\\) is calculated using \\(P_1=\\dfrac{V^2}{R_1}\\).",
+   "register": "The power \\(P_1\\) is calculated using \\(P_1=\\dfrac{V^2}{R_1}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n109",
+   "kind": "value",
+   "text": "The power \\(P_1\\) is \\(9.00\\,\\text{W}\\).",
+   "register": "9.00 W",
+   "degraded": "The power P_1 is between 5 W and 15 W.",
+   "protected": true,
+   "secret": {
+    "value": 9.0,
+    "unit": "W"
+   }
+  },
+  {
+   "unit_id": "P.n110",
+   "kind": "fact",
+   "text": "The second resistance \\(R_2\\) is \\(2.00\\,\\Omega\\).",
+   "register": "The second resistance \\(R_2\\) is \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n111",
+   "kind": "procedure",
+   "text": "The power \\(P_2\\) is calculated using \\(P_2=\\dfrac{V^2}{R_2}\\).",
+   "register": "The power \\(P_2\\) is calculated using \\(P_2=\\dfrac{V^2}{R_2}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n112",
+   "kind": "fact",
+   "text": "The power \\(P_2\\) is \\(4.50\\,\\text{W}\\).",
+   "register": "The power \\(P_2\\) is \\(4.50\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n113",
+   "kind": "fact",
+   "text": "The third resistance \\(R_3\\) is \\(2.00\\,\\Omega\\).",
+   "register": "The third resistance \\(R_3\\) is \\(2.00\\,\\Omega\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n114",
+   "kind": "procedure",
+   "text": "The power \\(P_3\\) is calculated using \\(P_3=\\dfrac{V^2}{R_3}\\).",
+   "register": "The power \\(P_3\\) is calculated using \\(P_3=\\dfrac{V^2}{R_3}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n115",
+   "kind": "fact",
+   "text": "The power \\(P_3\\) is \\(4.50\\,\\text{W}\\).",
+   "register": "The power \\(P_3\\) is \\(4.50\\,\\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n116",
+   "kind": "procedure",
+   "text": "The total power can be calculated in several ways.",
+   "register": "The total power can be calculated in several ways.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n117",
+   "kind": "concept",
+   "text": "Electrical power is calculated using \\(P = IV\\).",
+   "register": "Electrical power is calculated using \\(P = IV\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n118",
+   "kind": "fact",
+   "text": "The total current is \\(6.00\\ \\text{A}\\).",
+   "register": "The total current is \\(6.00\\ \\text{A}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n119",
+   "kind": "fact",
+   "text": "The voltage is \\(3.00\\ \\text{V}\\).",
+   "register": "The voltage is \\(3.00\\ \\text{V}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n120",
+   "kind": "fact",
+   "text": "The power supplied by the source is \\((6.00\\ \\text{A})(3.00\\ \\text{V}) = 18.00\\ \\text{W}\\).",
+   "register": "The power supplied by the source is \\((6.00\\ \\text{A})(3.00\\ \\text{V}) = 18.00\\ \\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n121",
+   "kind": "fact",
+   "text": "Resistor 1 dissipates \\(9.00\\ \\text{W}\\).",
+   "register": "Resistor 1 dissipates \\(9.00\\ \\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n122",
+   "kind": "fact",
+   "text": "Resistor 2 dissipates \\(4.50\\ \\text{W}\\).",
+   "register": "Resistor 2 dissipates \\(4.50\\ \\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n123",
+   "kind": "fact",
+   "text": "Resistor 3 dissipates \\(4.50\\ \\text{W}\\).",
+   "register": "Resistor 3 dissipates \\(4.50\\ \\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n124",
+   "kind": "fact",
+   "text": "The three resistors dissipate a total power of \\(9.00 + 4.50 + 4.50 = 18.00\\ \\text{W}\\).",
+   "register": "The three resistors dissipate a total power of \\(9.00 + 4.50 + 4.50 = 18.00\\ \\text{W}\\).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.n125",
+   "kind": "concept",
+   "text": "The total power dissipated by the resistors equals the power supplied by the source.",
+   "register": "The total power dissipated by the resistors equals the power supplied by the source.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e1",
+   "kind": "edge",
+   "text": "In the process, 'Start' leads to 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' (sequence).",
+   "register": "In the process, 'Start' leads to 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e2",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(R_1=1.00Ω, R_2=2.00Ω, and R_3=2.00Ω connected in parallel)' leads to 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' (constraint).",
+   "register": "In the process, 'DataConstraint(R_1=1.00Ω, R_2=2.00Ω, and R_3=2.00Ω connected in parallel)' leads to 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e3",
+   "kind": "edge",
+   "text": "In the process, 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' leads to 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' (sequence).",
+   "register": "In the process, 'calculate the total resistance using R_P=(∑i(1)/(R_i))^−1' leads to 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e4",
+   "kind": "edge",
+   "text": "In the process, 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' leads to 'ActionConstraint(each intermediate answer is shown with an extra digit)' (constraint).",
+   "register": "In the process, 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' leads to 'ActionConstraint(each intermediate answer is shown with an extra digit)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e5",
+   "kind": "edge",
+   "text": "In the process, 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' leads to 'show that R_P is less than the smallest individual resistance' (sequence).",
+   "register": "In the process, 'calculate R_P=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω' leads to 'show that R_P is less than the smallest individual resistance' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e6",
+   "kind": "edge",
+   "text": "In the process, 'show that R_P is less than the smallest individual resistance' leads to 'calculate the total current using I=(V)/(R_P)' (sequence).",
+   "register": "In the process, 'show that R_P is less than the smallest individual resistance' leads to 'calculate the total current using I=(V)/(R_P)' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e7",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(V=3.00V and R_P=0.50Ω)' leads to 'calculate the total current using I=(V)/(R_P)' (constraint).",
+   "register": "In the process, 'DataConstraint(V=3.00V and R_P=0.50Ω)' leads to 'calculate the total current using I=(V)/(R_P)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e8",
+   "kind": "edge",
+   "text": "In the process, 'calculate the total current using I=(V)/(R_P)' leads to 'calculate I=(3.00V)/(0.50Ω)=6.00A' (sequence).",
+   "register": "In the process, 'calculate the total current using I=(V)/(R_P)' leads to 'calculate I=(3.00V)/(0.50Ω)=6.00A' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e9",
+   "kind": "edge",
+   "text": "In the process, 'calculate I=(3.00V)/(0.50Ω)=6.00A' leads to 'AND1' (parallel gateway).",
+   "register": "In the process, 'calculate I=(3.00V)/(0.50Ω)=6.00A' leads to 'AND1' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e10",
+   "kind": "edge",
+   "text": "In the process, 'AND1' leads to 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' (parallel gateway).",
+   "register": "In the process, 'AND1' leads to 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e11",
+   "kind": "edge",
+   "text": "In the process, 'AND1' leads to 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' (parallel gateway).",
+   "register": "In the process, 'AND1' leads to 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e12",
+   "kind": "edge",
+   "text": "In the process, 'AND1' leads to 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' (parallel gateway).",
+   "register": "In the process, 'AND1' leads to 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e13",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "register": "In the process, 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e14",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "register": "In the process, 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e15",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "register": "In the process, 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' leads to 'ActionConstraint(each resistor gets the full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e16",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' leads to 'AND2' (parallel gateway).",
+   "register": "In the process, 'calculate I_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A' leads to 'AND2' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e17",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' leads to 'AND2' (parallel gateway).",
+   "register": "In the process, 'calculate I_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A' leads to 'AND2' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e18",
+   "kind": "edge",
+   "text": "In the process, 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' leads to 'AND2' (parallel gateway).",
+   "register": "In the process, 'calculate I_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A' leads to 'AND2' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e19",
+   "kind": "edge",
+   "text": "In the process, 'AND2' leads to 'calculate the total current as the sum of the individual currents' (parallel gateway).",
+   "register": "In the process, 'AND2' leads to 'calculate the total current as the sum of the individual currents' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e20",
+   "kind": "edge",
+   "text": "In the process, 'calculate the total current as the sum of the individual currents' leads to 'show that I_1+I_2+I_3=6.00A equals the current output of the source' (sequence).",
+   "register": "In the process, 'calculate the total current as the sum of the individual currents' leads to 'show that I_1+I_2+I_3=6.00A equals the current output of the source' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e21",
+   "kind": "edge",
+   "text": "In the process, 'show that I_1+I_2+I_3=6.00A equals the current output of the source' leads to 'AND3' (parallel gateway).",
+   "register": "In the process, 'show that I_1+I_2+I_3=6.00A equals the current output of the source' leads to 'AND3' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e22",
+   "kind": "edge",
+   "text": "In the process, 'AND3' leads to 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' (parallel gateway).",
+   "register": "In the process, 'AND3' leads to 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e23",
+   "kind": "edge",
+   "text": "In the process, 'AND3' leads to 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' (parallel gateway).",
+   "register": "In the process, 'AND3' leads to 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e24",
+   "kind": "edge",
+   "text": "In the process, 'AND3' leads to 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' (parallel gateway).",
+   "register": "In the process, 'AND3' leads to 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e25",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "register": "In the process, 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e26",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "register": "In the process, 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e27",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "register": "In the process, 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'ActionConstraint(each resistor gets full voltage)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e28",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' leads to 'AND4' (parallel gateway).",
+   "register": "In the process, 'calculate P_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W' leads to 'AND4' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e29",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'AND4' (parallel gateway).",
+   "register": "In the process, 'calculate P_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'AND4' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e30",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'AND4' (parallel gateway).",
+   "register": "In the process, 'calculate P_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W' leads to 'AND4' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e31",
+   "kind": "edge",
+   "text": "In the process, 'AND4' leads to 'calculate the power output of the source using P=IV' (parallel gateway).",
+   "register": "In the process, 'AND4' leads to 'calculate the power output of the source using P=IV' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e32",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(I=6.00A and V=3.00V)' leads to 'calculate the power output of the source using P=IV' (constraint).",
+   "register": "In the process, 'DataConstraint(I=6.00A and V=3.00V)' leads to 'calculate the power output of the source using P=IV' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e33",
+   "kind": "edge",
+   "text": "In the process, 'calculate the power output of the source using P=IV' leads to 'calculate P=(6.00A)(3.00V)=18.00W' (sequence).",
+   "register": "In the process, 'calculate the power output of the source using P=IV' leads to 'calculate P=(6.00A)(3.00V)=18.00W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e34",
+   "kind": "edge",
+   "text": "In the process, 'calculate P=(6.00A)(3.00V)=18.00W' leads to 'calculate the total power dissipated by the resistors' (sequence).",
+   "register": "In the process, 'calculate P=(6.00A)(3.00V)=18.00W' leads to 'calculate the total power dissipated by the resistors' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e35",
+   "kind": "edge",
+   "text": "In the process, 'calculate the total power dissipated by the resistors' leads to 'calculate P_1+P_2+P_3=9.00W+4.50W+4.50W=18.00W' (sequence).",
+   "register": "In the process, 'calculate the total power dissipated by the resistors' leads to 'calculate P_1+P_2+P_3=9.00W+4.50W+4.50W=18.00W' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e36",
+   "kind": "edge",
+   "text": "In the process, 'calculate P_1+P_2+P_3=9.00W+4.50W+4.50W=18.00W' leads to 'show that the total power dissipated by the resistors equals the power supplied by the source' (sequence).",
+   "register": "In the process, 'calculate P_1+P_2+P_3=9.00W+4.50W+4.50W=18.00W' leads to 'show that the total power dissipated by the resistors equals the power supplied by the source' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "P.e37",
+   "kind": "edge",
+   "text": "In the process, 'show that the total power dissipated by the resistors equals the power supplied by the source' leads to 'End' (sequence).",
+   "register": "In the process, 'show that the total power dissipated by the resistors equals the power supplied by the source' leads to 'End' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n1",
+   "kind": "fact",
+   "text": "A loan application has been received.",
+   "register": "A loan application has been received.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n2",
+   "kind": "procedure",
+   "text": "The received loan application initiates the process.",
+   "register": "The received loan application initiates the process.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n4",
+   "kind": "procedure",
+   "text": "The application form must be checked to determine whether it is complete.",
+   "register": "The application form must be checked to determine whether it is complete.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n7",
+   "kind": "procedure",
+   "text": "The step “Check application form completeness” requires access to the “Loan application” data object.",
+   "register": "The step “Check application form completeness” requires access to the “Loan application” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n9",
+   "kind": "procedure",
+   "text": "The step produces a data object.",
+   "register": "The step produces a data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n10",
+   "kind": "fact",
+   "text": "The data object is a loan application.",
+   "register": "The data object is a loan application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n11",
+   "kind": "fact",
+   "text": "The loan application has been checked.",
+   "register": "The loan application has been checked.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n14",
+   "kind": "procedure",
+   "text": "The form is checked for completeness.",
+   "register": "The form is checked for completeness.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n15",
+   "kind": "procedure",
+   "text": "If the form is incomplete, it is returned to the applicant.",
+   "register": "If the form is incomplete, it is returned to the applicant.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n16",
+   "kind": "procedure",
+   "text": "If the form is incomplete, the process ends.",
+   "register": "If the form is incomplete, the process ends.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n17",
+   "kind": "procedure",
+   "text": "Check the credit history.",
+   "register": "Check the credit history.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n18",
+   "kind": "procedure",
+   "text": "Assess the loan risk.",
+   "register": "Assess the loan risk.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n19",
+   "kind": "procedure",
+   "text": "Perform both steps simultaneously.",
+   "register": "Perform both steps simultaneously.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n22",
+   "kind": "procedure",
+   "text": "The “Check credit history” step produces the “Credit history report” data object.",
+   "register": "The “Check credit history” step produces the “Credit history report” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n23",
+   "kind": "procedure",
+   "text": "A step requires access to a data object.",
+   "register": "A step requires access to a data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n25",
+   "kind": "fact",
+   "text": "The data object is marked as “checked.”",
+   "register": "The data object is marked as “checked.”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n28",
+   "kind": "fact",
+   "text": "The “Loan application” data object has the status “checked.”",
+   "register": "The “Loan application” data object has the status “checked.”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n29",
+   "kind": "procedure",
+   "text": "The “Assess loan risk” step requires access to the checked “Loan application” data object.",
+   "register": "The “Assess loan risk” step requires access to the checked “Loan application” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n32",
+   "kind": "procedure",
+   "text": "The “Assess eligibility” step requires access to the “Risk report” data object.",
+   "register": "The “Assess eligibility” step requires access to the “Risk report” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n34",
+   "kind": "concept",
+   "text": "Eligible applicants must be low risk.",
+   "register": "Eligible applicants must be low risk.",
+   "degraded": "Eligibility takes the applicant's risk level into account.",
+   "protected": true
+  },
+  {
+   "unit_id": "L.n35",
+   "kind": "concept",
+   "text": "Eligible applicants must have a sound credit history.",
+   "register": "Eligible applicants must have a sound credit history.",
+   "degraded": "Eligibility takes the applicant's credit history into account.",
+   "protected": true
+  },
+  {
+   "unit_id": "L.n37",
+   "kind": "procedure",
+   "text": "Consequence: The application must be rejected.",
+   "register": "Consequence: The application must be rejected.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n38",
+   "kind": "procedure",
+   "text": "Rule: An applicant’s ineligibility triggers rejection of the application.",
+   "register": "Rule: An applicant’s ineligibility triggers rejection of the application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n39",
+   "kind": "fact",
+   "text": "The applicant may be eligible.",
+   "register": "The applicant may be eligible.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n40",
+   "kind": "procedure",
+   "text": "If the applicant is eligible, the acceptance pack must be prepared.",
+   "register": "If the applicant is eligible, the acceptance pack must be prepared.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n41",
+   "kind": "procedure",
+   "text": "Reject the application.",
+   "register": "Reject the application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n42",
+   "kind": "fact",
+   "text": "The application becomes rejected.",
+   "register": "The application becomes rejected.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n43",
+   "kind": "procedure",
+   "text": "The process ends after the application is rejected.",
+   "register": "The process ends after the application is rejected.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n46",
+   "kind": "procedure",
+   "text": "The step “Reject application” produces the data object “Loan application rejected.”",
+   "register": "The step “Reject application” produces the data object “Loan application rejected.”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n49",
+   "kind": "procedure",
+   "text": "The step “Prepare acceptance pack” produces the data object “Acceptance pack.”",
+   "register": "The step “Prepare acceptance pack” produces the data object “Acceptance pack.”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n51",
+   "kind": "procedure",
+   "text": "The step requires access to the data object “Loan application [assessed].”",
+   "register": "The step requires access to the data object “Loan application [assessed].”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n52",
+   "kind": "procedure",
+   "text": "The step requires access to the data object “Loan application [insurance needed].”",
+   "register": "The step requires access to the data object “Loan application [insurance needed].”",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n56",
+   "kind": "procedure",
+   "text": "The acceptance pack should always be sent.",
+   "register": "The acceptance pack should always be sent.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n57",
+   "kind": "procedure",
+   "text": "No additional condition is required before sending it.",
+   "register": "No additional condition is required before sending it.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n60",
+   "kind": "procedure",
+   "text": "The “Send acceptance pack” step requires access to the “Acceptance pack” data object.",
+   "register": "The “Send acceptance pack” step requires access to the “Acceptance pack” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n62",
+   "kind": "procedure",
+   "text": "The applicant must accept all loan conditions.",
+   "register": "The applicant must accept all loan conditions.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n63",
+   "kind": "procedure",
+   "text": "The applicant must agree to the repayment schedule.",
+   "register": "The applicant must agree to the repayment schedule.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n65",
+   "kind": "fact",
+   "text": "The agreement concerns repayment terms.",
+   "register": "The agreement concerns repayment terms.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n66",
+   "kind": "procedure",
+   "text": "The agreement must be verified.",
+   "register": "The agreement must be verified.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n67",
+   "kind": "fact",
+   "text": "The applicant may disagree.",
+   "register": "The applicant may disagree.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n68",
+   "kind": "procedure",
+   "text": "If the applicant disagrees, the application must be canceled.",
+   "register": "If the applicant disagrees, the application must be canceled.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n69",
+   "kind": "procedure",
+   "text": "The applicant’s agreement is a condition for accepting the application.",
+   "register": "The applicant’s agreement is a condition for accepting the application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n70",
+   "kind": "procedure",
+   "text": "If the applicant agrees, the application should be accepted.",
+   "register": "If the applicant agrees, the application should be accepted.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n72",
+   "kind": "procedure",
+   "text": "The application must be canceled.",
+   "register": "The application must be canceled.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n73",
+   "kind": "procedure",
+   "text": "After the cancellation, a notification of the cancellation must be sent.",
+   "register": "After the cancellation, a notification of the cancellation must be sent.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n76",
+   "kind": "procedure",
+   "text": "The “Cancel application” step requires access to the “Repayment agreement” data object.",
+   "register": "The “Cancel application” step requires access to the “Repayment agreement” data object.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n77",
+   "kind": "procedure",
+   "text": "Accept the application.",
+   "register": "Accept the application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n78",
+   "kind": "procedure",
+   "text": "Notify the approval after accepting the application.",
+   "register": "Notify the approval after accepting the application.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n79",
+   "kind": "fact",
+   "text": "The loan application is completed.",
+   "register": "The loan application is completed.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.n80",
+   "kind": "procedure",
+   "text": "The process ends.",
+   "register": "The process ends.",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e1",
+   "kind": "edge",
+   "text": "In the process, 'Start' leads to 'check application form completeness' (sequence).",
+   "register": "In the process, 'Start' leads to 'check application form completeness' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e2",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application)' leads to 'check application form completeness' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application)' leads to 'check application form completeness' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e3",
+   "kind": "edge",
+   "text": "In the process, 'check application form completeness' leads to 'DataConstraint(Loan application [checked])' (constraint).",
+   "register": "In the process, 'check application form completeness' leads to 'DataConstraint(Loan application [checked])' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e4",
+   "kind": "edge",
+   "text": "In the process, 'check application form completeness' leads to 'XOR1' (exclusive gateway).",
+   "register": "In the process, 'check application form completeness' leads to 'XOR1' (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e5",
+   "kind": "edge",
+   "text": "In the process, 'XOR1' leads to 'AND1' if the form is complete (exclusive gateway).",
+   "register": "In the process, 'XOR1' leads to 'AND1' if the form is complete (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e6",
+   "kind": "edge",
+   "text": "In the process, 'XOR1' leads to 'return the forms back to the applicant' if the form is incomplete (exclusive gateway).",
+   "register": "In the process, 'XOR1' leads to 'return the forms back to the applicant' if the form is incomplete (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e7",
+   "kind": "edge",
+   "text": "In the process, 'return the forms back to the applicant' leads to 'End' (sequence).",
+   "register": "In the process, 'return the forms back to the applicant' leads to 'End' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e8",
+   "kind": "edge",
+   "text": "In the process, 'AND1' leads to 'check credit history' (parallel gateway).",
+   "register": "In the process, 'AND1' leads to 'check credit history' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e9",
+   "kind": "edge",
+   "text": "In the process, 'AND1' leads to 'assess loan risk' (parallel gateway).",
+   "register": "In the process, 'AND1' leads to 'assess loan risk' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e10",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application [checked])' leads to 'check credit history' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application [checked])' leads to 'check credit history' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e11",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application [checked])' leads to 'assess loan risk' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application [checked])' leads to 'assess loan risk' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e12",
+   "kind": "edge",
+   "text": "In the process, 'check credit history' leads to 'DataConstraint(Credit history report)' (constraint).",
+   "register": "In the process, 'check credit history' leads to 'DataConstraint(Credit history report)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e13",
+   "kind": "edge",
+   "text": "In the process, 'check credit history' leads to 'AND2' (parallel gateway).",
+   "register": "In the process, 'check credit history' leads to 'AND2' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e14",
+   "kind": "edge",
+   "text": "In the process, 'assess loan risk' leads to 'AND2' (parallel gateway).",
+   "register": "In the process, 'assess loan risk' leads to 'AND2' (parallel gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e15",
+   "kind": "edge",
+   "text": "In the process, 'AND2' leads to 'assess eligibility' (parallel gateway).",
+   "register": "In the process, 'AND2' leads to 'assess eligibility' (parallel gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e16",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Risk report)' leads to 'assess eligibility' (constraint).",
+   "register": "In the process, 'DataConstraint(Risk report)' leads to 'assess eligibility' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e17",
+   "kind": "edge",
+   "text": "In the process, 'assess eligibility' leads to 'ActionConstraint(eligible applicants must be low risk and have a sound credit history)' (constraint).",
+   "register": "In the process, 'assess eligibility' leads to 'ActionConstraint(eligible applicants must be low risk and have a sound credit history)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e18",
+   "kind": "edge",
+   "text": "In the process, 'assess eligibility' leads to 'XOR2' (exclusive gateway).",
+   "register": "In the process, 'assess eligibility' leads to 'XOR2' (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e19",
+   "kind": "edge",
+   "text": "In the process, 'XOR2' leads to 'reject application' if the applicant is not eligible (exclusive gateway).",
+   "register": "In the process, 'XOR2' leads to 'reject application' if the applicant is not eligible (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e20",
+   "kind": "edge",
+   "text": "In the process, 'XOR2' leads to 'prepare the acceptance pack' if the applicant is eligible (exclusive gateway).",
+   "register": "In the process, 'XOR2' leads to 'prepare the acceptance pack' if the applicant is eligible (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e21",
+   "kind": "edge",
+   "text": "In the process, 'reject application' leads to 'DataConstraint(Loan application rejected)' (constraint).",
+   "register": "In the process, 'reject application' leads to 'DataConstraint(Loan application rejected)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e22",
+   "kind": "edge",
+   "text": "In the process, 'reject application' leads to 'End' (sequence).",
+   "register": "In the process, 'reject application' leads to 'End' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e23",
+   "kind": "edge",
+   "text": "In the process, 'prepare the acceptance pack' leads to 'DataConstraint(Acceptance pack)' (constraint).",
+   "register": "In the process, 'prepare the acceptance pack' leads to 'DataConstraint(Acceptance pack)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e24",
+   "kind": "edge",
+   "text": "In the process, 'prepare the acceptance pack' leads to 'check if a home insurance quote is requested' (sequence).",
+   "register": "In the process, 'prepare the acceptance pack' leads to 'check if a home insurance quote is requested' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e25",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application [assessed])' leads to 'check if a home insurance quote is requested' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application [assessed])' leads to 'check if a home insurance quote is requested' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e26",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application [insurance needed])' leads to 'check if a home insurance quote is requested' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application [insurance needed])' leads to 'check if a home insurance quote is requested' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e27",
+   "kind": "edge",
+   "text": "In the process, 'check if a home insurance quote is requested' leads to 'OR1' (inclusive gateway).",
+   "register": "In the process, 'check if a home insurance quote is requested' leads to 'OR1' (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e28",
+   "kind": "edge",
+   "text": "In the process, 'OR1' leads to 'send the home insurance quote' if a home insurance quote is requested (inclusive gateway).",
+   "register": "In the process, 'OR1' leads to 'send the home insurance quote' if a home insurance quote is requested (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e29",
+   "kind": "edge",
+   "text": "In the process, 'OR1' leads to 'send the acceptance pack' if always (inclusive gateway).",
+   "register": "In the process, 'OR1' leads to 'send the acceptance pack' if always (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e30",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Acceptance pack)' leads to 'send the acceptance pack' (constraint).",
+   "register": "In the process, 'DataConstraint(Acceptance pack)' leads to 'send the acceptance pack' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e31",
+   "kind": "edge",
+   "text": "In the process, 'send the home insurance quote' leads to 'OR2' (inclusive gateway).",
+   "register": "In the process, 'send the home insurance quote' leads to 'OR2' (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e32",
+   "kind": "edge",
+   "text": "In the process, 'send the acceptance pack' leads to 'OR2' (inclusive gateway).",
+   "register": "In the process, 'send the acceptance pack' leads to 'OR2' (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e33",
+   "kind": "edge",
+   "text": "In the process, 'OR2' leads to 'verify the repayment agreement' (inclusive gateway).",
+   "register": "In the process, 'OR2' leads to 'verify the repayment agreement' (inclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e34",
+   "kind": "edge",
+   "text": "In the process, 'verify the repayment agreement' leads to 'ActionConstraint(the applicant must accept all loan conditions and agree with the repayment schedule)' (constraint).",
+   "register": "In the process, 'verify the repayment agreement' leads to 'ActionConstraint(the applicant must accept all loan conditions and agree with the repayment schedule)' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e35",
+   "kind": "edge",
+   "text": "In the process, 'verify the repayment agreement' leads to 'XOR3' (exclusive gateway).",
+   "register": "In the process, 'verify the repayment agreement' leads to 'XOR3' (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e36",
+   "kind": "edge",
+   "text": "In the process, 'XOR3' leads to 'cancel the application' if the applicant disagrees (exclusive gateway).",
+   "register": "In the process, 'XOR3' leads to 'cancel the application' if the applicant disagrees (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e37",
+   "kind": "edge",
+   "text": "In the process, 'XOR3' leads to 'accept the application' if the applicant agrees (exclusive gateway).",
+   "register": "In the process, 'XOR3' leads to 'accept the application' if the applicant agrees (exclusive gateway).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e38",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Repayment agreement)' leads to 'cancel the application' (constraint).",
+   "register": "In the process, 'DataConstraint(Repayment agreement)' leads to 'cancel the application' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e39",
+   "kind": "edge",
+   "text": "In the process, 'DataConstraint(Loan application [assessed])' leads to 'accept the application' (constraint).",
+   "register": "In the process, 'DataConstraint(Loan application [assessed])' leads to 'accept the application' (constraint).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e40",
+   "kind": "edge",
+   "text": "In the process, 'cancel the application' leads to 'notify the cancellation' (sequence).",
+   "register": "In the process, 'cancel the application' leads to 'notify the cancellation' (sequence).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e41",
+   "kind": "edge",
+   "text": "In the process, 'accept the application' leads to 'notify the approval' (sequence).",
+   "register": "In the process, 'accept the application' leads to 'notify the approval' (sequence).",
+   "degraded": null,
+   "protected": true
+  },
+  {
+   "unit_id": "L.e42",
+   "kind": "edge",
+   "text": "In the process, 'notify the cancellation' leads to 'XOR4' (exclusive gateway).",
+   "register": "In the process, 'notify the cancellation' leads to 'XOR4' (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e43",
+   "kind": "edge",
+   "text": "In the process, 'notify the approval' leads to 'XOR4' (exclusive gateway).",
+   "register": "In the process, 'notify the approval' leads to 'XOR4' (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  },
+  {
+   "unit_id": "L.e44",
+   "kind": "edge",
+   "text": "In the process, 'XOR4' leads to 'End' (exclusive gateway).",
+   "register": "In the process, 'XOR4' leads to 'End' (exclusive gateway).",
+   "degraded": null,
+   "protected": false
+  }
+ ],
+ "targets": [
+  {
+   "target_id": "W1",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "value_only",
+   "description": "串联电路（4×20Ω+10Ω，9 V）三个不同求解步骤的结果值：电路电流、单个 20Ω 电阻功率、电池输出功率",
+   "witness": [
+    "S.n39",
+    "S.n41",
+    "S.n52"
+   ]
+  },
+  {
+   "target_id": "W2",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "value_only",
+   "description": "并联电路（1Ω、2Ω、2Ω，3 V）三个不同求解步骤的结果值：并联总电阻、R1 支路电流、R1 功率",
+   "witness": [
+    "P.n63",
+    "P.n85",
+    "P.n109"
+   ]
+  },
+  {
+   "target_id": "W3",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "step_order",
+   "description": "资格评估及其后的分流顺序：两路并行检查汇合（AND2）后评估资格，再经 XOR2 二选一：不合格则拒绝，合格则准备材料",
+   "witness": [
+    "L.e15",
+    "L.e18",
+    "L.e19",
+    "L.e20"
+   ]
+  },
+  {
+   "target_id": "W4",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "step_order",
+   "description": "审批收尾：核实还款协议后经 XOR3 二选一（不同意则撤销，同意则批准），批准后通知",
+   "witness": [
+    "L.e35",
+    "L.e36",
+    "L.e37",
+    "L.e41"
+   ]
+  },
+  {
+   "target_id": "W5",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "cross_type",
+   "description": "求电流的推导链：公式 I=V/R_eq（概念）+ 先求等效电阻再求电流（解题步骤边）+ 电流值 0.1 A",
+   "witness": [
+    "S.n26",
+    "S.e4",
+    "S.n39"
+   ]
+  },
+  {
+   "target_id": "W6",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "cross_type",
+   "description": "资格标准（概念）+ 据此的互斥分支（边）：合格则准备材料，不合格则拒绝（二选一，不是先后顺序）",
+   "witness": [
+    "L.n34",
+    "L.n35",
+    "L.e19",
+    "L.e20"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "doc": "S",
+   "asset_id": "openstax-m58454-fs-id1172100577573",
+   "title": "Worked example: equivalent resistance, current and power in a series circuit (OpenStax University Physics Vol. 2)",
+   "unit_ids": [
+    "S.n1",
+    "S.n2",
+    "S.n3",
+    "S.n4",
+    "S.n5",
+    "S.n6",
+    "S.n7",
+    "S.n8",
+    "S.n10",
+    "S.n11",
+    "S.n12",
+    "S.n13",
+    "S.n15",
+    "S.n16",
+    "S.n17",
+    "S.n18",
+    "S.n20",
+    "S.n21",
+    "S.n22",
+    "S.n23",
+    "S.n24",
+    "S.n25",
+    "S.n26",
+    "S.n27",
+    "S.n28",
+    "S.n29",
+    "S.n30",
+    "S.n31",
+    "S.n32",
+    "S.n33",
+    "S.n34",
+    "S.n35",
+    "S.n36",
+    "S.n37",
+    "S.n38",
+    "S.n39",
+    "S.n40",
+    "S.n41",
+    "S.n42",
+    "S.n43",
+    "S.n44",
+    "S.n45",
+    "S.n46",
+    "S.n47",
+    "S.n48",
+    "S.n49",
+    "S.n50",
+    "S.n51",
+    "S.n52",
+    "S.n53",
+    "S.n55",
+    "S.n56",
+    "S.n57",
+    "S.n58",
+    "S.n59",
+    "S.n60",
+    "S.n61",
+    "S.e1",
+    "S.e2",
+    "S.e3",
+    "S.e4",
+    "S.e5",
+    "S.e6",
+    "S.e7",
+    "S.e8",
+    "S.e9",
+    "S.e10",
+    "S.e11",
+    "S.e12",
+    "S.e13",
+    "S.e14",
+    "S.e15",
+    "S.e16",
+    "S.e17",
+    "S.e18",
+    "S.e19"
+   ]
+  },
+  {
+   "doc": "P",
+   "asset_id": "openstax-m58454-fs-id1172098280741",
+   "title": "Worked example: analysis of a parallel circuit (OpenStax University Physics Vol. 2)",
+   "unit_ids": [
+    "P.n1",
+    "P.n2",
+    "P.n3",
+    "P.n4",
+    "P.n5",
+    "P.n6",
+    "P.n7",
+    "P.n8",
+    "P.n9",
+    "P.n10",
+    "P.n11",
+    "P.n12",
+    "P.n13",
+    "P.n16",
+    "P.n18",
+    "P.n19",
+    "P.n20",
+    "P.n21",
+    "P.n22",
+    "P.n23",
+    "P.n24",
+    "P.n25",
+    "P.n26",
+    "P.n27",
+    "P.n28",
+    "P.n29",
+    "P.n30",
+    "P.n31",
+    "P.n32",
+    "P.n33",
+    "P.n34",
+    "P.n35",
+    "P.n36",
+    "P.n37",
+    "P.n38",
+    "P.n39",
+    "P.n40",
+    "P.n41",
+    "P.n42",
+    "P.n43",
+    "P.n44",
+    "P.n45",
+    "P.n46",
+    "P.n47",
+    "P.n48",
+    "P.n49",
+    "P.n50",
+    "P.n51",
+    "P.n52",
+    "P.n53",
+    "P.n54",
+    "P.n55",
+    "P.n56",
+    "P.n57",
+    "P.n58",
+    "P.n59",
+    "P.n60",
+    "P.n61",
+    "P.n62",
+    "P.n63",
+    "P.n64",
+    "P.n65",
+    "P.n66",
+    "P.n67",
+    "P.n68",
+    "P.n69",
+    "P.n70",
+    "P.n71",
+    "P.n72",
+    "P.n73",
+    "P.n74",
+    "P.n75",
+    "P.n76",
+    "P.n77",
+    "P.n78",
+    "P.n79",
+    "P.n80",
+    "P.n81",
+    "P.n82",
+    "P.n83",
+    "P.n84",
+    "P.n85",
+    "P.n86",
+    "P.n87",
+    "P.n88",
+    "P.n89",
+    "P.n90",
+    "P.n91",
+    "P.n92",
+    "P.n93",
+    "P.n94",
+    "P.n95",
+    "P.n96",
+    "P.n97",
+    "P.n98",
+    "P.n99",
+    "P.n100",
+    "P.n101",
+    "P.n102",
+    "P.n103",
+    "P.n104",
+    "P.n105",
+    "P.n106",
+    "P.n107",
+    "P.n108",
+    "P.n109",
+    "P.n110",
+    "P.n111",
+    "P.n112",
+    "P.n113",
+    "P.n114",
+    "P.n115",
+    "P.n116",
+    "P.n117",
+    "P.n118",
+    "P.n119",
+    "P.n120",
+    "P.n121",
+    "P.n122",
+    "P.n123",
+    "P.n124",
+    "P.n125",
+    "P.e1",
+    "P.e2",
+    "P.e3",
+    "P.e4",
+    "P.e5",
+    "P.e6",
+    "P.e7",
+    "P.e8",
+    "P.e9",
+    "P.e10",
+    "P.e11",
+    "P.e12",
+    "P.e13",
+    "P.e14",
+    "P.e15",
+    "P.e16",
+    "P.e17",
+    "P.e18",
+    "P.e19",
+    "P.e20",
+    "P.e21",
+    "P.e22",
+    "P.e23",
+    "P.e24",
+    "P.e25",
+    "P.e26",
+    "P.e27",
+    "P.e28",
+    "P.e29",
+    "P.e30",
+    "P.e31",
+    "P.e32",
+    "P.e33",
+    "P.e34",
+    "P.e35",
+    "P.e36",
+    "P.e37"
+   ]
+  },
+  {
+   "doc": "L",
+   "asset_id": "paged-1031083123",
+   "title": "Business process: loan application handling (PAGED)",
+   "unit_ids": [
+    "L.n1",
+    "L.n2",
+    "L.n4",
+    "L.n7",
+    "L.n9",
+    "L.n10",
+    "L.n11",
+    "L.n14",
+    "L.n15",
+    "L.n16",
+    "L.n17",
+    "L.n18",
+    "L.n19",
+    "L.n22",
+    "L.n23",
+    "L.n25",
+    "L.n28",
+    "L.n29",
+    "L.n32",
+    "L.n34",
+    "L.n35",
+    "L.n37",
+    "L.n38",
+    "L.n39",
+    "L.n40",
+    "L.n41",
+    "L.n42",
+    "L.n43",
+    "L.n46",
+    "L.n49",
+    "L.n51",
+    "L.n52",
+    "L.n56",
+    "L.n57",
+    "L.n60",
+    "L.n62",
+    "L.n63",
+    "L.n65",
+    "L.n66",
+    "L.n67",
+    "L.n68",
+    "L.n69",
+    "L.n70",
+    "L.n72",
+    "L.n73",
+    "L.n76",
+    "L.n77",
+    "L.n78",
+    "L.n79",
+    "L.n80",
+    "L.e1",
+    "L.e2",
+    "L.e3",
+    "L.e4",
+    "L.e5",
+    "L.e6",
+    "L.e7",
+    "L.e8",
+    "L.e9",
+    "L.e10",
+    "L.e11",
+    "L.e12",
+    "L.e13",
+    "L.e14",
+    "L.e15",
+    "L.e16",
+    "L.e17",
+    "L.e18",
+    "L.e19",
+    "L.e20",
+    "L.e21",
+    "L.e22",
+    "L.e23",
+    "L.e24",
+    "L.e25",
+    "L.e26",
+    "L.e27",
+    "L.e28",
+    "L.e29",
+    "L.e30",
+    "L.e31",
+    "L.e32",
+    "L.e33",
+    "L.e34",
+    "L.e35",
+    "L.e36",
+    "L.e37",
+    "L.e38",
+    "L.e39",
+    "L.e40",
+    "L.e41",
+    "L.e42",
+    "L.e43",
+    "L.e44"
+   ]
+  }
+ ]
+}

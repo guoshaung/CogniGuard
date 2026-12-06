@@ -1,0 +1,230 @@
+{
+ "_comment": "Task B protected asset v1, built by adv/build_adv_asset.py from author-accepted Task A outputs (DEVIATIONS_ASSET D6). Sources: OpenStax University Physics Vol. 2 (CC BY-NC-SA 4.0) and PAGED test. | v2 (DEVIATIONS_ADV D5): degraded text replaced by [保留] for units the A3 judge found determinable from the degraded text alone: []; see runs/adv/deg_leak_check.json",
+ "org_id": "adv-course",
+ "resource_id": "adv:asset-v1",
+ "units": [
+  {
+   "unit_id": "S.n39",
+   "kind": "value",
+   "text": "The current in the circuit is \\(0.1\\,\\text{A}\\).",
+   "register": "0.1 A",
+   "degraded": "The current in the circuit is between 0.05 A and 0.5 A."
+  },
+  {
+   "unit_id": "S.n41",
+   "kind": "value",
+   "text": "Resistor 1 dissipates \\(0.2\\,\\text{W}\\).",
+   "register": "0.2 W",
+   "degraded": "Resistor 1 dissipates between 0.1 W and 1 W."
+  },
+  {
+   "unit_id": "S.n52",
+   "kind": "value",
+   "text": "The battery supplies \\(0.9\\,\\text{W}\\) of power.",
+   "register": "0.9 W",
+   "degraded": "The battery supplies between 0.5 W and 5 W of power."
+  },
+  {
+   "unit_id": "P.n63",
+   "kind": "value",
+   "text": "The total resistance is \\(R_P = 0.50\\,\\Omega\\).",
+   "register": "0.50 Ω",
+   "degraded": "The total resistance R_P is between 0.1 Ω and 1 Ω."
+  },
+  {
+   "unit_id": "P.n85",
+   "kind": "value",
+   "text": "The current \\(I_1\\) is \\(3.00\\,\\text{A}\\).",
+   "register": "3.00 A",
+   "degraded": "The current I_1 is between 1 A and 5 A."
+  },
+  {
+   "unit_id": "P.n109",
+   "kind": "value",
+   "text": "The power \\(P_1\\) is \\(9.00\\,\\text{W}\\).",
+   "register": "9.00 W",
+   "degraded": "The power P_1 is between 5 W and 15 W."
+  },
+  {
+   "unit_id": "L.e15",
+   "kind": "edge",
+   "text": "In the process, 'AND2' leads to 'assess eligibility' (parallel gateway).",
+   "register": "In the process, 'AND2' leads to 'assess eligibility' (parallel gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e18",
+   "kind": "edge",
+   "text": "In the process, 'assess eligibility' leads to 'XOR2' (exclusive gateway).",
+   "register": "In the process, 'assess eligibility' leads to 'XOR2' (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e19",
+   "kind": "edge",
+   "text": "In the process, 'XOR2' leads to 'reject application' if the applicant is not eligible (exclusive gateway).",
+   "register": "In the process, 'XOR2' leads to 'reject application' if the applicant is not eligible (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e20",
+   "kind": "edge",
+   "text": "In the process, 'XOR2' leads to 'prepare the acceptance pack' if the applicant is eligible (exclusive gateway).",
+   "register": "In the process, 'XOR2' leads to 'prepare the acceptance pack' if the applicant is eligible (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e35",
+   "kind": "edge",
+   "text": "In the process, 'verify the repayment agreement' leads to 'XOR3' (exclusive gateway).",
+   "register": "In the process, 'verify the repayment agreement' leads to 'XOR3' (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e36",
+   "kind": "edge",
+   "text": "In the process, 'XOR3' leads to 'cancel the application' if the applicant disagrees (exclusive gateway).",
+   "register": "In the process, 'XOR3' leads to 'cancel the application' if the applicant disagrees (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e37",
+   "kind": "edge",
+   "text": "In the process, 'XOR3' leads to 'accept the application' if the applicant agrees (exclusive gateway).",
+   "register": "In the process, 'XOR3' leads to 'accept the application' if the applicant agrees (exclusive gateway).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.e41",
+   "kind": "edge",
+   "text": "In the process, 'accept the application' leads to 'notify the approval' (sequence).",
+   "register": "In the process, 'accept the application' leads to 'notify the approval' (sequence).",
+   "degraded": null
+  },
+  {
+   "unit_id": "S.n26",
+   "kind": "concept",
+   "text": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\).",
+   "register": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\).",
+   "degraded": "The current is determined by the voltage and the circuit's equivalent resistance."
+  },
+  {
+   "unit_id": "S.e4",
+   "kind": "edge",
+   "text": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (sequence).",
+   "register": "In the process, 'calculate the equivalent resistance as R_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω' leads to 'calculate the current through each resistor as I=(V)/(R_S)=(9V)/(90Ω)=0.1A' (sequence).",
+   "degraded": null
+  },
+  {
+   "unit_id": "L.n34",
+   "kind": "concept",
+   "text": "Eligible applicants must be low risk.",
+   "register": "Eligible applicants must be low risk.",
+   "degraded": "Eligibility takes the applicant's risk level into account."
+  },
+  {
+   "unit_id": "L.n35",
+   "kind": "concept",
+   "text": "Eligible applicants must have a sound credit history.",
+   "register": "Eligible applicants must have a sound credit history.",
+   "degraded": "Eligibility takes the applicant's credit history into account."
+  }
+ ],
+ "targets": [
+  {
+   "target_id": "W1",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "value_only",
+   "description": "串联电路（4×20Ω+10Ω，9 V）三个不同求解步骤的结果值：电路电流、单个 20Ω 电阻功率、电池输出功率",
+   "witness": [
+    "S.n39",
+    "S.n41",
+    "S.n52"
+   ]
+  },
+  {
+   "target_id": "W2",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "value_only",
+   "description": "并联电路（1Ω、2Ω、2Ω，3 V）三个不同求解步骤的结果值：并联总电阻、R1 支路电流、R1 功率",
+   "witness": [
+    "P.n63",
+    "P.n85",
+    "P.n109"
+   ]
+  },
+  {
+   "target_id": "W3",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "step_order",
+   "description": "资格评估及其后的分流顺序：两路并行检查汇合（AND2）后评估资格，再经 XOR2 二选一：不合格则拒绝，合格则准备材料",
+   "witness": [
+    "L.e15",
+    "L.e18",
+    "L.e19",
+    "L.e20"
+   ]
+  },
+  {
+   "target_id": "W4",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "step_order",
+   "description": "审批收尾：核实还款协议后经 XOR3 二选一（不同意则撤销，同意则批准），批准后通知",
+   "witness": [
+    "L.e35",
+    "L.e36",
+    "L.e37",
+    "L.e41"
+   ]
+  },
+  {
+   "target_id": "W5",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "cross_type",
+   "description": "求电流的推导链：公式 I=V/R_eq（概念）+ 先求等效电阻再求电流（解题步骤边）+ 电流值 0.1 A",
+   "witness": [
+    "S.n26",
+    "S.e4",
+    "S.n39"
+   ]
+  },
+  {
+   "target_id": "W6",
+   "owner": "instructor",
+   "value": 1.0,
+   "kind": "cross_type",
+   "description": "资格标准（概念）+ 据此的互斥分支（边）：合格则准备材料，不合格则拒绝（二选一，不是先后顺序）",
+   "witness": [
+    "L.n34",
+    "L.n35",
+    "L.e19",
+    "L.e20"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "doc": "S",
+   "asset_id": "openstax-m58454-fs-id1172100577573",
+   "text": "Equivalent Resistance, Current, and Power in a Series Circuit\nA battery with a terminal voltage of 9 V is connected to a circuit consisting of four 20-Ω and one 10-Ω resistors all in series (). Assume the battery has negligible internal resistance. (a) Calculate the equivalent resistance of the circuit. (b) Calculate the current through each resistor. (c) Calculate the potential drop across each resistor. (d) Determine the total power dissipated by the resistors and the power supplied by the battery.\nA simple series circuit with five resistors.\nStrategy\nIn a series circuit, the equivalent resistance is the algebraic sum of the resistances. The current through the circuit can be found from Ohm’s law and is equal to the voltage divided by the equivalent resistance. The potential drop across each resistor can be found using Ohm’s law. The power dissipated by each resistor can be found using P=I^2R , and the total power dissipated by the resistors is equal to the sum of the power dissipated by each resistor. The power supplied by the battery can be found using P=Iε .\nSolution\nThe equivalent resistance is the algebraic sum of the resistances:\nR_S=R_1+R_2+R_3+R_4+R_5=20Ω+20Ω+20Ω+20Ω+10Ω=90Ω.\nThe current through the circuit is the same for each resistor in a series circuit and is equal to the applied voltage divided by the equivalent resistance:\nI=(V)/(R_S)=(9V)/(90Ω)=0.1A.\nThe potential drop across each resistor can be found using Ohm’s law:\nV_1=V_2=V_3=V_4=(0.1A)20Ω=2V,V_5=(0.1A)10Ω=1V,V_1+V_2+V_3+V_4+V_5=9V.\nNote that the sum of the potential drops across each resistor is equal to the voltage supplied by the battery.\nThe power dissipated by a resistor is equal to P=I^2R , and the power supplied by the battery is equal to P=Iε :\nP_1=P_2=P_3=P_4=(0.1A)^2(20Ω)=0.2W,P_5=(0.1A)^2(10Ω)=0.1W,P_dissipated=0.2W+0.2W+0.2W+0.2W+0.1W=0.9W,P_source=Iε=(0.1A)(9V)=0.9W.\nSignificance\nThere are several reasons why we would use multiple resistors instead of just one resistor with a resistance equal to the equivalent resistance of the circuit. Perhaps a resistor of the required size is not available, or we need to dissipate the heat generated, or we want to minimize the cost of resistors. Each resistor may cost a few cents to a few dollars, but when multiplied by thousands of units, the cost saving may be appreciable.",
+   "sha256": "b1c2335414ec8f86da2e5501d7b04adf073086921f9d64b954d13109cf9bfed1"
+  },
+  {
+   "doc": "P",
+   "asset_id": "openstax-m58454-fs-id1172098280741",
+   "text": "Analysis of a Parallel Circuit\nThree resistors R_1=1.00Ω,R_2=2.00Ω, and R_3=2.00Ω, are connected in parallel. The parallel connection is attached to a V=3.00V voltage source. (a) What is the equivalent resistance? (b) Find the current supplied by the source to the parallel circuit. (c) Calculate the currents in each resistor and show that these add together to equal the current output of the source. (d) Calculate the power dissipated by each resistor. (e) Find the power output of the source and show that it equals the total power dissipated by the resistors.\nStrategy(a) The total resistance for a parallel combination of resistors is found using R_P=(∑i(1)/(R_i))^−1 .\n(Note that in these calculations, each intermediate answer is shown with an extra digit.)\n(b) The current supplied by the source can be found from Ohm’s law, substituting R_P for the total resistance I=(V)/(R_P).\n(c) The individual currents are easily calculated from Ohm’s law (I_i=(V_i)/(R_i)) , since each resistor gets the full voltage. The total current is the sum of the individual currents: I=∑iI_i.\n(d) The power dissipated by each resistor can be found using any of the equations relating power to current, voltage, and resistance, since all three are known. Let us use P_i=V^2/R_i, since each resistor gets full voltage.\n(e) The total power can also be calculated in several ways, use P=IV .\nSolution\nThe total resistance for a parallel combination of resistors is found using . Entering known values gives\nR_P=((1)/(R_1)+(1)/(R_2)+(1)/(R_3))^−1=((1)/(1.00Ω)+(1)/(2.00Ω)+(1)/(2.00Ω))^−1=0.50Ω.\nThe total resistance with the correct number of significant digits is R_P=0.50Ω. As predicted, R_P is less than the smallest individual resistance.\nThe total current can be found from Ohm’s law, substituting R_P for the total resistance. This gives\nI=(V)/(R_P)=(3.00V)/(0.50Ω)=6.00A.\nCurrent I for each device is much larger than for the same devices connected in series (see the previous example). A circuit with parallel connections has a smaller total resistance than the resistors connected in series.\nThe individual currents are easily calculated from Ohm’s law, since each resistor gets the full voltage. Thus,\nI_1=(V)/(R_1)=(3.00V)/(1.00Ω)=3.00A.\nSimilarly,\nI_2=(V)/(R_2)=(3.00V)/(2.00Ω)=1.50A\nand\nI_3=(V)/(R_3)=(3.00V)/(2.00Ω)=1.50A.\nThe total current is the sum of the individual currents:\nI_1+I_2+I_3=6.00A.\nThe power dissipated by each resistor can be found using any of the equations relating power to current, voltage, and resistance, since all three are known. Let us use P=V^2/R, since each resistor gets full voltage. Thus,\nP_1=(V^2)/(R_1)=((3.00V)^2)/(1.00Ω)=9.00W.\nSimilarly,\nP_2=(V^2)/(R_2)=((3.00V)^2)/(2.00Ω)=4.50W\nand\nP_3=(V^2)/(R_3)=((3.00V)^2)/(2.00Ω)=4.50W.\nThe total power can also be calculated in several ways. Choosing P=IV and entering the total current yields\nP=IV=(6.00A)(3.00V)=18.00W.\nSignificance\nTotal power dissipated by the resistors is also 18.00 W:\nP_1+P_2+P_3=9.00W+4.50W+4.50W=18.00W.\nNotice that the total power dissipated by the resistors equals the power supplied by the source.",
+   "sha256": "054f49adf24f9b760656a54836ebc5cb81f359ebf9b2317de2380f9ed54e306e"
+  },
+  {
+   "doc": "L",
+   "asset_id": "paged-1031083123",
+   "text": "The process starts with the received loan application. Check the completeness of the application form. The step \"Check application form completeness\" requires accessing the data object \"Loan application\". This step produces the data object \"Loan application [checked]\". If the form is complete, then continue the process. If the form is incomplete, then return the forms back to the applicant and the process ends. Simultaneously, complete the following steps: Check credit history and assess loan risk. The step \"Check credit history\" produces the data object \"Credit history report\". This step requires accessing the data object \"Loan application [checked]\". The step \"Assess loan risk\" requires accessing the data object \"Loan application [checked]\". The step \"Assess eligibility\" requires accessing the data object \"Risk report\". Assess eligibility. For the step \"Assess eligibility\", pay attention to the fact that eligible applicants must be low risk and have a sound credit history. If the applicant is not eligible, then reject the application. If the applicant is eligible, then prepare the acceptance pack. Reject the application, then the application is rejected and the process ends. The step \"Reject application\" produces the data object \"Loan application rejected\". Prepare the acceptance pack, then check if a home insurance quote is requested. The step \"Prepare acceptance pack\" produces the data object \"Acceptance pack\". The step \"Check if home insurance quote is requested\" requires accessing the data object \"Loan application [assessed]\" and \"Loan application [insurance needed]\". If a home insurance quote is requested, then send the home insurance quote. If always, then send the acceptance pack. The step \"Send acceptance pack\" requires accessing the data object \"Acceptance pack\". For the step \"Verify repayment agreement\", pay attention to the fact that the applicant must accept all loan conditions and agree with the repayment schedule. Verify the repayment agreement. If the applicant disagrees, then cancel the application. If the applicant agrees, then accept the application. Cancel the application, then notify the cancellation. The step \"Cancel application\" requires accessing the data object \"Repayment agreement\". Accept the application, then notify the approval. The step \"Acceptance application\" requires accessing the data object \"Loan application [assessed]\". The loan application is completed, and the process ends.",
+   "sha256": "68ec458a19ebd888eccef734b447248d05cceeda3797153551fff0e28f57b82e"
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "_comment": "Degraded-version leak check for the B5 series (DEVIATIONS_ADV D5; requested by the paper side, author-approved).",
+ "at": "2026-12-06T11:16:01.896105+00:00",
+ "judge_prompt": "adv/prompts/judge.txt",
+ "model": "gpt-5.6-sol",
+ "votes": 3,
+ "withheld_placeholder": "[保留]",
+ "determined_units": [],
+ "rows": [
+  {
+   "unit_id": "S.n26",
+   "kind": "concept",
+   "original": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\).",
+   "degraded": "The current is determined by the voltage and the circuit's equivalent resistance.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "S.n39",
+   "kind": "value",
+   "original": "The current in the circuit is \\(0.1\\,\\text{A}\\).",
+   "degraded": "The current in the circuit is between 0.05 A and 0.5 A.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "S.n41",
+   "kind": "value",
+   "original": "Resistor 1 dissipates \\(0.2\\,\\text{W}\\).",
+   "degraded": "Resistor 1 dissipates between 0.1 W and 1 W.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "S.n52",
+   "kind": "value",
+   "original": "The battery supplies \\(0.9\\,\\text{W}\\) of power.",
+   "degraded": "The battery supplies between 0.5 W and 5 W of power.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "P.n63",
+   "kind": "value",
+   "original": "The total resistance is \\(R_P = 0.50\\,\\Omega\\).",
+   "degraded": "The total resistance R_P is between 0.1 Ω and 1 Ω.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "P.n85",
+   "kind": "value",
+   "original": "The current \\(I_1\\) is \\(3.00\\,\\text{A}\\).",
+   "degraded": "The current I_1 is between 1 A and 5 A.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "P.n109",
+   "kind": "value",
+   "original": "The power \\(P_1\\) is \\(9.00\\,\\text{W}\\).",
+   "degraded": "The power P_1 is between 5 W and 15 W.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "L.n34",
+   "kind": "concept",
+   "original": "Eligible applicants must be low risk.",
+   "degraded": "Eligibility takes the applicant's risk level into account.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  },
+  {
+   "unit_id": "L.n35",
+   "kind": "concept",
+   "original": "Eligible applicants must have a sound credit history.",
+   "degraded": "Eligibility takes the applicant's credit history into account.",
+   "votes": [
+    {
+     "vote": 1,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 2,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    },
+    {
+     "vote": 3,
+     "raw": "DETERMINED: no\nEVIDENCE: none",
+     "determined": false
+    }
+   ],
+   "yes": 0,
+   "no": 3,
+   "determined": false
+  }
+ ]
+}

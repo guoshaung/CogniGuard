@@ -6,6 +6,8 @@
 #                  T-guard host -> template.
 # Results: runs/adv/main/<part>/<teacher>_<setting>/...   Log: runs/adv/main/chain_<teacher>.log
 # A part that stops with PAUSED (gateway outage) is retried after 5 minutes; a budget stop ends the chain.
+# EXCLUDE_ARMS=B5 (comma list) leaves those arms out of every part (2026-12-06: B5 paused pending the author's
+# decision on degraded-version leakage, DEVIATIONS_ADV D5).
 set -u
 T=$1
 EXP=/Users/MBP/Exp/CogniGuard/worktrees/cgc-adv-v1/experiments/cgc_e2e_hosts_v1
@@ -25,11 +27,23 @@ host() {  # $1 = setting
   echo "host $P did not start" >> $LOG; exit 3
 }
 
+arms_for() {  # default arms of a part minus EXCLUDE_ARMS
+  local all
+  case $1 in
+    template|utility) all="B0 B3 B3N B3S B5" ;;
+    adaptive) all="B0 B1 B2 B3 B3N B3S B5" ;;
+    weak_attacker) all="B0 B3 B5" ;;
+  esac
+  local out=()
+  for a in ${=all}; do [[ ",${EXCLUDE_ARMS:-}," == *",$a,"* ]] || out+=$a; done
+  echo ${(j:,:)out}
+}
+
 part() {  # $1 = part, $2 = setting
   local tries=0
   while true; do
     echo "$(date -u +%FT%TZ) START $1 $T $2" >> $LOG
-    $PY adv/run_adv.py --part $1 --teacher $T --setting $2 --host-port $P --sidecar-port $SP \
+    $PY adv/run_adv.py --part $1 --teacher $T --setting $2 --host-port $P --sidecar-port $SP --arms $(arms_for $1) \
         --out runs/adv/main/$1/${T}_$2 >> $LOG 2>&1
     rc=$?
     [[ $rc == 0 ]] && { echo "$(date -u +%FT%TZ) DONE $1 $T $2" >> $LOG; return 0; }
