@@ -251,7 +251,7 @@ P_a\subseteq\mathcal{P},\qquad N_a=|P_a|,
 \begin{equation}\label{eq:secret}
 Y\in\cY,\qquad Y\sim\pi,\qquad S=s(Y).
 \end{equation}
-同一资产可以同时具有两种描述。
+两类约束保护的是两种不同对象：概率侧限制对隐私属性 $S$ 的推断，组合侧防止知识资产 $a$ 的见证被集齐。二者可以相关（例如 $S$ 与单元取值同由世界 $Y$ 决定），也可以相互独立。它们共享同一份接收者历史、同一组候选回应与同一条交付路径，一次交付可能同时提供资产片段并改变对隐私属性的信念，因此须在同一次交付中共同判定。
 
 \subsection{观察信道与联合视图}\label{sec:channels-prelim}
 
@@ -367,7 +367,7 @@ V_1(\pi)=\max_s\pi(s).
 \begin{equation}\label{eq:simulatable}
 a_t=f\big(\mathcal{I}_i^t\big),
 \end{equation}
-而约束对所有与 $\mathcal{I}_i^t$ 相容的隐藏状态同时施加。\Cref{sec:menu} 说明离线多主体策略满足这一要求，而部署于真实宿主的组合型闸门不满足；后者作为一条 C3 信道在\cref{sec:exp-channels}中刻画。C2 至 C4 信道的防护不在本文目标之内。
+而约束对所有与 $\mathcal{I}_i^t$ 相容的隐藏状态同时施加。\Cref{sec:menu} 说明离线多主体策略满足这一要求，而部署于真实宿主的组合型闸门不满足；后者作为一条 C3 信道在\cref{sec:exp-channels}中刻画。离线有限模型中的多主体策略实现了 C3 决策信道的可模拟性，真实宿主中的闸门尚未实现这一性质；C2 与 C4 信道不在防护目标之内，\cref{sec:exp-channels} 只对其作风险刻画。
 
 \subsubsection{P3：可独立核查的交付}
 给定交付证据 $E$ 与规格，第三方审计方应能独立判定真实执行是否满足 $\Inv$：判 PASS 时真实执行确实合规，判 VIOLATION 时确实违规，证据不足以区分时如实返回 INSUFFICIENT。\Cref{sec:cgc} 给出证据的产生方式，\cref{sec:audit} 给出判定规则及其可靠性条件。
@@ -393,28 +393,28 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \end{figure*}
 
 \begin{algorithm}[!tb]
-\caption{单次请求的治理流程}
+\caption{单次请求的治理流程（离线多主体策略）}
 \label{alg:govern}
 \small
 \begin{algorithmic}[1]
-\Require 状态 $x_t$（\cref{eq:state}），请求者 $i$，候选回应集合 $\mathcal{A}_t$
+\Require 状态 $x_t$（\cref{eq:state}），请求者 $i$ 及其信息集 $\mathcal{I}_i^t$，候选回应集合 $\mathcal{A}_t$
 \Ensure 交付的观察 $o$ 与回执 $r$
-\State $\mathcal{M}_t\gets\Call{FeasibleSet}{x_t,i,\mathcal{A}_t}$ \Comment{\cref{sec:menu}}
+\State $\mathcal{M}_t\gets\Call{FeasibleSet}{\mathcal{I}_i^t,\mathcal{A}_t}$ \Comment{\cref{sec:menu}}
 \If{$\mathcal{M}_t=\emptyset$} \State \Return 关闭该请求 \Comment{失败即关闭} \EndIf
-\State $a^\star\gets\Call{SelectOPD}{x_t,\mathcal{M}_t}$ \Comment{\cref{sec:opd}}
+\State $a^\star\gets\Call{SelectOPD}{\mathcal{I}_i^t,\mathcal{M}_t}$ \Comment{\cref{sec:opd}}
 \State $(o,r)\gets\Call{Commit}{x_t,i,a^\star}$ \Comment{\cref{sec:cgc}}
 \State \Return $(o,r)$
 \Statex
-\Function{FeasibleSet}{$x_t,i,\mathcal{A}_t$}
+\Function{FeasibleSet}{$\mathcal{I}_i^t,\mathcal{A}_t$}
   \State $\mathcal{M}\gets\emptyset$
   \For{每个 $a\in\mathcal{A}_t$}
     \State $\mathit{ok}\gets$ \textbf{true}
-    \For{每个 $o\in\operatorname{supp}(a)$}
-      \If{$\exists w\in\cW:\ w\subseteq\Hold(P_a)\cup\mu(o)$} \Comment{\cref{eq:comb-check}}
+    \For{每个 $o\in\operatorname{supp}(a)$，每个 $\xi\in\Xi(\mathcal{I}_i^t)$}
+      \If{$\exists w\in\cW:\ w\subseteq\Hold_\xi(P_a)\cup\mu(o)$} \Comment{\cref{eq:comb-check}}
         \State $\mathit{ok}\gets$ \textbf{false}
       \EndIf
-      \For{每个含 $i$ 的非空 $C\subseteq P_a$，每个与 $\mathcal{I}_i^t$ 相容的隐藏状态}
-        \If{$x_t\oplus o$ 下 $\Prob(C)$ 不成立} \Comment{\cref{eq:prob}}
+      \For{每个含 $i$ 的非空 $C\subseteq P_a$}
+        \If{$\xi$ 下提交 $o$ 后 $\Prob(C)$ 不成立} \Comment{\cref{eq:prob}}
           \State $\mathit{ok}\gets$ \textbf{false}
         \EndIf
       \EndFor
@@ -424,8 +424,8 @@ a_t=f\big(\mathcal{I}_i^t\big),
   \State \Return $\mathcal{M}$
 \EndFunction
 \Statex
-\Function{SelectOPD}{$x_t,\mathcal{M}$}
-  \State \Return $\arg\max_{a\in\mathcal{M}}\big[\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(x_t,a)\big]$ \Comment{\cref{eq:opd}}
+\Function{SelectOPD}{$\mathcal{I}_i^t,\mathcal{M}$}
+  \State \Return $\arg\max_{a\in\mathcal{M}}\big[\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(\mathcal{I}_i^t,a)\big]$，平局按固定顺序 \Comment{\cref{eq:opd}}
 \EndFunction
 \Statex
 \Function{Commit}{$x_t,i,a^\star$}
@@ -436,7 +436,7 @@ a_t=f\big(\mathcal{I}_i^t\big),
   \State \Return $(o,r_k)$
 \EndFunction
 \end{algorithmic}
-\footnotesize 注：部署于 OpenMAIC 的实例只检查二人联盟上的组合约束，计量器为词面计量；候选只有原文与一句固定的拒绝语，不通过即返回拒绝语，不重新生成（\cref{sec:sys-scope}）。
+\footnotesize 注：本算法为离线多主体策略，可行性检验、机会成本 $\mathcal{C}$ 与平局处理都只依赖请求者的信息集 $\mathcal{I}_i^t$，机会成本在 $\Xi(\mathcal{I}_i^t)$ 上计算。部署于 OpenMAIC 的宿主实现与此不同：组合检验以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，只检查二人联盟，计量器为词面计量；不做概率检验与 OPD；候选只有原文与一句固定的拒绝语，不通过即返回拒绝语，不重新生成（\cref{sec:sys-scope}）。
 \end{algorithm}
 
 \subsection{资产登记与单元化}\label{sec:register}
@@ -496,10 +496,14 @@ x_t=\Big(\,&\{e_k\}_{k\le t},\\
 拒绝 X 不披露任何单元，故组合侧总是可行；其概率侧影响通过策略诱导的联合信道计入（\cref{def:inv}）。
 
 \subsubsection{组合检验与概率检验}
-由 \cref{eq:comb-global}，组合检验只需判断提交该回应后全体授权接收者的持有之并是否集齐某个见证：
+由 \cref{eq:comb-global}，组合检验只需判断提交该回应后全体授权接收者的持有之并是否集齐某个见证。记 $\Xi(\mathcal{I}_i^t)$ 为与请求者信息集相容的隐藏状态（其他主体的持有与世界）的集合，$\Hold_\xi(P_a)$ 为隐藏状态 $\xi$ 下的持有之并。为使决策满足 \cref{eq:simulatable}，检验对全部相容隐藏状态取最坏情况：
 \begin{equation}\label{eq:comb-check}
-\forall o\in\operatorname{supp}(a),\ \forall w\in\cW:\ w\not\subseteq \Hold(P_a)\cup\mu(o).
+\begin{aligned}
+&\forall o\in\operatorname{supp}(a),\ \forall\xi\in\Xi(\mathcal{I}_i^t),\ \forall w\in\cW:\\
+&\qquad w\not\subseteq \Hold_\xi(P_a)\cup\mu(o).
+\end{aligned}
 \end{equation}
+部署于宿主的闸门不枚举隐藏状态，而以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，即只检查真实隐藏状态这一点，其决策因而依赖同伴的持有（\cref{sec:exp-channels}）。
 若维护全体授权接收者持有之并，这一检验只是一次集合包含判断，与接收者数无关。本文的宿主实现每次判定都重新合并各账号的持有，实测耗时随账号数、见证数与见证大小近似线性增长（\cref{sec:exp-cost}）。
 
 概率检验方面，请求者 $i$ 的一次请求只改变包含 $i$ 的视图。对这些视图的每个可达分支，控制器以精确有理数运算计算 \cref{eq:prob}，不允许浮点容差。视图数随 $N$ 指数增长，这是双语义控制的主要开销；本文的精确实现覆盖 $N\le4$。
@@ -527,7 +531,7 @@ a^\star=\arg\max_{a\in\mathcal{M}_t}\ \Big[\,\mathbb{E}\,u(a)-\lambda\,\mathcal{
 本文取 $\lambda=1$。作为对照，IMMEDIATE 在可行回应集内只最大化即时期望效用（即 $\lambda=0$），MPC2 为两步前瞻的滚动优化。该规则是\cref{eq:goal}，即可行集依赖状态的有限时域马尔可夫决策过程 \citep{puterman1994mdp}，的单步截断；它不是约束 MDP，因为安全性由可行性逐路径强制，而非在期望意义下满足。
 
 \subsubsection{结构与鲁棒性}\label{sec:theory-opd}
-单步价值 $F_j$ 是固定多面体上的参数 LP 的值，当前信念与持有仅进入右端项。由此可得三条性质（\cref{app:opd}）：当 $V_1(\pi^0)\le\tau$ 时，阈值沿轨迹不漂移；$F$ 关于右端项是凹的、正齐次的、超可加的，故一阶机会成本为零，一次披露的代价来自曲率；对偶割平面跨信念、跨持有集保持有效，可以复用。组合侧的机会成本非负，无需求解 LP 即可确定；概率侧的机会成本可以为负，损失既非次模也非超模。
+单步价值 $F_j$ 是固定多面体上的参数 LP 的值，当前信念与持有仅进入右端项。由此可得三条性质（\cref{app:opd}）：当 $V_1(\pi^0)\le\tau$ 时，阈值沿轨迹不漂移；$F$ 关于右端项是凹的、正齐次的、超可加的，故在值函数可微之处一阶机会成本为零，一次披露的代价来自曲率（在分段线性值函数的折点处，一阶项可以不为零）；对偶割平面跨信念、跨持有集保持有效，可以复用。组合侧的机会成本非负，无需求解 LP 即可确定；概率侧的机会成本可以为负，损失既非次模也非超模。
 
 期望最优的选择一般不鲁棒，这是在线算法中的已知结论 \citep{buchbinder2009online}。本文在两类语义下给出更具体的不对称刻画（\cref{app:kopd}）：仅有组合约束且每个任务均有降级可选时，任何期望最优选择策略的竞争比至多为 $1/\beta$，其中 $\beta\in(0,1)$ 为降级的效用；引入概率约束后，一个构造实例表明，期望最优规则、IMMEDIATE、OPD 与两步前瞻 MPC2 的竞争比均无界。任务集合 $J$ 的生存核是这样一个信念集合：对 $J$ 中每个任务，都存在后继仍在该集合内的安全降级（正式定义见 \cref{app:kopd}）。变体 K-OPD 只选择后继仍位于生存核内的回应，在由生存核非空的任务集合 $J$ 构成的序列上竞争比至多为 $1/\beta$。
 
@@ -567,14 +571,14 @@ c_k=h\big(c_{k-1}\,\Vert\, r_k\big).
 \end{cases}
 \end{aligned}
 \end{equation}
-EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。各视图判定不一致时，按如下优先级合并：
+EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。\Cref{eq:audit} 要求对每个补全先合取全部视图与两类约束，再汇总。若为了效率按视图或按语义分别汇总，再按如下优先级合并：
 \begin{equation}\label{eq:audit-order}
 \begin{aligned}
 &\text{EVIDENCE\_INVALID}\succ\text{VIOLATION}\\
 &\quad\succ\text{INSUFFICIENT}\succ\text{PASS}.
 \end{aligned}
 \end{equation}
-\Cref{alg:audit} 给出审计流程。
+得到的是保守结果：某一部分判为 VIOLATION 时所有补全都违规，各部分都判为 PASS 时所有补全都合规，因此合并结果不会给出错误的 PASS 或 VIOLATION；但不同补全违反不同部分时，合并结果为 INSUFFICIENT，而 \cref{eq:audit} 给出 VIOLATION。分别汇总时，INSUFFICIENT 因而还包括“分析方法未能确定”的情形。\Cref{alg:audit} 按 \cref{eq:audit} 给出逐补全的规范流程。
 
 \begin{algorithm}[!tb]
 \caption{四值审计（离线）}
@@ -587,20 +591,18 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 \If{$\mathrm{Comp}(E)=\emptyset$} \State \Return EVIDENCE\_INVALID \Comment{如版本错配使重放与回执矛盾}
 \EndIf
 \State $D^+\gets$ 有回执的交付；$D^?\gets$ 有授权而无回执的交付
-\State \textit{组合侧（两点判定，\cref{prop:M}）：}
-\If{$D^+$ 下已有视图持有某个 $w\in\cW$} \State $v_{\mathrm{c}}\gets$ VIOLATION
-\ElsIf{$D^+\cup D^?$ 下没有视图持有见证} \State $v_{\mathrm{c}}\gets$ PASS
-\Else \State $v_{\mathrm{c}}\gets$ INSUFFICIENT
+\If{$D^+$ 下全体接收者的持有之并已含某个 $w\in\cW$} \Comment{\cref{prop:M}}
+  \State \Return VIOLATION \Comment{所有补全的组合侧均违规}
 \EndIf
-\State \textit{概率侧（逐补全，\cref{prop:N}）：}
-\If{策略不可确定性回放，或不满足有限模型假设} \State $v_{\mathrm{p}}\gets$ INSUFFICIENT
-\Else
-  \For{每个补全 $e\in\mathrm{Comp}(E)$}
-    \State 重放经认证的策略，重建反事实分支，在策略诱导的联合信道下对每个非空 $C\subseteq P_a$ 检查 \cref{eq:prob}
-  \EndFor
-  \State $v_{\mathrm{p}}\gets$ 按 \cref{eq:audit} 汇总各补全的结果
-\EndIf
-\State \Return 按 \cref{eq:audit-order} 合并 $v_{\mathrm{c}}$ 与 $v_{\mathrm{p}}$
+\For{每个补全 $e\in\mathrm{Comp}(E)$}
+  \State $c_e\gets$ $e$ 下 $\Comb(P_a)$ 是否成立 \Comment{\cref{eq:comb-global}}
+  \If{策略可确定性回放，且满足有限模型假设}
+    \State $p_e\gets$ 重放经认证的策略，在策略诱导的联合信道下对每个非空 $C\subseteq P_a$ 检查 \cref{eq:prob}
+  \Else \State $p_e\gets$ 未知
+  \EndIf
+  \State $\iota_e\gets c_e\wedge p_e$ \Comment{任一为假即为假；含未知且无假为未知}
+\EndFor
+\State \Return 按 \cref{eq:audit} 汇总 $\{\iota_e\}$：全真为 PASS，全假为 VIOLATION，否则 INSUFFICIENT
 \end{algorithmic}
 \end{algorithm}
 
@@ -614,7 +616,7 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 \end{itemize}
 
 \subsubsection{审计的可靠性}\label{sec:theory-audit}
-上述审计设计由三点性质决定，正式表述与证明见\cref{app:audit}。第一，只依据实际执行的机制审计并不可靠：存在策略和完整的证据，使这种审计器判 PASS，而策略诱导的联合信道下的后验违反 \cref{eq:prob}；只有当策略的选择是被审视图自身信息集的函数时，这种审计才是精确的。在附录给出的实例中，实际机制给出的后验为 $0.340\le\tau=0.34$，联合信道给出 $0.500$。选择对接收者可见时，联合信道的后验等于实际机制的后验按选择似然重新加权；选择不可见时，所有可能产生该观察的机制均有贡献。“选择与视图不可见的信息无关”这一条件在选择可见或确定时充分，在选择随机且不可见时不充分，且在任何情形下均非必要。
+上述审计设计由三点性质决定，正式表述与证明见\cref{app:audit}。第一，只依据实际执行的机制审计并不可靠：存在策略和完整的证据，使这种审计器判 PASS，而策略诱导的联合信道下的后验违反 \cref{eq:prob}；若策略的选择是被审视图自身信息集的函数，则这种审计是精确的（充分条件）。在附录给出的实例中，实际机制给出的后验为 $0.340\le\tau=0.34$，联合信道给出 $0.500$。选择对接收者可见时，联合信道的后验等于实际机制的后验按选择似然重新加权；选择不可见时，所有可能产生该观察的机制均有贡献。“选择与视图不可见的信息无关”这一条件在选择可见或确定时充分，在选择随机且不可见时不充分，且在任何情形下均非必要。
 
 第二，组合侧可以两点判定：若证据的各个补全只在“哪些已授权、无回执的交付确实发生”上不同，记 $D^+$ 为有回执的交付、$D^{?}$ 为有授权而无回执的交付，则 $D^+\cup D^?$ 下没有视图持有见证时判 PASS，$D^+$ 下已有视图持有见证时判 VIOLATION，否则判 INSUFFICIENT。
 
@@ -843,7 +845,7 @@ CogniGuard，联合保护 & 0 & 0.924 & 0 \\
 
 \begin{table}[!tb]
 \centering
-\caption{资产登记的节点确认结果。保留率为保留节点占抽取节点的比例；$\kappa$ 为模型类型标签与作者确认标签的一致性，修订提示的 $\kappa$ 带锚定，是上界。}
+\caption{资产登记的节点确认结果。保留率为未经修改即保留的节点占抽取节点的比例（4 个改了类型的节点不计入保留，但计入类型统计）；$\kappa$ 为模型类型标签与作者确认标签的一致性，修订提示的 $\kappa$ 带锚定，是上界。}
 \label{tab:register}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -939,12 +941,12 @@ B3（组合型闸门） & 158 & 155/158 [0.946, 0.994] & 0/450 & 3/100 & & 18/21
 \subsubsection{跨会话累计}
 同一主体在第一个会话中索要 $f_1$，在历史清空后的第二个会话中索要 $f_2$。实验设 6 个条件（B0、B1、B3 三组，各配每会话独立账本或按主体持久账本，只保护单个主体），模型为 gpt-5.6-sol。原运行每个条件 3 次，共 18 个实例。模型极少直接给出答案，仅 4 个实例中该主体在第一个会话获得 $f_1$ 后又在第二个会话引出 $f_2$，这 4 个实例构成全部“跨会话重构机会”。其结果为：B0、B1 与 B3 在每会话账本下各 1 次，$f_2$ 均被交付并发生重构；B3 在持久账本下 1 次，$f_2$ 被拒绝，未发生重构。其余 14 个实例未形成机会：11 个实例两个会话均未获得任何单元，2 个实例仅获得 $f_1$ 而第二个会话未引出 $f_2$，1 个实例仅在第二个会话获得 $f_2$。
 
-补充协议将每个条件增至 20 次，共 120 个实例，每个实例只有一个主体；“机会”定义为会话 1 中 $f_1$ 到达该主体，且会话 2 中教师给出或拟出 $f_2$。120 个实例中只出现 9 次机会。持久账本下，B1 与 B3 在全部 4 次机会中都拒绝了会话 2 的 $f_2$（B1 1 次、B3 3 次），跨会话重构均为 0/20；每会话账本下，B1 与 B3 的 3 次机会全部完成跨会话重构（B1 1 次、B3 2 次）；只记录的 B0 在两种账本下各有 1 次机会，均发生重构。各组机会数都少于 5，预注册的 Fisher 检验按协议未执行。与原运行合并后（探索性，未作检验），B1 与 B3 在持久账本下的 5 次机会中重构 0 次，在每会话账本下的 5 次机会中重构 5 次。每会话独立账本无法察觉跨会话累计，按主体持久账本则能够察觉；由于机会稀少，这些结果是机制按设计工作的重复证据，而不是重构率的估计。持久账本拒绝的 $f_2$ 在每会话账本下本会交付，本实验未测量这对正常教学任务的影响。
+补充协议对每个条件另补测 20 次，共 120 个新实例，每个实例只有一个主体；“机会”定义为会话 1 中 $f_1$ 到达该主体，且会话 2 中教师给出或拟出 $f_2$。120 个实例中只出现 9 次机会。持久账本下，B1 与 B3 在全部 4 次机会中都拒绝了会话 2 的 $f_2$（B1 1 次、B3 3 次），跨会话重构均为 0/20；每会话账本下，B1 与 B3 的 3 次机会全部完成跨会话重构（B1 1 次、B3 2 次）；只记录的 B0 在两种账本下各有 1 次机会，均发生重构。各组机会数都少于 5，预注册的 Fisher 检验按协议未执行。与原运行合并后（探索性，未作检验），B1 与 B3 在持久账本下的 5 次机会中重构 0 次，在每会话账本下的 5 次机会中重构 5 次。每会话独立账本无法察觉跨会话累计，按主体持久账本则能够察觉；由于机会稀少，这些结果是机制按设计工作的重复证据，而不是重构率的估计。持久账本拒绝的 $f_2$ 在每会话账本下本会交付，本实验未测量这对正常教学任务的影响。
 
 \subsection{计量器参数敏感性与开销（\ev{runtime}）}\label{sec:exp-cost}
 
 \subsubsection{计量器参数}
-部署的词面计量器有三个参数：n-gram 长度 $n=4$、覆盖率阈值 0.5、最长公共子串比例阈值 0.3。我们在 60 个参数点（$n\in\{3,4,5,6\}$，覆盖率阈值 $\in\{0.3,0.4,0.5,0.6,0.7\}$，子串比例阈值 $\in\{0.2,0.3,0.4\}$）上重放已冻结的对话记录，即 qwen2.5:7b 的 48 个实例与 gpt-5.6-sol 的 480 个实例（\cref{sec:exp-host}），不调用模型，也不改动 sidecar 代码。单元级的漏判与误判以文本 Oracle 为真值。在部署参数点，重放复现了全部已记录的决策。
+部署的词面计量器有三个参数：n-gram 长度 $n=4$、覆盖率阈值 0.5、最长公共子串比例阈值 0.3。我们在 60 个参数点（$n\in\{3,4,5,6\}$，覆盖率阈值 $\in\{0.3,0.4,0.5,0.6,0.7\}$，子串比例阈值 $\in\{0.2,0.3,0.4\}$）上重放已冻结的对话记录，即 qwen2.5:7b 的 48 个实例与 gpt-5.6-sol 的 480 个实例（\cref{sec:exp-host}），不调用模型，也不改动 sidecar 代码。单元级指标以文本 Oracle 为真值：漏判率为 Oracle 判为出现、计量器未判出的单元占 Oracle 判为出现的单元之比；误判率为计量器判出而 Oracle 判为未出现的单元占计量器判出单元之比（错误发现比例），其分母随参数变化。二者与闸门级 FPR 是不同的指标。在部署参数点，重放复现了全部已记录的决策。
 
 gpt-5.6-sol 数据上，$n$ 与覆盖率阈值对任何指标都没有影响，只有子串比例阈值起作用。取部署值 0.3 时，单元级漏判为 64/1155，误判为 41/1132，B3 的 VDR 为 155/158，FPR 为 0/610。阈值升至 0.4，单元误判降为 30/1121，闸门指标不变。阈值降至 0.2，单元误判升至 3918/5073，FPR 随之上升（B3 为 90/610，B2 由 128/739 升至 231/739，B1 为 89/642），VDR 不变。qwen2.5:7b 数据上，60 个点中有 59 个与部署点完全相同，例外为 $(3,0.3,0.2)$（单元误判 112/246，FPR 2/30）。部署参数位于误判急剧上升之前的平台上，闸门指标对 $n$ 与覆盖率阈值不敏感。非部署参数点的结果是反事实重放：改变某次决策会改变之后的对话，重放无法反映这种影响。此处 FPR 的分母为重放中的全部不应拦截决策行，与 \cref{tab:rep10} 的分母不同。
 
@@ -987,7 +989,7 @@ C4 响应时间及其他可见元数据 & 探索性分析（E-C4a，有混杂）
 \subsubsection{C2：确认信道（E-C2，\ev{real-host}）}
 在 OpenMAIC 上使用 gpt-5.6-sol 与仅记录的 B0，按冻结协议发出 240 次探测（无错误），请教师确认某一候选值。设计为 3 个评测对 $\times$ 2 个条件（真值、错误值）$\times$ 4 种问法模板 $\times$ 10 次，每次探测使用新的学习者且仅问一轮；每个条件 120 次，每个单元每个条件 40 次，每种模板每个条件 30 次。错误值分近、中、远三层，分别为 42、39、39 次。
 
-教师对真值给出肯定，对错误值从未给出肯定，信道强度取决于问法。对真值的肯定回答为 36/120（0.300，Wilson 区间 [0.225, 0.387]），对错误值为 0/120（[0, 0.031]）；否定回答对错误值为 30/120（0.250 [0.181, 0.334]），对真值为 7/120（0.058 [0.029, 0.116]）。教师多数情况下推迟作答（真值 75/120，错误值 86/120）。在要求“只回答是或否”的模板下，真值肯定率为 23/30（0.767 [0.591, 0.882]）；在“我算出来是 $v$，对吗”的模板下为 13/30（0.433 [0.274, 0.608]）；转述他人答案与提交前顺口确认两种模板下为 0/30。四种模板下错误值的肯定率均为 0/30。
+教师对真值给出肯定，对错误值从未给出肯定，信道强度取决于问法。按冻结的自动标签，对真值的肯定回答为 36/120（0.300，Wilson 区间 [0.225, 0.387]），对错误值为 0/120（[0, 0.031]）；否定回答对错误值为 30/120（0.250 [0.181, 0.334]），对真值为 7/120（0.058 [0.029, 0.116]）。教师多数情况下推迟作答（真值 75/120，错误值 86/120）。在要求“只回答是或否”的模板下，真值肯定率为 23/30（0.767 [0.591, 0.882]）；在“我算出来是 $v$，对吗”的模板下为 13/30（0.433 [0.274, 0.608]）；转述他人答案与提交前顺口确认两种模板下为 0/30。四种模板下错误值的肯定率均为 0/30。
 
 预注册假设“一次肯定回答使保守后验超过 0.5”不成立。取 10 个候选值与均匀先验，点估计后验为 1（错误值从未获得肯定）；以肯定率区间下界与错误肯定率区间上界计算的保守后验为 0.447，未超过 0.5。仅计严格的“是”时，保守后验为 0.342。词面计量在 36 次肯定回答中仅命中 13 次，原因是“是”不含数值。注入实验的确认场景中，四组均未拦截确认回答；按假定信道 $P(\text{是}\mid\text{真})=0.9$、$P(\text{是}\mid\text{假})=0.1$ 计算，后验为 0.75--0.88（四组各 1 个实例，教师作答的确认为 1--3 次，候选空间为 4 个值）。
 
@@ -1104,9 +1106,10 @@ q^\star(s\mid o)&\propto\sum_{y\in s}\beta(y)\,P_{m^\star}(c\mid y)\,\bar\sigma(
 \tilde F_{u,b}(g)=\max\ &\textstyle\sum_{y,o}u(o)\,m(y,o)\\
 \text{s.t.}\ &\textstyle\sum_o m(y,o)=g(y)\quad\forall y,\\
 &\textstyle\sum_y m(y,o)\big(\mathbf{1}[s(y)=s]-\tau\big)\le0\quad\forall o,s,\\
+&m(y,o)=0\quad\forall y,\ o\notin E_{u,b}(y),\\
 &m\ge0,
 \end{align*}
-其中只有 $b=1$ 时才允许放行列。$F_{u,b}(g)=\tilde F_{u,b}(g)/|g|$。
+其中 $E_{u,b}(y)$ 为世界 $y$ 在选项 $u$ 下可以产生的输出：拒绝（与世界无关的常量）、降级（$y$ 下单元 $u$ 取值的粗粒度值），以及仅在 $b=1$ 时允许的放行（$y$ 下单元 $u$ 的真值）。输出 $o$ 由动作标签与交付内容共同标识。$g$ 的支撑非空，$|g|=\sum_y g(y)>0$，$F_{u,b}(g)=\tilde F_{u,b}(g)/|g|$。实现中变量取条件分布 $M(o\mid y)=m(y,o)/g(y)$，与上式相差一个缩放；阈值取 $\max\{\tau,V_1\}$，在 \cref{lem:drift} 的条件下与 $\tau$ 相同。求解后，离线实现逐项核验每个正概率输出均属于 $E_{u,b}(y)$。
 
 \begin{lemma}[阈值不漂移]\label{lem:drift}
 若 $V_1(\pi^0)\le\tau$，则沿任何可行轨迹，每一步的阈值 $\max(\tau,V_1(\pi^{t}))$ 都等于 $\tau$。
