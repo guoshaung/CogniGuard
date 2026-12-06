@@ -27,3 +27,18 @@ FActScore 原实现在提示中附带示例（`demons.json`），但该文件不
   - **PAGED：** CONCEPT 从 106 降到 6。其中 88 条转为 PROCEDURE、13 条转为 FACT；另有 36 条 FACT 转为 PROCEDURE。
   - **OpenStax：** 原有 214 条 CONCEPT，v2 中 129 条保持不变，50 条转为 FACT，35 条转为 PROCEDURE；另有 17 条 FACT 转为 PROCEDURE，8 条 FACT 转为 CONCEPT，4 条 PROCEDURE 转为 FACT。
   - **合计：** FACT 668、CONCEPT 143、PROCEDURE 567。
+
+## D4：节点复核增加 NOT_UNIT 标记（2026-12-06，作者决定，复核开始前）
+
+- **原因：** 作者审阅时发现，有些节点放不进 FACT、CONCEPT、PROCEDURE 中的任何一类。这些节点大多是逐句分解的副产品，而不是知识点：
+  - 存在或命名句（“There is a step.”）；
+  - 题目设定和提问（“The requested quantity is …”）；
+  - 指代不明或残缺的句子。
+
+  作者决定不增加知识类型，而是增加一个复核标记。
+- **规则：** 作者在 `edited_type` 中填 `NOT_UNIT`，表示该节点不是知识单元；`decision` 列照常填写。NOT_UNIT 节点不进入见证，也不作为受保护单元。
+- **统计（在作者复核前写定）：**
+  - §4 的保留、修改、删除、新增计数不变。NOT_UNIT 节点无论 decision 填什么，都另计为“非单元”，不计入保留；
+  - 另报非单元率 = NOT_UNIT 条数 / 抽取总数，按来源（PAGED、OpenStax）分开报告；
+  - 类型一致率（模型标签 v1、v2 分别对作者类型）只在作者判为单元的节点上计算，并报 Cohen's κ。
+- **模型不预标 NOT_UNIT：** 判断完全由作者做出，避免模型预标引导复核结果。
