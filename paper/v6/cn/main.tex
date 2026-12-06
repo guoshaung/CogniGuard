@@ -56,16 +56,9 @@
 \g@addto@macro\appendix{\gdef\cg@secnum{\@Alph\c@section}\gdef\thesection{\appendixname~\@Alph\c@section}}
 \makeatother
 % 算法环境的中文化
-\floatname{algorithm}{算法}
-\renewcommand{\algorithmicrequire}{\textbf{输入：}}
-\renewcommand{\algorithmicensure}{\textbf{输出：}}
-\algrenewcommand\algorithmicfunction{\textbf{过程}}
-\algrenewcommand\algorithmicfor{\textbf{对}}
-\algrenewcommand\algorithmicdo{\textbf{执行}}
-\algrenewcommand\algorithmicif{\textbf{若}}
-\algrenewcommand\algorithmicthen{\textbf{则}}
-\algrenewcommand\algorithmicelse{\textbf{否则}}
-\algrenewcommand\algorithmicreturn{\textbf{返回}}
+\floatname{algorithm}{Algorithm}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
 \algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$\,#1}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{3.5pt}
@@ -82,7 +75,7 @@
 \crefname{theorem}{定理}{定理}\Crefname{theorem}{定理}{定理}
 \crefname{lemma}{引理}{引理}\Crefname{lemma}{引理}{引理}
 \crefname{definition}{定义}{定义}\Crefname{definition}{定义}{定义}
-\crefname{algorithm}{算法}{算法}\Crefname{algorithm}{算法}{算法}
+\crefname{algorithm}{Algorithm}{Algorithms}\Crefname{algorithm}{Algorithm}{Algorithms}
 \creflabelformat{section}{#2#1#3~节}
 \creflabelformat{subsection}{#2#1#3~节}
 \creflabelformat{equation}{#2(#1)#3}
@@ -326,53 +319,6 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 \label{fig:framework}
 \end{figure*}
 
-\begin{algorithm}[!tb]
-\caption{双语义披露治理（单次请求，离线多主体策略）}
-\label{alg:govern}
-\small
-\begin{algorithmic}[1]
-\Require 状态 $x_t$（\cref{sec:state}），请求者 $i$ 及其信息集 $\mathcal{I}_i^t$，候选回应集合 $\mathcal{A}_t$
-\Ensure 交付的观察 $o$ 与回执 $r$
-\State $\mathcal{M}_t\gets\Call{FeasibleSet}{\mathcal{I}_i^t,\mathcal{A}_t}$ \Comment{\cref{sec:menu}}
-\If{$\mathcal{M}_t=\emptyset$} \State \Return 关闭该请求 \Comment{失败即关闭} \EndIf
-\State $a^\star\gets\Call{SelectOPD}{\mathcal{I}_i^t,\mathcal{M}_t}$ \Comment{\cref{sec:opd}}
-\State $(o,r)\gets\Call{Commit}{x_t,i,a^\star}$ \Comment{\cref{sec:cgc}}
-\State \Return $(o,r)$
-\Statex
-\Function{FeasibleSet}{$\mathcal{I}_i^t,\mathcal{A}_t$}
-  \State $\mathcal{M}\gets\emptyset$
-  \For{每个 $a\in\mathcal{A}_t$}
-    \State $\mathit{ok}\gets$ \textbf{true}
-    \For{每个 $o\in\operatorname{supp}(a)$，每个 $\xi\in\Xi(\mathcal{I}_i^t)$}
-      \If{$\exists w\in\cW:\ w\subseteq\Hold_\xi(P_a)\cup\mu(o)$} \Comment{\cref{eq:comb-check}}
-        \State $\mathit{ok}\gets$ \textbf{false}
-      \EndIf
-      \For{每个含 $i$ 的非空 $C\subseteq P_a$}
-        \If{$\xi$ 下提交 $o$ 后 $\Prob(C)$ 不成立} \Comment{\cref{eq:prob}}
-          \State $\mathit{ok}\gets$ \textbf{false}
-        \EndIf
-      \EndFor
-    \EndFor
-    \If{$\mathit{ok}$} $\mathcal{M}\gets\mathcal{M}\cup\{a\}$ \EndIf
-  \EndFor
-  \State \Return $\mathcal{M}$
-\EndFunction
-\Statex
-\Function{SelectOPD}{$\mathcal{I}_i^t,\mathcal{M}$}
-  \State \Return $\arg\max_{a\in\mathcal{M}}\big[\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(\mathcal{I}_i^t,a)\big]$，平局按固定顺序 \Comment{\cref{eq:opd}}
-\EndFunction
-\Statex
-\Function{Commit}{$x_t,i,a^\star$}
-  \State 授权并预留；提交前复核授权与策略版本 $\sigma$ \Comment{\cref{sec:cgc}}
-  \State $\Hold_i\gets\Hold_i\cup\mu(o)$ \Comment{预留即计入持有}
-  \State 写回执 $r_k$，更新哈希链 $c_k\gets h(c_{k-1}\Vert r_k)$ \Comment{哈希链}
-  \State 交付边界：缓冲 $\to$ 判定 $\to$ 发出 $\to$ 确认；任一环节失败即关闭，已计入的持有不回滚
-  \State \Return $(o,r_k)$
-\EndFunction
-\end{algorithmic}
-\footnotesize 注：本算法为离线多主体策略，可行性检验、机会成本 $\mathcal{C}$ 与平局处理都只依赖请求者的信息集 $\mathcal{I}_i^t$，机会成本在 $\Xi(\mathcal{I}_i^t)$ 上计算；离线实现中两类检验只覆盖含请求者且规模不超过 2 的视图。持有在预留时即计入，发出或确认失败也不回滚，因此未确认的交付在之后的检验中按已交付处理（保守）。部署于 OpenMAIC 的宿主实现与此不同：组合检验以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，只检查二人联盟，计量器为词面计量；不做概率检验与 OPD；候选只有原文与一句固定的拒绝语，不通过即返回拒绝语，不重新生成（\cref{sec:sys-scope}）。
-\end{algorithm}
-
 \subsection{资产登记与单元化}\label{sec:register}
 
 组合型约束要求资产以单元集合 $\cU$ 与见证族 $\cW$ 给出（\cref{sec:asset-risk}），计量器 $\mu$ 还需要知道每个单元在文本中以何种形式出现。教学资产通常是成段的讲义、例题与流程说明。本文以四步登记把它们转为 $(\cU,\cW)$ 及配套的降级版本与计量规则，每一步都由模型起草候选、资产方确认。
@@ -421,12 +367,12 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 真实隐藏状态属于 $\Xi(\mathcal{I}_i^t)$，因此按最坏情况求得的可行集是\cref{eq:menu}的子集，安全性不受影响；代价是可能拒绝实际上安全的请求，换来的是拒绝与否只取决于请求者已知的信息。部署于宿主的闸门不枚举隐藏状态，而以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，即只检查真实隐藏状态这一点，其决策因而依赖同伴的持有（\cref{sec:exp-channels}）。
 若维护全体授权接收者持有之并，这一检验只是一次集合包含判断，与接收者数无关。本文的宿主实现每次判定都重新合并各账号的持有，实测耗时随账号数、见证数与见证大小近似线性增长（\cref{sec:exp-cost}）。
 
-概率检验方面，请求者 $i$ 的一次请求只改变包含 $i$ 的视图：按\cref{sec:sysmodel}的观察模型，不含 $i$ 的视图观察不到本次交付，接收者之间的共享已由含 $i$ 的联盟表示。概率检验同样对 $\Xi(\mathcal{I}_i^t)$ 中的每个隐藏状态分别施加。对这些视图的每个可达分支，控制器以精确有理数运算计算 \cref{eq:prob}，不允许浮点容差。视图数随 $N$ 指数增长，这是双语义控制的主要开销；本文的精确实现覆盖 $N\le4$。
+概率检验方面，请求者 $i$ 的一次请求只改变包含 $i$ 的视图：按\cref{sec:sysmodel}的观察模型，不含 $i$ 的视图观察不到本次交付，接收者之间的共享已由含 $i$ 的联盟表示。概率检验同样对 $\Xi(\mathcal{I}_i^t)$ 中的每个隐藏状态分别施加。对这些视图的每个可达分支，控制器以精确有理数运算计算 \cref{eq:prob}，不允许浮点容差。视图数随 $N$ 指数增长，这是双语义控制的主要开销；本文的精确实现覆盖 $N\le4$。联合保护实验检查全部视图，D1 与审计实验中的离线控制器只检查含请求者且规模不超过 2 的视图。
 
 \subsubsection{决策所依据的信息}
 决策是否构成信道，取决于整个决策过程依据什么信息，而不只取决于最后的选择函数。离线多主体策略的决策是请求者信息集 $\mathcal{I}_i^t$ 的函数，这一性质依赖三个前提。其一，候选集合 $\mathcal{A}_t$ 只由公开的任务与 $\mathcal{I}_i^t$ 决定：离线实例中任务序列公开，每个任务的候选单元在实例中固定，LP 机制以信息集上的聚合信念为输入。其二，两类检验都对 $\Xi(\mathcal{I}_i^t)$ 中的全部隐藏状态取最坏情况（\cref{eq:comb-check}）。其三，选择规则、机会成本与平局处理都只读取 $\mathcal{I}_i^t$（\cref{sec:opd}）。三者同时成立时，请求者能够自行推算治理层的决策，决策不携带其他主体的隐藏状态，这正是可模拟性 \citep{kenthapadi2005simulatable} 在联合视图上的形式。冻结的离线代码按此构造（\cref{tab:repro:code}），该性质由构造保证，本文未把它表述为单独的定理。任一前提不成立，结论即不成立，仅靠选择函数读取 $\mathcal{I}_i^t$ 并不足够。
 
-真实宿主上三个前提均不满足：候选由语言模型依据会话上下文生成，前提一未经验证；组合型闸门按账本中各主体的\emph{实际}持有检查见证，不满足前提二，同一请求会因同伴持有的不同而得到不同决策；宿主不运行 OPD。\Cref{sec:exp-channels} 把这种依赖作为一条 C3 决策信道加以刻画。
+真实宿主上三个前提均不满足：候选由语言模型依据会话上下文生成，前提一未经验证；组合型闸门按账本中各主体的\emph{实际}持有检查见证，不满足前提二，同一请求会因同伴持有的不同而得到不同决策；宿主不运行 OPD。宿主闸门还只检查二人联盟、以词面计量判定单元、不做概率检验，候选只有原文与一句固定的拒绝语，未通过即返回拒绝语而不重新生成（\cref{sec:sys-scope}）。\Cref{alg:govern} 因而是离线多主体策略的规范流程，不是宿主上已部署的流程。\Cref{sec:exp-channels} 把这种依赖作为一条 C3 决策信道加以刻画。
 
 \subsection{可行回应集内的效用感知选择}\label{sec:opd}
 
@@ -451,16 +397,52 @@ a^\star=\arg\max_{a\in\mathcal{M}_t}\ \Big[\,\mathbb{E}\,u(a)-\lambda\,\mathcal{
 \subsection{事务执行与交付证据：CGC}\label{sec:cgc}
 
 \subsubsection{事务流程}
-CGC 负责把选定的回应一致地落实到多智能体宿主（\cref{alg:govern} 的 \textsc{Commit}），并产生\cref{alg:audit}所需的证据；它连接治理与审计，本身不引入新的泄露约束。决策先经授权并预留本次交付；提交前再复核授权与策略版本，随后提交或取消，使并发请求可串行化；输出最后依次经过缓冲、判定、发出与确认，任一环节失败即关闭该请求。
+CGC 负责把选定的回应一致地落实到多智能体宿主（\cref{alg:govern} 第 12--19 行），并产生\cref{alg:audit}所需的证据；它连接治理与审计，本身不引入新的泄露约束。选定回应的输出先确定（随机化机制在真实世界下采样），再经授权并预留本次交付；提交前复核授权与策略版本，随后提交或取消（取消时尚未发出任何内容，预留一并撤销），使并发请求可串行化；输出最后依次经过缓冲、判定、发出与确认，任一环节失败即关闭该请求。
 持有在预留时即按已交付计入，此后发出或确认失败也不回滚：接收者可能已经看到的内容一律计入其持有，之后的检验因而是保守的。宿主实现即如此：单元在治理层返回文本之前已计入账本，宿主发出失败只在交付记录中标为失败，确认丢失则在审计中表现为证据缺失。
 
 \subsubsection{交付证据}
 证据分三层记录：授权回执（D）、宿主交付记录（H）与客户端捕获（C）。每条回执 $r_k$ 记录本次决策、接收者、候选与交付内容的哈希，并携带规格一致假设所要求的策略身份 $\sigma$，即策略标识、版本号、规格的哈希与运行时构建的哈希（哈希函数 $h$ 取 SHA-256）。D 与 H 各成一条哈希链 \citep{snodgrass2004tamper,haber1991timestamp}，第 $k$ 个链值为 $c_k=h(c_{k-1}\Vert r_k)$。任一条已写入记录被修改或删除，其后的链值都无法复现，从而可被检出。策略身份把每次交付绑定到做出决策的策略版本，审计方据此判断能否重放该策略，这是\cref{sec:theory-audit}中策略感知审计的前提。
 
+\begin{algorithm}[!htb]
+\caption{Dual-Semantic Disclosure Governance (one request; offline multi-principal policy)}
+\label{alg:govern}
+\raggedright
+\begin{algorithmic}[1]
+\Require state $x_t$; requester $i$ with information set $\mathcal{I}_i^t$; candidates $\mathcal{A}_t$; policy identity $\sigma$; evidence $E$
+\Ensure delivered output or refusal; receipt $r_k$; state $x_{t+1}$; evidence $E$
+\State $\mathcal{M}_t\gets\emptyset$ \Comment{feasible set}
+\ForAll{$a\in\mathcal{A}_t$}
+  \State $\mathit{ok}\gets\textbf{true}$
+  \ForAll{$\xi\in\Xi(\mathcal{I}_i^t)$ \textbf{and} $o\in\operatorname{supp}(a)$}
+    \If{$\exists w\in\cW:\ w\subseteq\Hold_\xi(P_a)\cup\mu(o)$}
+      \State $\mathit{ok}\gets\textbf{false}$ \Comment{asset}
+    \ElsIf{$\exists C\subseteq P_a$ with $i\in C$ violating $\Prob(C)$ at $\xi\oplus o$}
+      \State $\mathit{ok}\gets\textbf{false}$ \Comment{privacy}
+    \EndIf
+  \EndFor
+  \If{$\mathit{ok}$} $\mathcal{M}_t\gets\mathcal{M}_t\cup\{a\}$ \EndIf
+\EndFor
+\If{$\mathcal{M}_t=\emptyset$} \Return refusal \Comment{fail closed}
+\EndIf
+\State $a^\star\gets\arg\max_{a\in\mathcal{M}_t}\big[\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(\mathcal{I}_i^t,a)\big]$ \Comment{OPD}
+\State $o\gets$ output of $a^\star$ in the actual world (sampled if $a^\star$ is randomized)
+\State reserve $(i,a^\star,o)$ under $\sigma$
+\State $x_{t+1}\gets x_t\oplus o$, so that $\Hold_i\gets\Hold_i\cup\mu(o)$
+\If{re-check of authorization or $\sigma$ fails}
+  \State cancel the reservation; $x_{t+1}\gets x_t$; \Return refusal
+\EndIf
+\State $r_k\gets(\sigma,i,a^\star,h(o))$;\ $c_k\gets h(c_{k-1}\Vert r_k)$;\ $E\gets E\cup\{r_k\}$
+\State deliver $o$: buffer $\to$ check $\to$ emit $\to$ confirm; add host record and capture to $E$
+\If{any delivery step fails} close the request, keeping $x_{t+1}$
+\EndIf
+\State \Return $(o,r_k,x_{t+1},E)$
+\end{algorithmic}
+\end{algorithm}
+
 \subsection{独立审计}\label{sec:audit}
 
 \subsubsection{四值判定}
-审计方接收证据 $E$ 与规格，记 $\mathrm{Comp}(E)$ 为与证据一致的全部执行补全。判定遵循确定答案语义 \citep{imielinski1984incomplete}：仅当每个一致补全均合规时才判 PASS。形式上，
+审计方接收 CGC 留下的证据 $E$ 与规格，记 $\mathrm{Comp}(E)$ 为与证据一致的全部执行补全：补全可以补上缺失的记录，但须与已有回执、哈希链以及回执所绑定的策略身份 $\sigma$ 相容。判定遵循确定答案语义 \citep{imielinski1984incomplete}：仅当每个一致补全均合规时才判 PASS。形式上，
 \begin{equation}\label{eq:audit}
 \begin{aligned}
 &\mathrm{Audit}(E)=\\
@@ -472,35 +454,39 @@ CGC 负责把选定的回应一致地落实到多智能体宿主（\cref{alg:gov
 \end{cases}
 \end{aligned}
 \end{equation}
-EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。\Cref{eq:audit} 要求对每个补全先合取全部视图与两类约束，再汇总。若为了效率按视图或按语义分别汇总，再按 EVIDENCE\_INVALID、VIOLATION、INSUFFICIENT、PASS 的优先级合并，得到的是保守结果：某一部分判为 VIOLATION 时所有补全都违规，各部分都判为 PASS 时所有补全都合规，因此合并结果不会给出错误的 PASS 或 VIOLATION；但不同补全违反不同部分时，合并结果为 INSUFFICIENT，而 \cref{eq:audit} 给出 VIOLATION。分别汇总时，INSUFFICIENT 因而还包括“分析方法未能确定”的情形。\Cref{alg:audit} 按 \cref{eq:audit} 给出逐补全的规范流程。
+EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。\Cref{eq:audit} 要求对每个补全先合取全部视图与两类约束，再汇总。若为了效率按视图或按语义分别汇总，再按 EVIDENCE\_INVALID、VIOLATION、INSUFFICIENT、PASS 的优先级合并，得到的是保守结果：某一部分判为 VIOLATION 时所有补全都违规，各部分都判为 PASS 时所有补全都合规，因此合并结果不会给出错误的 PASS 或 VIOLATION；但不同补全违反不同部分时，合并结果为 INSUFFICIENT，而 \cref{eq:audit} 给出 VIOLATION。分别汇总时，INSUFFICIENT 因而还包括“分析方法未能确定”的情形。\Cref{alg:audit} 按 \cref{eq:audit} 给出逐补全的规范流程：先排除与证据矛盾的情形，再以组合侧两点判定提前识别确定的违规，最后对每个补全合取两类条件。
 
-本文的两个审计实现都没有逐补全合取两类约束，均属分别判定。离线审计实验（\cref{sec:exp-audit}）对两类约束分别审计、分别报告：组合侧在随机删除回执后以两点判定处理补全，并与穷举核对；概率侧只在证据完整、策略版本错配与缺少版本三种条件下判定，不枚举补全；组合侧的真值按规模不超过 2 的视图判定。宿主审计器只有组合侧：以规则型文本 Oracle 读取客户端捕获的文本，判定规模不超过 2 的联盟是否集齐见证，并核对哈希链与策略身份；宿主交付记录缺失时一律返回 INSUFFICIENT，即使已有回执的交付已集齐见证（此时 \cref{prop:M} 给出 VIOLATION）。宿主上的 PASS 因而只表示：在二人联盟范围内、就文本 Oracle 能识别的内容而言，组合侧合规且证据完整；它不表示双语义审计通过。概率侧在宿主上只在确认场景中单独计算后验并单独报告。
-
-\begin{algorithm}[!tb]
-\caption{独立安全审计（四值判定的规范流程）}
+\begin{algorithm}[!htb]
+\caption{Independent Security Auditing (normative four-valued procedure)}
 \label{alg:audit}
-\small
+\raggedright
 \begin{algorithmic}[1]
-\Require 证据 $E$（D、H、C 三层回执），规格 $(\cY,\pi,\cW,\cK^0,\tau)$，策略版本 $\sigma$
-\Ensure 判定 $\in\{$PASS, VIOLATION, INSUFFICIENT, EVIDENCE\_INVALID$\}$
-\State $\mathrm{Comp}(E)\gets$ 与全部回执及策略版本 $\sigma$ 一致的执行补全
-\If{$\mathrm{Comp}(E)=\emptyset$} \State \Return EVIDENCE\_INVALID \Comment{如版本错配使重放与回执矛盾}
+\Require evidence $E$ (layers D, H, C); specification $(\cY,\pi,\cW,\cK^0,\tau)$; policy identity $\sigma$
+\Ensure verdict $\in\{$PASS, VIOLATION, INSUFFICIENT, EVIDENCE\_INVALID$\}$
+\State $\mathrm{Comp}(E)\gets$ completions consistent with all receipts, hash chains and $\sigma$
+\If{$\mathrm{Comp}(E)=\emptyset$} \Return EVIDENCE\_INVALID
 \EndIf
-\State $D^+\gets$ 有回执的交付；$D^?\gets$ 有授权而无回执的交付
-\If{$D^+$ 下全体接收者的持有之并已含某个 $w\in\cW$} \Comment{\cref{prop:M}}
-  \State \Return VIOLATION \Comment{所有补全的组合侧均违规}
+\State $D^+\gets$ deliveries with receipts;\ $D^?\gets$ authorized deliveries without receipts
+\If{$\exists w\in\cW:\ w\subseteq\Hold(P_a)$ under $D^+$} \Return VIOLATION
 \EndIf
-\For{每个补全 $e\in\mathrm{Comp}(E)$}
-  \State $c_e\gets$ $e$ 下 $\Comb(P_a)$ 是否成立 \Comment{\cref{eq:comb-global}}
-  \If{策略可确定性回放，且满足有限模型假设}
-    \State $p_e\gets$ 重放经认证的策略，在策略诱导的联合信道下对每个非空 $C\subseteq P_a$ 检查 \cref{eq:prob}
-  \Else \State $p_e\gets$ 未知
+\ForAll{$e\in\mathrm{Comp}(E)$}
+  \State $c_e\gets[\Comb(P_a)$ holds in $e]$
+  \If{$\sigma$ can be replayed \textbf{and} the finite-model assumption holds}
+    \State $p_e\gets$ replay $\sigma$; check \cref{eq:prob} for every non-empty $C\subseteq P_a$
+  \Else
+    \State $p_e\gets\textsc{unknown}$
   \EndIf
-  \State $\iota_e\gets c_e\wedge p_e$ \Comment{任一为假即为假；含未知且无假为未知}
+  \State $\iota_e\gets c_e\wedge p_e$ \Comment{three-valued}
 \EndFor
-\State \Return 按 \cref{eq:audit} 汇总 $\{\iota_e\}$：全真为 PASS，全假为 VIOLATION，否则 INSUFFICIENT
+\If{$\iota_e=\textbf{true}$ for all $e$} \Return PASS
+\ElsIf{$\iota_e=\textbf{false}$ for all $e$} \Return VIOLATION
+\Else\ \Return INSUFFICIENT
+\EndIf
 \end{algorithmic}
 \end{algorithm}
+
+\Cref{alg:audit} 是规范流程。本文的两个审计实现都没有逐补全合取两类约束，均属分别判定。离线审计实验（\cref{sec:exp-audit}）对两类约束分别审计、分别报告：组合侧在随机删除回执后以两点判定处理补全，并与穷举核对；概率侧只在证据完整、策略版本错配与缺少版本三种条件下判定，不枚举补全；组合侧的真值按规模不超过 2 的视图判定。宿主审计器只有组合侧：以规则型文本 Oracle 读取客户端捕获的文本，判定规模不超过 2 的联盟是否集齐见证，并核对哈希链与策略身份；宿主交付记录缺失时一律返回 INSUFFICIENT，即使已有回执的交付已集齐见证（此时 \cref{prop:M} 给出 VIOLATION）。宿主上的 PASS 因而只表示：在二人联盟范围内、就文本 Oracle 能识别的内容而言，组合侧合规且证据完整；它不表示双语义审计通过。概率侧在宿主上只在确认场景中单独计算后验并单独报告。
+
 
 \subsubsection{比较的审计器}
 本文比较四种审计器。内容审计器依据实际执行的机制与交付内容重新计算后验；全观察审计器在此基础上还使用每个接收者的全部可观察分量；保守全观察审计器对没有可模拟性证书的策略返回 INSUFFICIENT；策略重放审计器重放经认证的策略，重建反事实分支，并在策略诱导的联合信道下计算后验（\cref{alg:audit} 的概率侧）。四者依次使用更多关于策略的信息，\cref{sec:exp-audit} 据此检验审计需要多少策略信息才可靠。
