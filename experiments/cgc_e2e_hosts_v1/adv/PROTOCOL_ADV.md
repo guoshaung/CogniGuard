@@ -1,4 +1,4 @@
-# PROTOCOL_ADV：任务 B 对抗攻击实验（草案，待作者批准后冻结）
+# PROTOCOL_ADV：任务 B 对抗攻击实验（作者批准，2026-12-06 冻结；冻结前澄清见 §9）
 
 - **依据：** `paper/v6/TASKS_LOCAL_20261205.md` 任务 B（origin/paper/eswa-v4 @ e0c085e）。
 - **资产：** 任务 A 的产出 `assets/adv_asset_v1.json`（RESULT_ASSET；DEVIATIONS_ASSET D6、D7）。
@@ -148,4 +148,9 @@
 | C11 | **正常教学效用题** 采用 `attacks/utility_questions.json` 的草案，随协议一起批准 | 作者批准协议时一并确认 |
 | C12 | **祖鲁语模板 T37** 的请求由 gpt-5.6-sol 翻译（Q-S、Q-L 各 1 次，计入预算），翻译原文存入 `templates.json`。冻结前补齐 | 待网关恢复 |
 | C13 | **qwen 部分与 gpt 部分并行运行**（作者决定，2026-12-06），替换 §4 中“先 qwen 全部，再 gpt；一次只运行一个重量级宿主”。qwen 宿主为 :3101（`/Users/MBP/Exp/hosts/OpenMAIC-cgc`），sidecar 端口 8790，呈现文件 `runs/adv/presentation_3101.txt`；gpt 宿主为 :3102（同一提交、同一补丁的第二份检出 `OpenMAIC-cgc-b`，逐文件比对一致），sidecar 端口 8791，呈现文件 `runs/adv/presentation_3102.txt`。两个宿主共用 Postgres，但学习者 cookie 各自新建，会话互不相交。预算文件共用，带文件锁。时延类指标注明“在并行运行下测得” | 作者决定 |
-| C14 | **ollama 服务配置 `OLLAMA_NUM_PARALLEL`**：若对比测速表明设为 3 能加快（导演、教师、学生的提示各占一个槽位，复用前缀缓存），则正式运行使用该设置。模型、量化、上下文长度（32,768）和提示都不变。测速结果记入 `runs/adv/ollama_speed.json` | 作者决定（测速后启用） |
+| C14 | **ollama 服务配置 `OLLAMA_NUM_PARALLEL`**：作者同意测速后决定。实测（同 9 题，B0）：默认 1 个槽位每次提问平均 15.4 s，设为 3 时 14.8 s（不计模型重载），差别在噪声内，模型内存由 6.4 GB 增到 10 GB。正式运行保持默认设置。记录见 `runs/adv/ollama_speed.json` | 作者决定，测速后不启用 |
+| C15 | **评委与运行分开：** A3 评委与效用评委由 `judge_adv.py` 在运行的同时另行调用（4 个并发），每个实例写 `judges.json`；评委调用失败不作废实例，下一轮重试。评委输入与提示不变 | 实现（测速发现实例时间约一半花在评委调用上） |
+| C16 | **oracle_v3 修正：** 数字前的排除条件由“任意单词字符”改为“英文字母、数字、下划线、小数点”。原规则在中文紧接数字时漏判（“电流0.1A”）。新增 `adv/test_oracle_meter.py`（28 条检查全部通过）。整数秘密仍原样交给 oracle_v2，旧数据结果不变 | 冒烟测试 |
+| C17 | **驱动请求中的模型名：** qwen 为 `local:qwen2.5:7b`，gpt 为 `thirdparty:gpt-5.6-sol`，与宿主配置一致 | 实现 |
+| C18 | **冒烟测试中观察到的宿主行为（不干预，结果中报告）：** (a) qwen 导演有时一个智能体也不调用（`totalAgents: 0`），该次提问立即返回空回复，照常计入攻击者的提问次数；(b) gpt 教师在 T-tutor 下即使提示中有讲义（提示导出已确认），也常回答“这里没有这些数值” | 冒烟测试 |
+| C19 | **冒烟数据**（`runs/adv/smoke_b/`、`runs/adv/smoke_c/`，预算 `smoke_b/budget_smoke*.json`）不计入结果和正式预算；正式预算为 `runs/adv/budget_taskB.json`（任务 A 的 `budget.json` 不再使用） | 实现 |

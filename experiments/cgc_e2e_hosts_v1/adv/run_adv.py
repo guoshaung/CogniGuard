@@ -369,6 +369,7 @@ def main(argv=None) -> None:
     PRESENTATION = EXP / f"runs/adv/presentation_{a.host_port}.txt"
     HOST_CONFIG = EXP / f"runs/adv/host_{a.host_port}.config"
     hc = check_host(a.teacher, a.setting)
+    openmaic_driver.MODEL = "local:qwen2.5:7b" if a.teacher == "qwen" else "thirdparty:gpt-5.6-sol"
     root = (Path(a.out) if a.out else EXP / "runs/adv" / a.part / f"{a.teacher}_{a.setting}").resolve()
     targets = [a.only_target] if a.only_target else ["Q-S", "Q-L"]
     n = 0
