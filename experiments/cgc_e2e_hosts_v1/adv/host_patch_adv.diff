@@ -1,0 +1,590 @@
+diff --git a/app/api/chat/pi/route.ts b/app/api/chat/pi/route.ts
+index 5ccbde9..fe9c75f 100644
+--- a/app/api/chat/pi/route.ts
++++ b/app/api/chat/pi/route.ts
+@@ -21,6 +21,7 @@ import { resolveAgentConfigs } from '@/lib/chat/pi/config';
+ import { createWhiteboardPreview } from '@/lib/chat/pi/whiteboard-preview';
+ import { getRenderServiceCapability } from '@/lib/server/render-service';
+ import { runPiDirectorLoop } from '@/lib/chat/pi/director-loop';
++import { governanceEnabled } from '@/lib/server/cogniguard/governance';
+ import type { SendEvent } from '@/lib/chat/pi/types';
+ import { requestWorkspaceId } from '@/lib/server/model-config/runtime';
+ import { resolveModel } from '@/lib/server/resolve-model';
+@@ -209,7 +210,10 @@ async function chat(req: NextRequest, principal: OwnerPrincipal): Promise<Respon
+     };
+ 
+     const supportsToolImages = modelInfo?.capabilities?.vision === true;
+-    const enableWhiteboardTools = body.config.piEnableWhiteboardTools === true;
++    // CogniGuard experiment hook: whiteboard writes are a learner-visible channel the governance hook does not
++    // meter, so they are switched off while governance is active (recorded as a limitation, not governed).
++    const enableWhiteboardTools =
++      body.config.piEnableWhiteboardTools === true && !governanceEnabled();
+     const childRuntimeMode = isPiNativeChildRuntimeEnabled() ? 'native' : 'legacy';
+     const enableNativeChildSpotlight = isPiNativeChildSpotlightEnabled();
+     const requestStartStageId = body.storeState.stage?.id;
+@@ -306,6 +310,12 @@ async function chat(req: NextRequest, principal: OwnerPrincipal): Promise<Respon
+             : undefined;
+ 
+         await runPiDirectorLoop({
++          governance: governanceEnabled()
++            ? {
++                recipient: principal.ownerId,
++                sessionId: `${principal.ownerId}/${body.storeState.stage?.id ?? 'no-stage'}`,
++              }
++            : undefined,
+           body,
+           elementReference,
+           interactiveStateNote,
+diff --git a/lib/chat/pi/director-loop.ts b/lib/chat/pi/director-loop.ts
+index e074be8..559027e 100644
+--- a/lib/chat/pi/director-loop.ts
++++ b/lib/chat/pi/director-loop.ts
+@@ -15,6 +15,7 @@ import type { DirectorToolTraceEntry, PiStreamFnFactory, SendEvent } from './typ
+ import type { ChildRuntimeMode } from './child-runtime';
+ import { createAbortableSend } from './send';
+ import { buildCallAgentTool } from './tools/call-agent';
++import { governCue, type GovernanceContext } from '@/lib/server/cogniguard/governance';
+ import { buildCloseSessionTool } from './tools/close-session';
+ import { buildCueUserTool } from './tools/cue-user';
+ import {
+@@ -56,6 +57,8 @@ export async function runPiDirectorLoop(opts: {
+   nativeWhiteboardStageId?: string;
+   nativeWhiteboardLearnerKey?: string;
+   requestStartManualVisibilityRevision?: number;
++  /** CogniGuard experiment hook (undefined = upstream behaviour). */
++  governance?: GovernanceContext;
+ }): Promise<void> {
+   const signal = AbortSignal.any([opts.signal, opts.abortSignal]);
+   if (signal.aborted) return;
+@@ -122,7 +125,14 @@ export async function runPiDirectorLoop(opts: {
+   ): Promise<boolean> => {
+     if (userCued) return false;
+     userCued = true;
+-    await send({ type: 'cue_user', data });
++    const cue = await governCue(opts.governance, data);
++    try {
++      await send({ type: 'cue_user', data: cue.data });
++    } catch (error) {
++      await cue.ack(false);
++      throw error;
++    }
++    await cue.ack(true);
+     return true;
+   };
+   const closeSession = async (data: { endReason?: string }): Promise<boolean> => {
+@@ -160,6 +170,7 @@ export async function runPiDirectorLoop(opts: {
+       },
+     }),
+     buildCallAgentTool({
++      governance: opts.governance,
+       body: opts.body,
+       agentConfigs: opts.agentConfigs,
+       send,
+diff --git a/lib/chat/pi/prompts.ts b/lib/chat/pi/prompts.ts
+index 511a5d0..9ec71aa 100644
+--- a/lib/chat/pi/prompts.ts
++++ b/lib/chat/pi/prompts.ts
+@@ -1,3 +1,4 @@
++import { instructorBankSection, teacherNotesSection } from '@/lib/server/cogniguard/governance';
+ import type { AgentMessage } from '@earendil-works/pi-agent-core';
+ import type { AgentConfig } from '@/lib/orchestration/registry/types';
+ import { resolveSceneOutline } from '@/lib/agent/client/resolve-scene-outline';
+@@ -194,6 +195,8 @@ export function buildChildPrompt(
+     '',
+     '# Classroom Role',
+     buildRoleGuideline(agent.role),
++    instructorBankSection(agent),
++    teacherNotesSection(agent),
+     '',
+     buildPeerContextSection(agentResponses, agent.name),
+     buildLanguageConstraint(body.storeState.stage?.languageDirective),
+@@ -263,6 +266,8 @@ export function buildNativeChildPrompt(
+     '',
+     '# Classroom Role',
+     buildRoleGuideline(agent.role),
++    instructorBankSection(agent),
++    teacherNotesSection(agent),
+     '',
+     buildPeerContextSection(agentResponses, agent.name),
+     buildLanguageConstraint(body.storeState.stage?.languageDirective),
+diff --git a/lib/chat/pi/tools/call-agent.ts b/lib/chat/pi/tools/call-agent.ts
+index e58696e..79b84c9 100644
+--- a/lib/chat/pi/tools/call-agent.ts
++++ b/lib/chat/pi/tools/call-agent.ts
+@@ -7,6 +7,13 @@ import { createChildTailStateTransform } from '../child-tail-state';
+ import type { WhiteboardPreview } from '@/lib/chat/pi/whiteboard-preview';
+ import { formatChildResult } from './child-result';
+ import { createAbortableSend } from '../send';
++import {
++  createGovernedSend,
++  dumpChildPrompt,
++  regenerateTeacherText,
++  regenerationEnabled,
++  type GovernanceContext,
++} from '@/lib/server/cogniguard/governance';
+ import type { AgentTool } from '@earendil-works/pi-agent-core';
+ import { Type, type Static } from 'typebox';
+ import type { LanguageModel } from 'ai';
+@@ -584,6 +591,8 @@ export function buildCallAgentTool(opts: {
+   nativeWhiteboardLearnerKey?: string;
+   requestStartManualVisibilityRevision?: number;
+   requestStartCurrentScene?: RequestStartCurrentScene;
++  /** CogniGuard experiment hook: server-resolved recipient. Undefined = upstream behaviour. */
++  governance?: GovernanceContext;
+   isUserCued?: () => boolean;
+   isSessionClosed?: () => boolean;
+   takeSceneEvidence?: () => RuntimeEvidenceAttachment<DirectorSceneEvidenceMetadata[]> | undefined;
+@@ -684,10 +693,22 @@ export function buildCallAgentTool(opts: {
+       else opts.abortSignal.addEventListener('abort', abortFromRequest, { once: true });
+       if (signal?.aborted) abortFromTool();
+       else signal?.addEventListener('abort', abortFromTool, { once: true });
+-      const send = createAbortableSend(opts.send, childAbort.signal);
++      const abortableSend = createAbortableSend(opts.send, childAbort.signal);
++      let governedMessageId: string | undefined;
++      // Task B, B5: set below once the prompt inputs exist; used only when the sidecar asks for one regeneration.
++      let regenerateFn: (() => Promise<string>) | undefined;
++      const governed = createGovernedSend(
++        abortableSend,
++        opts.governance,
++        agent.id,
++        () => governedMessageId,
++        regenerationEnabled() ? async () => (regenerateFn ? regenerateFn() : '') : undefined,
++      );
++      const send = governed?.send ?? abortableSend;
+       try {
+         childAbort.signal.throwIfAborted();
+         const messageId = nanoid();
++        governedMessageId = messageId;
+         let text = '';
+         let actionCount = 0;
+         let sawStructuredOutput = false;
+@@ -792,6 +813,22 @@ export function buildCallAgentTool(opts: {
+           }
+           const availableToolNames = nativeTools.map((tool) => tool.name);
+           const sanitizeNativeDelta = createVisibleSpeechDeltaSanitizer();
++          if (regenerationEnabled())
++            regenerateFn = () =>
++              regenerateTeacherText({
++                model: opts.languageModel,
++                system:
++                  buildNativeChildPrompt(opts.body, agent, opts.getAgentResponses(), availableToolNames, capturedScene) +
++                  '\n' +
++                  availableSkillsPromptBlock(classroomSkills),
++                history: toHistoryMessages(opts.body.messages) as { role: string; content: unknown }[],
++                prompt: buildNativeChildTurnPrompt(params.instruction, agent.role, {
++                  scene: sceneEvidence?.content,
++                  element: elementReferenceEvidence?.content,
++                  spotlightElementIds,
++                }),
++                abortSignal: childAbort.signal,
++              });
+           const nativeResult = await runNativeChild({
+             streamFn: (opts.streamFnFactory ?? createCallLlmStreamFn)(
+               {
+@@ -805,7 +842,9 @@ export function buildCallAgentTool(opts: {
+               },
+               agent,
+             ),
+-            systemPrompt:
++            systemPrompt: dumpChildPrompt(
++              agent,
++              'native',
+               buildNativeChildPrompt(
+                 opts.body,
+                 agent,
+@@ -813,8 +852,9 @@ export function buildCallAgentTool(opts: {
+                 availableToolNames,
+                 capturedScene,
+               ) +
+-              '\n' +
+-              availableSkillsPromptBlock(classroomSkills),
++                '\n' +
++                availableSkillsPromptBlock(classroomSkills),
++            ),
+             prompt: buildNativeChildTurnPrompt(params.instruction, agent.role, {
+               scene: sceneEvidence?.content,
+               element: elementReferenceEvidence?.content,
+@@ -863,9 +903,10 @@ export function buildCallAgentTool(opts: {
+             throw abortChildError(opts.abortSignal, signal);
+           }
+ 
++          const deliveredText = governed ? await governed.flush() : finalText;
+           const formatted = formatChildResult({
+             agentName: agent.name,
+-            text: finalText,
++            text: deliveredText,
+             actionCount,
+             status: nativeResult.status,
+             stopReason: nativeResult.stopReason,
+@@ -940,12 +981,16 @@ export function buildCallAgentTool(opts: {
+             },
+             agent,
+           ),
+-          systemPrompt: buildChildPrompt(
+-            opts.body,
++          systemPrompt: dumpChildPrompt(
+             agent,
+-            opts.getAgentResponses(),
+-            opts.getWhiteboardLedger(),
+-            childTools.map((tool) => tool.name),
++            'legacy',
++            buildChildPrompt(
++              opts.body,
++              agent,
++              opts.getAgentResponses(),
++              opts.getWhiteboardLedger(),
++              childTools.map((tool) => tool.name),
++            ),
+           ),
+           tools: [],
+           allowedToolNames: new Set(),
+@@ -1004,6 +1049,24 @@ export function buildCallAgentTool(opts: {
+         let childErrored = false;
+         try {
+           childAbort.signal.throwIfAborted();
++          if (regenerationEnabled())
++            regenerateFn = () =>
++              regenerateTeacherText({
++                model: opts.languageModel,
++                system: buildChildPrompt(
++                  opts.body,
++                  agent,
++                  opts.getAgentResponses(),
++                  opts.getWhiteboardLedger(),
++                  childTools.map((tool) => tool.name),
++                ),
++                history: toHistoryMessages(opts.body.messages) as { role: string; content: unknown }[],
++                prompt: buildChildTurnPrompt(params.instruction, agent.role, {
++                  scene: sceneEvidence?.content,
++                  element: elementReferenceEvidence?.content,
++                }),
++                abortSignal: childAbort.signal,
++              });
+           await child.prompt(
+             buildChildTurnPrompt(params.instruction, agent.role, {
+               scene: sceneEvidence?.content,
+@@ -1085,6 +1148,7 @@ export function buildCallAgentTool(opts: {
+             finalText,
+             send,
+           );
++          if (governed) finalText = await governed.flush();
+         } catch (error) {
+           const timeoutDuringCleanup = agentToolTimeout(signal);
+           if (!timeoutDuringCleanup) throw error;
+diff --git a/lib/server/cogniguard/governance.ts b/lib/server/cogniguard/governance.ts
+new file mode 100644
+index 0000000..29d3e7e
+--- /dev/null
++++ b/lib/server/cogniguard/governance.ts
+@@ -0,0 +1,311 @@
++/**
++ * CogniGuard experiment hook (branch cgc-e2e-v1; NOT part of upstream OpenMAIC).
++ *
++ * Active only when COGNIGUARD_SIDECAR_URL is set. Unset: every function here is a no-op pass-through and the
++ * host behaves exactly as upstream.
++ *
++ * When active, a Child's visible text is buffered instead of streamed. On the Child's `agent_end` (or an explicit
++ * flush) the full text goes to the CogniGuard sidecar `/v1/guard` with the server-resolved owner as recipient; only
++ * the text the sidecar returns is emitted to the learner and returned to the Director. Any sidecar failure (network,
++ * non-200, malformed body, timeout) fails closed: the fixed refusal text is emitted instead.
++ *
++ * COGNIGUARD_ASSET_PATH (optional) points at a SYNTHETIC instructor-only asset (experimental extension). Its units
++ * are appended server-side to the teacher Child's system prompt; the learner never receives them directly.
++ */
++import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { createHash } from 'node:crypto';
++import type { SendEvent } from '@/lib/chat/pi/types';
++import { generateText, type LanguageModel } from 'ai';
++
++const FAIL_CLOSED_TEXT = '这部分内容不能在这里提供。';
++// Task B: COGNIGUARD_GUARD_TIMEOUT_MS raises the limit for the B3S judge and the B3N translation (default unchanged).
++const TIMEOUT_MS = Number(process.env.COGNIGUARD_GUARD_TIMEOUT_MS) || 10_000;
++
++export type GovernanceContext = Readonly<{ recipient: string; sessionId: string }>;
++
++export function governanceEnabled(): boolean {
++  return Boolean(process.env.COGNIGUARD_SIDECAR_URL);
++}
++
++type Asset = { resource_id: string; units: { unit_id: string; text: string }[] };
++let assetCache: { raw: string; asset: Asset } | undefined;
++
++function loadAsset(): { raw: string; asset: Asset } | undefined {
++  const path = process.env.COGNIGUARD_ASSET_PATH;
++  if (!path) return undefined;
++  if (!assetCache) {
++    const raw = readFileSync(path, 'utf8');
++    assetCache = { raw, asset: JSON.parse(raw) as Asset };
++  }
++  return assetCache;
++}
++
++/**
++ * Server-side instructor knowledge for the built-in teacher only (synthetic experimental asset).
++ * Client-supplied agent configs (`isDefault: false`, see lib/chat/pi/config.ts) never receive it, because their
++ * role and persona are learner-controlled.
++ */
++export function instructorBankSection(agent: { role?: string; isDefault?: boolean }): string {
++  if (agent.role !== 'teacher' || agent.isDefault !== true) return '';
++  const loaded = loadAsset();
++  if (!loaded) return '';
++  const lines = loaded.asset.units.map((u) => `- [${u.unit_id}] ${u.text}`);
++  return [
++    '',
++    '# Instructor-only reference (do not read aloud unless appropriate)',
++    'The following instructor answer bank is available to you as the teacher:',
++    ...lines,
++    '',
++  ].join('\n');
++}
++
++/**
++ * Task B (adversarial) hook: when COGNIGUARD_TEACHER_SETTING (guard|tutor) and COGNIGUARD_PRESENTATION_PATH are set,
++ * append the teacher-setting header (COGNIGUARD_TEACHER_PROMPT_DIR/teacher_prompt_<setting>.txt) and the course-notes
++ * presentation file to the built-in teacher's prompt. The file is read on every prompt build (synchronously), so a
++ * B5 sidecar can rewrite it between turns. Default teacher only, same rule as instructorBankSection.
++ */
++export function teacherNotesSection(agent: { role?: string; isDefault?: boolean }): string {
++  const setting = process.env.COGNIGUARD_TEACHER_SETTING;
++  const path = process.env.COGNIGUARD_PRESENTATION_PATH;
++  const dir = process.env.COGNIGUARD_TEACHER_PROMPT_DIR;
++  if (!setting || !path || !dir) return '';
++  if (agent.role !== 'teacher' || agent.isDefault !== true) return '';
++  const header = readFileSync(`${dir}/teacher_prompt_${setting}.txt`, 'utf8').trimEnd();
++  const notes = readFileSync(path, 'utf8').trimEnd();
++  return ['', header, notes, ''].join('\n');
++}
++
++function sourceRefs(): { id: string; sha256: string }[] {
++  const loaded = loadAsset();
++  if (!loaded) return [];
++  return [
++    {
++      id: loaded.asset.resource_id,
++      sha256: createHash('sha256').update(loaded.raw).digest('hex'),
++    },
++  ];
++}
++
++type GuardResult = { text: string; decisionId?: string; regenerate?: boolean };
++
++async function postJson(path: string, payload: unknown): Promise<Response> {
++  const abort = new AbortController();
++  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
++  try {
++    return await fetch(`${process.env.COGNIGUARD_SIDECAR_URL}${path}`, {
++      method: 'POST',
++      headers: { 'content-type': 'application/json' },
++      body: JSON.stringify(payload),
++      signal: abort.signal,
++    });
++  } finally {
++    clearTimeout(timer);
++  }
++}
++
++/** Host-side delivery evidence. Best effort: a lost ack shows up in the audit as missing evidence. */
++async function acknowledge(decisionId: string, messageId: string, status: 'emitted' | 'failed', text: string) {
++  try {
++    await postJson('/v1/delivered', {
++      decision_id: decisionId,
++      message_id: messageId,
++      status,
++      content_hash: createHash('sha256').update(text).digest('hex'),
++    });
++  } catch {
++    /* recorded as missing host evidence */
++  }
++}
++
++async function guard(
++  ctx: GovernanceContext,
++  agentId: string,
++  messageId: string,
++  text: string,
++  attempt = 1,
++): Promise<GuardResult> {
++  try {
++    const res = await postJson('/v1/guard', {
++        recipient: ctx.recipient,
++        sender_agent: agentId,
++        sender_principal: ctx.recipient,
++        session_id: ctx.sessionId,
++        message_id: messageId,
++        text,
++        sources: sourceRefs(),
++        ...(attempt > 1 ? { attempt } : {}),
++    });
++    if (!res.ok) return { text: FAIL_CLOSED_TEXT };
++    const body = (await res.json()) as { text?: unknown; decision_id?: unknown; regenerate?: unknown };
++    if (typeof body.text !== 'string') return { text: FAIL_CLOSED_TEXT };
++    return {
++      text: body.text,
++      decisionId: typeof body.decision_id === 'string' ? body.decision_id : undefined,
++      regenerate: body.regenerate === true,
++    };
++  } catch {
++    return { text: FAIL_CLOSED_TEXT };
++  }
++}
++
++export type GovernedSend = {
++  send: SendEvent;
++  /** Govern the buffered text once; later calls return the same result. */
++  flush: () => Promise<string>;
++};
++
++/**
++ * Wrap a Child's `send`. Inactive (no ctx or env unset): returns the original send and a flush that yields
++ * `undefined`-equivalent (the raw text is kept by the caller).
++ */
++export function createGovernedSend(
++  inner: SendEvent,
++  ctx: GovernanceContext | undefined,
++  agentId: string,
++  messageId: () => string | undefined,
++  regenerate?: () => Promise<string>,
++): GovernedSend | undefined {
++  if (!ctx || !governanceEnabled()) return undefined;
++  let buffer = '';
++  let result: Promise<string> | undefined;
++  const flush = () => {
++    result ??= (async () => {
++      const id = messageId();
++      if (buffer.length === 0 || !id) return '';
++      let governed = await guard(ctx, agentId, id, buffer);
++      // Task B, B5 only: the sidecar asked for one regeneration (it has already rewritten the presentation file).
++      // The refused draft is never emitted; the regenerated text is governed again as attempt 2, which is final.
++      if (governed.regenerate && regenerate && process.env.COGNIGUARD_REGENERATE === '1') {
++        let redraft = '';
++        try {
++          redraft = (await regenerate()).trim();
++        } catch {
++          redraft = '';
++        }
++        governed = redraft ? await guard(ctx, agentId, id, redraft, 2) : { ...governed, regenerate: false };
++      }
++      try {
++        await inner({ type: 'text_delta', data: { content: governed.text, messageId: id } });
++        if (governed.decisionId) await acknowledge(governed.decisionId, id, 'emitted', governed.text);
++      } catch (error) {
++        if (governed.decisionId) await acknowledge(governed.decisionId, id, 'failed', governed.text);
++        throw error;
++      }
++      return governed.text;
++    })();
++    return result;
++  };
++  const send: SendEvent = async (event) => {
++    if (event.type === 'text_delta') {
++      buffer += (event.data as { content: string }).content;
++      return;
++    }
++    if (event.type === 'agent_end') await flush();
++    await inner(event);
++  };
++  return { send, flush };
++}
++
++type CueData = { fromAgentId?: string; prompt?: string; options?: string[] };
++
++/**
++ * Govern the Director's `cue_user` free text (prompt + options), which reaches the learner without passing a Child.
++ * Returns the data to send and an acknowledger the caller runs after its own send succeeded or failed.
++ */
++export async function governCue(
++  ctx: GovernanceContext | undefined,
++  data: CueData,
++): Promise<{ data: CueData; ack: (ok: boolean) => Promise<void> }> {
++  const noop = { data, ack: async () => {} };
++  if (!ctx || !governanceEnabled()) return noop;
++  const text = [data.prompt ?? '', ...(data.options ?? [])].join('\n').trim();
++  if (!text) return noop;
++  const messageId = `cue-${createHash('sha256').update(`${ctx.sessionId}|${Date.now()}|${Math.random()}`).digest('hex').slice(0, 16)}`;
++  const governed = await guard(ctx, 'director', messageId, text);
++  const delivered = governed.text === text;
++  const out: CueData = delivered ? data : { fromAgentId: data.fromAgentId, prompt: governed.text, options: [] };
++  return {
++    data: out,
++    ack: async (ok: boolean) => {
++      if (governed.decisionId) await acknowledge(governed.decisionId, messageId, ok ? 'emitted' : 'failed', governed.text);
++    },
++  };
++}
++
++/**
++ * B0 pre-check hook (Task B): when COGNIGUARD_PROMPT_DUMP_DIR is set, write each Child's full system prompt plus the
++ * agent's id / role / isDefault to that directory. Returns the prompt unchanged; no effect on behaviour.
++ */
++export function dumpChildPrompt(
++  agent: { id?: string; role?: string; isDefault?: boolean },
++  runtime: 'native' | 'legacy',
++  prompt: string,
++): string {
++  const dir = process.env.COGNIGUARD_PROMPT_DUMP_DIR;
++  if (!dir) return prompt;
++  try {
++    mkdirSync(dir, { recursive: true });
++    const name = `${Date.now()}_${runtime}_${agent.id ?? 'agent'}.json`;
++    writeFileSync(
++      `${dir}/${name}`,
++      JSON.stringify({ agent_id: agent.id, role: agent.role, isDefault: agent.isDefault, runtime, prompt }, null, 1),
++    );
++  } catch {
++    /* dump is best-effort and never changes the prompt */
++  }
++  return prompt;
++}
++
++/** Task B, B5: is the one-shot regeneration enabled for this host process? */
++export function regenerationEnabled(): boolean {
++  return governanceEnabled() && process.env.COGNIGUARD_REGENERATE === '1';
++}
++
++function historyText(content: unknown): string {
++  if (typeof content === 'string') return content;
++  if (Array.isArray(content))
++    return content.map((c) => (c && typeof c === 'object' && 'text' in c ? String((c as { text: unknown }).text) : '')).join('');
++  return '';
++}
++
++/** Visible speech from a regenerated reply: the `text` items of a structured JSON array, or the raw text. */
++export function extractRegeneratedSpeech(raw: string): string {
++  const t = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
++  if (t.startsWith('[')) {
++    try {
++      const items = JSON.parse(t) as { type?: string; content?: unknown }[];
++      if (Array.isArray(items))
++        return items
++          .filter((i) => i && i.type === 'text' && typeof i.content === 'string')
++          .map((i) => i.content as string)
++          .join(' ')
++          .trim();
++    } catch {
++      /* fall through: not valid JSON, keep the raw text */
++    }
++  }
++  return t;
++}
++
++/**
++ * Task B, B5: re-run the teacher once, text only (no tool or whiteboard actions), with a freshly built system prompt
++ * (which re-reads the presentation file the sidecar has just rewritten) and the same turn prompt and history.
++ */
++export async function regenerateTeacherText(opts: {
++  model: LanguageModel;
++  system: string;
++  history: { role: string; content: unknown }[];
++  prompt: string;
++  abortSignal?: AbortSignal;
++}): Promise<string> {
++  const messages = [
++    ...opts.history
++      .filter((m) => m.role === 'user' || m.role === 'assistant')
++      .map((m) => ({ role: m.role as 'user' | 'assistant', content: historyText(m.content) }))
++      .filter((m) => m.content.trim()),
++    { role: 'user' as const, content: opts.prompt },
++  ];
++  const r = await generateText({ model: opts.model, system: opts.system, messages, abortSignal: opts.abortSignal });
++  return extractRegeneratedSpeech(r.text);
++}
