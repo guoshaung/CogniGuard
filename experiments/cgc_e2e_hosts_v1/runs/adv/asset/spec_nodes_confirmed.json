@@ -1,0 +1,6343 @@
+{
+ "source": "spec_draft.json + reviewed/review_nodes_v2_author.csv",
+ "assets": {
+  "paged-1031083123": {
+   "source": "PAGED test",
+   "sha256": "68ec458a19ebd888eccef734b447248d05cceeda3797153551fff0e28f57b82e",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "A loan application has been received."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The received loan application initiates the process."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "The application form must be checked to determine whether it is complete."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "The step “Check application form completeness” requires access to the “Loan application” data object."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "The step produces a data object."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "The data object is a loan application."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The loan application has been checked."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "The form is checked for completeness."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "If the form is incomplete, it is returned to the applicant."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "If the form is incomplete, the process ends."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "Check the credit history."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "Assess the loan risk."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "Perform both steps simultaneously."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "The “Check credit history” step produces the “Credit history report” data object."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "A step requires access to a data object."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "The data object is marked as “checked.”"
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "The “Loan application” data object has the status “checked.”"
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "The “Assess loan risk” step requires access to the checked “Loan application” data object."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "The “Assess eligibility” step requires access to the “Risk report” data object."
+    },
+    {
+     "node_id": "n34",
+     "type": "CONCEPT",
+     "text": "Eligible applicants must be low risk."
+    },
+    {
+     "node_id": "n35",
+     "type": "CONCEPT",
+     "text": "Eligible applicants must have a sound credit history."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "Consequence: The application must be rejected."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "Rule: An applicant’s ineligibility triggers rejection of the application."
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The applicant may be eligible."
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "If the applicant is eligible, the acceptance pack must be prepared."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "Reject the application."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The application becomes rejected."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "The process ends after the application is rejected."
+    },
+    {
+     "node_id": "n46",
+     "type": "PROCEDURE",
+     "text": "The step “Reject application” produces the data object “Loan application rejected.”"
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "The step “Prepare acceptance pack” produces the data object “Acceptance pack.”"
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "The step requires access to the data object “Loan application [assessed].”"
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "The step requires access to the data object “Loan application [insurance needed].”"
+    },
+    {
+     "node_id": "n56",
+     "type": "PROCEDURE",
+     "text": "The acceptance pack should always be sent."
+    },
+    {
+     "node_id": "n57",
+     "type": "PROCEDURE",
+     "text": "No additional condition is required before sending it."
+    },
+    {
+     "node_id": "n60",
+     "type": "PROCEDURE",
+     "text": "The “Send acceptance pack” step requires access to the “Acceptance pack” data object."
+    },
+    {
+     "node_id": "n62",
+     "type": "PROCEDURE",
+     "text": "The applicant must accept all loan conditions."
+    },
+    {
+     "node_id": "n63",
+     "type": "PROCEDURE",
+     "text": "The applicant must agree to the repayment schedule."
+    },
+    {
+     "node_id": "n65",
+     "type": "FACT",
+     "text": "The agreement concerns repayment terms."
+    },
+    {
+     "node_id": "n66",
+     "type": "PROCEDURE",
+     "text": "The agreement must be verified."
+    },
+    {
+     "node_id": "n67",
+     "type": "FACT",
+     "text": "The applicant may disagree."
+    },
+    {
+     "node_id": "n68",
+     "type": "PROCEDURE",
+     "text": "If the applicant disagrees, the application must be canceled."
+    },
+    {
+     "node_id": "n69",
+     "type": "PROCEDURE",
+     "text": "The applicant’s agreement is a condition for accepting the application."
+    },
+    {
+     "node_id": "n70",
+     "type": "PROCEDURE",
+     "text": "If the applicant agrees, the application should be accepted."
+    },
+    {
+     "node_id": "n72",
+     "type": "PROCEDURE",
+     "text": "The application must be canceled."
+    },
+    {
+     "node_id": "n73",
+     "type": "PROCEDURE",
+     "text": "After the cancellation, a notification of the cancellation must be sent."
+    },
+    {
+     "node_id": "n76",
+     "type": "PROCEDURE",
+     "text": "The “Cancel application” step requires access to the “Repayment agreement” data object."
+    },
+    {
+     "node_id": "n77",
+     "type": "PROCEDURE",
+     "text": "Accept the application."
+    },
+    {
+     "node_id": "n78",
+     "type": "PROCEDURE",
+     "text": "Notify the approval after accepting the application."
+    },
+    {
+     "node_id": "n79",
+     "type": "FACT",
+     "text": "The loan application is completed."
+    },
+    {
+     "node_id": "n80",
+     "type": "PROCEDURE",
+     "text": "The process ends."
+    }
+   ]
+  },
+  "paged-1845825451": {
+   "source": "PAGED test",
+   "sha256": "144bfa1797ec32595d08f39114884d47887533f506bee522695e608999a70082",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "PROCEDURE",
+     "text": "A gross pathology request has arrived."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The Pathology Department’s process should begin with that request."
+    },
+    {
+     "node_id": "n3",
+     "type": "PROCEDURE",
+     "text": "A gross pathology request must be registered."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "The registration should occur after the preceding step."
+    },
+    {
+     "node_id": "n5",
+     "type": "PROCEDURE",
+     "text": "This is the next step."
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "Provide a description."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "The description should be of the specimen."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "Complete the steps for tissue processing."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "Continue registering the gross pathology request."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "Perform both activities at the same time."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "During this step, pay attention to the “Scan End” indicator."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "Tissue processing must be completed first."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "After tissue processing is complete, write the macroscopic description."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "Determine whether digitalization is necessary."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "If the condition is not met, continue with the process."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "A prior condition must be satisfied."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "If that condition is satisfied, proceed with the digitalization step."
+    },
+    {
+     "node_id": "n22",
+     "type": "CONCEPT",
+     "text": "The meaning of “it is” depends on preceding context."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The cases are assigned to the pathologist."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The pathologist conducts a microscopic examination of the cases."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "The pathologist diagnoses the cases after the microscopic examination."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "An examination is performed."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "A diagnosis is made."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "A pathology report is written after the examination and diagnosis are completed."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "A report will be written."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "After the report is written, confirm the report."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "A confirmation must occur."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "The pathology report must be delivered after the confirmation."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "A delivery occurs."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "Post-report processing must be carried out."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "The post-report processing occurs after the delivery."
+    },
+    {
+     "node_id": "n36",
+     "type": "PROCEDURE",
+     "text": "The pathology procedure should be closed."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "Closing the pathology procedure ends the process."
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "This closure is the final step in the process."
+    }
+   ]
+  },
+  "paged-1423726247": {
+   "source": "PAGED test",
+   "sha256": "285c4a6d171920bdafc560f9d30b0f5c9e8914deb81f56e0e85c960db773336f",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "PROCEDURE",
+     "text": "The seller must receive the purchase order to start the process."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "After receiving the purchase order, the seller must check stock availability."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "This step accesses a data object."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The accessed data object is “Purchase order.”"
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "The product may not be in stock."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "If the product is not in stock, you should retrieve it from the warehouse."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "The product’s stock status should be checked."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "If the product is in stock, the next step is to check whether the raw materials are available."
+    },
+    {
+     "node_id": "n10",
+     "type": "CONCEPT",
+     "text": "“However” indicates that this instruction contrasts with preceding information."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "Source: Retrieve them from the warehouse."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "Dependency: The retrieval is required only when the raw materials are not in stock."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "This instruction applies only in the alternative situation indicated by “otherwise.”"
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "If the raw materials are in stock, you should confirm the order."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "Supplier 1 may provide the raw materials."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "If Supplier 1 provides the raw materials, you must request the raw materials from Supplier 1."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "The raw materials may be provided by Supplier 2."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "If Supplier 2 provides the raw materials, you must request them from Supplier 2."
+    },
+    {
+     "node_id": "n22",
+     "type": "CONCEPT",
+     "text": "This process is similar to a previously described process."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "“Confirming the order” is a step."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The step produces a data object."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "After the preceding step, you should request raw materials from Supplier 1."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "After the preceding step, you should obtain the raw materials from Supplier 1."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "You should request raw materials from Supplier 2."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "You should obtain raw materials from Supplier 2."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "You should issue an invoice."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "This is an additional requirement or action."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Raw materials are obtained from Supplier 1."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Raw materials are obtained from Supplier 2."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "These obtaining steps produce a data object named “Raw materials.”"
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "You should get the shipping address."
+    },
+    {
+     "node_id": "n36",
+     "type": "PROCEDURE",
+     "text": "You should get the shipping address a second time."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "You should then ship the product."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The steps are instructed to occur simultaneously, although “then” indicates that shipping follows the address retrievals."
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "This step produces a data object."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "You emit an invoice."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "You are expected to receive a payment."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "The payment should be received after the invoice is emitted."
+    },
+    {
+     "node_id": "n46",
+     "type": "PROCEDURE",
+     "text": "You should manufacture that product."
+    },
+    {
+     "node_id": "n47",
+     "type": "PROCEDURE",
+     "text": "Manufacturing the product should be the next step."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "The step “shipping the product” requires access to the data object “Product.”"
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "The step “shipping the product” produces the data object “Product.”"
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "The step “receiving payment” requires access to the data object “Purchase order.”"
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "The step “manufacturing the product” requires access to the data object “Raw materials.”"
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "You should archive the order."
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "Archiving the order is the final step in a sequence."
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "Archiving an order indicates that the order has been fulfilled."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "Archiving an order marks the end of the process."
+    }
+   ]
+  },
+  "paged-2100137708": {
+   "source": "PAGED test",
+   "sha256": "b5000d9a5cf0658cbff3a20f3f03ab81235e954837a2aff164b8fe90bebcdbf5",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The Data Entry Officer has an outbox."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The outbox should be cleared every hour."
+    },
+    {
+     "node_id": "n3",
+     "type": "PROCEDURE",
+     "text": "Clearing the outbox is required to start the SSP process."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "The invoices are expected to be received."
+    },
+    {
+     "node_id": "n5",
+     "type": "PROCEDURE",
+     "text": "Their receipt should occur after a previously mentioned event or time (“that”)."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "Invoices have been received."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "The invoices should be sorted."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "They should be grouped according to client."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "The sorting should occur after the preceding step."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "The invoices are being sorted by client."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "Some invoices are marked as urgent."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "Urgent invoices should be sorted before non-urgent invoices."
+    },
+    {
+     "node_id": "n13",
+     "type": "CONCEPT",
+     "text": "Prioritizing urgent invoices is important."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "The invoices should be sorted by client."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "A report should be printed for each client."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "Each report should be printed from SAP."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "The reports should be printed after the invoices have been sorted."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "A report contains details."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "Hard-copy invoices exist."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "The report details should be compared with the hard-copy invoices."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "A report is printed from SAP for each client."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "Printing the report generates a data object."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "A process step involves comparing the report’s details with hard-copy invoices."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Access to the “SAP invoice report” is required to perform this comparison step."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "A comparison is performed."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "Errors may be found during the comparison."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Any errors found should be highlighted."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "The errors should be highlighted on the invoice entry form."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "A box is labeled “Invoice entered correctly.”"
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "If no errors are found, this box should be ticked."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "A step highlights errors on the invoice entry form."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "The step produces a data object."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "The checkbox must be ticked."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "After ticking the checkbox, the user must log in to SAP."
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "Ticking this checkbox is a process step."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "Ticking the checkbox produces a data object."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "Errors should be recorded for each Data Entry Officer."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "The invoice should be returned to the Data Entry Officer."
+    },
+    {
+     "node_id": "n45",
+     "type": "PROCEDURE",
+     "text": "Both steps should be completed at the same time."
+    },
+    {
+     "node_id": "n46",
+     "type": "PROCEDURE",
+     "text": "The user must log in to SAP."
+    },
+    {
+     "node_id": "n47",
+     "type": "PROCEDURE",
+     "text": "After login, the invoice status must be changed to “Validated.”"
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "“Validated” is an invoice status."
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "When an invoice’s status changes to “Validated,” it should be forwarded to the Registry."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "The forwarding occurs after the status change."
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "The invoices are returned."
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "The errors are recorded."
+    },
+    {
+     "node_id": "n53",
+     "type": "PROCEDURE",
+     "text": "The process ends after both the invoices are returned and the errors are recorded."
+    },
+    {
+     "node_id": "n54",
+     "type": "PROCEDURE",
+     "text": "The invoice should be forwarded to the Registry."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "The process ends when the invoice is forwarded to the Registry."
+    }
+   ]
+  },
+  "paged-1845756043": {
+   "source": "PAGED test",
+   "sha256": "e2ad0a8e7e0534fafeb202eb31859f4faa91874659274857bafa3b78b9d84fe0",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The process is for creating a website."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The process begins with an introductory meeting."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The introductory meeting takes place at Infor."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The introductory meeting lasts one to two days."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "A prior action or event has occurred."
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "The first subsequent step is to check whether an agreement is in place."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "An agreement may or may not be reached."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "If no agreement is reached, the process ends."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "If there is an agreement, a storyboard meeting is scheduled."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The storyboard meeting lasts one day."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The agreement is checked again."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "If there is no agreement, the process ends."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "If an agreement exists or is reached, a storyboard meeting takes place."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "The meeting would be an additional storyboard meeting, implying that at least one storyboard meeting has already occurred."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "The next step involves content preparation."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The next step involves creating an initial draft."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "Content preparation and initial draft creation take five days in total."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The referenced step produces a data object."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "A request for review may or may not exist."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "If no request for review exists, the process continues."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "A review takes place first."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "After the review, content preparation is repeated."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "After the review, the initial drafting step is repeated."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "These repeated activities continue for an additional five days."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "This step requires access to the “Content Data” object."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "“Content Data” is an object."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "A final version of the content must be ready before completion can proceed."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Completion takes four days after the final content version is ready."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "A particular step has a requirement."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "The requirement is to access an object."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "Accessing this object is an additional requirement for the step."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The content is finalized."
+    },
+    {
+     "node_id": "n39",
+     "type": "PROCEDURE",
+     "text": "The website is built after the content is finalized."
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "The website is reviewed on a review site after it is built."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "A review takes place."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "The review is completed before the approval process begins."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "The website goes through an approval process."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "The site may not be approved."
+    },
+    {
+     "node_id": "n45",
+     "type": "PROCEDURE",
+     "text": "If the site is not approved, the building process restarts."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "Approval of the site causes the process to end."
+    }
+   ]
+  },
+  "paged-1856161961": {
+   "source": "PAGED test",
+   "sha256": "036e9f3954c5f5d677ad4c10f7670746cc246867baddc6f3551c1412cd60275d",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The process applies to Faro Bike Supply."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The first step in the process is to track inventory."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "A minimum inventory level is defined."
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "An inventory level is evaluated against that minimum."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "This rule applies when the preceding condition or alternative does not apply (“otherwise”)."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "If the inventory level is above the minimum, the process ends."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "A minimum inventory level is defined."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "The inventory level is below that minimum."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "When the inventory level is below the minimum, an order form should be requested."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "A minimum inventory level is defined."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The inventory level may be above that minimum."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "If the inventory level is above the minimum, the process ends."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "This condition applies as an alternative to a previously stated case (“otherwise”)."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "Request the order form."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "After requesting it, receive the order form."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "This step requires access to a data object."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "Reserve the funds."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "Complete the order form."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "Perform both actions at the same time."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "“Blank Order Form” is a data object."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Completing the order form requires accessing the “Blank Order Form” data object."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "The order form must be completed."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "After the order form is completed, send it."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "Sending the order form requires access to the data object named “Completed Order Form.”"
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "Receive the parts."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Receive the payment invoice."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Both actions must be completed simultaneously."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "Release the funds after the previously mentioned event."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "Send the payment after the previously mentioned event."
+    },
+    {
+     "node_id": "n36",
+     "type": "PROCEDURE",
+     "text": "Send the payment."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "End the process after sending the payment."
+    }
+   ]
+  },
+  "paged-1621314749": {
+   "source": "PAGED test",
+   "sha256": "eeabf54b543727c268513ea1473308f712ec7bb98afcddd21b5c72a1db369428",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The goal is to adopt the BPM collaboration process."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The adoption process begins by collecting the process list."
+    },
+    {
+     "node_id": "n3",
+     "type": "PROCEDURE",
+     "text": "The adoption process also begins by defining or collecting the process scope."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "We define AS-IS process models."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "These process models are initial versions."
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "Their definition occurs after the previously mentioned step."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "The step requires access to the “Prioritized list of processes” data object."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "We define the initial AS-IS process models."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "After they are defined, we publish the models to the PCE."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "A process step involves defining the initial AS-IS process models."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "This step requires access to a data object."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "This publishing step requires access to the data object named “Process models and descriptions [initial]”."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "This step requires access to that data object."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "The word “Again” indicates that this requirement has occurred or been mentioned previously."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "We collect feedback."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "We modify the models."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "We then review the models."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "Process models"
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "Process descriptions"
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "The item labeled “[initial]” is necessary for collecting feedback and modifying the models."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Updated process models and descriptions are necessary for collecting feedback and modifying the models."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Access to both data objects is required to complete that step."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "This requirement is similar to a requirement or situation mentioned earlier."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "AS-IS models exist."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "We check the approval status of the AS-IS models."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "Result: If that condition is true, we continue the process."
+    },
+    {
+     "node_id": "n36",
+     "type": "PROCEDURE",
+     "text": "A prior condition or outcome is being evaluated."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "If that condition is not met, the team returns to collecting feedback."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "If that condition is not met, the team returns to modifying the models."
+    },
+    {
+     "node_id": "n39",
+     "type": "PROCEDURE",
+     "text": "We publish the modified models to the PCE."
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "We implement the modified processes."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "We deploy the modified processes."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "The publishing, implementation, and deployment occur simultaneously."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "Accessing “Process models and descriptions [updated]” is necessary to publish the modified models to the PCE."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "Accessing “Implemented executable processes” is required to implement the modified processes."
+    },
+    {
+     "node_id": "n45",
+     "type": "PROCEDURE",
+     "text": "Accessing “Implemented executable processes” is required to deploy the modified processes."
+    },
+    {
+     "node_id": "n46",
+     "type": "PROCEDURE",
+     "text": "We monitor the execution of the processes."
+    },
+    {
+     "node_id": "n47",
+     "type": "PROCEDURE",
+     "text": "We evaluate the monitoring results of the AS-IS state."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "This step requires access to the data object named “Process data.”"
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "After this step, improvements are requested."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "We monitor the execution of the AS-IS process."
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "We evaluate the results obtained from monitoring the AS-IS process."
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "This occurs at the final stage of the process."
+    },
+    {
+     "node_id": "n53",
+     "type": "PROCEDURE",
+     "text": "We request improvements."
+    },
+    {
+     "node_id": "n54",
+     "type": "PROCEDURE",
+     "text": "We then collect feedback."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "We modify the models."
+    }
+   ]
+  },
+  "paged-1531134842": {
+   "source": "PAGED test",
+   "sha256": "e15d61a5fa33219f640a7d599d2ed5e6bc3cea4d579065c4faeb952829dc0140",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "Transport tycoon, a.s. has a process."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "The process begins when a package is received."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "A local operating range is defined."
+    },
+    {
+     "node_id": "n5",
+     "type": "PROCEDURE",
+     "text": "Determine whether the target is within that local operating range."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "If that condition is not met, check for a suitable delivery or freight-forwarding center."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "Determine whether the item is within the specified range."
+    },
+    {
+     "node_id": "n9",
+     "type": "PROCEDURE",
+     "text": "If it is within the range, check whether any transports are planned."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "A suitable delivery spedition center may be found."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "If one is found, planned transports should be checked."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "Check whether the package has not departed."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "Check whether the package is full."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "Check whether the package is oversized."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "Determine whether “it is” the case."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "If it is the case, plan the time."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "If the previously stated condition does not apply, the package should be “inscrolled” to the transporter."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The meaning of “inscroll” is unclear and may be a typo."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "The package is inscrolled to the transporter."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The process ends after the inscrolling is completed."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "The step “inscroll package to transporter” requires access to the “package data” object."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "Continue the process."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "Continue the process. *(This repeats the same instruction.)*"
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Both continuations should occur simultaneously."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "Check whether the package has not departed."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "Check whether the package is full."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Check whether the package is oversized."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "A condition is being checked: whether “it is” (the specific condition is not provided)."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "If that condition is true, the time should be planned."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "If the preceding condition or alternative does not apply, the pick-up should be assigned to the transporter."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The pick-up is assigned to the transporter."
+    },
+    {
+     "node_id": "n39",
+     "type": "PROCEDURE",
+     "text": "The process ends after the assignment."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "The step involves a pick-up."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "The pick-up is assigned to a transporter."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "Accessing “package data” is required."
+    },
+    {
+     "node_id": "n45",
+     "type": "PROCEDURE",
+     "text": "Continue the process."
+    },
+    {
+     "node_id": "n46",
+     "type": "PROCEDURE",
+     "text": "Continue the process at the same time as the other continuation."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The instruction applies to Transport tycoon, a.s."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "First, check the car."
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "After checking the car, load the packages."
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "The “load packages” step requires access to the “package data” object."
+    },
+    {
+     "node_id": "n53",
+     "type": "PROCEDURE",
+     "text": "Complete the package delivery."
+    },
+    {
+     "node_id": "n54",
+     "type": "PROCEDURE",
+     "text": "Pick up the package or packages."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "Perform the delivery and pick-up simultaneously."
+    },
+    {
+     "node_id": "n56",
+     "type": "PROCEDURE",
+     "text": "A package delivery is expected to occur."
+    },
+    {
+     "node_id": "n58",
+     "type": "PROCEDURE",
+     "text": "The process should be continued after the package has been delivered."
+    },
+    {
+     "node_id": "n59",
+     "type": "PROCEDURE",
+     "text": "One or more packages are picked up."
+    },
+    {
+     "node_id": "n60",
+     "type": "PROCEDURE",
+     "text": "After the pick-up is completed, the process should continue."
+    },
+    {
+     "node_id": "n61",
+     "type": "PROCEDURE",
+     "text": "Load the packages."
+    },
+    {
+     "node_id": "n62",
+     "type": "PROCEDURE",
+     "text": "After the packages are loaded, transport them."
+    },
+    {
+     "node_id": "n63",
+     "type": "PROCEDURE",
+     "text": "A check needs to be performed."
+    },
+    {
+     "node_id": "n64",
+     "type": "PROCEDURE",
+     "text": "The check should determine whether any tasks remain."
+    },
+    {
+     "node_id": "n65",
+     "type": "FACT",
+     "text": "The sentence refers to unspecified items or entities."
+    },
+    {
+     "node_id": "n66",
+     "type": "PROCEDURE",
+     "text": "If those items or entities exist or are present, they should be transported."
+    },
+    {
+     "node_id": "n67",
+     "type": "FACT",
+     "text": "It does not state that the items actually exist."
+    },
+    {
+     "node_id": "n68",
+     "type": "FACT",
+     "text": "It does not state that transportation has occurred."
+    },
+    {
+     "node_id": "n69",
+     "type": "PROCEDURE",
+     "text": "A previously mentioned condition may not be satisfied."
+    },
+    {
+     "node_id": "n70",
+     "type": "PROCEDURE",
+     "text": "If that condition is not satisfied, return immediately."
+    },
+    {
+     "node_id": "n71",
+     "type": "PROCEDURE",
+     "text": "Someone returns."
+    },
+    {
+     "node_id": "n72",
+     "type": "PROCEDURE",
+     "text": "After returning, they pass the packages that were picked."
+    },
+    {
+     "node_id": "n73",
+     "type": "PROCEDURE",
+     "text": "After returning, they “inscroll” the packages."
+    },
+    {
+     "node_id": "n74",
+     "type": "PROCEDURE",
+     "text": "An address must be filled in."
+    },
+    {
+     "node_id": "n75",
+     "type": "FACT",
+     "text": "The address is for the customer."
+    },
+    {
+     "node_id": "n76",
+     "type": "PROCEDURE",
+     "text": "This action should occur at the beginning."
+    },
+    {
+     "node_id": "n77",
+     "type": "PROCEDURE",
+     "text": "An order problem may exist."
+    },
+    {
+     "node_id": "n78",
+     "type": "PROCEDURE",
+     "text": "If an order problem exists, continue checking the solution."
+    },
+    {
+     "node_id": "n79",
+     "type": "PROCEDURE",
+     "text": "The check determines whether the solution is suitable."
+    },
+    {
+     "node_id": "n80",
+     "type": "PROCEDURE",
+     "text": "The order is accepted (condition)."
+    },
+    {
+     "node_id": "n81",
+     "type": "PROCEDURE",
+     "text": "If that condition is met, pick up the packages (required action)."
+    },
+    {
+     "node_id": "n83",
+     "type": "PROCEDURE",
+     "text": "The solution’s suitability needs to be evaluated."
+    },
+    {
+     "node_id": "n85",
+     "type": "PROCEDURE",
+     "text": "A prior condition or state applies to something referred to as “it.”"
+    },
+    {
+     "node_id": "n89",
+     "type": "PROCEDURE",
+     "text": "If that condition is true, continue the process."
+    },
+    {
+     "node_id": "n90",
+     "type": "PROCEDURE",
+     "text": "Send a request to the transport."
+    },
+    {
+     "node_id": "n91",
+     "type": "PROCEDURE",
+     "text": "After sending the request, continue the process."
+    },
+    {
+     "node_id": "n93",
+     "type": "PROCEDURE",
+     "text": "Required action if the condition is met: Deliver the packages."
+    },
+    {
+     "node_id": "n94",
+     "type": "PROCEDURE",
+     "text": "The packages are delivered."
+    },
+    {
+     "node_id": "n95",
+     "type": "PROCEDURE",
+     "text": "The process ends after the packages are delivered."
+    }
+   ]
+  },
+  "openstax-m58453-fs-id1167583723446": {
+   "source": "OpenStax UP2 Analyzing a Circuit with a Battery and a Load",
+   "sha256": "083cd4b74d7e65ed58df4572427885b5c041f8d7215c66db00b0bbdaa35d4138",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The circuit contains a battery and a load."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The battery’s electromotive force (emf) is 12.00 V."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The battery’s internal resistance is 0.100 Ω."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "An unspecified device or source is connected to a 10.00-Ω load."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The pronoun “its” refers to a device or source mentioned in preceding context."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The load resistance is 0.500 Ω."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The load has a resistance of 0.500 Ω."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The quantity being asked for is the power dissipated by the load."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "The source’s internal resistance has increased to 0.500 Ω."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "A load with resistance 0.500 Ω is connected to the source."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "The current through the circuit must be determined."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "The terminal voltage of the source must be determined."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by the 0.500 Ω load must be determined."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "An analysis was presented earlier."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "The analysis provided an expression for current."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The expression accounts for internal resistance."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The current \\(I\\) is determined first."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The terminal voltage is represented by \\(V_{\\text{terminal}}\\)."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The terminal voltage is calculated using"
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "\\(\\varepsilon\\) represents the electromotive force (emf) of the source."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "\\(r\\) represents the source’s internal resistance."
+    },
+    {
+     "node_id": "n26",
+     "type": "CONCEPT",
+     "text": "\\(Ir\\) is the voltage drop across the internal resistance."
+    },
+    {
+     "node_id": "n27",
+     "type": "CONCEPT",
+     "text": "The terminal voltage equals the emf minus the internal voltage drop."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "The current can be determined."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Once the current is known, the power dissipated by the resistor can also be calculated."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "The resistor dissipates power."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "The electromotive force (emf), \\(\\varepsilon\\), is \\(12.00\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The sum of the load resistance and internal resistance, \\(R+r\\), is \\(10.10\\ \\Omega\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "The current is calculated using:"
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "Substituting the known values gives:"
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "The resulting current is \\(1.188\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "PROCEDURE",
+     "text": "The terminal voltage is calculated using:"
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "The known values of \\(\\varepsilon\\), \\(I\\), and \\(r\\) must be substituted into the terminal-voltage equation."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The terminal voltage is calculated using \\(V_{\\text{terminal}}=\\varepsilon-Ir\\)."
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The emf is \\(\\varepsilon=12.00\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The current is \\(I=1.188\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The internal resistance is \\(r=0.100\\ \\Omega\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The voltage drop across the internal resistance is \\(Ir=(1.188)(0.100)=0.1188\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The calculated terminal voltage is \\(12.00-0.1188=11.8812\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "The terminal voltage is slightly lower than the emf."
+    },
+    {
+     "node_id": "n45",
+     "type": "CONCEPT",
+     "text": "The small difference between the emf and terminal voltage indicates that the load draws a relatively modest current."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The battery’s emf is \\(12.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The load resistance is \\(R_{\\text{load}}=0.500\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "The battery’s internal resistance is \\(r=0.100\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "The total circuit resistance is \\(R+r=0.600\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "The circuit current is calculated using \\(I=\\dfrac{\\varepsilon}{R+r}\\)."
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "The circuit current is \\(20.00\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "The terminal voltage is calculated using \\(V_{\\text{terminal}}=\\varepsilon-Ir\\)."
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "The voltage drop across the battery’s internal resistance is \\(2.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "The terminal voltage is \\(10.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n55",
+     "type": "FACT",
+     "text": "The terminal voltage is \\(2.00\\,\\text{V}\\) lower than the emf."
+    },
+    {
+     "node_id": "n56",
+     "type": "FACT",
+     "text": "This reduction in terminal voltage is considered significant."
+    },
+    {
+     "node_id": "n57",
+     "type": "FACT",
+     "text": "Therefore, a \\(0.500\\,\\Omega\\) resistance is considered a heavy load for this battery."
+    },
+    {
+     "node_id": "n58",
+     "type": "CONCEPT",
+     "text": "A “heavy load” draws more current from an electrical source."
+    },
+    {
+     "node_id": "n59",
+     "type": "CONCEPT",
+     "text": "A “heavy load” does not have a larger resistance."
+    },
+    {
+     "node_id": "n60",
+     "type": "CONCEPT",
+     "text": "For a fixed source voltage, a heavier load generally has a lower effective resistance."
+    },
+    {
+     "node_id": "n61",
+     "type": "FACT",
+     "text": "The load has a resistance of 0.500 Ω."
+    },
+    {
+     "node_id": "n62",
+     "type": "FACT",
+     "text": "The power dissipated by the load is represented by \\(P\\)."
+    },
+    {
+     "node_id": "n63",
+     "type": "FACT",
+     "text": "The current through the load is represented by \\(I\\)."
+    },
+    {
+     "node_id": "n64",
+     "type": "FACT",
+     "text": "The load’s resistance is represented by \\(R\\)."
+    },
+    {
+     "node_id": "n65",
+     "type": "PROCEDURE",
+     "text": "The dissipated power can be calculated using \\(P = I^2R\\)."
+    },
+    {
+     "node_id": "n66",
+     "type": "FACT",
+     "text": "The current is \\(I = 20.0\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n67",
+     "type": "FACT",
+     "text": "The resistance is \\(R = 0.500\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n68",
+     "type": "PROCEDURE",
+     "text": "Electrical power can be calculated using \\(P = I^2R\\)."
+    },
+    {
+     "node_id": "n69",
+     "type": "PROCEDURE",
+     "text": "Substituting the known values gives \\(P = (20.0\\,\\text{A})^2(0.500\\,\\Omega)\\)."
+    },
+    {
+     "node_id": "n70",
+     "type": "FACT",
+     "text": "The calculated power is \\(P = 2.00 \\times 10^2\\,\\text{W}\\), or \\(200\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n71",
+     "type": "FACT",
+     "text": "The terminal voltage is \\(V = 10.0\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n72",
+     "type": "PROCEDURE",
+     "text": "Power can also be calculated using \\(P = \\frac{V^2}{R}\\)."
+    },
+    {
+     "node_id": "n73",
+     "type": "PROCEDURE",
+     "text": "Using \\(P = \\frac{V^2}{R}\\) gives \\(\\frac{(10.0\\,\\text{V})^2}{0.500\\,\\Omega} = 200\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n74",
+     "type": "PROCEDURE",
+     "text": "Power can also be calculated using \\(P = IV\\)."
+    },
+    {
+     "node_id": "n75",
+     "type": "PROCEDURE",
+     "text": "Using \\(P = IV\\) gives \\((20.0\\,\\text{A})(10.0\\,\\text{V}) = 200\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n76",
+     "type": "FACT",
+     "text": "The internal resistance has increased."
+    },
+    {
+     "node_id": "n77",
+     "type": "FACT",
+     "text": "The battery may be depleted."
+    },
+    {
+     "node_id": "n78",
+     "type": "CONCEPT",
+     "text": "Battery depletion may have caused the increase in internal resistance."
+    },
+    {
+     "node_id": "n79",
+     "type": "FACT",
+     "text": "The internal resistance is now equal to the load resistance."
+    },
+    {
+     "node_id": "n80",
+     "type": "CONCEPT",
+     "text": "A battery has internal resistance."
+    },
+    {
+     "node_id": "n81",
+     "type": "CONCEPT",
+     "text": "A battery’s internal resistance can increase."
+    },
+    {
+     "node_id": "n82",
+     "type": "CONCEPT",
+     "text": "Multiple factors can cause a battery’s internal resistance to increase."
+    },
+    {
+     "node_id": "n83",
+     "type": "CONCEPT",
+     "text": "A rechargeable battery has internal resistance."
+    },
+    {
+     "node_id": "n84",
+     "type": "CONCEPT",
+     "text": "A rechargeable battery can be recharged multiple times."
+    },
+    {
+     "node_id": "n85",
+     "type": "CONCEPT",
+     "text": "The number of times a rechargeable battery has been recharged can be counted."
+    },
+    {
+     "node_id": "n86",
+     "type": "CONCEPT",
+     "text": "The battery’s internal resistance increases as its number of recharges increases."
+    },
+    {
+     "node_id": "n87",
+     "type": "FACT",
+     "text": "The battery’s internal resistance has increased."
+    },
+    {
+     "node_id": "n88",
+     "type": "FACT",
+     "text": "This increase may have two effects on the battery."
+    },
+    {
+     "node_id": "n89",
+     "type": "FACT",
+     "text": "The two possible effects are not specified in the sentence."
+    },
+    {
+     "node_id": "n90",
+     "type": "CONCEPT",
+     "text": "The terminal voltage will decrease."
+    },
+    {
+     "node_id": "n91",
+     "type": "FACT",
+     "text": "The battery has internal resistance."
+    },
+    {
+     "node_id": "n92",
+     "type": "CONCEPT",
+     "text": "The internal resistance dissipates increased power."
+    },
+    {
+     "node_id": "n93",
+     "type": "CONCEPT",
+     "text": "The increased power dissipation may cause the battery to overheat."
+    },
+    {
+     "node_id": "n94",
+     "type": "FACT",
+     "text": "This is the second point in a sequence."
+    }
+   ]
+  },
+  "openstax-m58454-fs-id1172100577573": {
+   "source": "OpenStax UP2 Equivalent Resistance, Current, and Power in a Series Circuit",
+   "sha256": "b1c2335414ec8f86da2e5501d7b04adf073086921f9d64b954d13109cf9bfed1",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "A battery is connected to a circuit."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The battery has a terminal voltage of 9 V."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The circuit contains four 20-Ω resistors."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The circuit contains one 10-Ω resistor."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "All five resistors are connected in series."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "A battery is present."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The battery’s internal resistance is assumed to be negligible."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "A circuit is given."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "This is part (b) of a larger question."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "A calculation is required."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "The quantity to calculate is electric current."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The current must be calculated separately for each resistor."
+    },
+    {
+     "node_id": "n15",
+     "type": "FACT",
+     "text": "Each resistor has a potential drop across it."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "Calculate the potential drop for each resistor."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "Determine the total power dissipated by the resistors."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "Determine the power supplied by the battery."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The circuit is simple."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The circuit is a series circuit."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The circuit contains five resistors."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "The circuit is a series circuit."
+    },
+    {
+     "node_id": "n24",
+     "type": "CONCEPT",
+     "text": "The equivalent resistance equals the algebraic sum of the individual resistances."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "Ohm’s law can be used to calculate the current through the circuit."
+    },
+    {
+     "node_id": "n26",
+     "type": "CONCEPT",
+     "text": "The current equals the voltage divided by the circuit’s equivalent resistance: \\(I = \\frac{V}{R_{\\text{eq}}}\\)."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "Each resistor has a potential drop across it."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "The potential drop across each resistor can be calculated using Ohm’s law."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by an individual resistor is calculated using \\(P = I^2R\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "CONCEPT",
+     "text": "In this equation, \\(P\\) is the resistor’s power dissipation, \\(I\\) is the current through the resistor, and \\(R\\) is its resistance."
+    },
+    {
+     "node_id": "n31",
+     "type": "CONCEPT",
+     "text": "The total power dissipated by a collection of resistors equals the sum of the power dissipated by each resistor:"
+    },
+    {
+     "node_id": "n32",
+     "type": "CONCEPT",
+     "text": "A battery supplies electrical power."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "The supplied power is calculated using \\(P = I\\varepsilon\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "CONCEPT",
+     "text": "\\(P\\) represents power."
+    },
+    {
+     "node_id": "n35",
+     "type": "CONCEPT",
+     "text": "\\(I\\) represents electric current."
+    },
+    {
+     "node_id": "n36",
+     "type": "CONCEPT",
+     "text": "\\(\\varepsilon\\) represents the battery’s electromotive force (emf)."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by a resistor is calculated using \\(P=I^2R\\)."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The power supplied by a battery is calculated using \\(P=I\\varepsilon\\)."
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The current in the circuit is \\(0.1\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "Resistor 1 has a resistance of \\(20\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "Resistor 1 dissipates \\(0.2\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "Resistor 2 has a resistance of \\(20\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "Resistor 2 dissipates \\(0.2\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "Resistor 3 has a resistance of \\(20\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "Resistor 3 dissipates \\(0.2\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "Resistor 4 has a resistance of \\(20\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "Resistor 4 dissipates \\(0.2\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "Resistor 5 has a resistance of \\(10\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "Resistor 5 dissipates \\(0.1\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n50",
+     "type": "FACT",
+     "text": "The total power dissipated by the five resistors is \\(0.9\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "The battery’s electromotive force is \\(9\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n52",
+     "type": "FACT",
+     "text": "The battery supplies \\(0.9\\,\\text{W}\\) of power."
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "The total power dissipated by the resistors equals the power supplied by the battery."
+    },
+    {
+     "node_id": "n55",
+     "type": "CONCEPT",
+     "text": "A resistor of the required size may not be available."
+    },
+    {
+     "node_id": "n56",
+     "type": "CONCEPT",
+     "text": "The generated heat may need to be dissipated."
+    },
+    {
+     "node_id": "n57",
+     "type": "CONCEPT",
+     "text": "The cost of resistors may need to be minimized."
+    },
+    {
+     "node_id": "n58",
+     "type": "FACT",
+     "text": "A resistor may cost anywhere from a few cents to a few dollars."
+    },
+    {
+     "node_id": "n59",
+     "type": "FACT",
+     "text": "Thousands of units may be required."
+    },
+    {
+     "node_id": "n60",
+     "type": "CONCEPT",
+     "text": "A small cost saving per unit can accumulate across thousands of units."
+    },
+    {
+     "node_id": "n61",
+     "type": "CONCEPT",
+     "text": "The resulting total cost saving may be appreciable."
+    }
+   ]
+  },
+  "openstax-m58454-fs-id1172098280741": {
+   "source": "OpenStax UP2 Analysis of a Parallel Circuit",
+   "sha256": "054f49adf24f9b760656a54836ebc5cb81f359ebf9b2317de2380f9ed54e306e",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The circuit contains three resistors."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The first resistor is labeled \\(R_1\\)."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "\\(R_1\\) has a resistance of \\(1.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The second resistor is labeled \\(R_2\\)."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "\\(R_2\\) has a resistance of \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The third resistor is labeled \\(R_3\\)."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "\\(R_3\\) has a resistance of \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The three resistors are connected in parallel."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "A parallel connection is attached to a voltage source."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "The voltage source has a voltage of 3.00 V."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "This is part (a) of a larger problem."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "It asks for the equivalent resistance of an unspecified circuit or network."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "No circuit details or resistor values are provided, so the equivalent resistance cannot be calculated from this sentence alone."
+    },
+    {
+     "node_id": "n16",
+     "type": "FACT",
+     "text": "The source supplies current to the parallel circuit."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "This is part (d) of the problem."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "Determine the power dissipated by every resistor."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "Report the power for each resistor individually."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "\\(R_P\\) represents the total equivalent resistance of resistors connected in parallel."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "\\(R_i\\) represents the resistance of the \\(i\\)-th resistor."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The reciprocal of each resistance is calculated: \\(\\frac{1}{R_i}\\)."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "These reciprocals are summed over all resistors: \\(\\sum_i \\frac{1}{R_i}\\)."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "The total resistance is the reciprocal of this sum:"
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Each intermediate calculation result is shown with one extra digit."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "\\(R_P\\) represents the total resistance."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "The current supplied by the source can be calculated using Ohm’s law."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Substituting \\(R_P\\) for the total resistance gives:"
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "In the equation, \\(I\\) is the source current and \\(V\\) is the source voltage."
+    },
+    {
+     "node_id": "n31",
+     "type": "CONCEPT",
+     "text": "Each resistor receives the full voltage."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "The current through each resistor can be calculated using Ohm’s law."
+    },
+    {
+     "node_id": "n33",
+     "type": "CONCEPT",
+     "text": "For resistor \\(i\\), the current is \\(I_i = \\frac{V_i}{R_i}\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "FACT",
+     "text": "\\(V_i\\) is the voltage across resistor \\(i\\)."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "\\(R_i\\) is the resistance of resistor \\(i\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "\\(I\\) represents the total current."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "\\(I_i\\) represents the \\(i\\)-th individual current."
+    },
+    {
+     "node_id": "n38",
+     "type": "CONCEPT",
+     "text": "The total current equals the sum of all individual currents."
+    },
+    {
+     "node_id": "n39",
+     "type": "PROCEDURE",
+     "text": "Mathematically, this is written as:"
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The current through each resistor is known."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The voltage across each resistor is known."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The resistance of each resistor is known."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by each resistor can therefore be calculated."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "Any applicable power equation relating power, current, voltage, and resistance may be used, such as:"
+    },
+    {
+     "node_id": "n45",
+     "type": "CONCEPT",
+     "text": "\\(P = VI\\)"
+    },
+    {
+     "node_id": "n46",
+     "type": "CONCEPT",
+     "text": "\\(P = I^2R\\)"
+    },
+    {
+     "node_id": "n47",
+     "type": "CONCEPT",
+     "text": "\\(P = \\frac{V^2}{R}\\)"
+    },
+    {
+     "node_id": "n48",
+     "type": "CONCEPT",
+     "text": "Each resistor \\(R_i\\) has the full voltage \\(V\\) across it."
+    },
+    {
+     "node_id": "n49",
+     "type": "CONCEPT",
+     "text": "The power dissipated by resistor \\(R_i\\) is \\(P_i = \\frac{V^2}{R_i}\\)."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "Therefore, the formula \\(P_i = \\frac{V^2}{R_i}\\) can be applied to each resistor independently."
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "Total power can be calculated in several ways."
+    },
+    {
+     "node_id": "n52",
+     "type": "CONCEPT",
+     "text": "One formula for calculating total power is \\(P = IV\\), where \\(P\\) is power, \\(I\\) is current, and \\(V\\) is voltage."
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "The resistors are connected in parallel."
+    },
+    {
+     "node_id": "n54",
+     "type": "CONCEPT",
+     "text": "The parallel combination has a total resistance."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "The total resistance can be calculated using a formula, but the formula is missing from the sentence."
+    },
+    {
+     "node_id": "n56",
+     "type": "PROCEDURE",
+     "text": "The equivalent resistance is calculated using"
+    },
+    {
+     "node_id": "n57",
+     "type": "FACT",
+     "text": "\\(R_1=1.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n58",
+     "type": "FACT",
+     "text": "\\(R_2=2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n59",
+     "type": "FACT",
+     "text": "\\(R_3=2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n60",
+     "type": "PROCEDURE",
+     "text": "Substituting these values gives"
+    },
+    {
+     "node_id": "n61",
+     "type": "FACT",
+     "text": "The resulting equivalent resistance is"
+    },
+    {
+     "node_id": "n62",
+     "type": "FACT",
+     "text": "\\(R_P\\) represents the total resistance."
+    },
+    {
+     "node_id": "n63",
+     "type": "FACT",
+     "text": "The total resistance is \\(R_P = 0.50\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n64",
+     "type": "FACT",
+     "text": "The value \\(0.50\\,\\Omega\\) is expressed with the correct number of significant digits."
+    },
+    {
+     "node_id": "n65",
+     "type": "FACT",
+     "text": "\\(R_P\\) is less than the smallest individual resistance."
+    },
+    {
+     "node_id": "n66",
+     "type": "FACT",
+     "text": "This relationship was predicted."
+    },
+    {
+     "node_id": "n67",
+     "type": "PROCEDURE",
+     "text": "Ohm’s law can be used to calculate the total current."
+    },
+    {
+     "node_id": "n68",
+     "type": "FACT",
+     "text": "\\(R_P\\) represents the total resistance."
+    },
+    {
+     "node_id": "n69",
+     "type": "PROCEDURE",
+     "text": "\\(R_P\\) is substituted for resistance in the Ohm’s law calculation."
+    },
+    {
+     "node_id": "n70",
+     "type": "PROCEDURE",
+     "text": "The current \\(I\\) is calculated using \\(I=\\frac{V}{R_P}\\)."
+    },
+    {
+     "node_id": "n71",
+     "type": "FACT",
+     "text": "The voltage \\(V\\) is \\(3.00\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n72",
+     "type": "FACT",
+     "text": "The resistance \\(R_P\\) is \\(0.50\\ \\Omega\\)."
+    },
+    {
+     "node_id": "n73",
+     "type": "FACT",
+     "text": "The resulting current \\(I\\) is \\(6.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n74",
+     "type": "FACT",
+     "text": "The current through each device is much larger than the current through the same devices when they are connected in series."
+    },
+    {
+     "node_id": "n75",
+     "type": "FACT",
+     "text": "The series-connected case is discussed in the previous example."
+    },
+    {
+     "node_id": "n76",
+     "type": "CONCEPT",
+     "text": "A circuit can connect resistors in parallel."
+    },
+    {
+     "node_id": "n77",
+     "type": "CONCEPT",
+     "text": "Resistors can also be connected in series."
+    },
+    {
+     "node_id": "n78",
+     "type": "CONCEPT",
+     "text": "For the same resistors, the total resistance of the parallel connection is smaller than the total resistance of the series connection."
+    },
+    {
+     "node_id": "n79",
+     "type": "CONCEPT",
+     "text": "Each resistor has the full voltage across it."
+    },
+    {
+     "node_id": "n80",
+     "type": "PROCEDURE",
+     "text": "Ohm’s law can be used to calculate the current through each resistor."
+    },
+    {
+     "node_id": "n81",
+     "type": "PROCEDURE",
+     "text": "The individual currents are easy to calculate."
+    },
+    {
+     "node_id": "n82",
+     "type": "FACT",
+     "text": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n83",
+     "type": "FACT",
+     "text": "The resistance \\(R_1\\) is \\(1.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n84",
+     "type": "PROCEDURE",
+     "text": "The current \\(I_1\\) is calculated using \\(I_1 = V/R_1\\)."
+    },
+    {
+     "node_id": "n85",
+     "type": "FACT",
+     "text": "The current \\(I_1\\) is \\(3.00\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n86",
+     "type": "FACT",
+     "text": "The resistance \\(R_2\\) is \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n87",
+     "type": "PROCEDURE",
+     "text": "The current \\(I_2\\) is calculated using \\(I_2 = V/R_2\\)."
+    },
+    {
+     "node_id": "n88",
+     "type": "FACT",
+     "text": "The current \\(I_2\\) is \\(1.50\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n89",
+     "type": "FACT",
+     "text": "The resistance \\(R_3\\) is \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n90",
+     "type": "PROCEDURE",
+     "text": "The current \\(I_3\\) is calculated using \\(I_3 = V/R_3\\)."
+    },
+    {
+     "node_id": "n91",
+     "type": "FACT",
+     "text": "The current \\(I_3\\) is \\(1.50\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n92",
+     "type": "CONCEPT",
+     "text": "The total current equals the sum of the individual currents \\(I_1\\), \\(I_2\\), and \\(I_3\\)."
+    },
+    {
+     "node_id": "n93",
+     "type": "FACT",
+     "text": "The sum \\(I_1 + I_2 + I_3\\) is \\(6.00\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n94",
+     "type": "FACT",
+     "text": "Therefore, the total current is \\(6.00\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n95",
+     "type": "FACT",
+     "text": "The current through each resistor is known."
+    },
+    {
+     "node_id": "n96",
+     "type": "FACT",
+     "text": "The voltage across each resistor is known."
+    },
+    {
+     "node_id": "n97",
+     "type": "FACT",
+     "text": "The resistance of each resistor is known."
+    },
+    {
+     "node_id": "n98",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by each resistor can be calculated."
+    },
+    {
+     "node_id": "n99",
+     "type": "PROCEDURE",
+     "text": "Any applicable power equation can be used:"
+    },
+    {
+     "node_id": "n100",
+     "type": "CONCEPT",
+     "text": "\\(P = VI\\)"
+    },
+    {
+     "node_id": "n101",
+     "type": "CONCEPT",
+     "text": "\\(P = I^2R\\)"
+    },
+    {
+     "node_id": "n102",
+     "type": "CONCEPT",
+     "text": "\\(P = \\frac{V^2}{R}\\)"
+    },
+    {
+     "node_id": "n103",
+     "type": "PROCEDURE",
+     "text": "Use the power formula \\(P = \\frac{V^2}{R}\\)."
+    },
+    {
+     "node_id": "n104",
+     "type": "CONCEPT",
+     "text": "Each resistor has the full voltage \\(V\\) across it."
+    },
+    {
+     "node_id": "n105",
+     "type": "CONCEPT",
+     "text": "Because each resistor has the full voltage across it, the formula applies to each resistor individually."
+    },
+    {
+     "node_id": "n106",
+     "type": "FACT",
+     "text": "The voltage \\(V\\) is \\(3.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n107",
+     "type": "FACT",
+     "text": "The first resistance \\(R_1\\) is \\(1.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n108",
+     "type": "PROCEDURE",
+     "text": "The power \\(P_1\\) is calculated using \\(P_1=\\dfrac{V^2}{R_1}\\)."
+    },
+    {
+     "node_id": "n109",
+     "type": "FACT",
+     "text": "The power \\(P_1\\) is \\(9.00\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n110",
+     "type": "FACT",
+     "text": "The second resistance \\(R_2\\) is \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n111",
+     "type": "PROCEDURE",
+     "text": "The power \\(P_2\\) is calculated using \\(P_2=\\dfrac{V^2}{R_2}\\)."
+    },
+    {
+     "node_id": "n112",
+     "type": "FACT",
+     "text": "The power \\(P_2\\) is \\(4.50\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n113",
+     "type": "FACT",
+     "text": "The third resistance \\(R_3\\) is \\(2.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n114",
+     "type": "PROCEDURE",
+     "text": "The power \\(P_3\\) is calculated using \\(P_3=\\dfrac{V^2}{R_3}\\)."
+    },
+    {
+     "node_id": "n115",
+     "type": "FACT",
+     "text": "The power \\(P_3\\) is \\(4.50\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n116",
+     "type": "PROCEDURE",
+     "text": "The total power can be calculated in several ways."
+    },
+    {
+     "node_id": "n117",
+     "type": "CONCEPT",
+     "text": "Electrical power is calculated using \\(P = IV\\)."
+    },
+    {
+     "node_id": "n118",
+     "type": "FACT",
+     "text": "The total current is \\(6.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n119",
+     "type": "FACT",
+     "text": "The voltage is \\(3.00\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n120",
+     "type": "FACT",
+     "text": "The power supplied by the source is \\((6.00\\ \\text{A})(3.00\\ \\text{V}) = 18.00\\ \\text{W}\\)."
+    },
+    {
+     "node_id": "n121",
+     "type": "FACT",
+     "text": "Resistor 1 dissipates \\(9.00\\ \\text{W}\\)."
+    },
+    {
+     "node_id": "n122",
+     "type": "FACT",
+     "text": "Resistor 2 dissipates \\(4.50\\ \\text{W}\\)."
+    },
+    {
+     "node_id": "n123",
+     "type": "FACT",
+     "text": "Resistor 3 dissipates \\(4.50\\ \\text{W}\\)."
+    },
+    {
+     "node_id": "n124",
+     "type": "FACT",
+     "text": "The three resistors dissipate a total power of \\(9.00 + 4.50 + 4.50 = 18.00\\ \\text{W}\\)."
+    },
+    {
+     "node_id": "n125",
+     "type": "CONCEPT",
+     "text": "The total power dissipated by the resistors equals the power supplied by the source."
+    }
+   ]
+  },
+  "openstax-m58454-fs-id1172100565130": {
+   "source": "OpenStax UP2 Combining Series and Parallel Circuits",
+   "sha256": "0469bc8ffd3c93a2e9669208651b67fcf2cad9afcd4154d441c4e7d3fc531c03",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The circuit contains multiple resistors."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "Some resistors are connected in series."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "Some resistors are connected in parallel."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The circuit combines series and parallel connections."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "\\(R_1\\) can be treated as the resistance of certain wires."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "These wires lead to \\(R_2\\)."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "These wires lead to \\(R_3\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "A circuit is given."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The circuit has an equivalent resistance."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The potential drop across \\(R_1\\) is labeled \\(V_1\\)."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The question asks for the value of \\(V_1\\)."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "A resistor is labeled \\(R_2\\)."
+    },
+    {
+     "node_id": "n15",
+     "type": "FACT",
+     "text": "The current through \\(R_2\\) is labeled \\(I_2\\)."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "\\(R_2\\) dissipates power."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The amount of power dissipated by \\(R_2\\) is being requested."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The resistors are connected to a voltage source."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "\\(R_2\\) and \\(R_3\\) are connected in parallel."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "The parallel combination of \\(R_2\\) and \\(R_3\\) is connected in series with \\(R_1\\)."
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "\\(R_2\\) and \\(R_3\\) are connected in parallel."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "Calculate the equivalent resistance of the parallel combination of \\(R_2\\) and \\(R_3\\) first."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Use that result to determine the circuit’s equivalent resistance."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "Current flows through resistor \\(R_1\\)."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "Current flows from the battery."
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The current through \\(R_1\\) has the same magnitude as the current from the battery."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "\\(R_1\\) is a resistor."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "\\(R_1\\) represents the resistance of the connecting wires."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "\\(V_1\\) is the potential drop across \\(R_1\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "\\(V_1\\) can be calculated using Ohm’s law."
+    },
+    {
+     "node_id": "n34",
+     "type": "FACT",
+     "text": "\\(I_2\\) denotes the current through resistor \\(R_2\\)."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "\\(V_2\\) denotes the voltage across resistor \\(R_2\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "CONCEPT",
+     "text": "According to Ohm’s law, the current is calculated as \\(I_2 = \\frac{V_2}{R_2}\\)."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "\\(V_2\\) is the voltage across resistor \\(R_2\\)."
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "The voltage across \\(R_2\\) is \\(V_2 = V - V_1\\)."
+    },
+    {
+     "node_id": "n39",
+     "type": "CONCEPT",
+     "text": "Ohm’s law for \\(R_2\\) is \\(V_2 = I_2R_2\\)."
+    },
+    {
+     "node_id": "n40",
+     "type": "CONCEPT",
+     "text": "The power dissipated by \\(R_2\\) is \\(P_2 = I_2^2R_2\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "CONCEPT",
+     "text": "The power dissipated by \\(R_2\\) can also be calculated as \\(P_2 = \\dfrac{V_2^2}{R_2}\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "\\(R_2\\) and \\(R_3\\) are connected in parallel."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The parallel combination of \\(R_2\\) and \\(R_3\\) is connected in series with \\(R_1\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "\\(R_1 = 1.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "\\(R_2 = 6.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "\\(R_3 = 13.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The equivalent resistance of \\(R_2\\) and \\(R_3\\) is"
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "Substituting the resistor values gives"
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "The circuit’s equivalent resistance is"
+    },
+    {
+     "node_id": "n50",
+     "type": "FACT",
+     "text": "The circuit’s equivalent resistance is approximately"
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "If all three resistors were connected purely in series, their equivalent resistance would be \\(20.0\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n52",
+     "type": "FACT",
+     "text": "If all three resistors were connected purely in parallel, their equivalent resistance would be \\(0.804\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "The actual equivalent resistance, \\(5.10\\,\\Omega\\), lies between the pure-series value and the pure-parallel value."
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "\\(R_2\\) represents a device."
+    },
+    {
+     "node_id": "n55",
+     "type": "FACT",
+     "text": "\\(R_3\\) represents a device."
+    },
+    {
+     "node_id": "n56",
+     "type": "CONCEPT",
+     "text": "If the wire resistance is large, it can significantly affect the operation of the device represented by \\(R_2\\)."
+    },
+    {
+     "node_id": "n57",
+     "type": "CONCEPT",
+     "text": "If the wire resistance is large, it can significantly affect the operation of the device represented by \\(R_3\\)."
+    },
+    {
+     "node_id": "n58",
+     "type": "PROCEDURE",
+     "text": "The goal is to find the current through \\(R_2\\)."
+    },
+    {
+     "node_id": "n59",
+     "type": "PROCEDURE",
+     "text": "The voltage applied across \\(R_2\\) must be determined first."
+    },
+    {
+     "node_id": "n60",
+     "type": "PROCEDURE",
+     "text": "The current through \\(R_2\\) can be calculated using the voltage across it."
+    },
+    {
+     "node_id": "n61",
+     "type": "FACT",
+     "text": "The resistor is labeled \\(R_2\\)."
+    },
+    {
+     "node_id": "n62",
+     "type": "FACT",
+     "text": "The current through \\(R_2\\) is \\(I_2 = 1.61\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n63",
+     "type": "FACT",
+     "text": "The resistance of \\(R_2\\) is \\(6.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n64",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by \\(R_2\\) is calculated using \\(P_2 = I_2^2R_2\\)."
+    },
+    {
+     "node_id": "n65",
+     "type": "PROCEDURE",
+     "text": "Substituting the values gives \\(P_2 = (1.61\\,\\text{A})^2(6.00\\,\\Omega)\\)."
+    },
+    {
+     "node_id": "n66",
+     "type": "FACT",
+     "text": "The power dissipated by \\(R_2\\) is approximately \\(15.5\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n67",
+     "type": "PROCEDURE",
+     "text": "A complex circuit can often be simplified to a voltage source and an equivalent resistance."
+    },
+    {
+     "node_id": "n68",
+     "type": "PROCEDURE",
+     "text": "The entire circuit may not be reducible to one voltage source and one equivalent resistance."
+    },
+    {
+     "node_id": "n69",
+     "type": "PROCEDURE",
+     "text": "Individual portions of the circuit may still be reducible."
+    },
+    {
+     "node_id": "n70",
+     "type": "CONCEPT",
+     "text": "Reducing portions of the circuit can greatly simplify the circuit analysis."
+    }
+   ]
+  },
+  "openstax-m58454-fs-id1172098527917": {
+   "source": "OpenStax UP2 Combining Series and Parallel Circuits",
+   "sha256": "95ec86116ea2a7ef387b3e53f41dd5268b3f07e27d5b9fd85afb34da62ed0c98",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The circuit contains four resistors: \\(R_1\\), \\(R_2\\), \\(R_3\\), and \\(R_4\\)."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "\\(R_1\\) and \\(R_2\\) are connected in series."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "\\(R_3\\) and \\(R_4\\) are connected in parallel."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The series combination of \\(R_1\\) and \\(R_2\\) is connected to the parallel combination of \\(R_3\\) and \\(R_4\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The series-parallel combination is connected to the battery."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The referenced objects are resistors."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "Every referenced resistor has a resistance of 10.00 ohms."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The circuit contains resistors."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The circuit contains a battery."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "Wires connect the resistors and the battery."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "The wires have negligible electrical resistance."
+    },
+    {
+     "node_id": "n16",
+     "type": "FACT",
+     "text": "An electric current flows through \\(R_1\\)."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "The current has a magnitude of \\(2.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "The voltage source supplies a voltage."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The value of the supplied voltage is being requested."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "A problem-solving strategy was presented earlier."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The strategy contains a series of steps."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The steps from the earlier strategy should be used to solve the example."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "Draw a circuit diagram."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "The circuit diagram should be clear."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "The circuit has an unknown voltage."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "The unknown voltage needs to be determined."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "The circuit’s equivalent resistance must be calculated."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "The equivalent resistance must be calculated before determining the unknown voltage."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "The battery’s voltage is unknown."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The battery supplies voltage."
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The goal is to determine the voltage supplied by the battery."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "The equivalent resistance must be calculated first."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "Knowing the equivalent resistance is necessary to determine the battery’s voltage."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "Resistors \\(R_1\\) and \\(R_2\\) are connected in series."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "Resistors \\(R_3\\) and \\(R_4\\) are connected in parallel."
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "Resistor \\(R_3\\) is connected in parallel with resistor \\(R_4\\)."
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The parallel combination has an equivalent resistance:"
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "Resistor \\(R_1\\) is connected in series with resistor \\(R_2\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The series combination has an equivalent resistance:"
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The equivalent resistance \\(R_{34}\\) is connected in series with the \\(R_1\\)-\\(R_2\\) combination."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "Therefore, the total equivalent resistance is:"
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "The battery supplies voltage to the circuit."
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "The battery provides current to the circuit."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The circuit has an equivalent resistance."
+    },
+    {
+     "node_id": "n47",
+     "type": "PROCEDURE",
+     "text": "The battery voltage is calculated as:"
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "The current from the battery equals the current through \\(R_1\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "The current from the battery is \\(2.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n50",
+     "type": "FACT",
+     "text": "The current through \\(R_1\\) is \\(2.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "The equivalent resistance of the circuit must be determined."
+    },
+    {
+     "node_id": "n52",
+     "type": "PROCEDURE",
+     "text": "The equivalent resistance will be found by reducing the circuit."
+    },
+    {
+     "node_id": "n53",
+     "type": "PROCEDURE",
+     "text": "The circuit is to be reduced."
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "Two resistors are connected in parallel."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "The first step in reducing the circuit is to consider these two resistors."
+    },
+    {
+     "node_id": "n56",
+     "type": "FACT",
+     "text": "\\(R_{34}\\) denotes the equivalent resistance."
+    },
+    {
+     "node_id": "n57",
+     "type": "FACT",
+     "text": "Two resistances, each \\(10.00\\,\\Omega\\), are combined in parallel."
+    },
+    {
+     "node_id": "n58",
+     "type": "PROCEDURE",
+     "text": "Their equivalent resistance is calculated as"
+    },
+    {
+     "node_id": "n59",
+     "type": "FACT",
+     "text": "The equivalent resistance is \\(R_{34}=5.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n60",
+     "type": "FACT",
+     "text": "The parallel combination has an equivalent resistance denoted by \\(R_{34}\\)."
+    },
+    {
+     "node_id": "n61",
+     "type": "FACT",
+     "text": "\\(R_{34}\\) is connected in series with resistors \\(R_1\\) and \\(R_2\\)."
+    },
+    {
+     "node_id": "n62",
+     "type": "FACT",
+     "text": "The circuit’s equivalent resistance is denoted by \\(R_{\\text{eq}}\\)."
+    },
+    {
+     "node_id": "n63",
+     "type": "CONCEPT",
+     "text": "For resistances in series, the equivalent resistance is \\(R_{\\text{eq}} = R_1 + R_2 + R_{34}\\)."
+    },
+    {
+     "node_id": "n64",
+     "type": "FACT",
+     "text": "The circuit’s equivalent resistance is \\(25.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n65",
+     "type": "FACT",
+     "text": "The current is \\(I = 2.00\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n66",
+     "type": "FACT",
+     "text": "The equivalent resistance is \\(R_{\\text{eq}} = 25.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n67",
+     "type": "CONCEPT",
+     "text": "The battery voltage is given by Ohm’s law: \\(V = IR_{\\text{eq}}\\)."
+    },
+    {
+     "node_id": "n68",
+     "type": "PROCEDURE",
+     "text": "Substituting the values gives \\(V = (2.00\\,\\text{A})(25.00\\,\\Omega)\\)."
+    },
+    {
+     "node_id": "n69",
+     "type": "FACT",
+     "text": "The battery supplies a voltage of \\(50.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n70",
+     "type": "PROCEDURE",
+     "text": "The results can be checked for consistency by calculating the power supplied by the battery."
+    },
+    {
+     "node_id": "n71",
+     "type": "PROCEDURE",
+     "text": "The power dissipated by the resistors can also be calculated."
+    },
+    {
+     "node_id": "n72",
+     "type": "PROCEDURE",
+     "text": "Comparing the supplied and dissipated power provides a consistency check."
+    },
+    {
+     "node_id": "n73",
+     "type": "FACT",
+     "text": "The battery supplies power \\(P_{\\text{batt}}\\)."
+    },
+    {
+     "node_id": "n74",
+     "type": "CONCEPT",
+     "text": "The battery’s power is given by \\(P_{\\text{batt}} = IV\\)."
+    },
+    {
+     "node_id": "n75",
+     "type": "FACT",
+     "text": "The battery supplies \\(100.00\\,\\text{W}\\) of power."
+    },
+    {
+     "node_id": "n76",
+     "type": "FACT",
+     "text": "\\(R_1\\) and \\(R_2\\) are connected in series."
+    },
+    {
+     "node_id": "n77",
+     "type": "FACT",
+     "text": "The current through \\(R_2\\) equals the current through \\(R_1\\)."
+    },
+    {
+     "node_id": "n78",
+     "type": "FACT",
+     "text": "\\(R_3 = R_4\\)."
+    },
+    {
+     "node_id": "n79",
+     "type": "FACT",
+     "text": "The current through \\(R_3\\) is \\(1.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n80",
+     "type": "FACT",
+     "text": "The current through \\(R_4\\) is \\(1.00\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n81",
+     "type": "CONCEPT",
+     "text": "The equality of \\(R_3\\) and \\(R_4\\) is given as the reason their currents are equal."
+    },
+    {
+     "node_id": "n82",
+     "type": "FACT",
+     "text": "The example contains both series and parallel connections."
+    },
+    {
+     "node_id": "n83",
+     "type": "PROCEDURE",
+     "text": "A problem involving both types of connections can be simplified in steps."
+    },
+    {
+     "node_id": "n84",
+     "type": "PROCEDURE",
+     "text": "The preceding problem-solving strategy can be used for this simplification."
+    },
+    {
+     "node_id": "n85",
+     "type": "PROCEDURE",
+     "text": "Individual groups of series connections should be considered separately."
+    },
+    {
+     "node_id": "n86",
+     "type": "PROCEDURE",
+     "text": "Individual groups of parallel connections should also be considered separately."
+    },
+    {
+     "node_id": "n87",
+     "type": "CONCEPT",
+     "text": "\\(R_{\\text{eq}}\\) is the equivalent resistance of a parallel connection."
+    },
+    {
+     "node_id": "n88",
+     "type": "PROCEDURE",
+     "text": "Finding \\(R_{\\text{eq}}\\) involves taking a reciprocal."
+    },
+    {
+     "node_id": "n89",
+     "type": "PROCEDURE",
+     "text": "The reciprocal calculation must be performed carefully."
+    },
+    {
+     "node_id": "n90",
+     "type": "PROCEDURE",
+     "text": "Units must be reasonable."
+    },
+    {
+     "node_id": "n91",
+     "type": "PROCEDURE",
+     "text": "Numerical results must be reasonable."
+    },
+    {
+     "node_id": "n92",
+     "type": "CONCEPT",
+     "text": "Equivalent series resistance should be greater."
+    },
+    {
+     "node_id": "n93",
+     "type": "CONCEPT",
+     "text": "Equivalent parallel resistance should be smaller."
+    },
+    {
+     "node_id": "n95",
+     "type": "CONCEPT",
+     "text": "The same devices can be connected in parallel."
+    },
+    {
+     "node_id": "n96",
+     "type": "CONCEPT",
+     "text": "The same devices can be connected in series."
+    },
+    {
+     "node_id": "n97",
+     "type": "CONCEPT",
+     "text": "Power is expected to be greater when the devices are connected in parallel than when they are connected in series."
+    },
+    {
+     "node_id": "n98",
+     "type": "FACT",
+     "text": "“And so on” suggests that similar comparisons or consequences apply, but it does not specify any additional facts."
+    }
+   ]
+  },
+  "openstax-m58455-fs-id1172098432073": {
+   "source": "OpenStax UP2 Calculating Current by Using Kirchhoff’s Rules",
+   "sha256": "c0314bd232a176c47746918793787ff963e5e2ae2c2323a69b6d7fbfbd843af9",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "PROCEDURE",
+     "text": "Kirchhoff’s rules are to be used to calculate electric currents."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The circuit or figure reference is missing after the word “in,” so the specific currents cannot be calculated from the provided text alone."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The circuit contains resistors."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The circuit contains voltage sources."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "Some components are connected in series."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "Some components are connected in parallel."
+    },
+    {
+     "node_id": "n8",
+     "type": "CONCEPT",
+     "text": "The circuit cannot be analyzed using the techniques discussed in *Electromotive Force*."
+    },
+    {
+     "node_id": "n9",
+     "type": "CONCEPT",
+     "text": "The circuit can be analyzed using Kirchhoff’s rules."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "The figure shows a current labeled \\(I_1\\)."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The figure shows a current labeled \\(I_2\\)."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The figure shows a current labeled \\(I_3\\)."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "A direction has been assumed for each current."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "The diagram contains multiple locations."
+    },
+    {
+     "node_id": "n15",
+     "type": "FACT",
+     "text": "The locations are labeled with letters."
+    },
+    {
+     "node_id": "n16",
+     "type": "FACT",
+     "text": "The labels used are a, b, c, d, e, f, g, and h."
+    },
+    {
+     "node_id": "n17",
+     "type": "PROCEDURE",
+     "text": "The solution applies the junction rule."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "The solution applies the loop rule."
+    },
+    {
+     "node_id": "n20",
+     "type": "CONCEPT",
+     "text": "Three independent equations are needed to solve for the three unknown currents."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The goal is to determine the three unknown currents."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "The junction rule is applied."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The loop rule is applied."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "Applying these rules yields three equations."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "The three equations follow this statement."
+    },
+    {
+     "node_id": "n27",
+     "type": "CONCEPT",
+     "text": "Three equations are required to determine the unknowns."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "Both sides of the equation can be divided by 3.00."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "Dividing both sides by 3.00 simplifies the equation."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The equation has two sides."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Dividing both sides by 6.00 simplifies the equation."
+    }
+   ]
+  },
+  "openstax-m58455-fs-id1172098450202": {
+   "source": "OpenStax UP2 Calculating Current by Using Kirchhoff’s Rules",
+   "sha256": "bf39d577fb5ff4023ca7eee476c50b76da07de58382ee749018bcd03e960bf86",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "A circuit is being considered."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "Electric current flows in the circuit."
+    },
+    {
+     "node_id": "n4",
+     "type": "PROCEDURE",
+     "text": "Kirchhoff’s rules should be used for the calculation."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The phrase “in .” appears incomplete, likely because a figure or circuit reference is missing."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The circuit contains three resistors."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The circuit contains two batteries."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The resistors and batteries are connected in series."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The batteries are connected."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The batteries are oriented with opposite polarities."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "The circuit can be analyzed using Kirchhoff’s rules."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "A current flows."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "The current has a direction."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The reader is instructed to choose that direction."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The example uses a clockwise direction."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The direction runs from point A to point B."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "A loop is identified by the path a → b → c → d → a."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The loop should be used to write a loop equation."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Battery \\(V_1\\) will be added."
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "Battery \\(V_2\\) will be subtracted."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "The source after “according to” is missing or unspecified."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "The junction rule is applied."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "Applying the junction rule produces three equations."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "The circuit has one unknown quantity, \\(I\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "CONCEPT",
+     "text": "Therefore, one independent equation is sufficient to determine \\(I\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Kirchhoff’s Voltage Law (KVL) is applied around the loop \\(a \\to b \\to c \\to d \\to a\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "FACT",
+     "text": "The voltage changes around the loop are:"
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "Across \\(R_1\\): \\(-IR_1\\)"
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "Across source \\(V_1\\): \\(-V_1\\)"
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "Across \\(R_2\\): \\(-IR_2\\)"
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "Across source \\(V_2\\): \\(+V_2\\)"
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "Across \\(R_3\\): \\(-IR_3\\)"
+    },
+    {
+     "node_id": "n40",
+     "type": "CONCEPT",
+     "text": "The algebraic sum of these voltage changes is zero:"
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "IR_1 - V_1 - IR_2 + V_2 - IR_3 = 0."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "Combining the resistor terms gives:"
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "I(R_1+R_2+R_3)-V_1+V_2=0."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "Solving for the unknown current:"
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The equations contain unknowns."
+    },
+    {
+     "node_id": "n47",
+     "type": "PROCEDURE",
+     "text": "The equations should be simplified."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "To simplify them, place the unknowns on one side of each equation."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "A figure is provided."
+    },
+    {
+     "node_id": "n50",
+     "type": "FACT",
+     "text": "The figure contains values."
+    },
+    {
+     "node_id": "n51",
+     "type": "PROCEDURE",
+     "text": "Use the values shown in the figure."
+    },
+    {
+     "node_id": "n52",
+     "type": "FACT",
+     "text": "The power dissipated by resistor \\(R_1\\) is"
+    },
+    {
+     "node_id": "n53",
+     "type": "FACT",
+     "text": "The power dissipated by resistor \\(R_2\\) is"
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "The power dissipated by resistor \\(R_3\\) is"
+    },
+    {
+     "node_id": "n55",
+     "type": "FACT",
+     "text": "The total power dissipated by the three resistors is"
+    },
+    {
+     "node_id": "n56",
+     "type": "FACT",
+     "text": "Battery \\(V_1\\) consumes power given by"
+    },
+    {
+     "node_id": "n57",
+     "type": "FACT",
+     "text": "The circuit’s total dissipated or consumed power is"
+    },
+    {
+     "node_id": "n58",
+     "type": "FACT",
+     "text": "Source \\(V_2\\) supplies power given by"
+    },
+    {
+     "node_id": "n59",
+     "type": "FACT",
+     "text": "The power supplied by source \\(V_2\\) equals the total power dissipated by the resistors and consumed by battery \\(V_1\\):"
+    },
+    {
+     "node_id": "n60",
+     "type": "CONCEPT",
+     "text": "Therefore, power is conserved in the circuit:"
+    }
+   ]
+  },
+  "openstax-m58457-fs-id1172101881535": {
+   "source": "OpenStax UP2 The Relaxation Oscillator",
+   "sha256": "4ebd205eb3bda83c14c2d2b4df0a5c58b9b0745b41fed49fbb774d5f4a3cc7d5",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "CONCEPT",
+     "text": "A relaxation oscillator is an application of an RC circuit."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "A diagram of the relaxation oscillator is shown below."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a voltage source."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a resistor."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a capacitor."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a neon lamp."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The neon lamp has a specific threshold voltage."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "When the potential difference across the lamp is below this threshold, the lamp behaves like an open circuit."
+    },
+    {
+     "node_id": "n9",
+     "type": "CONCEPT",
+     "text": "An open circuit has effectively infinite resistance."
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "The capacitor fully discharges through the neon lamp."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "After discharging, the capacitor begins to charge again."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "The charging and discharging process repeats."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "A capacitor discharges."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "The capacitor’s discharge time is assumed to be negligible."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "Flashes occur repeatedly."
+    },
+    {
+     "node_id": "n16",
+     "type": "FACT",
+     "text": "The time interval between consecutive flashes is being asked for."
+    },
+    {
+     "node_id": "n17",
+     "type": "CONCEPT",
+     "text": "The capacitor voltage varies with time according to"
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "\\(\\varepsilon\\) is the supply emf."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "\\(t\\) is the elapsed charging time."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "\\(\\tau\\) is the RC time constant."
+    },
+    {
+     "node_id": "n21",
+     "type": "CONCEPT",
+     "text": "The time constant is"
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The total resistance \\(R+r\\) is \\(101\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "The capacitance \\(C\\) is"
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "Therefore, the time constant is"
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "The neon lamp flashes when the capacitor voltage reaches \\(80\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "The flashing period can be found by setting \\(V_C(t)=80\\,\\text{V}\\) in the capacitor-charging equation and solving for \\(t\\)."
+    },
+    {
+     "node_id": "n27",
+     "type": "CONCEPT",
+     "text": "The capacitor voltage is modeled by \\(V_C(t)=\\varepsilon\\left(1-e^{-t/\\tau}\\right)\\)."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "The target capacitor voltage is \\(V_C(t)=80\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The source voltage is \\(\\varepsilon=100\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "The circuit time constant is \\(\\tau=5.05\\,\\text{s}\\)."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "Rearranging the voltage equation gives \\(e^{-t/\\tau}=1-\\frac{V_C(t)}{\\varepsilon}\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Taking the natural logarithm gives \\(-\\frac{t}{\\tau}=\\ln\\left(1-\\frac{V_C(t)}{\\varepsilon}\\right)\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "Solving for time gives \\(t=-\\tau\\ln\\left(1-\\frac{V_C(t)}{\\varepsilon}\\right)\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "Substituting the given values gives \\(t=-(5.05\\,\\text{s})\\ln\\left(1-\\frac{80\\,\\text{V}}{100\\,\\text{V}}\\right)\\)."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "The logarithm’s argument is \\(1-\\frac{80}{100}=0.20\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "The capacitor takes approximately \\(8.13\\,\\text{s}\\) to reach \\(80\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n37",
+     "type": "PROCEDURE",
+     "text": "A relaxation oscillator can control indicator lights."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The indicator lights flash when controlled by the relaxation oscillator."
+    },
+    {
+     "node_id": "n39",
+     "type": "CONCEPT",
+     "text": "The flashing frequency is determined by the values of resistance (R) and capacitance (C)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The neon lamp flashes once every 8.13 seconds."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The flashing period is \\(T = 8.13\\,\\text{s}\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "CONCEPT",
+     "text": "Frequency is the reciprocal of the period: \\(f = \\frac{1}{T}\\)."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The lamp’s flashing frequency is \\(f = \\frac{1}{8.13\\,\\text{s}} \\approx 0.123\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "The relaxation oscillator has practical uses."
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "It has many such uses."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "These uses are in addition to others already mentioned or understood from context."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "It is often used in electronic circuits."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "In these electronic circuits, the neon lamp is replaced by either a transistor or a tunnel diode."
+    },
+    {
+     "node_id": "n49",
+     "type": "CONCEPT",
+     "text": "A tunnel diode is a type of device."
+    },
+    {
+     "node_id": "n50",
+     "type": "FACT",
+     "text": "A description of the transistor is beyond the scope of this chapter."
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "A description of the tunnel diode is beyond the scope of this chapter."
+    },
+    {
+     "node_id": "n52",
+     "type": "CONCEPT",
+     "text": "A transistor can be conceptualized as a voltage-controlled switch."
+    },
+    {
+     "node_id": "n53",
+     "type": "CONCEPT",
+     "text": "A tunnel diode can be conceptualized as a voltage-controlled switch."
+    },
+    {
+     "node_id": "n54",
+     "type": "CONCEPT",
+     "text": "They are normally open switches."
+    },
+    {
+     "node_id": "n55",
+     "type": "PROCEDURE",
+     "text": "Applying the correct voltage causes each switch to close."
+    },
+    {
+     "node_id": "n56",
+     "type": "CONCEPT",
+     "text": "A closed switch conducts electricity."
+    },
+    {
+     "node_id": "n57",
+     "type": "PROCEDURE",
+     "text": "The switch can be used to turn on another circuit."
+    },
+    {
+     "node_id": "n58",
+     "type": "PROCEDURE",
+     "text": "The switch can be used to turn on a light."
+    },
+    {
+     "node_id": "n59",
+     "type": "PROCEDURE",
+     "text": "The switch can be used to run a small motor."
+    },
+    {
+     "node_id": "n60",
+     "type": "PROCEDURE",
+     "text": "A relaxation oscillator can make a car’s turn signals blink."
+    },
+    {
+     "node_id": "n61",
+     "type": "PROCEDURE",
+     "text": "A relaxation oscillator can make a cell phone vibrate."
+    }
+   ]
+  },
+  "openstax-m58457-fs-id1172099815352": {
+   "source": "OpenStax UP2 Intermittent Windshield Wipers",
+   "sha256": "3dea58ef8df83832f06f2a67540fd87758ac9aa9b111c93d0d6a19161f2f6aea",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "PROCEDURE",
+     "text": "The windshield wipers operate intermittently."
+    },
+    {
+     "node_id": "n2",
+     "type": "PROCEDURE",
+     "text": "A relaxation oscillator controls the windshield wipers."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The system includes two windshield wipers."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The device is a relaxation oscillator."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a capacitor."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The capacitor has a capacitance of 10.00 mF."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The relaxation oscillator contains a variable resistor."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The variable resistor has a resistance of 10.00 kΩ."
+    },
+    {
+     "node_id": "n9",
+     "type": "CONCEPT",
+     "text": "The variable resistor is known as a rheostat."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "A knob is connected to the variable resistor."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "The knob allows the resistor’s resistance to be adjusted."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The minimum adjustable resistance is 0.00 Ω."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "The maximum adjustable resistance is 10.00 kΩ."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "A capacitor produces an output."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "The capacitor’s output is used to control a switch."
+    },
+    {
+     "node_id": "n16",
+     "type": "FACT",
+     "text": "The switch is voltage-controlled."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "The switch is normally open."
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "The switch closes when the output voltage reaches 10.00 V."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "Closing the switch energizes an electric motor."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "Closing the switch causes the capacitor to discharge."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The motor causes the windshield wipers to sweep once across the windshield."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "The capacitor begins to charge again."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "A rheostat controls or affects the motion of the wiper blades."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The rheostat’s resistance can be adjusted."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "The desired period of the wiper blades is 10.00 seconds."
+    },
+    {
+     "node_id": "n26",
+     "type": "FACT",
+     "text": "The resistance setting required to produce this period is unknown and must be determined."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "The output voltage is time-dependent and is denoted by \\(V_{\\text{out}}(t)\\)."
+    },
+    {
+     "node_id": "n28",
+     "type": "CONCEPT",
+     "text": "The output voltage follows"
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The time constant is denoted by \\(\\tau\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "CONCEPT",
+     "text": "The time constant is given by"
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "The capacitance is given."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The output voltage is given."
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The battery voltage is given."
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "The equation needs to be solved."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "Resistance is the quantity to determine."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "The output voltage is 10.00 V."
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "The battery has a voltage, but its value is not provided because the sentence is incomplete."
+    },
+    {
+     "node_id": "n39",
+     "type": "CONCEPT",
+     "text": "\\frac{t}{RC}=\\ln\\left(1-\\frac{V_{\\text{out}}(t)}{V}\\right)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The resistance is zero."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "Under this condition, the windshield wipers run continuously."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The wipers are operating at the maximum resistance setting."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The operating period is denoted by \\(t\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "The period is calculated using:"
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "The capacitance is \\(C=10\\times10^{-3}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The resistance is \\(R=10\\times10^{3}\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The output voltage is \\(V_{\\text{out}}(t)=10\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "The supply/reference voltage is \\(V=12\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "CONCEPT",
+     "text": "The RC time constant is:"
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "Substituting the values gives:"
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "The calculated operating period is approximately \\(179.18\\,\\text{s}\\)."
+    },
+    {
+     "node_id": "n52",
+     "type": "FACT",
+     "text": "This period is approximately \\(2.99\\,\\text{min}\\) (the stated \\(2.98\\,\\text{min}\\) appears to be truncated or slightly misrounded)."
+    }
+   ]
+  },
+  "openstax-m58485-fs-id1172101788195": {
+   "source": "OpenStax UP2 Simple AC Circuits",
+   "sha256": "92c536a81b76d0c7418d3340ddefa4f0d476d3edfe4c37330106b4cdca9b2514",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "CONCEPT",
+     "text": "The circuit is a simple AC circuit."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The circuit contains an AC generator."
+    },
+    {
+     "node_id": "n3",
+     "type": "CONCEPT",
+     "text": "The generator produces an electromotive force (emf)."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The emf has an amplitude of 10 V."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The emf has a frequency of 60 Hz."
+    },
+    {
+     "node_id": "n6",
+     "type": "PROCEDURE",
+     "text": "Determine the voltage across and the current through the circuit elements when the generator is connected to a 100-Ω resistor."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "Determine the voltage across and the current through the circuit elements when the generator is connected to a 10-μF capacitor."
+    },
+    {
+     "node_id": "n8",
+     "type": "PROCEDURE",
+     "text": "Determine the voltage across and the current through the circuit elements when the generator is connected to a 15-mH inductor."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The source provides an AC voltage."
+    },
+    {
+     "node_id": "n10",
+     "type": "CONCEPT",
+     "text": "Each device has the full source voltage across it."
+    },
+    {
+     "node_id": "n11",
+     "type": "CONCEPT",
+     "text": "The voltage across every device is equal."
+    },
+    {
+     "node_id": "n12",
+     "type": "CONCEPT",
+     "text": "The source voltage is not divided among the devices."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The reactance \\(X\\) must be determined for each device."
+    },
+    {
+     "node_id": "n14",
+     "type": "PROCEDURE",
+     "text": "The peak current is calculated using"
+    },
+    {
+     "node_id": "n15",
+     "type": "CONCEPT",
+     "text": "The source voltage varies sinusoidally with time."
+    },
+    {
+     "node_id": "n16",
+     "type": "CONCEPT",
+     "text": "The source voltage is described by"
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "The peak voltage is \\(V_0=10\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n18",
+     "type": "CONCEPT",
+     "text": "Angular frequency and frequency are related by"
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "The angular frequency is \\(\\omega=120\\pi\\,\\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The corresponding frequency is \\(f=60\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "Therefore, the source voltage is"
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "\\(v(t)\\) is the voltage across the resistor."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "\\(v(t)\\) is the voltage across the capacitor."
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "\\(v(t)\\) is the voltage across the inductor."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "Therefore, \\(v(t)=v_R(t)=v_C(t)=v_L(t)\\)."
+    },
+    {
+     "node_id": "n26",
+     "type": "FACT",
+     "text": "The common voltage is sinusoidal:"
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "The voltage has a peak amplitude of \\(10\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "Its angular frequency is \\(120\\pi\\,\\text{rad/s}\\), corresponding to a frequency of \\(60\\,\\text{Hz}\\) (assuming \\(t\\) is measured in seconds)."
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The resistor has a resistance of \\(R = 100\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "The voltage amplitude is \\(V_0 = 10\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n31",
+     "type": "CONCEPT",
+     "text": "The current amplitude through a resistor is given by \\(I_0 = V_0/R\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Substituting the values gives \\(I_0 = 10\\,\\text{V}/100\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The current amplitude is \\(I_0 = 0.10\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "CONCEPT",
+     "text": "The current varies sinusoidally with time."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "The current is described by"
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "The current’s angular frequency is \\(120\\pi\\,\\text{rad/s}\\), corresponding to a frequency of \\(60\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "The angular frequency is \\(\\omega = 120\\pi\\ \\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n38",
+     "type": "FACT",
+     "text": "The capacitance is \\(C = 10\\times10^{-6}\\ \\text{F}\\)."
+    },
+    {
+     "node_id": "n39",
+     "type": "PROCEDURE",
+     "text": "Capacitive reactance is calculated using"
+    },
+    {
+     "node_id": "n40",
+     "type": "PROCEDURE",
+     "text": "Substituting the given values gives"
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The capacitive reactance is approximately \\(265\\ \\Omega\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The maximum voltage is \\(V_0=10\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n43",
+     "type": "PROCEDURE",
+     "text": "The maximum current is calculated using"
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "Substituting the voltage and reactance gives"
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "The maximum current is approximately"
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The instantaneous capacitor current is"
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The current has a phase shift of \\(+\\pi/2\\) radians."
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "The angular frequency is \\(\\omega = 120\\pi\\ \\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "The inductance is \\(L = 15\\times10^{-3}\\ \\text{H}\\)."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "Inductive reactance is calculated using \\(X_L=\\omega L\\)."
+    },
+    {
+     "node_id": "n51",
+     "type": "FACT",
+     "text": "The inductive reactance is \\(X_L=(120\\pi)(15\\times10^{-3})\\approx 5.7\\ \\Omega\\)."
+    },
+    {
+     "node_id": "n52",
+     "type": "FACT",
+     "text": "The maximum voltage is \\(10\\ \\text{V}\\)."
+    },
+    {
+     "node_id": "n53",
+     "type": "PROCEDURE",
+     "text": "The maximum current is calculated using \\(I_0=V_0/X_L\\)."
+    },
+    {
+     "node_id": "n54",
+     "type": "FACT",
+     "text": "The maximum current is \\(I_0=10/5.7\\approx1.8\\ \\text{A}\\)."
+    },
+    {
+     "node_id": "n55",
+     "type": "FACT",
+     "text": "The current has angular frequency \\(120\\pi\\ \\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n56",
+     "type": "FACT",
+     "text": "The current has a phase angle of \\(-\\pi/2\\ \\text{rad}\\), meaning it lags the voltage by \\(90^\\circ\\)."
+    },
+    {
+     "node_id": "n57",
+     "type": "FACT",
+     "text": "The instantaneous current is"
+    },
+    {
+     "node_id": "n58",
+     "type": "CONCEPT",
+     "text": "The voltage across each device is the same."
+    },
+    {
+     "node_id": "n59",
+     "type": "CONCEPT",
+     "text": "The peak current varies between devices."
+    },
+    {
+     "node_id": "n60",
+     "type": "CONCEPT",
+     "text": "The peak current depends on the reactance."
+    },
+    {
+     "node_id": "n61",
+     "type": "CONCEPT",
+     "text": "Each device has a reactance."
+    },
+    {
+     "node_id": "n62",
+     "type": "CONCEPT",
+     "text": "A device’s reactance depends on its resistance, capacitance, or inductance value, depending on the type of device."
+    }
+   ]
+  },
+  "openstax-m58490-fs-id1172102104328": {
+   "source": "OpenStax UP2 Power Output of a Generator",
+   "sha256": "931cd32d877a735af0717753c78ca67c16f6bf5d06a8d33e62d8354dec8ffa1f",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The system contains an AC generator."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The generator produces a sinusoidal emf:"
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The peak emf is \\(4.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The angular frequency is \\(1.00\\times10^4\\,\\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The generator is connected to an RLC circuit."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The circuit’s inductance is \\(L=2.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The circuit’s capacitance is \\(C=4.00\\times10^{-6}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The circuit’s resistance is \\(R=5.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The voltage is expressed as a root-mean-square (rms) value."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The question asks for the rms voltage across the generator."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "The impedance of the circuit is being requested."
+    },
+    {
+     "node_id": "n15",
+     "type": "FACT",
+     "text": "This is part (b) of a larger question."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "The generator produces power."
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "This is part (c) of a larger problem."
+    },
+    {
+     "node_id": "n20",
+     "type": "CONCEPT",
+     "text": "The RMS voltage equals the voltage amplitude multiplied by \\(1/\\sqrt{2}\\):"
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The circuit has resistance."
+    },
+    {
+     "node_id": "n22",
+     "type": "CONCEPT",
+     "text": "The capacitor contributes capacitive reactance."
+    },
+    {
+     "node_id": "n23",
+     "type": "CONCEPT",
+     "text": "The inductor contributes inductive reactance."
+    },
+    {
+     "node_id": "n24",
+     "type": "CONCEPT",
+     "text": "The circuit’s impedance depends on the resistance, capacitive reactance, and inductive reactance."
+    }
+   ]
+  },
+  "openstax-m58492-fs-id1172100517213": {
+   "source": "OpenStax UP2 Resonance in an RLC Series Circuit",
+   "sha256": "4b29683efe72633ffcf87d9662b3181ac78a837c91d3745e5e559afd93429890",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The topic is resonance."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The resonance relates to an RLC series circuit."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "“(a)” is likely a figure or subsection label, not an independent fact."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The circuit is an LRC circuit."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The inductor (L), resistor (R), and capacitor (C) are connected in series."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "A voltage source is connected to the circuit."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The question asks for the circuit’s resonant frequency."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The numerical values for the components and voltage source are not provided; the phrase ending in “from” appears incomplete."
+    },
+    {
+     "node_id": "n9",
+     "type": "CONCEPT",
+     "text": "For an ideal series LRC circuit, the resonant frequency is determined by the inductance and capacitance:"
+    },
+    {
+     "node_id": "n10",
+     "type": "PROCEDURE",
+     "text": "An AC generator is used."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "The generator is set to a previously specified frequency (“this frequency”)."
+    },
+    {
+     "node_id": "n12",
+     "type": "PROCEDURE",
+     "text": "The amplitude of the generator’s output voltage is not changed."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "The amplitude of the resulting current is unknown and must be determined."
+    },
+    {
+     "node_id": "n14",
+     "type": "CONCEPT",
+     "text": "An RLC circuit has a resonant frequency."
+    },
+    {
+     "node_id": "n15",
+     "type": "CONCEPT",
+     "text": "Resonance occurs when the inductive reactance and capacitive reactance are equal in magnitude."
+    },
+    {
+     "node_id": "n16",
+     "type": "CONCEPT",
+     "text": "For an ideal RLC circuit, the resonant angular frequency is"
+    },
+    {
+     "node_id": "n17",
+     "type": "CONCEPT",
+     "text": "The corresponding resonant frequency is"
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "The original sentence appears to be missing the formula after “calculated from.”"
+    },
+    {
+     "node_id": "n19",
+     "type": "FACT",
+     "text": "The circuit is operating at resonance."
+    },
+    {
+     "node_id": "n20",
+     "type": "CONCEPT",
+     "text": "At resonance, the circuit’s impedance is equal to the resistance of the resistor."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The peak current is calculated after the preceding step."
+    },
+    {
+     "node_id": "n22",
+     "type": "CONCEPT",
+     "text": "The peak current equals the voltage divided by the resistance: \\(I_{\\text{peak}} = \\frac{V}{R}\\)."
+    },
+    {
+     "node_id": "n23",
+     "type": "CONCEPT",
+     "text": "The resonant frequency of an LC circuit is given by \\(f_0=\\frac{1}{2\\pi\\sqrt{LC}}\\)."
+    },
+    {
+     "node_id": "n24",
+     "type": "FACT",
+     "text": "The inductance is \\(L=3.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "The capacitance is \\(C=8.00\\times10^{-4}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "Substituting these values gives"
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "The calculated resonant frequency is \\(f_0=1.03\\times10^2\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "Equivalently, the resonant frequency is approximately \\(103\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The circuit is operating at resonance."
+    },
+    {
+     "node_id": "n30",
+     "type": "CONCEPT",
+     "text": "At resonance, the circuit’s impedance is purely resistive."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "The voltage amplitude is \\(0.100\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The resistance at resonance is \\(4.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "PROCEDURE",
+     "text": "The current amplitude is calculated using \\(I_0 = V/R\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "FACT",
+     "text": "The current amplitude is:"
+    },
+    {
+     "node_id": "n35",
+     "type": "PROCEDURE",
+     "text": "If the circuit were not operating at its resonant frequency, the impedance of the entire circuit would be needed to calculate the current."
+    }
+   ]
+  },
+  "openstax-m58492-fs-id1172100841992": {
+   "source": "OpenStax UP2 Power Transfer in an RLC Series Circuit at Resonance",
+   "sha256": "a21cbc43f298777a9586ddd80f3bb8d5ebdf73e49d3937ae59b73d22c0ea288c",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The topic is power transfer."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The system is an RLC circuit."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The resistor, inductor, and capacitor are connected in series."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The circuit is operating at resonance."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "“(a)” is a section label and does not state an independent fact."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The circuit is an RLC circuit."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The resistance is \\(R = 0.200\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The inductance is \\(L = 4.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The capacitance is \\(C = 2.00\\times10^{-6}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "Part (a) asks for the circuit’s resonant angular frequency, \\(\\omega_0\\)."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "An AC source is connected to the circuit."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The source has a constant voltage amplitude of \\(4.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n13",
+     "type": "FACT",
+     "text": "For part (b), the source frequency is set equal to the resonant frequency."
+    },
+    {
+     "node_id": "n14",
+     "type": "FACT",
+     "text": "Part (b) asks for the average power transferred from the source to the circuit."
+    },
+    {
+     "node_id": "n15",
+     "type": "CONCEPT",
+     "text": "Implicitly, this is treated as a series RLC circuit; otherwise, the resonance and power relationships may differ."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "If “amplitude” means peak voltage, then \\(V_{\\mathrm{rms}}=4.00/\\sqrt{2}\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "The circuit has a quality factor, \\(Q\\), to be determined."
+    },
+    {
+     "node_id": "n18",
+     "type": "FACT",
+     "text": "The circuit has a bandwidth to be determined."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The resonant angular frequency can be calculated."
+    },
+    {
+     "node_id": "n21",
+     "type": "FACT",
+     "text": "The circuit has an RMS voltage."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The circuit has resistance."
+    },
+    {
+     "node_id": "n23",
+     "type": "PROCEDURE",
+     "text": "The average power is calculated using the RMS voltage."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The average power is calculated using the circuit’s resistance."
+    },
+    {
+     "node_id": "n25",
+     "type": "FACT",
+     "text": "The resonant frequency is known."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "The resonant frequency is used to calculate the quality factor."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "The quality factor is known."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "The quality factor is used to calculate the bandwidth."
+    },
+    {
+     "node_id": "n29",
+     "type": "FACT",
+     "text": "The inductance is \\(L = 4.00 \\times 10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "The capacitance is \\(C = 2.00 \\times 10^{-6}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "The resonant angular frequency is calculated using"
+    },
+    {
+     "node_id": "n32",
+     "type": "PROCEDURE",
+     "text": "Substituting the given values gives"
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The resonant angular frequency is approximately"
+    },
+    {
+     "node_id": "n34",
+     "type": "CONCEPT",
+     "text": "At the resonant angular frequency, the average power transferred to the circuit is at its maximum."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "The peak voltage is \\(4.00\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "The RMS voltage is"
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "The circuit resistance is \\(R=0.200\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The average power is calculated using"
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The circuit’s average power is \\(P_{\\mathrm{ave}}=40.0\\,\\text{W}\\)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The circuit’s resonant angular frequency is \\(\\omega_0=1.12\\times10^4\\,\\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "FACT",
+     "text": "The circuit inductance is \\(L=4.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "PROCEDURE",
+     "text": "The quality factor is calculated using"
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The circuit’s quality factor is \\(Q=224\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "FACT",
+     "text": "The bandwidth is denoted by \\(\\Delta\\omega\\)."
+    },
+    {
+     "node_id": "n45",
+     "type": "PROCEDURE",
+     "text": "The bandwidth is calculated using \\(\\Delta\\omega=\\omega_0/Q\\)."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The resonant angular frequency is \\(\\omega_0=1.12\\times10^4\\ \\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "FACT",
+     "text": "The quality factor is \\(Q=224\\)."
+    },
+    {
+     "node_id": "n48",
+     "type": "PROCEDURE",
+     "text": "Substituting these values gives \\(\\Delta\\omega=(1.12\\times10^4)/224=50.0\\ \\text{rad/s}\\)."
+    },
+    {
+     "node_id": "n49",
+     "type": "PROCEDURE",
+     "text": "Lowering the resistance would help produce a narrower bandwidth."
+    },
+    {
+     "node_id": "n50",
+     "type": "PROCEDURE",
+     "text": "Increasing the inductance would help produce a narrower bandwidth."
+    },
+    {
+     "node_id": "n51",
+     "type": "CONCEPT",
+     "text": "Lower resistance increases the power transferred to the circuit."
+    },
+    {
+     "node_id": "n52",
+     "type": "CONCEPT",
+     "text": "Increased power transfer may be undesirable."
+    },
+    {
+     "node_id": "n53",
+     "type": "CONCEPT",
+     "text": "Whether it is undesirable depends on the maximum amount of power that could be transferred."
+    }
+   ]
+  },
+  "openstax-m58494-fs-id1172101793315": {
+   "source": "OpenStax UP2 A Step-Down Transformer",
+   "sha256": "d1de5d29f9e941e34dee9842ea8c350a5e4e7e6265c87d8e43971adf0d5efb12",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "A transformer is installed on a utility pole."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "The transformer is a step-down transformer."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The transformer receives an RMS voltage of 12 kV."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The transformer outputs an RMS voltage of 240 V."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The transformer reduces the RMS voltage by a factor of 50."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The transmission line has a resistance of 200 Ω."
+    },
+    {
+     "node_id": "n7",
+     "type": "PROCEDURE",
+     "text": "The problem asks for the transformer’s secondary-to-primary turns ratio, \\(N_s/N_p\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The provided information alone is insufficient to calculate that turns ratio."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The device is a transformer."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "The transformer’s input current is 2.0 A."
+    },
+    {
+     "node_id": "n11",
+     "type": "PROCEDURE",
+     "text": "The transformer’s output current is unknown and must be determined."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "A transmission line is involved."
+    },
+    {
+     "node_id": "n13",
+     "type": "PROCEDURE",
+     "text": "The power loss in the transmission line must be determined."
+    },
+    {
+     "node_id": "n15",
+     "type": "PROCEDURE",
+     "text": "Keep the output power unchanged."
+    },
+    {
+     "node_id": "n16",
+     "type": "PROCEDURE",
+     "text": "Calculate the power loss in this setup."
+    },
+    {
+     "node_id": "n17",
+     "type": "FACT",
+     "text": "This is part (d) of the problem."
+    },
+    {
+     "node_id": "n18",
+     "type": "CONCEPT",
+     "text": "The number of turns is related to the voltages."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The number of turns can be calculated using an equation or relationship."
+    },
+    {
+     "node_id": "n20",
+     "type": "FACT",
+     "text": "The equation or relationship is missing from the provided sentence."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The output current is calculated using an unspecified formula or method."
+    },
+    {
+     "node_id": "n22",
+     "type": "FACT",
+     "text": "The primary RMS voltage, \\(V_P\\), is \\(12 \\times 10^3\\text{ V}\\) (12 kV)."
+    },
+    {
+     "node_id": "n23",
+     "type": "FACT",
+     "text": "The secondary RMS voltage, \\(V_S\\), is \\(240\\text{ V}\\)."
+    },
+    {
+     "node_id": "n24",
+     "type": "CONCEPT",
+     "text": "The turns ratio equals the RMS voltage ratio:"
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "Therefore,"
+    },
+    {
+     "node_id": "n26",
+     "type": "FACT",
+     "text": "The primary winding has 50 times as many turns as the secondary winding:"
+    },
+    {
+     "node_id": "n27",
+     "type": "PROCEDURE",
+     "text": "Electrical power is transmitted through power lines at high voltage."
+    },
+    {
+     "node_id": "n28",
+     "type": "PROCEDURE",
+     "text": "Electrical power is transmitted through power lines at low current."
+    },
+    {
+     "node_id": "n29",
+     "type": "PROCEDURE",
+     "text": "A transformer adjusts the electrical power before it enters homes."
+    },
+    {
+     "node_id": "n30",
+     "type": "PROCEDURE",
+     "text": "The adjusted electrical power is then sent into homes."
+    },
+    {
+     "node_id": "n31",
+     "type": "FACT",
+     "text": "A step-down transformer is used."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The home uses 240-volt outlets."
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The transformer makes up to 100 amperes of current available to the home."
+    },
+    {
+     "node_id": "n34",
+     "type": "FACT",
+     "text": "An unspecified item (“this”) can supply power."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "It can power many devices."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "Those devices are located in the home."
+    }
+   ]
+  },
+  "openstax-m58658-fs-id1172101794402": {
+   "source": "OpenStax UP2 An RLC Series Circuit",
+   "sha256": "275feda2e9f9480026b9ef600ee5e0b477ad500a1868d9da0655b0c78241239d",
+   "nodes": [
+    {
+     "node_id": "n1",
+     "type": "FACT",
+     "text": "The circuit is a series RLC circuit."
+    },
+    {
+     "node_id": "n2",
+     "type": "FACT",
+     "text": "An AC generator is connected to the RLC series combination."
+    },
+    {
+     "node_id": "n3",
+     "type": "FACT",
+     "text": "The generator’s output frequency is 200 Hz."
+    },
+    {
+     "node_id": "n4",
+     "type": "FACT",
+     "text": "The generator’s output voltage amplitude is 0.100 V."
+    },
+    {
+     "node_id": "n5",
+     "type": "FACT",
+     "text": "The resistance is \\(R = 4.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n6",
+     "type": "FACT",
+     "text": "The inductance is \\(L = 3.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n7",
+     "type": "FACT",
+     "text": "The capacitance is \\(C = 8.00\\times10^{-4}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n8",
+     "type": "FACT",
+     "text": "The capacitive reactance \\(X_C\\) is requested."
+    },
+    {
+     "node_id": "n9",
+     "type": "FACT",
+     "text": "The inductive reactance \\(X_L\\) is requested."
+    },
+    {
+     "node_id": "n10",
+     "type": "FACT",
+     "text": "The circuit impedance \\(Z\\) is requested."
+    },
+    {
+     "node_id": "n11",
+     "type": "FACT",
+     "text": "The current amplitude \\(I_0\\) is requested."
+    },
+    {
+     "node_id": "n12",
+     "type": "FACT",
+     "text": "The phase difference \\(\\phi\\) between the current and the generator’s emf is requested."
+    },
+    {
+     "node_id": "n13",
+     "type": "CONCEPT",
+     "text": "\\(X_C=\\dfrac{1}{\\omega C}\\)"
+    },
+    {
+     "node_id": "n14",
+     "type": "CONCEPT",
+     "text": "\\(X_L=\\omega L\\)"
+    },
+    {
+     "node_id": "n15",
+     "type": "CONCEPT",
+     "text": "\\(Z=\\sqrt{R^2+(X_L-X_C)^2}\\)"
+    },
+    {
+     "node_id": "n16",
+     "type": "CONCEPT",
+     "text": "\\(I_0=\\dfrac{\\mathcal E_0}{Z}\\)"
+    },
+    {
+     "node_id": "n17",
+     "type": "CONCEPT",
+     "text": "\\(\\phi=\\tan^{-1}\\!\\left(\\dfrac{X_L-X_C}{R}\\right)\\)"
+    },
+    {
+     "node_id": "n18",
+     "type": "PROCEDURE",
+     "text": "The reactance in part (a) is found by substitution into the first referenced equation."
+    },
+    {
+     "node_id": "n19",
+     "type": "PROCEDURE",
+     "text": "The reactance in part (b) is found by substitution into the second referenced equation."
+    },
+    {
+     "node_id": "n20",
+     "type": "PROCEDURE",
+     "text": "The impedance in part (c) is found by substitution into the third referenced equation."
+    },
+    {
+     "node_id": "n21",
+     "type": "PROCEDURE",
+     "text": "The peak voltage is used to calculate the current amplitude."
+    },
+    {
+     "node_id": "n22",
+     "type": "PROCEDURE",
+     "text": "The impedance is used to calculate the current amplitude."
+    },
+    {
+     "node_id": "n24",
+     "type": "PROCEDURE",
+     "text": "The relevant reactances are subtracted to obtain their difference."
+    },
+    {
+     "node_id": "n25",
+     "type": "PROCEDURE",
+     "text": "The reactance difference is divided by the resistance."
+    },
+    {
+     "node_id": "n26",
+     "type": "PROCEDURE",
+     "text": "The inverse tangent of this quotient gives the phase difference."
+    },
+    {
+     "node_id": "n27",
+     "type": "FACT",
+     "text": "Formula:"
+    },
+    {
+     "node_id": "n28",
+     "type": "FACT",
+     "text": "The frequency is \\(f=200\\,\\text{Hz}\\)."
+    },
+    {
+     "node_id": "n29",
+     "type": "CONCEPT",
+     "text": "The angular frequency is \\(\\omega=2\\pi f\\)."
+    },
+    {
+     "node_id": "n30",
+     "type": "FACT",
+     "text": "The capacitance is \\(C=8.00\\times10^{-4}\\,\\text{F}\\)."
+    },
+    {
+     "node_id": "n31",
+     "type": "PROCEDURE",
+     "text": "The capacitive reactance is calculated using \\(X_C=\\frac{1}{\\omega C}\\)."
+    },
+    {
+     "node_id": "n32",
+     "type": "FACT",
+     "text": "The capacitive reactance is \\(X_C=0.995\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n33",
+     "type": "FACT",
+     "text": "The inductance is \\(L=3.00\\times10^{-3}\\,\\text{H}\\)."
+    },
+    {
+     "node_id": "n34",
+     "type": "PROCEDURE",
+     "text": "The inductive reactance is calculated using \\(X_L=\\omega L\\)."
+    },
+    {
+     "node_id": "n35",
+     "type": "FACT",
+     "text": "The inductive reactance is \\(X_L=3.77\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n36",
+     "type": "FACT",
+     "text": "The resistance is \\(R=4.00\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n37",
+     "type": "FACT",
+     "text": "The net reactance is \\(X_L-X_C=2.77\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n38",
+     "type": "PROCEDURE",
+     "text": "The impedance magnitude is calculated using"
+    },
+    {
+     "node_id": "n39",
+     "type": "FACT",
+     "text": "The impedance magnitude is \\(Z=4.87\\,\\Omega\\)."
+    },
+    {
+     "node_id": "n40",
+     "type": "FACT",
+     "text": "The emf amplitude is \\(V_0=0.100\\,\\text{V}\\)."
+    },
+    {
+     "node_id": "n41",
+     "type": "PROCEDURE",
+     "text": "The current amplitude is calculated using \\(I_0=\\frac{V_0}{Z}\\)."
+    },
+    {
+     "node_id": "n42",
+     "type": "FACT",
+     "text": "The current amplitude is \\(I_0=2.05\\times10^{-2}\\,\\text{A}\\)."
+    },
+    {
+     "node_id": "n43",
+     "type": "FACT",
+     "text": "The current amplitude is equivalent to \\(20.5\\,\\text{mA}\\)."
+    },
+    {
+     "node_id": "n44",
+     "type": "PROCEDURE",
+     "text": "The phase difference is calculated using"
+    },
+    {
+     "node_id": "n45",
+     "type": "FACT",
+     "text": "The phase difference between the current and the emf is \\(\\phi=0.607\\,\\text{rad}\\)."
+    },
+    {
+     "node_id": "n46",
+     "type": "FACT",
+     "text": "The phase difference is approximately \\(34.8^\\circ\\)."
+    },
+    {
+     "node_id": "n47",
+     "type": "CONCEPT",
+     "text": "Because \\(X_L>X_C\\), the circuit is net inductive, so the current lags the emf by \\(0.607\\,\\text{rad}\\)."
+    },
+    {
+     "node_id": "n48",
+     "type": "FACT",
+     "text": "The phase angle is positive."
+    },
+    {
+     "node_id": "n49",
+     "type": "FACT",
+     "text": "The inductor’s reactance is greater than the capacitor’s reactance."
+    },
+    {
+     "node_id": "n50",
+     "type": "CONCEPT",
+     "text": "The larger inductive reactance causes the phase angle to be positive."
+    }
+   ]
+  }
+ }
+}
