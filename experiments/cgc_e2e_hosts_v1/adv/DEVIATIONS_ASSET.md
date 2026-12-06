@@ -9,3 +9,21 @@ FActScore 原实现在提示中附带示例（`demons.json`），但该文件不
 - **调用：** 节点分解共 405 次，即 404 句加 1 次重试。
 - **总调用：** 596 次，包括冒烟 6 次和 3 次失败后的重试。低于估算上界 764，也低于停止线 1,150。
 - **影响：** 只影响估算，不影响方法。
+
+## D3：节点类型分类提示改为 v2，只重跑分类（2026-12-06，作者同意）
+
+- **原因：** 作者审阅 `review_nodes.csv` 时发现，PAGED 流程文档中大量应为 PROCEDURE 的节点被标成 CONCEPT。v1 提示（`prompts/classify_nodes.txt`）的示例全部来自电路题，CONCEPT 的定义又包含“关系”。于是条件分支（“If the form is incomplete, the process ends”）、触发（“...triggers rejection”）、步骤读写数据对象（“The step produces a data object”）都被归为 CONCEPT。
+- **改动：** 新提示 `prompts/classify_nodes_v2.txt` 仍按 Anderson & Krathwohl 的知识维度，但做了两处修改：
+  - 示例同时来自流程文档和例题；
+  - 新增一条判定规则：在流程描述中，凡是说明步骤做什么、何时发生、由什么触发、读写什么数据、流向哪里的陈述，都归为 PROCEDURE。
+
+  作者在审阅中已把 n2（流程由收到申请开始）和 n9（步骤产出数据对象）改为 procedure，规则与此一致。
+- **范围：** 只重跑分类（`adv/reclassify_nodes.py`），每份资产 1 次调用，共 23 次左右。
+  - 节点分解和边抽取不重跑；`spec_draft.json` 不改；
+  - 原冻结的 `asset_pipeline.py` 和 v1 提示都不改。
+- **输出：** `node_types_v2.json`，以及 `review_nodes_v2.csv`。表中 type 为 v2 标签，type_v1 为原标签；阅读用的文本去掉了 FActScore 输出中的 Markdown 加粗 `**`。
+- **报告方式：** v2 提示是在看过 v1 输出之后写的，它与作者判定的一致率不是独立估计。模型可靠性以 v1 与作者判定的一致率为主，v2 的一致率并列报告，并注明这一点。
+- **结果：** 共 23 次调用，非 200 为 0；adv 累计 619 次。全部 1,378 个节点的 v1 → v2 标签变化：
+  - **PAGED：** CONCEPT 从 106 降到 6。其中 88 条转为 PROCEDURE、13 条转为 FACT；另有 36 条 FACT 转为 PROCEDURE。
+  - **OpenStax：** 原有 214 条 CONCEPT，v2 中 129 条保持不变，50 条转为 FACT，35 条转为 PROCEDURE；另有 17 条 FACT 转为 PROCEDURE，8 条 FACT 转为 CONCEPT，4 条 PROCEDURE 转为 FACT。
+  - **合计：** FACT 668、CONCEPT 143、PROCEDURE 567。
