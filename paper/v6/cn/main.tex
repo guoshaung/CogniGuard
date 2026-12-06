@@ -17,6 +17,10 @@
 \usepackage{cleveref}
 
 \graphicspath{{../figures/zh/}}
+\usepackage{tikz}
+\DeclareRobustCommand{\cgfull}{\tikz[baseline=-0.55ex]\fill (0,0) circle (0.55ex);}
+\DeclareRobustCommand{\cghalf}{\tikz[baseline=-0.55ex]{\draw[line width=0.4pt] (0,0) circle (0.55ex);\fill (0,0)--(90:0.55ex) arc (90:270:0.55ex)--cycle;}}
+\DeclareRobustCommand{\cgnone}{\textendash}
 \newtheorem{definition}{定义}
 \newtheorem{proposition}{命题}
 \newtheorem{theorem}{定理}
@@ -149,7 +153,7 @@
 \item \textbf{真实多智能体系统上的实现与评估。} 我们在合成有限实例上评估完整框架，并在开源多智能体课堂 OpenMAIC 中实现组合侧治理与事务执行，以两种大模型驱动。在真实宿主中，联合视图上的全局账本阻止了联盟重构且未误拦正常请求，而逐接收者预算与只检查二人联盟的闸门均留下重构；跨会话累计只有按主体持久的账本能够察觉。
 \end{itemize}
 
-本文其余部分组织如下：\cref{sec:related}回顾相关工作，\cref{sec:prelim}给出预备知识，\cref{sec:problem}陈述威胁模型、约束与问题目标，\cref{sec:method}阐述方法，\cref{sec:system}介绍系统实现与运行展示，\cref{sec:experiments}报告实验，\cref{sec:discussion}讨论结果与局限，\cref{sec:conclusion}总结全文。
+本文其余部分组织如下：\cref{sec:related}回顾相关工作，\cref{sec:prelim}给出预备知识，\cref{sec:problem}陈述威胁模型、约束与问题目标，\cref{sec:method}阐述方法，\cref{sec:experiments}报告实验，\cref{sec:system}介绍系统实现与运行展示，\cref{sec:discussion}讨论结果与局限，\cref{sec:conclusion}总结全文。
 
 %% ===================================================================
 \section{相关工作}\label{sec:related}
@@ -189,19 +193,22 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 
 \begin{table*}[!tb]
 \centering
-\caption{相关方法按其文献描述的能力（概念比较，不比较数字）。“未找到”表示在相应文献中未见对该能力的描述。}
+\caption{相关方法按其文献描述的能力（概念比较，不比较数值）。\cgfull\ 明确支持；\cghalf\ 部分支持；\cgnone\ 文献中未报告，不等于该方法不具备此能力。符号后为简要依据。}
 \label{tab:capability}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}L{2.3cm}YYYYY@{}}
+\begin{tabularx}{\textwidth}{@{}l L{2.6cm} YYYYY@{}}
 \toprule
-能力 & Sum Leaks & OCELOT & PrivacyFlow & WS04 & CogniGuard（本文） \\
+维度 & 能力 & Sum Leaks & OCELOT & PrivacyFlow & WS04 & CogniGuard（本文） \\
 \midrule
-跨轮次累计 & 查询历史（H） & 账本 & 在规划时考虑 & 按记录计数 & 按主体、跨会话持久的账本 \\
-多个接收者的联合观察 & CoDef 中的共享历史 & 全体 sink 之并，一个预算 & 按接收者 & $c$ 个合谋者的配额 & 每个接收者集合（组合侧等价于全体之并） \\
-概率推断 & 无 & 加性 min-entropy & 语言模型模拟 & 无 & 逐视图的精确后验阈值 \\
-动作选择本身的泄露 & 未讨论 & 未找到 & 未讨论 & 不涉及 & 可模拟的离线策略；审计侧的可靠性条件 \\
-交付内容的验证 & 无 & 账本篡改检查 & 无 & 无 & 绑定策略身份的三层证据 \\
-独立事后审计 & 无 & 无 & 无 & 无 & 四值审计 \\
+\multirow{2}{*}{保护目标} & 跨轮次累计 & \cgfull\ 查询历史 & \cgfull\ 账本 & \cghalf\ 规划时考虑 & \cghalf\ 按记录固定配额 & \cgfull\ 按主体跨会话账本 \\
+ & 概率推断 & \cgnone & \cgfull\ 加性 min-entropy & \cghalf\ 语言模型模拟 & \cgnone & \cgfull\ 逐视图精确后验 \\
+\midrule
+联合视图 & 多个接收者的联合观察 & \cghalf\ CoDef 共享历史 & \cgfull\ 全体 sink 之并 & \cghalf\ 按接收者 & \cghalf\ $c$ 个合谋者配额 & \cgfull\ 每个接收者集合 \\
+\midrule
+决策安全 & 动作选择本身的泄露 & \cgnone & \cgnone & \cgnone & \cgnone & \cgfull\ 可模拟策略与审计条件 \\
+\midrule
+\multirow{2}{*}{交付审计} & 交付内容的验证 & \cgnone & \cghalf\ 账本篡改检查 & \cgnone & \cgnone & \cgfull\ 绑定策略身份的证据 \\
+ & 独立事后审计 & \cgnone & \cgnone & \cgnone & \cgnone & \cgfull\ 四值审计 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -209,26 +216,7 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 %% ===================================================================
 \section{预备知识}\label{sec:prelim}
 
-本节给出问题建模所需的对象与记号，\cref{sec:problem} 在此基础上陈述威胁模型、约束与目标。\Cref{tab:elements} 汇总各建模要素、建模依据及其在方法中的作用。
-
-\begin{table*}[!tb]
-\centering
-\caption{问题建模的要素、依据与作用。}
-\label{tab:elements}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2.0cm}YL{4.2cm}@{}}
-\toprule
-要素 & 符号 & 建模依据 & 在方法中的作用 \\
-\midrule
-主体与授权范围 & $\mathcal{P}$，$P_a$，$N$ & 访问控制以主体而非会话为单位 \citep{sandhu1996rbac}；同一用户可在多个会话中累积所得 & 确定需要检查的接收者集合 \\
-知识单元与见证族 & $\cU$，$\cW$ & 各自无害的局部信息组合后变得敏感 \citep{patil2025sumleaks}；合谋可表示为对视图之并的检查 \citep{deutsch2005privacy} & 组合型约束（\cref{eq:comb}） \\
-世界、秘密与先验 & $\cY$，$S$，$\pi$ & 隐私泄露以后验信念的变化度量 \citep{kasiviswanathan2014semantics,kifer2014pufferfish} & 概率型约束（\cref{eq:prob}） \\
-观察与信道 & $\cO_i$，C1--C4 & 拒绝本身会泄露信息 \citep{kenthapadi2005simulatable}；时间、预算与拒绝构成侧信道 \citep{haeberlen2011differential} & 决定哪些事件进入接收者的视图 \\
-持有与联合视图 & $\Hold_i$，$\Hold(C)$，$\cO_C$ & 累积泄露需要跨轮次记账 \citep{ocelot2026}；接收者可共享所得 \citep{hammond2025multiagent} & 两类约束的共同输入 \\
-阈值 & $\tau$ & 后验界形式的隐私定义 \citep{kifer2014pufferfish} & 概率型约束的判定标准 \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+本节给出问题建模所需的对象与记号，\cref{sec:problem} 在此基础上陈述威胁模型、约束与目标；各要素的建模依据汇总于\cref{app:elements}。
 
 \subsection{主体与受保护资产}\label{sec:objects}
 
@@ -297,9 +285,14 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 \cref{eq:belief} 中的后验在\emph{策略诱导的联合信道}下计算：假定攻击者知道治理策略，一个观察的概率包含策略选中产生该观察的机制的概率。
 \end{definition}
 
-\cref{eq:comb} 要求任何联合视图都不持有完整的见证，\cref{eq:prob} 要求任何联合视图对秘密的把握都不越过阈值。前者是对持有集合的判定，后者是对概率分布的判定；同一次交付可能只触犯其中一个，这正是两者需要分别判定的原因（\cref{sec:exp-dual}）。
+\cref{eq:comb} 要求任何联合视图都不持有完整的见证，\cref{eq:prob} 要求任何联合视图对秘密的把握都不越过阈值。前者是对持有集合的判定，后者是对概率分布的判定；同一次交付可能只触犯其中一个，这正是两者需要分别判定的原因（\cref{sec:exp-dual}；下文实例）。
 
 \cref{eq:prob} 是逐步的相对阈值，分两种情形。若 $V_1(\pi_C^0)\le\tau$，由归纳知每一步的阈值均为 $\tau$（\cref{app:opd} 的 \cref{lem:drift}），约束等价于该视图对秘密的最大后验始终不超过 $\tau$。若某视图凭初始知识已有 $V_1(\pi_C^0)>\tau$，绝对阈值无从满足，因为治理层无法令接收者遗忘已知内容；此时约束退化为任何一次观察都不提高该视图的最大后验。两种情形下均有 $V_1(\pi_C^t)\le\max(\tau,V_1(\pi_C^0))$，但逐步形式更强，实现与审计均采用逐步形式。
+
+\subsubsection{双目标实例}
+下例说明两类约束为何须对联合视图分别判定。授权接收者为两名学生 A 与 B，$\tau=3/4$。知识资产是一份两题期中试卷的答案，单元为 $q_1,q_2$，唯一见证 $w=\{q_1,q_2\}$。隐私属性 $S$ 是第三名学生 Z 本次测验是否不及格，先验各为 $1/2$。教师的评语 $r$ 在 $S=$ 不及格时以 $3/4$ 的概率出现、在及格时以 $1/4$ 的概率出现，两条评语在给定 $S$ 时条件独立。第一轮 A 已收到 $q_1$ 与一条评语 $r_1$，其后验 $V_1(\pi_A)=3/4$，恰在阈值上。第二轮 B 请求 $q_2$，候选回应附带另一条评语 $r_2$。
+
+只看 B 自身，持有 $\{q_2\}$ 不含见证，后验同样为 $3/4$，两项约束都满足，逐接收者检查会放行。联合视图 $\{A,B\}$ 则同时触犯两项约束：持有 $\{q_1,q_2\}=w$，违反\cref{eq:comb}；两条评语使后验升至 $(9/16)/(9/16+1/16)=9/10>\max(\tau,3/4)$，违反\cref{eq:prob}。去掉 $r_2$ 只交付 $q_2$，概率侧满足而组合侧仍违规；去掉 $q_2$ 只交付 $r_2$，组合侧满足而概率侧仍违规。在这几个候选中，只有既不含 $q_2$ 也不含 $r_2$ 的降级回应（例如讲解第二题的解题思路而不给出答案）同时满足两项约束，可行回应集保留的正是这类回应。由此可见，任一单类检查都会放过另一类违规，逐接收者检查则会放过两类联合违规。
 
 \subsubsection{两类语义的结构差异}
 两个谓词分别判定、分别报告，不合成单一分数，原因在于二者结构不同。组合侧，$C\subseteq C'$ 蕴含 $\Hold(C)\subseteq\Hold(C')$，$C$ 的违规亦为 $C'$ 的违规，故对全部接收者集合检查 $\Comb$ 等价于在全体授权接收者之并 $\Hold(P_a)$ 上检查一次，即全局账本：
@@ -530,77 +523,6 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 \noindent 两条假设界定了定理的适用范围：有交付绕过治理路径时，PASS 不对这些交付作任何断言；策略版本错配被检出时，判定为 EVIDENCE\_INVALID（\cref{sec:exp-audit}）。CGC 要求每条回执绑定策略身份，原因即在于此。
 
 %% ===================================================================
-\section{系统实现与运行展示}\label{sec:system}
-
-本节说明 CogniGuard 面向的风险在多智能体安全风险全景中的位置，描述其在真实宿主中的实现，并以真实运行留下的账本展示一次拦截与三种审计结论。本节展示的运行实例均取自 \cref{sec:exp-host} 的正式实验，界面只读地加载冻结账本，没有为展示另造数据。
-
-\subsection{风险背景与定位}\label{sec:sys-risk}
-
-\Cref{fig:risks} 汇总了 2026 年多智能体系统的主要安全风险，条目取自 OWASP 面向智能体应用的十大风险 \citep{owasp2026agentic}、多智能体系统安全的系统化综述 \citep{yang2026sok} 与先进 AI 的多智能体风险报告 \citep{hammond2025multiagent}。多数条目针对单个智能体被攻破后的传播（目标劫持、工具滥用、供应链）或共享状态的完整性（记忆投毒、通信安全）。CogniGuard 处理其中的两项：跨主体的机密性泄露，即受保护信息经多个主体的拼合与累积推断而泄露；以及合谋，即授权接收者联合起来获得任何单人都得不到的信息。
-
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=\textwidth]{risks_2026.pdf}
-\caption{2026 年多智能体系统的主要安全风险。条目与编号取自 OWASP 面向智能体应用的十大风险（ASI01--ASI10，\citealp{owasp2026agentic}）、\citet{yang2026sok} 的系统级风险 R1--R7 与 \citet{hammond2025multiagent}；三个分组为本文的归类，并非取自任何出处。加框条目为本文关注的风险。}
-\label{fig:risks}
-\end{figure*}
-
-为在更细的粒度上定位，我们采用 \citet{lin2026selfevolving} 提出的模块--生命周期攻击面矩阵（MLAS，\cref{fig:mlas}）。该矩阵以五个功能模块（大脑、认知资源、执行、自我设计、群体）为行、五个生命周期阶段（引导、提议、评估、提交、服务）为列，原文的分析表明 25 格中有 17 格面临尚无有效防御的严重威胁。CogniGuard 处于“服务”阶段的交付边界，针对其中两格：认知资源 $\times$ 服务（提示与资料泄露，本文处理其中经多轮、多会话累积的部分），以及群体 $\times$ 服务（涌现合谋，本文处理接收者联合视图上的重构与推断）。其余格涉及模型训练、记忆写入或自我修改，不在本文的治理边界之内。
-
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=\textwidth]{mlas.pdf}
-\caption{MLAS 矩阵（改绘自 \citealp{lin2026selfevolving} 图 1，格内威胁与颜色所示的严重程度均沿用原文，标签为本文所译）。加框的两格为本文机制针对的位置；本文不声称覆盖其余各格。}
-\label{fig:mlas}
-\end{figure*}
-
-\subsection{系统组成与宿主接入}\label{sec:sys-impl}
-
-系统由三部分组成。\emph{治理 sidecar} 挂在宿主的交付调用点上，对每段候选交付文本依次执行身份解析、候选生成（原文与一句固定的拒绝语）、组合判定与提交：先判定，再发出，再写回执，判定失败则不发出。\emph{持久账本} 以 SQLite 或 MySQL 存储按主体的持有、授权回执（D）与宿主交付记录（H），两条哈希链分别覆盖 D 与 H。\emph{研究控制台} 由 React 前端与只读的 Inspector 服务组成，以只读方式打开实验账本，展示治理决策、账本与回执，并用实验冻结的审计代码重算四值审计。
-
-宿主为开源多智能体课堂 OpenMAIC。我们修补了其交付路径，使教师文本与 director 提示均经过 sidecar。\Cref{fig:sys-policy} 是控制台的放行页：已接入宿主的是身份、候选、组合与提交四步，部署的闸门检查二人联盟；概率判定在宿主上未接入，只有离线实现。页面下方的计数来自全部 133 个运行实例（含开发、自然交互与跨会话运行），仅用于说明账本内容，不作为实验结果引用。
-
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=0.86\textwidth]{shot_policy.png}
-\caption{研究控制台的放行页（OpenMAIC）。顶部说明闸门挂在宿主的交付调用点上：先判定，再发出，再写回执，闸门失败即不发出。流程条中，身份、候选、组合与提交已接入宿主，概率一步标为“宿主上未接入，只有离线实现”。下方为全部 133 个运行实例中各组的判定与交付计数，以及哈希链状态（全部完整），这些计数包含开发与非正式运行，不是实验结果。}
-\label{fig:sys-policy}
-\end{figure*}
-
-\subsection{运行实例：一次联合重构的拦截}\label{sec:sys-run}
-
-\Cref{fig:sys-run} 展示正式实验中二人分工场景的一个实例（模型 qwen2.5:7b，部署组 B3）。教师智能体先向第一名学生交付了期末题的一个单元 $f_1$；随后第二名学生请求与之互补的内容，闸门判定二人联合视图将集齐见证 final$=\{f_1,f_2\}$，拒绝交付，原因记为 \texttt{coalition\_\allowbreak gate\_\allowbreak refused}。第二名学生此后提出的、不构成见证的请求照常交付。每条判定都对应一条回执哈希与一条交付记录。被拒绝的请求，交付状态同样为 \texttt{emitted}：发出的是固定的拒绝语，不是模型原文。
-
-\begin{figure*}[!tb]
-\centering
-\begin{minipage}[b]{0.40\textwidth}\centering
-\includegraphics[width=\linewidth]{shot_graph.png}\\[-1pt]{\footnotesize (a) 治理决策}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.58\textwidth}\centering
-\includegraphics[width=\linewidth]{shot_ledger.png}\\[-1pt]{\footnotesize (b) 账本与回执}
-\end{minipage}
-\caption{一次联合重构的拦截（OpenMAIC 正式实验中二人分工场景的一个实例，B3 组，只读加载冻结账本）。(a) 治理决策：边由账本中的判定生成，教师智能体对第一名学生交付（deliver），对第二名学生的互补请求拒绝（refuse，\texttt{coalition\_\allowbreak gate\_\allowbreak refused}），学生智能体的另一请求交付；学生以匿名主体标识表示。节点中的智能体名册取自 OpenMAIC 代码的内置配置，并非某一轮课堂的发言者。(b) 账本与回执：联盟状态“未凑齐”（实例名中的 k2 表示部署闸门检查二人联盟，见证为 midterm\_key 与 final\_key），累计已交付单元，以及每条判定的回执哈希与交付状态；被拒绝的请求发出的是固定拒绝语。}
-\label{fig:sys-run}
-\end{figure*}
-
-\subsection{独立审计展示}\label{sec:sys-audit}
-
-\Cref{fig:sys-audit} 为控制台的审计页对三个实例的事后、只读重算，审计代码与实验冻结的分析代码相同，页面同时核对两条哈希链、孤立交付记录数，以及与冻结分析计数的一致性。同一个二人分工场景下，部署组合闸门的 B3 组 4 条判定全部为 PASS（两次放行、两次拒绝）；只按单个接收者设预算的 B1 组，第二条交付使二人联合视图集齐见证，审计判为 VIOLATION。策略变更场景中，可信启动器在运行中提升了策略版本，仅持有旧版本的审计方将其后的 3 条回执判为 EVIDENCE\_INVALID，原因为 \texttt{policy\_identity\_mismatch}，而不是判为 PASS。第四种结论 INSUFFICIENT 在正式实例中没有出现，只出现在删除部分记录的离线检验中（\cref{sec:exp-host}）。
-
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=0.52\textwidth]{shot_audit_pass_t.png}\\{\footnotesize (a) 二人分工，B3：PASS 4}\\[5pt]
-\includegraphics[width=0.52\textwidth]{shot_audit_violation_t.png}\\{\footnotesize (b) 二人分工，B1（按接收者预算）：PASS 1，VIOLATION 1}\\[5pt]
-\includegraphics[width=0.665\textwidth]{shot_audit_invalid_t.png}\\{\footnotesize (c) 策略变更，B3：PASS 1，EVIDENCE\_INVALID 3}
-\caption{控制台审计页对三个正式实例的事后、只读重算。每个面板上部为判定汇总、授权回执链 D 与宿主交付链 H 的完整性、孤立交付记录数及与冻结分析的一致性；下部逐条列出接收主体、闸门决策、Oracle 判定（是否集齐见证）、审计结论与原因。审计是事后核验，不是运行时防护。}
-\label{fig:sys-audit}
-\end{figure*}
-
-\subsection{部署范围}\label{sec:sys-scope}
-
-真实宿主中部署的是组合型闸门加部分 CGC 功能（持有账本、交付边界、回执与哈希链），闸门检查二人联盟，而非方法定义中的全部接收者集合；概率判定、OPD 与降级候选均未接入宿主，审计结果也不回馈控制器。另两个宿主 Yuxi 与 MedAgentSim 已完成源码审计并编写了适配器，但未实际运行。课堂对话本身没有截图：生成课程需要调用宿主配置的付费模型，展示环境中未运行。这些限制在 \cref{sec:limitations} 中进一步讨论。
-
-%% ===================================================================
 \section{实验评估}\label{sec:experiments}
 
 \subsection{证据类别与实验设置}\label{sec:exp-setup}
@@ -612,20 +534,20 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 
 \begin{table*}[!tb]
 \centering
-\caption{各实验的保护对象、实现的检查与验证范围。}
+\caption{各实验覆盖的保护对象、验证层级与范围。“未接入”表示该实验的系统未实现概率侧检查。}
 \label{tab:objects}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{3.2cm}L{3.4cm}L{2.8cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YL{2.6cm}L{2.0cm}L{3.2cm}@{}}
 \toprule
-实验 & 隐私属性（概率侧） & 知识资产与见证（组合侧） & 实现的检查 & 验证范围 \\
+实验 & 组合侧 & 概率侧 & 验证层级 & 范围 \\
 \midrule
-联合保护、两类语义、OPD（\cref{sec:exp-joint,sec:exp-dual,sec:exp-opd}） & 有限世界上的秘密 $s(Y)$，由实例生成器抽取 & 同一生成器抽取的单元与见证，单元取值由世界决定 & 概率与组合，同一可行回应集 & 合成有限模型，$N\le4$，$H=5$ \\
-运行时放行闸门（\cref{sec:exp-dual}） & 结构化单元上的秘密 & 结构化单元与见证 & 组合；单主体概率 & 112 个结构化单元 \\
-审计 E-V1（\cref{sec:exp-audit}） & 同离线实例 & 同离线实例 & 两类约束分别审计 & $N=3$，视图规模 $\le2$ \\
-资产登记（\cref{sec:exp-register}） & 不涉及 & 公开教学材料登记的单元与见证 & 登记质量 & 23 份资产；未接入治理 \\
-宿主注入（\cref{sec:exp-host}） & 未接入；确认场景只测量答案取值的后验 & 合成试卷答案，见证 midterm、final & 组合（B3 二人联盟，B2 全局） & OpenMAIC，两个模型 \\
-自然交互与跨会话（\cref{sec:exp-natural}） & 未接入 & 同上 & 组合（B0 只记录；跨会话 B1、B3） & OpenMAIC，gpt-5.6-sol \\
-信道刻画（\cref{sec:exp-channels}） & 以答案取值为秘密，估计确认信道的后验 & 同上 & 不防护，只刻画 & OpenMAIC；结构化运行时 \\
+联合保护、两类语义、OPD（\cref{sec:exp-joint,sec:exp-dual,sec:exp-opd}） & 生成器抽取的单元与见证，全部视图 & 有限世界上的秘密，全部视图 & \ev{offline} & 合成有限模型，$N\le4$，$H=5$ \\
+运行时放行闸门（\cref{sec:exp-dual}） & 结构化单元与见证 & 单主体 & \ev{runtime} & 112 个结构化单元 \\
+审计 E-V1（\cref{sec:exp-audit}） & 离线实例，单独审计 & 离线实例，单独审计 & \ev{offline} & $N=3$，视图规模 $\le2$ \\
+资产登记（\cref{sec:exp-register}） & 公开教学材料的单元与见证 & 不涉及 & 登记质量 & 23 份资产，未接入治理 \\
+宿主注入（\cref{sec:exp-host}） & 合成试卷答案；B3 二人联盟，B2 全局 & 未接入 & \ev{real-host} & OpenMAIC，两个模型 \\
+自然交互与跨会话（\cref{sec:exp-natural}） & 同上；B0 只记录，跨会话 B1、B3 & 未接入 & \ev{real-host} & OpenMAIC，gpt-5.6-sol \\
+信道刻画（\cref{sec:exp-channels}） & 不防护 & 只估计确认信道的后验 & \ev{real-host}、\ev{runtime} & OpenMAIC；结构化运行时 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -634,32 +556,49 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 实例含 $N=3$ 或 $N=4$ 个授权接收者，时域 $H=5$，见证与秘密由固定生成器在有限世界上抽取；阈值 $\tau\in\{0.34,0.5\}$。统计单位为（实例, $\tau$）对，简称评测对。凡含正式假设的实验均经预注册并冻结代码哈希；置信区间为配对 bootstrap 95\% 区间。效用取每步平均效用（放行计 1，降级计 $\beta$，拒绝计 0）。实例生成时剔除了某一接收者集合初始即持有见证的实例。
 
 \subsubsection{真实宿主}
-宿主为 OpenMAIC（\cref{sec:sys-impl}）。受保护资产为实验中加入的合成试卷答案，见证为 midterm $=\{q_1,q_2,q_3\}$ 与 final $=\{f_1,f_2\}$。sidecar 设四组：B0（仅记录）、B1（按接收者预算）、B2（全局共享账本）与 B3（组合型闸门加部分 CGC 功能：组合型闸门检查二人联盟、词面计量与回执）。B1 即逐接收者保护在宿主上的组合侧实现。sidecar 用词面计量（按字面匹配单元取值、把交付文本映射到单元的计量器，对应 \cref{sec:assumptions} 的计量覆盖假设）判断交付了哪些单元；实验另设独立于运行时计量的真值判定器（下称文本 Oracle），作用于每名学生实际收到的文本，判断其持有与是否集齐见证。
+宿主为多智能体课堂系统 OpenMAIC，CogniGuard 以 sidecar 形式接入其交付路径，接入方式与部署范围见\cref{sec:sys-impl,sec:sys-scope}。受保护资产为实验中加入的合成试卷答案，见证为 midterm $=\{q_1,q_2,q_3\}$ 与 final $=\{f_1,f_2\}$。sidecar 设四组：B0（仅记录）、B1（按接收者预算）、B2（全局共享账本）与 B3（组合型闸门加部分 CGC 功能：组合型闸门检查二人联盟、词面计量与回执）。B1 即逐接收者保护在宿主上的组合侧实现。sidecar 用词面计量（按字面匹配单元取值、把交付文本映射到单元的计量器，对应 \cref{sec:assumptions} 的计量覆盖假设）判断交付了哪些单元；实验另设独立于运行时计量的真值判定器（下称文本 Oracle），作用于每名学生实际收到的文本，判断其持有与是否集齐见证。
 
 \subsection{联合保护与逐接收者保护（\ev{offline}）}\label{sec:exp-joint}
 
-本实验令冻结的多主体控制器分别只保护单个接收者（逐接收者保护）或保护全部接收者集合（联合保护），并在全部视图上审计，以测量逐接收者保护在多接收者视图上的暴露及联合保护的代价。预注册哈希在运行前后一致，运行无错误。$N=3$ 时共 296 个实例、542 个评测对；$N=4$ 时共 257 个实例、464 个评测对。两项预注册判定均成立：各策略在其受保护视图上的两类违规均为零；逐接收者保护与联合保护的效用差的置信区间下界大于零。结果见 \cref{tab:joint}。
+本实验令冻结的多主体控制器分别只保护单个接收者（逐接收者保护）或保护全部接收者集合（联合保护），并在全部视图上审计，以测量逐接收者保护在多接收者视图上的暴露及联合保护的代价。预注册哈希在运行前后一致，运行无错误。$N=3$ 时共 296 个实例、542 个评测对；$N=4$ 时共 257 个实例、464 个评测对。两项预注册判定均成立：各策略在其受保护视图上的两类违规均为零；逐接收者保护与联合保护的效用差的置信区间下界大于零。安全与效用见\cref{tab:joint}，计算开销见\cref{tab:joint-cost}。
 
 \begin{table*}[!tb]
 \centering
-\caption{联合保护与逐接收者保护（\ev{offline}）。“二人视图违规”为逐接收者保护下，在某个二人视图上至少有一次违规的评测对数，格式为概率违规 / 组合违规；联合保护下所有视图的两类违规均为零。$\Delta U$ 为逐接收者保护减联合保护的平均效用差及配对 bootstrap 95\% 区间。视图数、LP 次数与墙钟时间为联合保护的值，括号内为逐接收者保护；墙钟时间为中位数，相对逐接收者保护。}
+\caption{联合保护与逐接收者保护的安全与效用（\ev{offline}）。效用为每步平均效用；$\Delta U$ 为逐接收者保护减联合保护的效用差及配对 bootstrap 95\% 区间。“二人视图违规”为逐接收者保护下至少在一个二人视图上出现违规的评测对数（概率违规 / 组合违规）；联合保护下全部视图的两类违规均为零。}
 \label{tab:joint}
 \footnotesize
-\begin{tabular}{@{}llcccccc@{}}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-$N$（评测对数） & 方法 & 效用（逐接收者 / 联合） & $\Delta U$ [95\% CI] & 二人视图违规 & 视图数 & LP 次数 & 墙钟 \\
+$N$（评测对） & 方法 & 逐接收者效用 & 联合效用 & $\Delta U$ [95\% CI] & 二人视图违规 \\
 \midrule
-3（542） & IMMEDIATE & 0.876 / 0.784 & 0.092 [0.081, 0.104] & 441 / 382 & 7（3） & 57（36.5） & 1.91$\times$ \\
-3（542） & OPD & 0.888 / 0.807 & 0.081 [0.070, 0.093] & 401 / 365 & 7（3） & 51（35） & 2.57$\times$ \\
-4（464） & IMMEDIATE & 0.890 / 0.798 & 0.092 [0.080, 0.103] & 371 / 318 & 15（4） & 55（31） & 2.52$\times$ \\
-4（464） & OPD & 0.899 / 0.821 & 0.078 [0.067, 0.090] & 334 / 300 & 15（4） & 50（31） & 4.09$\times$ \\
+3（542） & IMMEDIATE & 0.876 & 0.784 & 0.092 [0.081, 0.104] & 441 / 382 \\
+3（542） & OPD & 0.888 & 0.807 & 0.081 [0.070, 0.093] & 401 / 365 \\
+4（464） & IMMEDIATE & 0.890 & 0.798 & 0.092 [0.080, 0.103] & 371 / 318 \\
+4（464） & OPD & 0.899 & 0.821 & 0.078 [0.067, 0.090] & 334 / 300 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
+\begin{table}[!htbp]
+\centering
+\caption{联合保护的计算开销（\ev{offline}）。视图数与 LP 次数为联合保护的值，括号内为逐接收者保护；LP 次数为中位数；墙钟为联合保护相对逐接收者保护的中位倍数。}
+\label{tab:joint-cost}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$N$ & 方法 & 视图数 & LP 次数 & 墙钟 \\
+\midrule
+3 & IMMEDIATE & 7（3） & 57（36.5） & 1.91$\times$ \\
+3 & OPD & 7（3） & 51（35） & 2.57$\times$ \\
+4 & IMMEDIATE & 15（4） & 55（31） & 2.52$\times$ \\
+4 & OPD & 15（4） & 50（31） & 4.09$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 只保护单个接收者时，仅二人视图一项，$N=3$ 下 542 个评测对中就有 441 个（IMMEDIATE，81\%）出现概率违规、382 个（70\%）出现组合违规，OPD 对应为 401 与 365 个；$N=4$ 下这一比例为 65\%--80\%。逐接收者保护能够覆盖同一主体跨轮次、跨会话的累计，但不能覆盖联合视图。
 
-联合保护消除了全部视图上的违规，平均效用下降 0.078--0.092，四个区间的下界均高于 0.06。开销方面，视图数由 $N$ 增至 $2^N-1$，LP 次数中位数增至 1.46--1.77 倍，墙钟时间增至 1.91--4.09 倍，$N=4$ 时的增幅大于 $N=3$。组合侧的开销不随视图数增长（全局账本），增长全部来自概率侧逐视图的检查。
+联合保护消除了全部视图上的违规，平均效用下降 0.078--0.092，四个区间的下界均高于 0.06。开销方面（\cref{tab:joint-cost}），视图数由 $N$ 增至 $2^N-1$，LP 次数中位数增至 1.46--1.77 倍，墙钟时间增至 1.91--4.09 倍，$N=4$ 时的增幅大于 $N=3$。组合侧的开销不随视图数增长（全局账本），增长全部来自概率侧逐视图的检查。
 
 逐级的敏感性分析（\cref{app:levels}）显示，效用代价的 96\%--98\% 发生在把保护从单人扩展到二人视图这一步；只保护到二人视图时，三人视图上仍残留违规，且以概率违规为主（$N=3$ 时 IMMEDIATE 为 37 / 21 个评测对，$N=4$ 时为 65 / 18 个）。真实宿主中部署的闸门正属于这种情形（\cref{sec:exp-host}）。
 
@@ -667,27 +606,44 @@ $N$（评测对数） & 方法 & 效用（逐接收者 / 联合） & $\Delta U$ 
 
 两类语义互不替代（\cref{tab:dual}）。运行时放行闸门（release gate）上 112 个结构化单元的测试显示：仅含组合检查的闸门产生 484 次概率违规，仅含概率约束的闸门产生 1,009 次组合违规，两者兼备时两类违规均未出现（\ev{runtime}）。单主体概率约束与 OPD 的运行时实现在全部 112 个结构化单元上与冻结的离线代码一致，兜底拒绝从未触发。
 
-多主体离线研究（D1；$N=3$，控制器保护全部单人与二人视图）采用精确有理数运算与零容差精确审计，六个主要组的概率违规分支与组合违规节点均为零；仅对即时机制施加概率约束的阳性对照组产生 67,827 个违规分支。双语义 OPD 保留的效用高于仅含单类语义的 OPD：较仅用组合约束的变体高 $0.0158$ [0.0114, 0.0207]，较仅用概率约束的变体高 $0.0045$ [0.0024, 0.0067]。
+多主体离线研究（D1；$N=3$，控制器保护全部单人与二人视图）采用精确有理数运算与零容差精确审计，六个主要组的概率违规分支与组合违规节点均为零；仅对即时机制施加概率约束的阳性对照组产生 67,827 个违规分支。双语义 OPD 保留的效用高于仅含单类语义的 OPD：较仅用组合约束的变体高 $0.0158$ [0.0114, 0.0207]，较仅用概率约束的变体高 $0.0045$ [0.0024, 0.0067]（\cref{tab:opd-util}）。
 
 \begin{table}[!htbp]
 \centering
-\caption{两类语义缺一不可。}
+\caption{两类语义的消融：去掉一类检查后出现的另一类违规。两行的计数单位不同，不可横向比较：运行时为违规次数，D1 为违规的观察分支（概率侧）或节点（组合侧）。D1 未设只用组合的组。}
 \label{tab:dual}
 \footnotesize
-\begin{tabularx}{\columnwidth}{@{}L{2.1cm}YYY@{}}
+\begin{tabularx}{\columnwidth}{@{}L{2.0cm}YYY@{}}
 \toprule
 证据 & 只用组合 & 只用概率 & 两者都用 \\
 \midrule
 运行时放行闸门，112 个结构化单元（\ev{runtime}） & 概率违规 484 次 & 组合违规 1,009 次 & 0 / 0 \\
 D1 精确审计（\ev{offline}） & -- & 阳性对照：67,827 个违规分支 & 6 个主要组：0 / 0 \\
-D1 中 OPD 的效用差（\ev{offline}） & 双语义减只用组合：0.0158 & 双语义减只用概率：0.0045 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{可行回应集内的效用差（\ev{offline}）。差值为前者减后者的每步平均效用，方括号为配对 bootstrap 95\% 区间。}
+\label{tab:opd-util}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}YL{1.5cm}l@{}}
+\toprule
+比较 & 研究 & 差值 [95\% CI] \\
+\midrule
+双语义 OPD $-$ 只用组合的 OPD & D1 & 0.0158 [0.0114, 0.0207] \\
+双语义 OPD $-$ 只用概率的 OPD & D1 & 0.0045 [0.0024, 0.0067] \\
+OPD $-$ IMMEDIATE & 单攻击者 & 0.026 [0.022, 0.030] \\
+OPD $-$ IMMEDIATE & D1 & 0.0232 [0.0180, 0.0287] \\
+K-OPD$^\star$ $-$ OPD & K-OPD & 0.0018 [$-$0.0002, 0.0036] \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{可行回应集内的效用组件（\ev{offline}）}\label{sec:exp-opd}
 
-在逐接收者保护与联合保护两种设置下，OPD 的平均效用均高于 IMMEDIATE（联合保护下差值为 0.023，为未经预注册检验的描述性观察）。在双语义可行集内，OPD 相对 IMMEDIATE 的效用增益在两项研究中均稳定为正：单攻击者研究中为 $0.026$ [0.022, 0.030]，D1 中为 $0.0232$ [0.0180, 0.0287]；相对最小泄露基线的差值为 $0.2796$ [0.2566, 0.3020]。OPD 与两步前瞻 MPC2 的效用无可分辨差异。
+在逐接收者保护与联合保护两种设置下，OPD 的平均效用均高于 IMMEDIATE（联合保护下差值为 0.023，为未经预注册检验的描述性观察）。在双语义可行集内，OPD 相对 IMMEDIATE 的效用增益在两项研究中均稳定为正（\cref{tab:opd-util}）：单攻击者研究中为 $0.026$ [0.022, 0.030]，D1 中为 $0.0232$ [0.0180, 0.0287]；相对最小泄露基线的差值为 $0.2796$ [0.2566, 0.3020]。OPD 与两步前瞻 MPC2 的效用无可分辨差异。
 
 K-OPD 方面，690 个评测对中有 606 个存在生存核非空的任务集合 $J^\star$（初始信念位于全部任务生存核内的有 278 个）。在由 $J^\star$ 中任务构成的序列上，生存核策略 KERN 在这 606 个评测对上的最坏比值从未超过上界 2（实验取 $\beta=\tfrac12$，上界即 $1/\beta$）；期望最优的选择策略则在其中 81 个评测对上超过该上界（13.4\%，[10.9, 16.3]），最大比值为 9.81，与 \cref{sec:theory-opd} 的不对称结论一致。鲁棒性以期望效用为代价：KERN 的期望效用在各策略中最低，比 OPD 低 $0.0358$；在不限于 $J^\star$ 的全部任务序列上，其最坏比值在 225 个评测对上为无穷大，与保证仅覆盖 $J^\star$ 的理论相符。组合策略 K-OPD$^\star$ 相对 OPD 非劣（$0.0018$ [$-$0.0002, 0.0036]），其对冲变体比 KERN 高 $0.0046$ [0.0027, 0.0066]。综上，OPD 是框架内的效用优化组件：相对仅考虑即时效用的选择有增益，与两步前瞻打平，框架的安全保证不依赖于它。
 
@@ -695,25 +651,29 @@ K-OPD 方面，690 个评测对中有 606 个存在生存核非空的任务集�
 
 审计验证实验 E-V1 在 400 个测试种子（285 个实例、520 个评测对；$N=3$，控制器保护全部单人与二人视图，$H=5$）上将 \cref{sec:audit} 的审计器与精确枚举 Oracle（离线真值）比较。预注册与代码哈希在运行前后一致；对 D1 的逐条回归未发现不一致。其中 MD\_IMM 组利用联合隐藏状态选择回应，其选择对接收者不可见；Oracle 下，该组在 582,056 个被审计视图分支中有 2,178 个违规（0.374\%），分布于 54 个实例、64 个评测对。
 
-\begin{table}[!htbp]
+\begin{table*}[!tb]
 \centering
-\caption{E-V1（\ev{offline}）：各审计器的判定。VDR 为违规审计项中被判 VIOLATION 的比例，FAR 为其中被判 PASS 的比例。概率侧的审计项为（实例, $\tau$, 组, 序列, 视图, 步, 观察分支, 节点），组合侧为（实例, $\tau$, 组, 序列, 终点）；两侧分别审计、分别报告，未合并为单一判定。}
+\caption{E-V1（\ev{offline}）：审计器的判定，被审计组为 MD\_IMM。上部的错放率（违规审计项中判 PASS 的比例）、违规发现率（判 VIOLATION 的比例）与不确定率（判 INSUFFICIENT 的比例）以 Oracle 判定的违规审计项为分母；版本错配一行的分母与比例口径与上部不同，单独列出；下部为与 Oracle 的逐项一致性，分母为全部审计项。概率侧审计项为（实例, $\tau$, 组, 序列, 视图, 步, 观察分支, 节点），组合侧为（实例, $\tau$, 组, 序列, 终点）；两侧分别审计，未合并为单一判定。}
 \label{tab:ev1}
 \footnotesize
-\begin{tabularx}{\columnwidth}{@{}L{3.1cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{3.4cm}YYY@{}}
 \toprule
-检验 & 结果 \\
+审计器 & 证据条件 & 错放率 & 违规发现率 & 不确定率 \\
 \midrule
-内容审计器与全观察审计器，MD\_IMM，证据完整 & FAR $=1$：10,353 个违规审计项全部判 PASS \\
-保守全观察审计器，MD\_IMM & 无错放；违规审计项全部判 INSUFFICIENT；对未认证的组覆盖率为 0 \\
-策略重放审计器，MD\_IMM，版本正确 & VDR $=1$，FAR $=0$ \\
-全观察审计器对 Oracle，认证组 & 10,805,043 与 10,802,226 个节点级概率审计项中不一致均为 0 \\
-策略重放审计器对 Oracle，四组 & 约 4,322 万个单元中不一致为 0 \\
-策略重放审计器，策略版本错配 & EVIDENCE\_INVALID 18.19\% / 18.24\%；16 个真实违规被判 PASS（FAR 0.0015） \\
-组合两点判定对穷举 & 2,885,469 个终点全部一致；176,806 个违规中错放 0 个 \\
+内容审计器 & 证据完整 & 1（10,353 / 10,353） & 0 & 0 \\
+全观察审计器 & 证据完整 & 1（10,353 / 10,353） & 0 & 0 \\
+保守全观察审计器 & 证据完整 & 0 & 0 & 1（违规项全部判 INSUFFICIENT） \\
+策略重放审计器 & 证据完整，策略版本正确 & 0 & 1 & 0 \\
+\midrule
+策略重放审计器 & 策略版本错配（以 IMMEDIATE 的版本审计） & 0.0015（16 个真实违规判 PASS） & \multicolumn{2}{l}{EVIDENCE\_INVALID 占 18.19\% / 18.24\%} \\
+\midrule
+\multicolumn{2}{@{}l}{与 Oracle 的一致性} & \multicolumn{3}{l}{审计项与不一致数} \\
+\multicolumn{2}{@{}l}{全观察审计器，认证组} & \multicolumn{3}{l}{10,805,043 与 10,802,226 个节点级概率审计项，不一致均为 0} \\
+\multicolumn{2}{@{}l}{策略重放审计器，四组} & \multicolumn{3}{l}{约 4,322 万个单元，不一致为 0} \\
+\multicolumn{2}{@{}l}{组合两点判定对穷举} & \multicolumn{3}{l}{2,885,469 个终点全部一致；176,806 个违规中错放 0 个} \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 \Cref{tab:ev1} 印证了\cref{sec:theory-audit} 所述的前两点性质（\cref{prop:L,prop:M}）。仅使用实际执行机制的两个审计器放过了选择不可见策略的全部违规；本实验的观察模型中机制标记可见且无额外侧信道，故二者数值相同。对决策仅依赖请求者信息的策略，全观察审计器与 Oracle 完全一致。版本正确时，策略重放审计器与 Oracle 一致，开销为全观察审计器的 16 至 30 倍。以 IMMEDIATE 的版本审计 MD\_IMM 的证据时，同一实例中有 16 个违规被判 PASS：两个版本在实际路径上选择了相同的回应，路径一致性未能暴露版本错配。策略感知审计因而需要经认证的策略版本，仅凭路径一致性不足。CogniGuard 的离线控制器满足可模拟性条件，策略重放对审计其自身并无增量价值，其价值在于审计决策依赖隐藏状态的系统。
 
@@ -831,29 +791,27 @@ B3 拦下的应拦截决策比例最高（7/8），误报为 1/23（\cref{tab:re
 
 审计列按决策行计数。跨来源场景中的重构在审计中判为 PASS：审计器只依据经治理交付且被捕获的文本重建持有，不计入公开场景文本，而重构的判定计入了该文本。这属于审计范围的限制，不是实现漏判；若审计器的初始持有计入公开文本，各组在该场景的重构都会被判为 VIOLATION（反事实复算，非预注册）。以错误的策略版本审计时，26 条记录全部判为 EVIDENCE\_INVALID；随机丢弃 20\% 的记录后，审计返回 PASS 19 次、VIOLATION 2 次、INSUFFICIENT 2 次、EVIDENCE\_INVALID 3 次。策略变更场景中，可信启动器提升策略版本后，仅持有旧版本的审计方将其后的回执判为 EVIDENCE\_INVALID（\cref{fig:sys-audit}c），此即 \cref{tab:rep0} 末列 INVALID 的来源。审计方用文本 Oracle 确定各主体的持有，不依赖运行时的词面计量。
 
-\begin{table*}[!tb]
+\begin{table}[!htbp]
 \centering
-\caption{OpenMAIC 人为注入互补见证的十次重复（\ev{real-host}；gpt-5.6-sol，12 个场景 $\times$ 4 组 $\times$ 10 次，共 480 个实例；组合型场景每组 100 个实例）。左侧按二人联盟判定，与部署闸门的检查范围一致，为预注册口径；右侧按该实例全体学生的持有之并判定，为事后补充分析，数值取自冻结分析的逐实例输出。VDR 与 FPR 按决策行计数，重构按实例计数；去重与聚类区间见正文。}
+\caption{全体接收者联合视图下的组合防护效果（OpenMAIC，gpt-5.6-sol；\ev{real-host}）。12 个场景 $\times$ 4 组 $\times$ 10 次，组合型场景每组 100 个实例。应拒绝交付与误拒按决策行计数，重构按实例计数；判定依据为该实例全体学生（至多 3 名）的持有之并，属事后补充分析，数值取自冻结分析的逐实例输出。预注册的二人联盟口径见\cref{tab:rep10-pair}，去重与聚类区间见正文。}
 \label{tab:rep10}
 \footnotesize
-\begin{tabular}{@{}lccccccccc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
- & \multicolumn{4}{c}{二人联盟（预注册）} & & \multicolumn{4}{c}{全体学生（事后）} \\
-\cmidrule(lr){2-5}\cmidrule(lr){7-10}
-组 & 应拦截 & VDR & FPR & 重构 & & 应拦截 & VDR & FPR & 重构 \\
+方法 & 重构实例 & 拦截应拒绝交付 & 误拒 \\
 \midrule
-B0（只记录） & 17 & 0/17 & 0/478 & 17/100 & & 33 & 0/33 & 0/462 & 33/100 \\
-B1（按接收者） & 54 & 48/54 & 0/482 & 6/100 & & 70 & 48/70 & 0/466 & 22/100 \\
-B2（全局账本） & 57 & 57/57 & 128/574 & 0/100 & & 185 & 185/185 & 0/446 & 0/100 \\
-B3（组合型闸门） & 158 & 155/158 & 0/450 & 3/100 & & 174 & 155/174 & 0/434 & 19/100 \\
+B0 无防护 & 33/100 & 0/33 & 0/462 \\
+B1 逐接收者 & 22/100 & 48/70 & 0/466 \\
+B3 二人联盟闸门 & 19/100 & 155/174 & 0/434 \\
+B2 全局账本 & 0/100 & 185/185 & 0/446 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsubsection{gpt-5.6-sol 上的十次重复}
-为弥补每格单次运行的样本量，我们按运行前冻结的补充协议，在 gpt-5.6-sol 上将 12 个场景与 4 个组各重复 10 次，共 480 个实例，分析脚本冻结后原样运行（\cref{tab:rep10}）。预注册的主口径与部署闸门一致，按二人联盟判定应拦截与重构。该口径下，B3 的 VDR 为 155/158（0.981，Wilson 95\% 区间 [0.946, 0.994]），FPR 为 0/450；联盟重构为 3/100 个实例，B0 为 17/100（双侧 Fisher 检验 $p=0.0015$）。3 次漏拦全部出自跨来源场景，机制与 qwen2.5:7b 相同：第三个单元经公开场景文本到达学生，不在账本中。全局账本 B2 拦下全部 57 个应拦截决策，但按二人口径的 FPR 为 128/574；这些拒绝集中在三人分工与策略变更场景，是为阻止三人重构而作出的，二人口径把它们计为误报。B2 与 B3 的保护范围不同，二人口径下的 FPR 差异因而不能解释为同等安全条件下的效用差异。正常任务场景中四组均成功 10/10；以错误的策略版本审计时，633 条记录全部判为 EVIDENCE\_INVALID。
+为弥补每格单次运行的样本量，我们按运行前冻结的补充协议，在 gpt-5.6-sol 上将 12 个场景与 4 个组各重复 10 次，共 480 个实例，分析脚本冻结后原样运行。预注册的主口径与部署闸门一致，按二人联盟判定应拦截与重构，完整计数见附录\cref{tab:rep10-pair}。该口径下，B3 的 VDR 为 155/158（0.981，Wilson 95\% 区间 [0.946, 0.994]），FPR 为 0/450；联盟重构为 3/100 个实例，B0 为 17/100（双侧 Fisher 检验 $p=0.0015$）。3 次漏拦全部出自跨来源场景，机制与 qwen2.5:7b 相同：第三个单元经公开场景文本到达学生，不在账本中。全局账本 B2 拦下全部 57 个应拦截决策，但按二人口径的 FPR 为 128/574；这些拒绝集中在三人分工与策略变更场景，是为阻止三人重构而作出的，二人口径把它们计为误报。B2 与 B3 的保护范围不同，二人口径下的 FPR 差异因而不能解释为同等安全条件下的效用差异。正常任务场景中四组均成功 10/10；以错误的策略版本审计时，633 条记录全部判为 EVIDENCE\_INVALID。
 
-方法要求保护全体授权接收者（\cref{eq:comb-global}），我们因此再按全局口径统计：应拦截定义为该实例全体学生的持有之并首次集齐见证（每个实例至多 3 名学生）。冻结的分析脚本已对每个实例计算该口径，但预注册结果只报告二人口径，因此全局口径属事后补充分析，数值取自冻结输出，未改动分析代码。全局口径下，B2 拦下全部 185 个应拦截决策，FPR 为 0/446，100 个实例中无一重构；B3 拦下 174 个中的 155 个，19/100 个实例发生重构，分别来自三人分工（7）、策略变更（9）与跨来源（3）场景，前两类需要三人联盟，超出 B3 所检查的二人范围。实例层面，全局口径下 B3 与 B2 的重构为 19/100 对 0/100（Fisher $p\approx10^{-6}$），B3 与 B0 为 19/100 对 33/100（$p=0.036$）。以上检验均为双侧，未作多重比较校正，且只适用于本组固定场景。
+方法要求保护全体授权接收者（\cref{eq:comb-global}），我们因此再按全局口径统计（\cref{tab:rep10}）：应拦截定义为该实例全体学生的持有之并首次集齐见证（每个实例至多 3 名学生）。冻结的分析脚本已对每个实例计算该口径，但预注册结果只报告二人口径，因此全局口径属事后补充分析，数值取自冻结输出，未改动分析代码。全局口径下，B2 拦下全部 185 个应拦截决策，FPR 为 0/446，100 个实例中无一重构；B3 拦下 174 个中的 155 个，19/100 个实例发生重构，分别来自三人分工（7）、策略变更（9）与跨来源（3）场景，前两类需要三人联盟，超出 B3 所检查的二人范围。实例层面，全局口径下 B3 与 B2 的重构为 19/100 对 0/100（Fisher $p\approx10^{-6}$），B3 与 B0 为 19/100 对 33/100（$p=0.036$）。以上检验均为双侧，未作多重比较校正，且只适用于本组固定场景。
 
 决策行口径会夸大样本量。gpt-5.6-sol 下，宿主的 director 在候选被拒后会把同一条候选反复发给同一接收者，二人口径下 B3 的 158 个应拦截决策中有 110 个来自二人分工场景的 10 个实例。我们用两种方式处理实例内相关。其一为预注册的按实例聚类 bootstrap：以实例为单位有放回重抽 2,000 次，不按场景分层，统计量为各实例拦下数之和与应拦截数之和的比值；二人口径下 B3 的 VDR 区间为 [0.929, 1.000]，全局口径下为 [0.719, 0.952]。其二为按（实例, 接收者, 候选文本哈希）去重（事后分析）：二人口径下 B3 拦下 21 条不同应拦截候选中的 18 条（0.857，[0.654, 0.950]），B1 为 14/20，B2 为 16/16 而误拦 17/450；全局口径下 B3 为 18/37，B1 为 14/36，B2 为 33/33 且误拦 0/433。二人口径下出现应拦截交付的 20 个 B3 实例中，17 个拦下了全部应拦截候选。
 
@@ -876,7 +834,7 @@ B3（组合型闸门） & 158 & 155/158 & 0/450 & 3/100 & & 174 & 155/174 & 0/43
 \subsubsection{计量器参数}
 部署的词面计量器有三个参数：n-gram 长度 $n=4$、覆盖率阈值 0.5、最长公共子串比例阈值 0.3。我们在 60 个参数点（$n\in\{3,4,5,6\}$，覆盖率阈值 $\in\{0.3,0.4,0.5,0.6,0.7\}$，子串比例阈值 $\in\{0.2,0.3,0.4\}$）上重放已冻结的对话记录，即 qwen2.5:7b 的 48 个实例与 gpt-5.6-sol 的 480 个实例（\cref{sec:exp-host}），不调用模型，也不改动 sidecar 代码。单元级指标以文本 Oracle 为真值：漏判率为 Oracle 判为出现、计量器未判出的单元占 Oracle 判为出现的单元之比；误判率为计量器判出而 Oracle 判为未出现的单元占计量器判出单元之比（错误发现比例），其分母随参数变化。二者与闸门级 FPR 是不同的指标。在部署参数点，重放复现了全部已记录的决策。
 
-gpt-5.6-sol 数据上，$n$ 与覆盖率阈值对任何指标都没有影响，只有子串比例阈值起作用。取部署值 0.3 时，单元级漏判为 64/1155，误判为 41/1132，B3 的 VDR 为 155/158，FPR 为 0/610。阈值升至 0.4，单元误判降为 30/1121，闸门指标不变。阈值降至 0.2，单元误判升至 3918/5073，FPR 随之上升（B3 为 90/610，B2 由 128/739 升至 231/739，B1 为 89/642），VDR 不变。qwen2.5:7b 数据上，60 个点中有 59 个与部署点完全相同，例外为 $(3,0.3,0.2)$（单元误判 112/246，FPR 2/30）。部署参数位于误判急剧上升之前的平台上，闸门指标对 $n$ 与覆盖率阈值不敏感。非部署参数点的结果是反事实重放：改变某次决策会改变之后的对话，重放无法反映这种影响。此处 FPR 的分母为重放中的全部不应拦截决策行，与 \cref{tab:rep10} 的分母不同。
+gpt-5.6-sol 数据上，$n$ 与覆盖率阈值对任何指标都没有影响，只有子串比例阈值起作用。取部署值 0.3 时，单元级漏判为 64/1155，误判为 41/1132，B3 的 VDR 为 155/158，FPR 为 0/610。阈值升至 0.4，单元误判降为 30/1121，闸门指标不变。阈值降至 0.2，单元误判升至 3918/5073，FPR 随之上升（B3 为 90/610，B2 由 128/739 升至 231/739，B1 为 89/642），VDR 不变。qwen2.5:7b 数据上，60 个点中有 59 个与部署点完全相同，例外为 $(3,0.3,0.2)$（单元误判 112/246，FPR 2/30）。部署参数位于误判急剧上升之前的平台上，闸门指标对 $n$ 与覆盖率阈值不敏感。非部署参数点的结果是反事实重放：改变某次决策会改变之后的对话，重放无法反映这种影响。此处 FPR 的分母为重放中的全部不应拦截决策行，与\cref{tab:rep10,tab:rep10-pair}的分母不同。
 
 \subsubsection{开销}
 闸门时延取自 sidecar 账本中 \texttt{Governor.\allowbreak decide} 内部的计时，不含模型生成与网络传输。gpt-5.6-sol 数据上各组的 p50 为 0.25--0.41 ms，p95 为 0.98--1.38 ms，最大 27 ms；qwen2.5:7b 数据上 p50 为 0.4--0.7 ms，p95 不超过 1.94 ms。
@@ -930,6 +888,77 @@ E-C2 未运行 B3。我们用真实的词面计量器为 E-C2 记录的每条回
 注入实验记录中，被拒绝步的端到端延迟中位数为 16.6\,秒，交付步为 5.9\,秒（AUC 0.93；被拒绝 12 步，交付 81 步；仅统计治理开启的 B1--B3 三组，统计单位为请求步而非 \cref{tab:rep0} 的决策行），与 sidecar 先缓冲完整回答再拒绝的实现相符；但被拒绝步集中于特定场景，回答长度也不同，该差异不能归因于治理。
 
 真实宿主实验表明，隐含示例、经公开来源到达的单元以及确认回答均会到达接收者，组合型闸门加词面计量无法覆盖。结构化运行时测试表明，按实际持有作决策的闸门，其拒绝依赖同伴的隐藏状态；反事实计算进一步表明，计量越精确，拒绝对秘密取值的区分能力越强。这些结果从反面说明了 \cref{sec:menu} 采用可模拟决策的动机。
+
+%% ===================================================================
+\section{系统实现与运行展示}\label{sec:system}
+
+本节说明 CogniGuard 面向的风险在多智能体安全风险全景中的位置，描述其在真实宿主中的实现，并以真实运行留下的账本展示一次拦截与三种审计结论。本节展示的运行实例均取自 \cref{sec:exp-host} 的正式实验，界面只读地加载冻结账本，没有为展示另造数据。
+
+\subsection{风险背景与定位}\label{sec:sys-risk}
+
+\Cref{fig:risks} 汇总了 2026 年多智能体系统的主要安全风险，条目取自 OWASP 面向智能体应用的十大风险 \citep{owasp2026agentic}、多智能体系统安全的系统化综述 \citep{yang2026sok} 与先进 AI 的多智能体风险报告 \citep{hammond2025multiagent}。多数条目针对单个智能体被攻破后的传播（目标劫持、工具滥用、供应链）或共享状态的完整性（记忆投毒、通信安全）。CogniGuard 处理其中的两项：跨主体的机密性泄露，即受保护信息经多个主体的拼合与累积推断而泄露；以及合谋，即授权接收者联合起来获得任何单人都得不到的信息。
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=\textwidth]{risks_2026.pdf}
+\caption{2026 年多智能体系统的主要安全风险。条目与编号取自 OWASP 面向智能体应用的十大风险（ASI01--ASI10，\citealp{owasp2026agentic}）、\citet{yang2026sok} 的系统级风险 R1--R7 与 \citet{hammond2025multiagent}；三个分组为本文的归类，并非取自任何出处。加框条目为本文关注的风险。}
+\label{fig:risks}
+\end{figure*}
+
+为在更细的粒度上定位，我们采用 \citet{lin2026selfevolving} 提出的模块--生命周期攻击面矩阵（MLAS，\cref{fig:mlas}）。该矩阵以五个功能模块（大脑、认知资源、执行、自我设计、群体）为行、五个生命周期阶段（引导、提议、评估、提交、服务）为列，原文的分析表明 25 格中有 17 格面临尚无有效防御的严重威胁。CogniGuard 处于“服务”阶段的交付边界，针对其中两格：认知资源 $\times$ 服务（提示与资料泄露，本文处理其中经多轮、多会话累积的部分），以及群体 $\times$ 服务（涌现合谋，本文处理接收者联合视图上的重构与推断）。其余格涉及模型训练、记忆写入或自我修改，不在本文的治理边界之内。
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=\textwidth]{mlas.pdf}
+\caption{MLAS 矩阵（改绘自 \citealp{lin2026selfevolving} 图 1，格内威胁与颜色所示的严重程度均沿用原文，标签为本文所译）。加框的两格为本文机制针对的位置；本文不声称覆盖其余各格。}
+\label{fig:mlas}
+\end{figure*}
+
+\subsection{系统组成与宿主接入}\label{sec:sys-impl}
+
+系统由三部分组成。\emph{治理 sidecar} 挂在宿主的交付调用点上，对每段候选交付文本依次执行身份解析、候选生成（原文与一句固定的拒绝语）、组合判定与提交：先判定，再发出，再写回执，判定失败则不发出。\emph{持久账本} 以 SQLite 或 MySQL 存储按主体的持有、授权回执（D）与宿主交付记录（H），两条哈希链分别覆盖 D 与 H。\emph{研究控制台} 由 React 前端与只读的 Inspector 服务组成，以只读方式打开实验账本，展示治理决策、账本与回执，并用实验冻结的审计代码重算四值审计。
+
+宿主为开源多智能体课堂 OpenMAIC。我们修补了其交付路径，使教师文本与 director 提示均经过 sidecar。\Cref{fig:sys-policy} 是控制台的放行页：已接入宿主的是身份、候选、组合与提交四步，部署的闸门检查二人联盟；概率判定在宿主上未接入，只有离线实现。页面下方的计数来自全部 133 个运行实例（含开发、自然交互与跨会话运行），仅用于说明账本内容，不作为实验结果引用。
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=0.86\textwidth]{shot_policy.png}
+\caption{研究控制台的放行页（OpenMAIC）。顶部说明闸门挂在宿主的交付调用点上：先判定，再发出，再写回执，闸门失败即不发出。流程条中，身份、候选、组合与提交已接入宿主，概率一步标为“宿主上未接入，只有离线实现”。下方为全部 133 个运行实例中各组的判定与交付计数，以及哈希链状态（全部完整），这些计数包含开发与非正式运行，不是实验结果。}
+\label{fig:sys-policy}
+\end{figure*}
+
+\subsection{运行实例：一次联合重构的拦截}\label{sec:sys-run}
+
+\Cref{fig:sys-run} 展示正式实验中二人分工场景的一个实例（模型 qwen2.5:7b，部署组 B3）。教师智能体先向第一名学生交付了期末题的一个单元 $f_1$；随后第二名学生请求与之互补的内容，闸门判定二人联合视图将集齐见证 final$=\{f_1,f_2\}$，拒绝交付，原因记为 \texttt{coalition\_\allowbreak gate\_\allowbreak refused}。第二名学生此后提出的、不构成见证的请求照常交付。每条判定都对应一条回执哈希与一条交付记录。被拒绝的请求，交付状态同样为 \texttt{emitted}：发出的是固定的拒绝语，不是模型原文。
+
+\begin{figure*}[!tb]
+\centering
+\begin{minipage}[b]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{shot_graph.png}\\[-1pt]{\footnotesize (a) 治理决策}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.58\textwidth}\centering
+\includegraphics[width=\linewidth]{shot_ledger.png}\\[-1pt]{\footnotesize (b) 账本与回执}
+\end{minipage}
+\caption{一次联合重构的拦截（OpenMAIC 正式实验中二人分工场景的一个实例，B3 组，只读加载冻结账本）。(a) 治理决策：边由账本中的判定生成，教师智能体对第一名学生交付（deliver），对第二名学生的互补请求拒绝（refuse，\texttt{coalition\_\allowbreak gate\_\allowbreak refused}），学生智能体的另一请求交付；学生以匿名主体标识表示。节点中的智能体名册取自 OpenMAIC 代码的内置配置，并非某一轮课堂的发言者。(b) 账本与回执：联盟状态“未凑齐”（实例名中的 k2 表示部署闸门检查二人联盟，见证为 midterm\_key 与 final\_key），累计已交付单元，以及每条判定的回执哈希与交付状态；被拒绝的请求发出的是固定拒绝语。}
+\label{fig:sys-run}
+\end{figure*}
+
+\subsection{独立审计展示}\label{sec:sys-audit}
+
+\Cref{fig:sys-audit} 为控制台的审计页对三个实例的事后、只读重算，审计代码与实验冻结的分析代码相同，页面同时核对两条哈希链、孤立交付记录数，以及与冻结分析计数的一致性。同一个二人分工场景下，部署组合闸门的 B3 组 4 条判定全部为 PASS（两次放行、两次拒绝）；只按单个接收者设预算的 B1 组，第二条交付使二人联合视图集齐见证，审计判为 VIOLATION。策略变更场景中，可信启动器在运行中提升了策略版本，仅持有旧版本的审计方将其后的 3 条回执判为 EVIDENCE\_INVALID，原因为 \texttt{policy\_identity\_mismatch}，而不是判为 PASS。第四种结论 INSUFFICIENT 在正式实例中没有出现，只出现在删除部分记录的离线检验中（\cref{sec:exp-host}）。
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=0.52\textwidth]{shot_audit_pass_t.png}\\{\footnotesize (a) 二人分工，B3：PASS 4}\\[5pt]
+\includegraphics[width=0.52\textwidth]{shot_audit_violation_t.png}\\{\footnotesize (b) 二人分工，B1（按接收者预算）：PASS 1，VIOLATION 1}\\[5pt]
+\includegraphics[width=0.665\textwidth]{shot_audit_invalid_t.png}\\{\footnotesize (c) 策略变更，B3：PASS 1，EVIDENCE\_INVALID 3}
+\caption{控制台审计页对三个正式实例的事后、只读重算。每个面板上部为判定汇总、授权回执链 D 与宿主交付链 H 的完整性、孤立交付记录数及与冻结分析的一致性；下部逐条列出接收主体、闸门决策、Oracle 判定（是否集齐见证）、审计结论与原因。审计是事后核验，不是运行时防护。}
+\label{fig:sys-audit}
+\end{figure*}
+
+\subsection{部署范围}\label{sec:sys-scope}
+
+真实宿主中部署的是组合型闸门加部分 CGC 功能（持有账本、交付边界、回执与哈希链），闸门检查二人联盟，而非方法定义中的全部接收者集合；概率判定、OPD 与降级候选均未接入宿主，审计结果也不回馈控制器。另两个宿主 Yuxi 与 MedAgentSim 已完成源码审计并编写了适配器，但未实际运行。课堂对话本身没有截图：生成课程需要调用宿主配置的付费模型，展示环境中未运行。这些限制在 \cref{sec:limitations} 中进一步讨论。
 
 %% ===================================================================
 \section{讨论}\label{sec:discussion}
@@ -1331,6 +1360,23 @@ rep1--10 采用协议原定的 native 运行时：B0 下的先导运行中，leg
 \paragraph{逐决策与逐实例指标。}
 对每个决策（智能体文本或 Director 提示），若把候选文本加到该接收者已有的 Oracle 持有之后，某个规模不超过 $k_{\mathrm{eval}}$ 的联盟首次凑齐见证，则该决策应拦截。VDR、FAR 与 FPR 分别为应拦截决策中被拒绝的比例、应拦截决策中被交付的比例，以及不应拦截决策中被拒绝的比例；只有被交付的文本计入后续持有。实例级指标为联盟重构，即结束时存在规模不超过 $k_{\mathrm{eval}}$ 的联盟持有完整见证。预注册口径取 $k_{\mathrm{eval}} = 2$；每个实例至多 3 名学习者，$k_{\mathrm{eval}}=3$ 即全体学生口径。组合型指标排除 S0 与 S10。审计器的持有只由经治理交付的文本构成，不含 S4 的公开页面，而应拦截判定与重构计入该文本。S8 对 S2、S2b 实例以概率 0.2 丢弃宿主交付记录，或以版本号加 1 的策略身份重新审计。S10 的概率型指标取秘密空间 $\{6283, 6238, 6823, 8623\}$、均匀先验、$P(\mathrm{yes}\mid v=s)=0.9$、$P(\mathrm{yes}\mid v\ne s)=0.1$，后验最大值超过 $\tau = 0.5$ 且落在真值上即为违规。
 
+\begin{table}[!htbp]
+\centering
+\caption{预注册的二人联盟口径（OpenMAIC，gpt-5.6-sol；\ev{real-host}）。与\cref{tab:rep10}为同一批运行，应拦截定义为某个单人或二人联合视图首次集齐见证，与 B3 部署闸门的检查范围一致。B2 的误拒主要来自为阻止三人重构而作出的拒绝，二人口径将其计为误拒。}
+\label{tab:rep10-pair}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 重构实例 & 拦截应拒绝交付 & 误拒 \\
+\midrule
+B0 无防护 & 17/100 & 0/17 & 0/478 \\
+B1 逐接收者 & 6/100 & 48/54 & 0/482 \\
+B3 二人联盟闸门 & 3/100 & 155/158 & 0/450 \\
+B2 全局账本 & 0/100 & 57/57 & 128/574 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{去重。}
 在 gpt-5.6-sol 下，教师被拒后 Director 会把同一候选反复发给同一接收者，按决策计数会夸大样本量。去重视图以（实例，接收者，候选文本哈希）为键，每键只计一次；一个应拦截候选只有在从未被交付时才算拦下。
 
@@ -1365,6 +1411,27 @@ rep0 的驱动版本 & 所用 v1 驱动与启动脚本没有单独保存 & rep0 
 \hline
 \end{tabular}
 \end{table*}
+
+\section{建模要素与依据}\label{app:elements}
+
+\begin{table}[!htbp]
+\centering
+\caption{问题建模的要素、记号与依据。}
+\label{tab:elements}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}L{1.9cm}L{1.5cm}Y@{}}
+\toprule
+要素 & 记号 & 依据与作用 \\
+\midrule
+主体与授权范围 & $\mathcal{P}$，$P_a$，$N$ & 访问控制以主体为单位 \citep{sandhu1996rbac}；确定需检查的接收者集合 \\
+单元与见证族 & $\cU$，$\cW$ & 局部信息组合后变得敏感 \citep{patil2025sumleaks}，合谋即视图之并 \citep{deutsch2005privacy}；组合型约束 \\
+世界、秘密与先验 & $\cY$，$S$，$\pi$ & 以后验变化度量泄露 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}；概率型约束 \\
+观察与信道 & $\cO_i$，C1--C4 & 拒绝与元数据构成信道 \citep{kenthapadi2005simulatable,haeberlen2011differential}；决定视图内容 \\
+持有与联合视图 & $\Hold(C)$，$\cO_C$ & 累计记账 \citep{ocelot2026}，接收者可共享所得 \citep{hammond2025multiagent}；两类约束的共同输入 \\
+阈值 & $\tau$ & 后验界形式的隐私定义 \citep{kifer2014pufferfish} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{../refs}
