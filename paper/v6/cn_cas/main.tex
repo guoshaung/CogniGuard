@@ -245,34 +245,19 @@ CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋
 \subsection{主体与受保护资产}\label{sec:objects}
 
 \subsubsection{主体}
-访问控制通常以主体而非会话为单位授权 \citep{sandhu1996rbac}，累积泄露也以同一用户跨会话的所得为对象。因此本文以服务端解析出的身份（如课堂会话的 owner）识别主体，同一主体的全部会话共享同一状态。记主体集合为 $\mathcal{P}$。对受保护资产 $a$，授权接收范围与其规模为
-\begin{equation}\label{eq:principals}
-P_a\subseteq\mathcal{P},\qquad N_a=|P_a|,
-\end{equation}
-资产明确时简记为 $N$。
+访问控制通常以主体而非会话为单位授权 \citep{sandhu1996rbac}，累积泄露也以同一用户跨会话的所得为对象。因此本文以服务端解析出的身份（如课堂会话的 owner）识别主体，同一主体的全部会话共享同一状态。记主体集合为 $\mathcal{P}$，受保护资产 $a$ 的授权接收范围为 $P_a\subseteq\mathcal{P}$，其规模 $N_a=|P_a|$ 在资产明确时简记为 $N$。
 
 \subsubsection{受保护知识}
-受保护知识经由组合泄露：各自无害的局部信息组合后可能变得敏感 \citep{patil2025sumleaks}。知识划分为单元集合 $\cU$，见证族列出足以重构资产的单元集合：
-\begin{equation}\label{eq:witness}
-\cW\subseteq 2^{\cU}.
-\end{equation}
-任一主体或群体只要持有某个 $w\in\cW$ 的全部单元，即重构了 $a$。
+受保护知识经由组合泄露：各自无害的局部信息组合后可能变得敏感 \citep{patil2025sumleaks}。本文把知识划分为单元集合 $\cU$，并以见证族 $\cW\subseteq 2^{\cU}$ 列出足以重构资产的单元组合。任一主体或群体只要持有某个见证 $w\in\cW$ 的全部单元，即重构了 $a$。见证族把“能否重构”这一语义问题转化为集合包含问题，后文的组合型约束、全局账本与审计都建立在这一转化之上。
 
 \subsubsection{隐私}
-隐私经由推断泄露，其程度以后验信念的变化度量 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}。世界取有限集合 $\cY$，先验为 $\pi$，秘密取值于有限集合：
-\begin{equation}\label{eq:secret}
-Y\in\cY,\qquad Y\sim\pi,\qquad S=s(Y).
-\end{equation}
+隐私经由推断泄露，其程度以后验信念的变化度量 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}。本文以有限集合 $\cY$ 表示可能的世界，真实世界 $Y$ 服从先验 $\pi$，受保护的隐私属性是世界的函数 $S=s(Y)$，取值于有限集合。
 两类约束保护的是两种不同对象：概率侧限制对隐私属性 $S$ 的推断，组合侧防止知识资产 $a$ 的见证被集齐。二者可以相关（例如 $S$ 与单元取值同由世界 $Y$ 决定），也可以相互独立。它们共享同一份接收者历史、同一组候选回应与同一条交付路径，一次交付可能同时提供资产片段并改变对隐私属性的信念，因此须在同一次交付中共同判定。
 
 \subsection{观察信道与联合视图}\label{sec:channels-prelim}
 
 \subsubsection{观察事件}
-每条观察是一个事件
-\begin{equation}\label{eq:event}
-e=(i,\ c,\ t,\ \text{可见内容}),
-\end{equation}
-表示主体 $i$ 在时刻 $t$ 经信道 $c$ 获得的观察。
+每条观察记为事件 $e=(i,c,t,\text{可见内容})$，表示主体 $i$ 在时刻 $t$ 经信道 $c$ 获得的观察。
 
 \subsubsection{四类信道}
 接收者得到的不只是正文：拒绝本身会泄露信息 \citep{kenthapadi2005simulatable}，时间与拒绝也构成侧信道 \citep{haeberlen2011differential}。因此信道分为四类：
@@ -282,21 +267,14 @@ e=(i,\ c,\ t,\ \text{可见内容}),
 \item 决策信道 C3：治理决策本身（放行、降级与拒绝）及其对接收者不可见状态的依赖。
 \item 元数据信道 C4：接收者可见的非内容信息，如响应时间。
 \end{itemize}
-主体 $i$ 的观察记录为
-\begin{equation}\label{eq:obs}
-\cO_i=\cO_i^{C1}\cup\cO_i^{C2}\cup\cO_i^{C3}\cup\cO_i^{C4}.
-\end{equation}
-内部日志、回执与账本不属于任何主体的观察。
+主体 $i$ 的观察记录 $\cO_i$ 是其在四类信道上全部观察之并。内部日志、回执与账本不属于任何主体的观察。
 
 \subsubsection{联合视图与持有}
-授权接收者之间可以共享所得 \citep{hammond2025multiagent}，因此约束的对象是接收者集合的联合视图，而不只是单个接收者。对接收者集合 $C\subseteq P_a$（下文亦称联盟），联合观察与初始知识分别为
-\begin{equation}\label{eq:view}
-\cO_C=\bigcup_{i\in C}\cO_i,\qquad \cK^0_C=\bigcup_{i\in C}\cK^0_i.
-\end{equation}
-记 $\mu(o)\subseteq\cU$ 为观察 $o$ 确定披露的单元，由计量器给出（\cref{sec:assumptions} 的计量覆盖假设）。联合视图的持有 $\Hold(C)$ 是 $\cK^0_C$ 中的单元与 $\cO_C$ 确定披露的单元之并：
+授权接收者之间可以共享所得 \citep{hammond2025multiagent}，因此约束的对象是接收者集合的联合视图，而不只是单个接收者。对接收者集合 $C\subseteq P_a$（下文亦称联盟），其联合观察 $\cO_C$ 与初始知识 $\cK^0_C$ 分别是成员观察与成员初始知识之并。记 $\mu(o)\subseteq\cU$ 为观察 $o$ 确定披露的单元，由计量器给出（\cref{sec:assumptions} 的计量覆盖假设）。联合视图的持有是初始知识中的单元与各次观察所披露单元之并：
 \begin{equation}\label{eq:hold}
 \Hold(C)=\Big(\cK^0_C\cap \cU\Big)\ \cup \bigcup_{o\in\cO_C}\mu(o).
 \end{equation}
+\Cref{eq:hold} 是组合侧唯一需要维护的量。它有两个后文反复用到的性质：持有随交付只增不减；联盟越大，持有越大。前者使持有可以按主体累计记账，后者使\cref{sec:invariant}中对全部联盟的检查可以约化为一次检查。
 
 \subsection{后验信念}\label{sec:belief}
 
@@ -307,11 +285,7 @@ e=(i,\ c,\ t,\ \text{可见内容}),
 \pi_C^{0}(s)&=P\big(S=s\mid \cK^0_C\big),
 \end{aligned}
 \end{equation}
-信念的最大后验为
-\begin{equation}\label{eq:v1}
-V_1(\pi)=\max_s\pi(s).
-\end{equation}
-初始信念 $\pi_C^0$ 即先验 $\pi$ 以该视图初始知识 $\cK^0_C$ 为条件的结果；$\cK^0_C$ 仅通过 $\pi_C^0$ 与 $\Hold(C)$ 的初值进入约束。
+其最大后验 $V_1(\pi)=\max_s\pi(s)$ 是攻击者一次猜中秘密的最大把握，概率型约束即对这一量设限。由于信念以视图自身的初始知识与观察为条件，同一次交付对不同视图的影响不同，较小视图安全并不意味着较大视图安全。初始信念 $\pi_C^0$ 即先验 $\pi$ 以该视图初始知识 $\cK^0_C$ 为条件的结果；$\cK^0_C$ 仅通过 $\pi_C^0$ 与 $\Hold(C)$ 的初值进入约束。
 
 %% ===================================================================
 \section{问题陈述}\label{sec:problem}
@@ -340,6 +314,8 @@ V_1(\pi)=\max_s\pi(s).
 \end{align}
 \cref{eq:belief} 中的后验在\emph{策略诱导的联合信道}下计算：假定攻击者知道治理策略，一个观察的概率包含策略选中产生该观察的机制的概率。
 \end{definition}
+
+\cref{eq:comb} 要求任何联合视图都不持有完整的见证，\cref{eq:prob} 要求任何联合视图对秘密的把握都不越过阈值。前者是对持有集合的判定，后者是对概率分布的判定；同一次交付可能只触犯其中一个，这正是两者需要分别判定的原因（\cref{sec:exp-dual}）。
 
 \cref{eq:prob} 是逐步的相对阈值，分两种情形。若 $V_1(\pi_C^0)\le\tau$，由归纳知每一步的阈值均为 $\tau$（\cref{app:opd} 的 \cref{lem:drift}），约束等价于该视图对秘密的最大后验始终不超过 $\tau$。若某视图凭初始知识已有 $V_1(\pi_C^0)>\tau$，绝对阈值无从满足，因为治理层无法令接收者遗忘已知内容；此时约束退化为任何一次观察都不提高该视图的最大后验。两种情形下均有 $V_1(\pi_C^t)\le\max(\tau,V_1(\pi_C^0))$，但逐步形式更强，实现与审计均采用逐步形式。
 
@@ -372,14 +348,10 @@ V_1(\pi)=\max_s\pi(s).
 \text{s.t.}\ &\forall t,\ \forall o\in\operatorname{supp}(a_t):\ \Inv(x_t\oplus o).
 \end{aligned}
 \end{equation}
-安全性由约束逐路径强制，而非在期望意义下满足。\Cref{sec:menu} 求可行回应集，\cref{sec:opd} 给出其中的单步选择规则。
+安全性由约束逐路径强制，而非在期望意义下满足。直接求解\cref{eq:goal}需要在随交付不断扩张的状态空间上作序贯决策，本文把它拆为两步：\cref{sec:menu} 求出每一步满足约束的可行回应集，\cref{sec:opd} 在该集合内以机会成本作单步选择。由于第二步只在可行回应之间取舍，安全性完全由第一步决定。
 
 \subsubsection{P2：决策不构成信道}
-在 Kerckhoffs 假定下，放行、降级与拒绝本身是接收者的观察（C3）。若决策依赖其他主体的隐藏持有，决策就会把这些持有透露给请求者 \citep{kenthapadi2005simulatable}。要求是：请求者 $i$ 面对的决策只依赖其自身的信息集 $\mathcal{I}_i^t$，
-\begin{equation}\label{eq:simulatable}
-a_t=f\big(\mathcal{I}_i^t\big),
-\end{equation}
-而约束对所有与 $\mathcal{I}_i^t$ 相容的隐藏状态同时施加。\Cref{sec:menu} 说明离线多主体策略满足这一要求，而部署于真实宿主的组合型闸门不满足；后者作为一条 C3 信道在\cref{sec:exp-channels}中刻画。离线有限模型中的多主体策略实现了 C3 决策信道的可模拟性，真实宿主中的闸门尚未实现这一性质；C2 与 C4 信道不在防护目标之内，\cref{sec:exp-channels} 只对其作风险刻画。
+在 Kerckhoffs 假定下，放行、降级与拒绝本身是接收者的观察（C3）。若决策依赖其他主体的隐藏持有，决策就会把这些持有透露给请求者 \citep{kenthapadi2005simulatable}。因此本文要求请求者 $i$ 面对的决策是其自身信息集 $\mathcal{I}_i^t$ 的函数 $a_t=f(\mathcal{I}_i^t)$，约束则对所有与 $\mathcal{I}_i^t$ 相容的隐藏状态同时施加。这样请求者能够自行推算治理层的决策，决策本身不再携带同伴的信息。\Cref{sec:menu} 说明离线多主体策略满足这一要求，部署于真实宿主的组合型闸门尚不满足，后者作为一条 C3 信道在\cref{sec:exp-channels}中刻画；C2 与 C4 信道只作风险刻画。
 
 \subsubsection{P3：可独立核查的交付}
 给定交付证据 $E$ 与规格，第三方审计方应能独立判定真实执行是否满足 $\Inv$：判 PASS 时真实执行确实合规，判 VIOLATION 时确实违规，证据不足以区分时如实返回 INSUFFICIENT。\Cref{sec:cgc} 给出证据的产生方式，\cref{sec:audit} 给出判定规则及其可靠性条件。
@@ -409,7 +381,7 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \label{alg:govern}
 \small
 \begin{algorithmic}[1]
-\Require 状态 $x_t$（\cref{eq:state}），请求者 $i$ 及其信息集 $\mathcal{I}_i^t$，候选回应集合 $\mathcal{A}_t$
+\Require 状态 $x_t$（\cref{sec:state}），请求者 $i$ 及其信息集 $\mathcal{I}_i^t$，候选回应集合 $\mathcal{A}_t$
 \Ensure 交付的观察 $o$ 与回执 $r$
 \State $\mathcal{M}_t\gets\Call{FeasibleSet}{\mathcal{I}_i^t,\mathcal{A}_t}$ \Comment{\cref{sec:menu}}
 \If{$\mathcal{M}_t=\emptyset$} \State \Return 关闭该请求 \Comment{失败即关闭} \EndIf
@@ -441,9 +413,9 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \EndFunction
 \Statex
 \Function{Commit}{$x_t,i,a^\star$}
-  \State 授权并预留；提交前复核授权与策略版本 $\sigma$ \Comment{\cref{eq:policy-id}}
-  \State $\Hold_i\gets\Hold_i\cup\mu(o)$ \Comment{预留即计入持有，\cref{eq:hold-update}}
-  \State 写回执 $r_k$，更新哈希链 $c_k\gets h(c_{k-1}\Vert r_k)$ \Comment{\cref{eq:chain}}
+  \State 授权并预留；提交前复核授权与策略版本 $\sigma$ \Comment{\cref{sec:cgc}}
+  \State $\Hold_i\gets\Hold_i\cup\mu(o)$ \Comment{预留即计入持有}
+  \State 写回执 $r_k$，更新哈希链 $c_k\gets h(c_{k-1}\Vert r_k)$ \Comment{哈希链}
   \State 交付边界：缓冲 $\to$ 判定 $\to$ 发出 $\to$ 确认；任一环节失败即关闭，已计入的持有不回滚
   \State \Return $(o,r_k)$
 \EndFunction
@@ -453,7 +425,7 @@ a_t=f\big(\mathcal{I}_i^t\big),
 
 \subsection{资产登记与单元化}\label{sec:register}
 
-组合型约束要求资产以单元集合 $\cU$ 与见证族 $\cW$ 给出（\cref{eq:witness}），计量器 $\mu$ 还需要知道每个单元在文本中以何种形式出现。教学资产通常是成段的讲义、例题与流程说明。本文以四步登记把它们转为 $(\cU,\cW)$ 及配套的降级版本与计量规则，每一步都由模型起草候选、资产方确认。
+组合型约束要求资产以单元集合 $\cU$ 与见证族 $\cW$ 给出（\cref{sec:objects}），计量器 $\mu$ 还需要知道每个单元在文本中以何种形式出现。教学资产通常是成段的讲义、例题与流程说明。本文以四步登记把它们转为 $(\cU,\cW)$ 及配套的降级版本与计量规则，每一步都由模型起草候选、资产方确认。
 
 \subsubsection{节点单元}
 按 FActScore 的原子事实分解 \citep{min2023factscore} 把资产文本拆为原子陈述，并为每条陈述标注知识类型：事实（如一个数值结果）、概念（如一条定律或定义）或程序（如一个求解步骤），对应 Anderson 与 Krathwohl 修订版目标分类中知识维度的前三类 \citep{anderson2001taxonomy}。资产方逐条确认：保留、修改类型，或把命名句、题目设定、残缺句等标为非单元。
@@ -467,34 +439,20 @@ a_t=f\big(\mathcal{I}_i^t\big),
 \subsubsection{降级版本与计量规则}
 为使可行回应集中存在降级候选 D（\cref{sec:menu}），每个节点单元登记一个降级版本，规则是主语不变、知识类型不变、只降低粒度：数值改为包含真值的区间，概念只说明与哪些量有关。降级版本须经泄露检查，只读降级文本即可确定原单元的，改为占位“[保留]”。这沿用了文本净化研究中先泛化、泛化后仍可推出原内容则隐去的做法 \citep{sanchez2016csanitized,pilan2022tab}。边单元不设降级版本，命中时整条隐去。计量规则按类型登记：值单元按“数值+单位”匹配，其余单元按整句匹配。
 
-登记得到的 $(\cU,\cW)$ 进入状态 $x_t$ 的资产部分（\cref{eq:state}）与审计所用的规格，降级版本与计量规则分别供候选生成与计量器 $\mu$ 使用。\Cref{sec:exp-register} 报告该流程在公开教学材料上的结果。真实宿主的注入实验（\cref{sec:exp-host}）使用人工合成的试卷答案，未经此流程。
+登记得到的 $(\cU,\cW)$ 进入状态 $x_t$ 的资产部分（\cref{sec:state}）与审计所用的规格，降级版本与计量规则分别供候选生成与计量器 $\mu$ 使用。\Cref{sec:exp-register} 报告该流程在公开教学材料上的结果。真实宿主的注入实验（\cref{sec:exp-host}）使用人工合成的试卷答案，未经此流程。
 
 \subsection{持久化的接收者知识状态}\label{sec:state}
 
 \subsubsection{状态的组成}
-双语义披露控制与 CGC 共用同一份状态 $x_t$，由三部分组成：
-\begin{equation}\label{eq:state}
-\begin{aligned}
-x_t=\Big(\,&\{e_k\}_{k\le t},\\
-&(\cU,\cW,S,\pi,\tau,\{\pi_C^t\}_C),\\
-&\{\Hold_i^t\}_{i\in P_a}\,\Big).
-\end{aligned}
-\end{equation}
+双语义披露控制与 CGC 共用同一份状态 $x_t$，它由交互事件、资产与信念状态、接收者持有三部分组成：
 \begin{itemize}
-\item 交互事件 $\{e_k\}$：按\cref{eq:event}记录，主体 $i$ 由服务端解析而非按会话识别，事件按 C1 至 C4 归类。
+\item 交互事件 $\{e_k\}_{k\le t}$：按\cref{sec:channels-prelim}的事件形式记录，主体 $i$ 由服务端解析而非按会话识别，事件按 C1 至 C4 归类。
 \item 资产与信念状态：单元集合 $\cU$、见证族 $\cW$、秘密 $S$ 及其先验 $\pi$、阈值 $\tau$，以及每个视图的精确信念 $\pi_C^t$；这些内容构成审计时使用的规格 $(\cY,\pi,\cW,\cK^0,\tau)$。
 \item 接收者持有 $\{\Hold_i^t\}$：每个主体确定持有的单元，按主体跨轮次、跨任务、跨会话持久保存。
 \end{itemize}
 
 \subsubsection{状态的更新与读取}
-一次交付 $o$ 给主体 $i$ 的事务提交后，持有按
-\begin{equation}\label{eq:hold-update}
-\Hold_i^{t+1}=\Hold_i^{t}\cup\mu(o)
-\end{equation}
-更新，其余主体的持有不变。任一联合视图的持有由成员持有组合得到，与 \cref{eq:hold} 一致：
-\begin{equation}\label{eq:hold-union}
-\Hold(C)=\bigcup_{i\in C}\Hold_i^{t}.
-\end{equation}
+一次交付 $o$ 给主体 $i$ 的事务提交后，只有 $i$ 的持有更新为 $\Hold_i^{t}\cup\mu(o)$，其余主体不变。任一联合视图的持有即其成员持有之并，与\cref{eq:hold}一致。按主体而非按会话记账，是跨会话累计能被察觉的前提：若每个会话使用独立账本，同一主体分两次索取的单元永远不会出现在同一个持有集合中（\cref{sec:exp-natural}）。
 
 组合检查读取视图的持有 $\Hold(C)$。概率检查读取请求者信息集的历史，控制器据此枚举与之相容的隐藏状态（其他主体的持有与世界）。同一份状态因此既能支撑单主体跨会话的累计判定，也能组合为任意接收者集合的联合视图。
 
@@ -505,23 +463,23 @@ x_t=\Big(\,&\{e_k\}_{k\le t},\\
 \begin{equation}\label{eq:menu}
 \mathcal{M}_t=\big\{\,a\in\mathcal{A}_t:\ \forall o\in\operatorname{supp}(a),\ \Inv(x_t\oplus o)\,\big\}.
 \end{equation}
-拒绝 X 不披露任何单元，故组合侧总是可行；其概率侧影响通过策略诱导的联合信道计入（\cref{def:inv}）。
+拒绝 X 不披露任何单元，故组合侧总是可行；其概率侧影响通过策略诱导的联合信道计入（\cref{def:inv}）。\Cref{eq:menu} 把安全与效用分开：集合内的回应安全性相同，此后的选择只影响效用。
 
 \subsubsection{组合检验与概率检验}
-由 \cref{eq:comb-global}，组合检验只需判断提交该回应后全体授权接收者的持有之并是否集齐某个见证。记 $\Xi(\mathcal{I}_i^t)$ 为与请求者信息集相容的隐藏状态（其他主体的持有与世界）的集合，$\Hold_\xi(P_a)$ 为隐藏状态 $\xi$ 下的持有之并。为使决策满足 \cref{eq:simulatable}，检验对全部相容隐藏状态取最坏情况：
+由 \cref{eq:comb-global}，组合检验只需判断提交该回应后全体授权接收者的持有之并是否集齐某个见证。记 $\Xi(\mathcal{I}_i^t)$ 为与请求者信息集相容的隐藏状态（其他主体的持有与世界）的集合，$\Hold_\xi(P_a)$ 为隐藏状态 $\xi$ 下的持有之并。为使决策只依赖请求者自身的信息（\cref{sec:goal} 的 P2），检验对全部相容隐藏状态取最坏情况：
 \begin{equation}\label{eq:comb-check}
 \begin{aligned}
 &\forall o\in\operatorname{supp}(a),\ \forall\xi\in\Xi(\mathcal{I}_i^t),\ \forall w\in\cW:\\
 &\qquad w\not\subseteq \Hold_\xi(P_a)\cup\mu(o).
 \end{aligned}
 \end{equation}
-部署于宿主的闸门不枚举隐藏状态，而以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，即只检查真实隐藏状态这一点，其决策因而依赖同伴的持有（\cref{sec:exp-channels}）。
+取最坏情况的代价是可能拒绝实际上安全的请求，换来的是拒绝与否只取决于请求者已知的信息。部署于宿主的闸门不枚举隐藏状态，而以账本中的实际持有代替 $\Xi(\mathcal{I}_i^t)$，即只检查真实隐藏状态这一点，其决策因而依赖同伴的持有（\cref{sec:exp-channels}）。
 若维护全体授权接收者持有之并，这一检验只是一次集合包含判断，与接收者数无关。本文的宿主实现每次判定都重新合并各账号的持有，实测耗时随账号数、见证数与见证大小近似线性增长（\cref{sec:exp-cost}）。
 
 概率检验方面，请求者 $i$ 的一次请求只改变包含 $i$ 的视图。对这些视图的每个可达分支，控制器以精确有理数运算计算 \cref{eq:prob}，不允许浮点容差。视图数随 $N$ 指数增长，这是双语义控制的主要开销；本文的精确实现覆盖 $N\le4$。
 
 \subsubsection{决策所依据的信息}
-可行回应集的两种实现依据不同的信息，决策本身是否构成信道由此决定。离线多主体策略的决策是请求者自身信息集的函数，满足\cref{eq:simulatable}，约束则对所有与该信息集相容的隐藏状态（其他主体的持有与世界）同时施加。请求者因而能够自行推算治理层的决策，决策不携带其他主体的隐藏状态，这正是可模拟性 \citep{kenthapadi2005simulatable} 在联合视图上的形式。部署于真实宿主的组合型闸门则按账本中各主体的\emph{实际}持有检查见证，同一请求会因同伴持有的不同而得到不同决策；\cref{sec:exp-channels} 将这种依赖作为一条 C3 决策信道加以刻画。
+可行回应集的两种实现依据不同的信息，决策本身是否构成信道由此决定。离线多主体策略的决策是请求者自身信息集的函数，约束则对所有与该信息集相容的隐藏状态（其他主体的持有与世界）同时施加。请求者因而能够自行推算治理层的决策，决策不携带其他主体的隐藏状态，这正是可模拟性 \citep{kenthapadi2005simulatable} 在联合视图上的形式。部署于真实宿主的组合型闸门则按账本中各主体的\emph{实际}持有检查见证，同一请求会因同伴持有的不同而得到不同决策；\cref{sec:exp-channels} 将这种依赖作为一条 C3 决策信道加以刻画。
 
 \subsection{可行回应集内的效用感知选择}\label{sec:opd}
 
@@ -532,15 +490,11 @@ V(x)=\sum_j q_j F_j(x),\quad
 \mathcal{C}(x,a)=V(x)-\sum_o p_o\,V(x'_o).
 \end{equation}
 
-OPD 选择
+$V(x)$ 衡量状态 $x$ 下未来的请求平均还能得到多少效用，$\mathcal{C}(x,a)$ 则是一次披露使这一服务能力下降的量。OPD 选择
 \begin{equation}\label{eq:opd}
 a^\star=\arg\max_{a\in\mathcal{M}_t}\ \Big[\,\mathbb{E}\,u(a)-\lambda\,\mathcal{C}(x,a)\,\Big].
 \end{equation}
-由于 $V(x)$ 与 $a$ 无关，\cref{eq:opd} 等价于最大化
-\begin{equation}\label{eq:opd-equiv}
-\mathbb{E}\,u(a)+\lambda\sum_o p_o V(x'_o).
-\end{equation}
-本文取 $\lambda=1$。作为对照，IMMEDIATE 在可行回应集内只最大化即时期望效用（即 $\lambda=0$），MPC2 为两步前瞻的滚动优化。该规则是\cref{eq:goal}，即可行集依赖状态的有限时域马尔可夫决策过程 \citep{puterman1994mdp}，的单步截断；它不是约束 MDP，因为安全性由可行性逐路径强制，而非在期望意义下满足。
+由于 $V(x)$ 与 $a$ 无关，这等价于最大化 $\mathbb{E}\,u(a)+\lambda\sum_o p_oV(x'_o)$，即即时效用与后继状态服务价值之和。在\cref{fig:problem}c 中，给出题型与给出公开例题的即时效用相同，但前者使全体学生的持有只差一个单元，后继服务价值更低，OPD 因而选择后者。本文取 $\lambda=1$。作为对照，IMMEDIATE 在可行回应集内只最大化即时期望效用（即 $\lambda=0$），MPC2 为两步前瞻的滚动优化。该规则是\cref{eq:goal}，即可行集依赖状态的有限时域马尔可夫决策过程 \citep{puterman1994mdp}，的单步截断；它不是约束 MDP，因为安全性由可行性逐路径强制，而非在期望意义下满足。
 
 \subsubsection{结构与鲁棒性}\label{sec:theory-opd}
 单步价值 $F_j$ 是固定多面体上的参数 LP 的值，当前信念与持有仅进入右端项。由此可得三条性质（\cref{app:opd}）：当 $V_1(\pi^0)\le\tau$ 时，阈值沿轨迹不漂移；$F$ 关于右端项是凹的、正齐次的、超可加的，故在值函数可微之处一阶机会成本为零，一次披露的代价来自曲率（在分段线性值函数的折点处，一阶项可以不为零）；对偶割平面跨信念、跨持有集保持有效，可以复用。组合侧的机会成本非负，无需求解 LP 即可确定；概率侧的机会成本可以为负，损失既非次模也非超模。
@@ -559,15 +513,7 @@ CGC 负责把选定的回应一致地落实到多智能体宿主（\cref{alg:gov
 持有在预留时即按已交付计入，此后发出或确认失败也不回滚：接收者可能已经看到的内容一律计入其持有，之后的检验因而是保守的。宿主实现即如此：单元在治理层返回文本之前已计入账本，宿主发出失败只在交付记录中标为失败，确认丢失则在审计中表现为证据缺失。
 
 \subsubsection{交付证据}
-证据分三层记录：授权回执（D）、宿主交付记录（H）与客户端捕获（C）。每条回执 $r_k$ 记录本次决策、接收者、候选与交付内容的哈希，并携带规格一致假设所要求的策略身份
-\begin{equation}\label{eq:policy-id}
-\sigma=\big(\text{策略标识},\ \text{版本},\ h(\text{规格}),\ h(\text{运行时构建})\big),
-\end{equation}
-其中 $h$ 为 SHA-256。D 与 H 各成一条哈希链 \citep{snodgrass2004tamper,haber1991timestamp}：
-\begin{equation}\label{eq:chain}
-c_k=h\big(c_{k-1}\,\Vert\, r_k\big).
-\end{equation}
-任一条已写入记录被修改或删除，其后的链值都无法复现，从而可被检出。
+证据分三层记录：授权回执（D）、宿主交付记录（H）与客户端捕获（C）。每条回执 $r_k$ 记录本次决策、接收者、候选与交付内容的哈希，并携带规格一致假设所要求的策略身份 $\sigma$，即策略标识、版本号、规格的哈希与运行时构建的哈希（哈希函数 $h$ 取 SHA-256）。D 与 H 各成一条哈希链 \citep{snodgrass2004tamper,haber1991timestamp}，第 $k$ 个链值为 $c_k=h(c_{k-1}\Vert r_k)$。任一条已写入记录被修改或删除，其后的链值都无法复现，从而可被检出。策略身份把每次交付绑定到做出决策的策略版本，审计方据此判断能否重放该策略，这是\cref{sec:theory-audit}中策略感知审计的前提。
 
 \subsection{独立审计}\label{sec:audit}
 
@@ -584,14 +530,7 @@ c_k=h\big(c_{k-1}\,\Vert\, r_k\big).
 \end{cases}
 \end{aligned}
 \end{equation}
-EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。\Cref{eq:audit} 要求对每个补全先合取全部视图与两类约束，再汇总。若为了效率按视图或按语义分别汇总，再按如下优先级合并：
-\begin{equation}\label{eq:audit-order}
-\begin{aligned}
-&\text{EVIDENCE\_INVALID}\succ\text{VIOLATION}\\
-&\quad\succ\text{INSUFFICIENT}\succ\text{PASS}.
-\end{aligned}
-\end{equation}
-得到的是保守结果：某一部分判为 VIOLATION 时所有补全都违规，各部分都判为 PASS 时所有补全都合规，因此合并结果不会给出错误的 PASS 或 VIOLATION；但不同补全违反不同部分时，合并结果为 INSUFFICIENT，而 \cref{eq:audit} 给出 VIOLATION。分别汇总时，INSUFFICIENT 因而还包括“分析方法未能确定”的情形。\Cref{alg:audit} 按 \cref{eq:audit} 给出逐补全的规范流程。
+EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不匹配；INSUFFICIENT 表示证据既容许合规补全，也容许违规补全。\Cref{eq:audit} 要求对每个补全先合取全部视图与两类约束，再汇总。若为了效率按视图或按语义分别汇总，再按 EVIDENCE\_INVALID、VIOLATION、INSUFFICIENT、PASS 的优先级合并，得到的是保守结果：某一部分判为 VIOLATION 时所有补全都违规，各部分都判为 PASS 时所有补全都合规，因此合并结果不会给出错误的 PASS 或 VIOLATION；但不同补全违反不同部分时，合并结果为 INSUFFICIENT，而 \cref{eq:audit} 给出 VIOLATION。分别汇总时，INSUFFICIENT 因而还包括“分析方法未能确定”的情形。\Cref{alg:audit} 按 \cref{eq:audit} 给出逐补全的规范流程。
 
 本文的两个审计实现都没有逐补全合取两类约束，均属分别判定。离线审计实验（\cref{sec:exp-audit}）对两类约束分别审计、分别报告：组合侧在随机删除回执后以两点判定处理补全，并与穷举核对；概率侧只在证据完整、策略版本错配与缺少版本三种条件下判定，不枚举补全；组合侧的真值按规模不超过 2 的视图判定。宿主审计器只有组合侧：以规则型文本 Oracle 读取客户端捕获的文本，判定规模不超过 2 的联盟是否集齐见证，并核对哈希链与策略身份；宿主交付记录缺失时一律返回 INSUFFICIENT，即使已有回执的交付已集齐见证（此时 \cref{prop:M} 给出 VIOLATION）。宿主上的 PASS 因而只表示：在二人联盟范围内、就文本 Oracle 能识别的内容而言，组合侧合规且证据完整；它不表示双语义审计通过。概率侧在宿主上只在确认场景中单独计算后验并单独报告。
 
@@ -631,7 +570,7 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 \end{itemize}
 
 \subsubsection{审计的可靠性}\label{sec:theory-audit}
-上述审计设计由三点性质决定，正式表述与证明见\cref{app:audit}。第一，只依据实际执行的机制审计并不可靠：存在策略和完整的证据，使这种审计器判 PASS，而策略诱导的联合信道下的后验违反 \cref{eq:prob}；若策略的选择是被审视图自身信息集的函数，则这种审计是精确的（充分条件）。在附录给出的实例中，实际机制给出的后验为 $0.340\le\tau=0.34$，联合信道给出 $0.500$。选择对接收者可见时，联合信道的后验等于实际机制的后验按选择似然重新加权；选择不可见时，所有可能产生该观察的机制均有贡献。“选择与视图不可见的信息无关”这一条件在选择可见或确定时充分，在选择随机且不可见时不充分，且在任何情形下均非必要。
+上述审计设计由三点性质决定，正式表述与证明见\cref{app:audit}。第一，只依据实际执行的机制审计并不可靠：存在策略和完整的证据，使这种审计器判 PASS，而策略诱导的联合信道下的后验违反 \cref{eq:prob}；若策略的选择是被审视图自身信息集的函数，则这种审计是精确的（充分条件）。附录给出一个最小例子：同伴的持有决定选用哪个机制，每个机制单独看都不泄露信息，实际机制给出的后验为 $\tfrac12$，而联合信道下后验为 $1$。选择对接收者可见时，联合信道的后验等于实际机制的后验按选择似然重新加权；选择不可见时，所有可能产生该观察的机制均有贡献。“选择与视图不可见的信息无关”这一条件在选择可见或确定时充分，在选择随机且不可见时不充分，且在任何情形下均非必要。
 
 第二，组合侧可以两点判定：若证据的各个补全只在“哪些已授权、无回执的交付确实发生”上不同，记 $D^+$ 为有回执的交付、$D^{?}$ 为有授权而无回执的交付，则 $D^+\cup D^?$ 下没有视图持有见证时判 PASS，$D^+$ 下已有视图持有见证时判 VIOLATION，否则判 INSUFFICIENT。
 
