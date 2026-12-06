@@ -37,6 +37,19 @@
 \newcommand\cg@subsubsection{\@startsection{subsubsection}{3}{\z@}%
   {6\p@ \@plus 2\p@ \@minus 1\p@}{-0.5em}{\normalfont\normalsize\bfseries}}
 \renewcommand\subsubsection[1]{\cg@subsubsection{#1。}}
+% 一级标题：罗马数字编号、居中；二、三级标题沿用阿拉伯数字（如 3.2.1）
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {14\p@ \@plus 3\p@ \@minus 2\p@}{8\p@}{\centering\normalfont\large\bfseries}}
+\renewcommand\thesection{\Roman{section}}
+\newcommand\cg@secnum{\arabic{section}}
+\renewcommand\thesubsection{\cg@secnum.\arabic{subsection}}
+\renewcommand\thesubsubsection{\thesubsection.\arabic{subsubsection}}
+\def\@seccntformat#1{\csname cg@cnt@#1\endcsname}
+\def\cg@cnt@section{\thesection.\enspace}
+\def\cg@cnt@subsection{\thesubsection\enspace}
+\def\cg@cnt@subsubsection{\thesubsubsection\enspace}
+\def\cg@cnt@paragraph{}
+\g@addto@macro\appendix{\gdef\cg@secnum{\@Alph\c@section}\gdef\thesection{\appendixname~\@Alph\c@section}}
 \makeatother
 % 算法环境的中文化
 \floatname{algorithm}{算法}
@@ -136,7 +149,7 @@
 \item \textbf{真实多智能体系统上的实现与评估。} 我们在合成有限实例上评估完整框架，并在开源多智能体课堂 OpenMAIC 中实现组合侧治理与事务执行，以两种大模型驱动。在真实宿主中，联合视图上的全局账本阻止了联盟重构且未误拦正常请求，而逐接收者预算与只检查二人联盟的闸门均留下重构；跨会话累计只有按主体持久的账本能够察觉。
 \end{itemize}
 
-本文其余部分组织如下：\cref{sec:related} 回顾相关工作，\cref{sec:prelim} 给出预备知识，\cref{sec:problem} 陈述威胁模型、约束与问题目标，\cref{sec:method} 阐述方法，\cref{sec:system} 介绍系统实现与运行展示，\cref{sec:experiments} 报告实验，\cref{sec:discussion} 讨论结果与局限，\cref{sec:conclusion} 总结全文。
+本文其余部分组织如下：\cref{sec:related}回顾相关工作，\cref{sec:prelim}给出预备知识，\cref{sec:problem}陈述威胁模型、约束与问题目标，\cref{sec:method}阐述方法，\cref{sec:system}介绍系统实现与运行展示，\cref{sec:experiments}报告实验，\cref{sec:discussion}讨论结果与局限，\cref{sec:conclusion}总结全文。
 
 %% ===================================================================
 \section{相关工作}\label{sec:related}
