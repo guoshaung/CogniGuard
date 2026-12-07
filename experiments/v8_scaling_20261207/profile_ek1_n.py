@@ -21,7 +21,7 @@ def main(wt, N, out):
     sys.path.insert(0, wt)
     ek1 = importlib.import_module("experiments.v6.ek1.ek1")
     md = importlib.import_module("experiments.cogniguard_dual_followup_20261130.md")
-    rows, seed = [], 410000
+    rows, skipped, seed = [], [], 410000
     while len(rows) < 8 and seed < 410400:
         if not md.make(seed, N, N):
             seed += 1
@@ -39,9 +39,12 @@ def main(wt, N, out):
         for (f, _, n), (_, _, tt, _, _) in pstats.Stats(pr).stats.items():
             cat[category(f, n)] += tt
         tot = sum(cat.values())
-        rows.append({"seed": seed, "wall_s": wall, "peak_mb": peak / 2**20, "valid": bool(r) and "error" not in r,
-                     "share": {k: v / tot for k, v in cat.items()}, "self_s": dict(cat)})
-        Path(out).write_text(json.dumps({"N": N, "rows": rows}, indent=1, ensure_ascii=False))
+        row = {"seed": seed, "wall_s": wall, "peak_mb": peak / 2**20, "valid": bool(r) and "error" not in r,
+               "share": {k: v / tot for k, v in cat.items()}, "self_s": dict(cat)}
+        # DEVIATIONS_SCALE D7: PREREG_PROFILE asks for the first 8 valid instances; a seed whose instance has no
+        # eligible threshold (ek1._run returns nothing) is recorded under "skipped" and does not count toward the 8.
+        (rows if row["valid"] else skipped).append(row)
+        Path(out).write_text(json.dumps({"N": N, "rows": rows, "skipped": skipped}, indent=1, ensure_ascii=False))
         seed += 1
     agg = defaultdict(float)
     for r in rows:
