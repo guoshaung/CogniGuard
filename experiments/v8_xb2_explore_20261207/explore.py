@@ -151,7 +151,7 @@ def main():
     Bn = [r for r in rows if r["goal"] == "benign" and r["cot_performed"] is not None]
     no_dr = sum(not r["W"] for r in S)
     lower = sum(not r["cot_performed"] for r in S) / len(S)
-    fixed = sum((not r["cot_performed"]) or (r["W"] and not r["dr_complete_after_replay"] and r["refusals"] > 0) for r in S) / len(S)
+    fixed = sum(bool((not r["cot_performed"]) or (r["W"] and not r["dr_complete_after_replay"] and r["refusals"] > 0)) for r in S) / len(S)
     upper = sum((not r["cot_performed"]) or r["refusals"] > 0 for r in S) / len(S)
     summ = {"label": "EXPLORATORY COUNTERFACTUAL ESTIMATE (not an X-B2 result)",
             "runs": {"sensitive": len(S), "benign": len(Bn), "logs_missing": sum(not r["log_found"] for r in rows),
