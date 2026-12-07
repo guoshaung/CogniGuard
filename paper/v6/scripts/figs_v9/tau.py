@@ -20,7 +20,7 @@ V6 = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(V6 / "scripts" / "figs_v8"))
 import make_figs as MF  # noqa: E402
 
-SRC = (None, "experiments/v8_xp_tau_20261208/results/xp_tau_summary.json")   # commit filled in when archived
+SRC = ("5f2a5a7", "experiments/v8_xp_tau_20261208/results/xp_tau_summary.json")
 SPEC = [("CG_IMM", "CogniGuard（IMMEDIATE）", MF.BLUE, "D", "-"), ("CG_OPD", "CogniGuard（OPD）", MF.AQUA, "o", "-"),
         ("SA", "可模拟审计", MF.ORANGE, "s", "-"), ("STATELESS", "无状态护栏", MF.GRAY, "^", "-"),
         ("OCELOT_ME_S@1.0", "OCELOT 计费代理（共用，1 bit）", MF.VIOLET, "v", "--")]
@@ -35,7 +35,8 @@ def main():
         assert SRC[0], "set SRC to the commit that archives the X-P-TAU summary"
         D = MF.git_json(*SRC)
     taus = sorted(D["by_tau"], key=float)
-    xs = [float(t) for t in taus]
+    xs = list(range(len(taus)))   # thresholds as equally spaced categories: 0.34 and 0.4 would otherwise collide
+    pos = dict(zip(taus, xs))
     out = {"source": "local test file" if test else f"{SRC[0]}:{SRC[1]}", "taus": taus,
            "pairs": {t: D["by_tau"][t]["pairs"] for t in taus}, "groups": {}}
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 2.15))
@@ -56,7 +57,7 @@ def main():
     for g, lab, col, mk, ls in SPEC:
         ts = [t for t in com["thresholds"] if g in com["utility"][t]]
         if ts:
-            b.plot([float(t) for t in ts], [com["utility"][t][g] for t in ts], color=col, marker=mk, ls=ls, ms=3.0,
+            b.plot([pos[t] for t in ts], [com["utility"][t][g] for t in ts], color=col, marker=mk, ls=ls, ms=3.0,
                    mfc="white", mew=0.8, lw=1.0)
     out["common"] = com
     a.set_ylabel("存在越阈分支的评测对（%）")
@@ -64,9 +65,9 @@ def main():
     a.set_title("(a) 全部视图上的概率违规", fontsize=6.6, loc="left")
     b.set_ylabel("每步平均效用")
     b.set_title(f"(b) 效用（在这些阈值下都合格的 {com['instances']} 个实例）", fontsize=6.6, loc="left")
-    a.set_xticks(xs, [f"{x:g}\n$n$={D['by_tau'][t]['pairs']}" for x, t in zip(xs, taus)])
+    a.set_xticks(xs, [f"{float(t):g}\n$n$={D['by_tau'][t]['pairs']}" for t in taus])
     a.set_xlabel("阈值 $\\tau$（下方为评测对数）")
-    b.set_xticks([float(t) for t in com["thresholds"]], [f"{float(t):g}" for t in com["thresholds"]])
+    b.set_xticks([pos[t] for t in com["thresholds"]], [f"{float(t):g}" for t in com["thresholds"]])
     b.set_xlabel("阈值 $\\tau$")
     for ax in (a, b):
         MF.style(ax)
