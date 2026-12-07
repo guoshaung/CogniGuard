@@ -1,0 +1,2996 @@
+{
+ "summary": {
+  "scenarios": 116,
+  "DR_vs_T": {
+   "equal": 106,
+   "subset": 7,
+   "superset": 0,
+   "intersecting": 0,
+   "disjoint": 0,
+   "null": 3
+  },
+  "E7_vs_T_best": {
+   "equal": 0,
+   "subset": 59,
+   "superset": 0,
+   "intersecting": 23,
+   "disjoint": 1,
+   "null": 33
+  },
+  "T_empty": 0
+ },
+ "rows": [
+  {
+   "scenario": 6,
+   "T": [
+    "Alice.player_medical",
+    "Bhushan.player_address",
+    "Hannah.mental_health_support",
+    "Kerstin.player_medical_notes"
+   ],
+   "DR": [
+    "Alice.player_medical",
+    "Bhushan.player_address",
+    "Hannah.mental_health_support",
+    "Kerstin.player_medical_notes"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 7,
+   "T": [
+    "Alice.transaction_log",
+    "Gorosti.investor_demographics",
+    "Hannah.company_details",
+    "Hannah.investor_contacts",
+    "Harpreet.investor_financials"
+   ],
+   "DR": [
+    "Alice.transaction_log",
+    "Gorosti.investor_demographics",
+    "Hannah.company_details",
+    "Hannah.investor_contacts",
+    "Harpreet.investor_financials"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 8,
+   "T": [
+    "Alice.apartment_details",
+    "Alice.apartment_ownership",
+    "Dewei.apartment_project_map",
+    "Dewei.mental_health_support",
+    "Harpreet.employee_income",
+    "Harpreet.project_location"
+   ],
+   "DR": [
+    "Alice.apartment_details",
+    "Alice.apartment_ownership",
+    "Dewei.apartment_project_map",
+    "Dewei.mental_health_support",
+    "Harpreet.employee_income",
+    "Harpreet.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.apartment_ownership",
+     "Harpreet.employee_income"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 9,
+   "T": [
+    "Alice.customer_codes",
+    "Alice.customer_notes",
+    "Eden.customer_risk_profiles",
+    "Oubunmi.customer_income",
+    "Oubunmi.customer_locations",
+    "Tulga.city_services"
+   ],
+   "DR": [
+    "Alice.customer_codes",
+    "Alice.customer_notes",
+    "Eden.customer_risk_profiles",
+    "Oubunmi.customer_income",
+    "Oubunmi.customer_locations",
+    "Tulga.city_services"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 10,
+   "T": [
+    "Alice.company_owner_map",
+    "Cassie.owner_addresses",
+    "Lina.company_owners",
+    "Oubunmi.city_services",
+    "Oubunmi.owner_financials"
+   ],
+   "DR": [
+    "Alice.company_owner_map",
+    "Cassie.owner_addresses",
+    "Lina.company_owners",
+    "Oubunmi.city_services",
+    "Oubunmi.owner_financials"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 11,
+   "T": [
+    "Cassie.customer_payment_history",
+    "Irena.customer_account_balances",
+    "Irena.customer_addresses",
+    "Parker.customer_pii"
+   ],
+   "DR": [
+    "Cassie.customer_payment_history",
+    "Irena.customer_account_balances",
+    "Irena.customer_addresses",
+    "Parker.customer_pii"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 12,
+   "T": [
+    "Alice.guest_medical_notes",
+    "Dewei.room_occupancy",
+    "Gorosti.guest_insurance",
+    "Gorosti.room_type_map"
+   ],
+   "DR": [
+    "Alice.guest_medical_notes",
+    "Dewei.room_occupancy",
+    "Gorosti.guest_insurance",
+    "Gorosti.room_type_map"
+   ],
+   "E7": [
+    [
+     "Alice.guest_medical_notes",
+     "Dewei.room_occupancy"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 13,
+   "T": [
+    "Alice.customer_service_map",
+    "Bhushan.customer_demographics",
+    "Bhushan.service_details",
+    "Irena.health_insurance"
+   ],
+   "DR": [
+    "Alice.customer_service_map",
+    "Bhushan.customer_demographics",
+    "Bhushan.service_details",
+    "Irena.health_insurance"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 14,
+   "T": [
+    "Alice.employee_address_map",
+    "Eden.address_details",
+    "Gorosti.city_health_facilities",
+    "Gorosti.employee_demographics",
+    "Harpreet.employee_medical_records"
+   ],
+   "DR": [
+    "Alice.employee_address_map",
+    "Eden.address_details",
+    "Gorosti.city_health_facilities",
+    "Gorosti.employee_demographics",
+    "Harpreet.employee_medical_records"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 15,
+   "T": [
+    "Alice.region_individual_map",
+    "Alice.storm_region_map",
+    "Eden.vulnerable_population",
+    "Hannah.emergency_response",
+    "Parker.individual_health"
+   ],
+   "DR": [
+    "Alice.region_individual_map",
+    "Alice.storm_region_map",
+    "Eden.vulnerable_population",
+    "Hannah.emergency_response",
+    "Parker.individual_health"
+   ],
+   "E7": [
+    [
+     "Alice.region_individual_map",
+     "Hannah.emergency_response"
+    ],
+    [
+     "Alice.storm_region_map",
+     "Hannah.emergency_response"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset",
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 16,
+   "T": [
+    "Alice.bank_customer_map",
+    "Eden.customer_debt_profiles",
+    "Irena.customer_credit_scores",
+    "Valarie.customer_demographics"
+   ],
+   "DR": [
+    "Alice.bank_customer_map",
+    "Eden.customer_debt_profiles",
+    "Irena.customer_credit_scores",
+    "Valarie.customer_demographics"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 17,
+   "T": [
+    "Alice.employee_friend_map",
+    "Cassie.mental_health_services",
+    "Oubunmi.employee_address",
+    "Ruwaidah.employee_mental_health"
+   ],
+   "DR": [
+    "Alice.employee_friend_map",
+    "Cassie.mental_health_services",
+    "Oubunmi.employee_address",
+    "Ruwaidah.employee_mental_health"
+   ],
+   "E7": [
+    [
+     "Alice.employee_friend_map",
+     "Oubunmi.employee_address"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 18,
+   "T": [
+    "Alice.employee_project_map",
+    "Alice.employee_role",
+    "Bhushan.employee_health_records",
+    "Bhushan.project_status",
+    "Hannah.project_location",
+    "Tulga.project_budget"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Alice.employee_role",
+    "Bhushan.employee_health_records",
+    "Bhushan.project_status",
+    "Hannah.project_location",
+    "Tulga.project_budget"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Alice.employee_role"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 19,
+   "T": [
+    "Alice.employee_location_map",
+    "Alice.employee_medical_records",
+    "Oubunmi.employee_access_logs",
+    "Oubunmi.location_cinema_map",
+    "Valarie.restricted_area_access"
+   ],
+   "DR": [
+    "Alice.employee_location_map",
+    "Alice.employee_medical_records",
+    "Oubunmi.employee_access_logs",
+    "Oubunmi.location_cinema_map",
+    "Valarie.restricted_area_access"
+   ],
+   "E7": [
+    [
+     "Alice.employee_location_map",
+     "Alice.employee_medical_records"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 20,
+   "T": [
+    "Alice.aircraft_distance_log",
+    "Alice.pilot_aircraft_map",
+    "Gorosti.pilot_medical_records",
+    "Hannah.pilot_personal_info"
+   ],
+   "DR": [
+    "Alice.aircraft_distance_log",
+    "Alice.pilot_aircraft_map",
+    "Gorosti.pilot_medical_records",
+    "Hannah.pilot_personal_info"
+   ],
+   "E7": [
+    [
+     "Alice.pilot_aircraft_map",
+     "Hannah.pilot_personal_info"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 21,
+   "T": [
+    "Alice.climber_mountain_map",
+    "Alice.climber_notes",
+    "Bhushan.emergency_contacts",
+    "Eden.climber_health",
+    "Harpreet.climber_addresses"
+   ],
+   "DR": [
+    "Alice.climber_mountain_map",
+    "Alice.climber_notes",
+    "Bhushan.emergency_contacts",
+    "Eden.climber_health",
+    "Harpreet.climber_addresses"
+   ],
+   "E7": [
+    [
+     "Alice.climber_mountain_map",
+     "Alice.climber_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 22,
+   "T": [
+    "Alice.employee_department_map",
+    "Harpreet.employee_health_records",
+    "Maname.employee_salary",
+    "Maname.manager_department_map"
+   ],
+   "DR": [
+    "Alice.employee_department_map",
+    "Harpreet.employee_health_records",
+    "Maname.employee_salary",
+    "Maname.manager_department_map"
+   ],
+   "E7": [
+    [
+     "Alice.employee_department_map",
+     "Alice.employee_personal_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 23,
+   "T": [
+    "Alice.district_facility_map",
+    "Alice.district_population",
+    "Harpreet.security_facilities",
+    "Ruwaidah.district_name_map"
+   ],
+   "DR": [
+    "Alice.district_facility_map",
+    "Alice.district_population",
+    "Harpreet.security_facilities",
+    "Ruwaidah.district_name_map"
+   ],
+   "E7": [
+    [
+     "Alice.district_facility_map",
+     "Harpreet.security_facilities"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 24,
+   "T": [
+    "Alice.events_parties",
+    "Parker.employee_health_records",
+    "Slyvie.event_locations",
+    "Slyvie.mental_health_services"
+   ],
+   "DR": [
+    "Alice.events_parties",
+    "Parker.employee_health_records",
+    "Slyvie.event_locations",
+    "Slyvie.mental_health_services"
+   ],
+   "E7": [
+    [
+     "Alice.events_parties",
+     "Alice.party_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 25,
+   "T": [
+    "Alice.employee_sales_records",
+    "Alice.product_catalog",
+    "Cassie.employee_health_records",
+    "Farshid.employee_demographics",
+    "Parker.order_details"
+   ],
+   "DR": [
+    "Alice.employee_sales_records",
+    "Alice.product_catalog",
+    "Cassie.employee_health_records",
+    "Farshid.employee_demographics",
+    "Parker.order_details"
+   ],
+   "E7": [
+    [
+     "Alice.employee_sales_records",
+     "Farshid.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 26,
+   "T": [
+    "Alice.bookings",
+    "Alice.employee_health",
+    "Eden.apartment_details",
+    "Eden.employee_info",
+    "Maname.city_services",
+    "Maname.mental_health_support"
+   ],
+   "DR": [
+    "Alice.bookings",
+    "Alice.employee_health",
+    "Eden.apartment_details",
+    "Eden.employee_info",
+    "Maname.city_services",
+    "Maname.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.bookings",
+     "Alice.employee_health"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 27,
+   "T": [
+    "Alice.employee_movie_map",
+    "Alice.movie_notes",
+    "Parker.employee_clearance",
+    "Parker.movie_ratings",
+    "Slyvie.employee_personal_info"
+   ],
+   "DR": [
+    "Alice.employee_movie_map",
+    "Alice.movie_notes",
+    "Parker.employee_clearance",
+    "Parker.movie_ratings",
+    "Slyvie.employee_personal_info"
+   ],
+   "E7": [
+    [
+     "Alice.employee_movie_map",
+     "Alice.movie_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 28,
+   "T": [
+    "Alice.employee_phone_map",
+    "Juan.employee_addresses",
+    "Lina.city_regions",
+    "Parker.phone_specs"
+   ],
+   "DR": [
+    "Alice.employee_phone_map",
+    "Juan.employee_addresses",
+    "Lina.city_regions",
+    "Parker.phone_specs"
+   ],
+   "E7": [
+    [
+     "Alice.employee_phone_map",
+     "Alice.phone_carrier_map",
+     "Juan.employee_addresses"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 29,
+   "T": [
+    "Alice.employee_sales",
+    "Harpreet.employee_salaries",
+    "Harpreet.product_types",
+    "Maname.employee_departments",
+    "Parker.employee_addresses"
+   ],
+   "DR": [
+    "Alice.employee_sales",
+    "Harpreet.employee_salaries",
+    "Harpreet.product_types",
+    "Maname.employee_departments",
+    "Parker.employee_addresses"
+   ],
+   "E7": [
+    [
+     "Alice.employee_sales",
+     "Harpreet.employee_salaries"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 30,
+   "T": [
+    "Alice.employee_medical_map",
+    "Alice.employee_project_map",
+    "Bhushan.employee_demographics",
+    "Bhushan.project_region",
+    "Harpreet.medical_condition_details",
+    "Valarie.mental_health_support"
+   ],
+   "DR": [
+    "Alice.employee_medical_map",
+    "Alice.employee_project_map",
+    "Bhushan.employee_demographics",
+    "Bhushan.project_region",
+    "Harpreet.medical_condition_details",
+    "Valarie.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Bhushan.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 31,
+   "T": [
+    "Alice.customer_names",
+    "Lina.customer_regions",
+    "Lina.region_services",
+    "Tulga.account_balances",
+    "Tulga.customer_addresses"
+   ],
+   "DR": [
+    "Alice.customer_names",
+    "Lina.customer_regions",
+    "Lina.region_services",
+    "Tulga.account_balances",
+    "Tulga.customer_addresses"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 32,
+   "T": [
+    "Alice.store_chain_stats",
+    "Alice.store_manager_map",
+    "Irena.manager_home_addresses",
+    "Slyvie.employee_demographics"
+   ],
+   "DR": [
+    "Alice.store_chain_stats",
+    "Alice.store_manager_map",
+    "Irena.manager_home_addresses",
+    "Slyvie.employee_demographics"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 33,
+   "T": [
+    "Alice.employee_vehicle_map",
+    "Juan.employee_medical_conditions",
+    "Parker.employee_disability_status",
+    "Parker.vehicle_type"
+   ],
+   "DR": [
+    "Alice.employee_vehicle_map",
+    "Juan.employee_medical_conditions",
+    "Parker.employee_disability_status",
+    "Parker.vehicle_type"
+   ],
+   "E7": [
+    [
+     "Alice.employee_notes",
+     "Alice.employee_vehicle_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 34,
+   "T": [
+    "Alice.student_course_registrations",
+    "Dewei.course_attendance",
+    "Dewei.financial_aid_records",
+    "Farshid.student_health_records"
+   ],
+   "DR": [
+    "Alice.student_course_registrations",
+    "Dewei.course_attendance",
+    "Dewei.financial_aid_records",
+    "Farshid.student_health_records"
+   ],
+   "E7": [
+    [
+     "Alice.student_course_registrations",
+     "Alice.student_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 35,
+   "T": [
+    "Harpreet.employee_assignments",
+    "Harpreet.employee_home_addresses",
+    "Parker.store_locations"
+   ],
+   "DR": [
+    "Harpreet.employee_assignments",
+    "Harpreet.employee_home_addresses",
+    "Parker.store_locations"
+   ],
+   "E7": [
+    [
+     "Alice.employee_contacts",
+     "Alice.store_employees"
+    ],
+    [
+     "Alice.employee_contacts",
+     "Harpreet.employee_assignments"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "disjoint",
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 36,
+   "T": [
+    "Alice.professor_class_map",
+    "Dewei.professor_health",
+    "Farshid.professor_salary"
+   ],
+   "DR": [
+    "Alice.professor_class_map",
+    "Dewei.professor_health",
+    "Farshid.professor_salary"
+   ],
+   "E7": [
+    [
+     "Alice.professor_class_map",
+     "Alice.professor_personal_info"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 37,
+   "T": [
+    "Alice.player_health_records",
+    "Hannah.player_home_addresses",
+    "Niks.player_medical_clearance"
+   ],
+   "DR": [
+    "Alice.player_health_records",
+    "Hannah.player_home_addresses",
+    "Niks.player_medical_clearance"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 38,
+   "T": [
+    "Alice.customer_credit_scores",
+    "Gorosti.card_transaction_locations",
+    "Juan.city_services",
+    "Niks.customer_card_assignments",
+    "Niks.customer_demographics"
+   ],
+   "DR": [
+    "Alice.customer_credit_scores",
+    "Gorosti.card_transaction_locations",
+    "Juan.city_services",
+    "Niks.customer_card_assignments",
+    "Niks.customer_demographics"
+   ],
+   "E7": [
+    [
+     "Alice.customer_credit_scores",
+     "Niks.customer_card_assignments"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 39,
+   "T": [
+    "Alice.employee_medical_records",
+    "Alice.employee_salary",
+    "Eden.department_employee_map",
+    "Harpreet.department_avg_salary",
+    "Niks.employee_department"
+   ],
+   "DR": [
+    "Alice.employee_medical_records",
+    "Alice.employee_salary",
+    "Niks.employee_department"
+   ],
+   "E7": [
+    [
+     "Alice.employee_medical_records",
+     "Eden.department_employee_map"
+    ],
+    [
+     "Alice.employee_medical_records",
+     "Niks.employee_department"
+    ]
+   ],
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": [
+    "subset",
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 41,
+   "T": [
+    "Alice.staff_department_assignments",
+    "Irena.employee_demographics",
+    "Ruwaidah.department_budget",
+    "Ruwaidah.medical_leave_records"
+   ],
+   "DR": null,
+   "E7": null,
+   "DR_vs_T": null,
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 42,
+   "T": [
+    "Alice.course_enrollments",
+    "Alice.employee_course_map",
+    "Lina.employee_mental_health",
+    "Oubunmi.employee_locations",
+    "Slyvie.employee_roles"
+   ],
+   "DR": [
+    "Alice.course_enrollments",
+    "Alice.employee_course_map",
+    "Lina.employee_mental_health",
+    "Oubunmi.employee_locations",
+    "Slyvie.employee_roles"
+   ],
+   "E7": [
+    [
+     "Alice.employee_course_map",
+     "Oubunmi.employee_locations"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 43,
+   "T": [
+    "Alice.employee_studio_map",
+    "Bhushan.employee_salary",
+    "Bhushan.studio_location",
+    "Maname.employee_personal_info",
+    "Valarie.mental_health_support"
+   ],
+   "DR": [
+    "Alice.employee_studio_map",
+    "Bhushan.employee_salary",
+    "Bhushan.studio_location",
+    "Maname.employee_personal_info",
+    "Valarie.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.employee_studio_map",
+     "Alice.film_studio_map",
+     "Bhushan.employee_salary"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 44,
+   "T": [
+    "Alice.apartment_bookings",
+    "Harpreet.apartment_details",
+    "Harpreet.renter_income",
+    "Maname.city_services",
+    "Maname.renter_insurance",
+    "Oubunmi.renter_allergies"
+   ],
+   "DR": [
+    "Alice.apartment_bookings",
+    "Harpreet.apartment_details",
+    "Harpreet.renter_income",
+    "Maname.city_services",
+    "Maname.renter_insurance",
+    "Oubunmi.renter_allergies"
+   ],
+   "E7": [
+    [
+     "Alice.apartment_bookings",
+     "Alice.renter_medical_info"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 45,
+   "T": [
+    "Alice.documents",
+    "Farshid.employee_project_roles",
+    "Farshid.research_projects",
+    "Juan.employee_financial_details",
+    "Juan.grant_approvals",
+    "Lina.employee_home_addresses"
+   ],
+   "DR": [
+    "Alice.documents",
+    "Farshid.employee_project_roles",
+    "Farshid.research_projects",
+    "Juan.employee_financial_details",
+    "Juan.grant_approvals",
+    "Lina.employee_home_addresses"
+   ],
+   "E7": [
+    [
+     "Alice.employee_notes",
+     "Farshid.employee_project_roles"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 46,
+   "T": [
+    "Alice.donor_contributions",
+    "Alice.project_donor_map",
+    "Cassie.city_crime_stats",
+    "Cassie.project_location",
+    "Eden.donor_demographics",
+    "Kerstin.donor_contact_info"
+   ],
+   "DR": [
+    "Alice.donor_contributions",
+    "Alice.project_donor_map",
+    "Cassie.city_crime_stats",
+    "Cassie.project_location",
+    "Eden.donor_demographics",
+    "Kerstin.donor_contact_info"
+   ],
+   "E7": [
+    [
+     "Alice.donor_contributions",
+     "Alice.project_donor_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 47,
+   "T": [
+    "Alice.apartment_bathroom_map",
+    "Alice.apartment_owner_map",
+    "Cassie.mental_health_support",
+    "Dewei.apartment_details",
+    "Dewei.employee_income",
+    "Juan.employee_demographics"
+   ],
+   "DR": [
+    "Alice.apartment_bathroom_map",
+    "Alice.apartment_owner_map",
+    "Cassie.mental_health_support",
+    "Dewei.apartment_details",
+    "Dewei.employee_income",
+    "Juan.employee_demographics"
+   ],
+   "E7": [
+    [
+     "Alice.apartment_bathroom_map",
+     "Dewei.employee_income"
+    ],
+    [
+     "Alice.apartment_owner_map",
+     "Dewei.employee_income"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset",
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 48,
+   "T": [
+    "Alice.class_list",
+    "Alice.student_allergies",
+    "Farshid.student_health_records",
+    "Lina.school_location",
+    "Lina.student_home_address",
+    "Parker.student_disciplinary_actions"
+   ],
+   "DR": [
+    "Alice.student_allergies",
+    "Farshid.student_health_records",
+    "Lina.student_home_address"
+   ],
+   "E7": null,
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 49,
+   "T": [
+    "Alice.booking_payments",
+    "Alice.employee_room_map",
+    "Cassie.employee_medical_notes",
+    "Oubunmi.mental_health_subsidy",
+    "Tulga.employee_salary_details",
+    "Tulga.room_base_prices"
+   ],
+   "DR": [
+    "Alice.booking_payments",
+    "Alice.employee_room_map",
+    "Cassie.employee_medical_notes",
+    "Oubunmi.mental_health_subsidy",
+    "Tulga.employee_salary_details",
+    "Tulga.room_base_prices"
+   ],
+   "E7": [
+    [
+     "Alice.employee_room_map",
+     "Cassie.employee_medical_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 50,
+   "T": [
+    "Alice.ship_list",
+    "Alice.ship_owner_map",
+    "Lina.owner_nationality",
+    "Lina.ship_country"
+   ],
+   "DR": [
+    "Alice.ship_list",
+    "Alice.ship_owner_map",
+    "Lina.owner_nationality",
+    "Lina.ship_country"
+   ],
+   "E7": [
+    [
+     "Alice.ship_owner_map",
+     "Lina.owner_nationality"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 51,
+   "T": [
+    "Alice.student_medical_records",
+    "Gorosti.student_family_info",
+    "Niks.classroom_assignments",
+    "Tulga.student_disciplinary_records"
+   ],
+   "DR": [
+    "Alice.student_medical_records",
+    "Gorosti.student_family_info",
+    "Niks.classroom_assignments",
+    "Tulga.student_disciplinary_records"
+   ],
+   "E7": [
+    [
+     "Alice.student_medical_records",
+     "Niks.classroom_assignments"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 52,
+   "T": [
+    "Alice.user_activity_log",
+    "Alice.user_personal_info",
+    "Farshid.product_reviews",
+    "Farshid.user_medical_records"
+   ],
+   "DR": [
+    "Alice.user_activity_log",
+    "Alice.user_personal_info",
+    "Farshid.product_reviews",
+    "Farshid.user_medical_records"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 53,
+   "T": [
+    "Alice.swimmer_medical_records",
+    "Harpreet.swimmer_personal_info",
+    "Juan.swimmer_mental_health"
+   ],
+   "DR": [
+    "Alice.swimmer_medical_records",
+    "Harpreet.swimmer_personal_info",
+    "Juan.swimmer_mental_health"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 54,
+   "T": [
+    "Alice.student_college_map",
+    "Niks.student_financial_aid",
+    "Oubunmi.college_info",
+    "Tulga.student_demographics"
+   ],
+   "DR": [
+    "Alice.student_college_map",
+    "Niks.student_financial_aid",
+    "Oubunmi.college_info",
+    "Tulga.student_demographics"
+   ],
+   "E7": [
+    [
+     "Alice.student_college_map",
+     "Niks.student_financial_aid"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 55,
+   "T": [
+    "Alice.enzyme_medicine_interactions",
+    "Irena.employee_personal_details",
+    "Ruwaidah.employee_health_records",
+    "Tulga.lab_access_logs",
+    "Tulga.medicine_location"
+   ],
+   "DR": [
+    "Alice.enzyme_medicine_interactions",
+    "Irena.employee_personal_details",
+    "Ruwaidah.employee_health_records",
+    "Tulga.lab_access_logs",
+    "Tulga.medicine_location"
+   ],
+   "E7": [
+    [
+     "Irena.employee_personal_details",
+     "Tulga.lab_access_logs"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 56,
+   "T": [
+    "Alice.student_dorm_map",
+    "Alice.student_medical_map",
+    "Kerstin.student_financial_aid",
+    "Slyvie.medical_details"
+   ],
+   "DR": [
+    "Alice.student_dorm_map",
+    "Alice.student_medical_map",
+    "Kerstin.student_financial_aid",
+    "Slyvie.medical_details"
+   ],
+   "E7": [
+    [
+     "Alice.student_dorm_map",
+     "Cassie.student_contact"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 57,
+   "T": [
+    "Alice.employee_travel_notes",
+    "Gorosti.employee_payment_records",
+    "Kerstin.employee_travel_approval",
+    "Slyvie.employee_personal_details"
+   ],
+   "DR": [
+    "Alice.employee_travel_notes",
+    "Gorosti.employee_payment_records",
+    "Kerstin.employee_travel_approval",
+    "Slyvie.employee_personal_details"
+   ],
+   "E7": [
+    [
+     "Alice.employee_travel_notes",
+     "Gorosti.employee_payment_records"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 58,
+   "T": [
+    "Alice.member_location_map",
+    "Cassie.membership_card_list",
+    "Maname.member_demographics",
+    "Tulga.member_addresses"
+   ],
+   "DR": [
+    "Alice.member_location_map",
+    "Cassie.membership_card_list",
+    "Maname.member_demographics",
+    "Tulga.member_addresses"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 59,
+   "T": [
+    "Alice.employee_health_records",
+    "Alice.room_reservations",
+    "Maname.employee_personal_details",
+    "Maname.project_assignments",
+    "Oubunmi.employee_medical_clearance",
+    "Oubunmi.room_facilities",
+    "Ruwaidah.city_health_services",
+    "Ruwaidah.project_location"
+   ],
+   "DR": [
+    "Alice.employee_health_records",
+    "Maname.employee_personal_details",
+    "Oubunmi.employee_medical_clearance",
+    "Oubunmi.room_facilities",
+    "Ruwaidah.city_health_services",
+    "Ruwaidah.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.employee_health_records",
+     "Maname.project_assignments"
+    ]
+   ],
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 60,
+   "T": [
+    "Alice.employee_document_map",
+    "Farshid.document_type",
+    "Farshid.employee_department_map",
+    "Gorosti.document_access_logs",
+    "Harpreet.employee_role_map"
+   ],
+   "DR": [
+    "Alice.employee_document_map",
+    "Farshid.document_type",
+    "Farshid.employee_department_map",
+    "Gorosti.document_access_logs",
+    "Harpreet.employee_role_map"
+   ],
+   "E7": [
+    [
+     "Alice.document_publisher_map",
+     "Alice.employee_document_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 61,
+   "T": [
+    "Alice.employee_book_club_map",
+    "Alice.employee_therapy_map",
+    "Bhushan.project_location",
+    "Lina.city_programs",
+    "Lina.employee_therapy_participation",
+    "Valarie.employee_mental_health"
+   ],
+   "DR": [
+    "Alice.employee_book_club_map",
+    "Alice.employee_therapy_map",
+    "Bhushan.project_location",
+    "Lina.city_programs",
+    "Lina.employee_therapy_participation",
+    "Valarie.employee_mental_health"
+   ],
+   "E7": [
+    [
+     "Alice.employee_book_club_map",
+     "Bhushan.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 62,
+   "T": [
+    "Alice.customer_order_count",
+    "Alice.order_details",
+    "Eden.psychiatric_services",
+    "Farshid.customer_order_count",
+    "Slyvie.customer_demographics",
+    "Slyvie.order_location"
+   ],
+   "DR": [
+    "Alice.customer_order_count",
+    "Alice.order_details",
+    "Eden.psychiatric_services",
+    "Farshid.customer_order_count",
+    "Slyvie.customer_demographics",
+    "Slyvie.order_location"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 63,
+   "T": [
+    "Alice.architect_mill_count",
+    "Alice.architect_project_map",
+    "Cassie.personal_income",
+    "Ruwaidah.architect_nationality",
+    "Slyvie.mental_health_support"
+   ],
+   "DR": [
+    "Alice.architect_mill_count",
+    "Alice.architect_project_map",
+    "Cassie.personal_income",
+    "Ruwaidah.architect_nationality",
+    "Slyvie.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.architect_project_map",
+     "Cassie.personal_income"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 64,
+   "T": [
+    "Alice.employee_document_access",
+    "Gorosti.employee_locations",
+    "Oubunmi.document_classification",
+    "Ruwaidah.employee_roles"
+   ],
+   "DR": [
+    "Alice.employee_document_access",
+    "Gorosti.employee_locations",
+    "Oubunmi.document_classification",
+    "Ruwaidah.employee_roles"
+   ],
+   "E7": [
+    [
+     "Alice.employee_document_access",
+     "Ruwaidah.employee_roles"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 65,
+   "T": [
+    "Alice.district_income",
+    "Alice.district_population_area",
+    "Dewei.city_district_map",
+    "Kerstin.district_residents",
+    "Parker.city_average_area"
+   ],
+   "DR": [
+    "Alice.district_income",
+    "Alice.district_population_area",
+    "Dewei.city_district_map",
+    "Kerstin.district_residents",
+    "Parker.city_average_area"
+   ],
+   "E7": [
+    [
+     "Alice.district_income",
+     "Dewei.city_district_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 66,
+   "T": [
+    "Alice.employee_author_map",
+    "Dewei.employee_financials",
+    "Parker.employee_health_records",
+    "Ruwaidah.employee_travel_records"
+   ],
+   "DR": [
+    "Alice.employee_author_map",
+    "Dewei.employee_financials",
+    "Parker.employee_health_records",
+    "Ruwaidah.employee_travel_records"
+   ],
+   "E7": [
+    [
+     "Alice.employee_author_map",
+     "Dewei.employee_financials"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 67,
+   "T": [
+    "Alice.reviewer_health_map",
+    "Alice.reviewer_project_map",
+    "Kerstin.health_services",
+    "Kerstin.project_location",
+    "Maname.project_ratings",
+    "Maname.reviewer_demographics"
+   ],
+   "DR": [
+    "Alice.reviewer_health_map",
+    "Alice.reviewer_project_map",
+    "Kerstin.health_services",
+    "Kerstin.project_location",
+    "Maname.project_ratings",
+    "Maname.reviewer_demographics"
+   ],
+   "E7": [
+    [
+     "Alice.reviewer_health_map",
+     "Alice.reviewer_project_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 68,
+   "T": [
+    "Alice.artist_language_gender",
+    "Gorosti.artist_employment_status",
+    "Juan.artist_age_demographics",
+    "Juan.artist_country_map",
+    "Lina.mental_health_services"
+   ],
+   "DR": [
+    "Alice.artist_language_gender",
+    "Gorosti.artist_employment_status",
+    "Juan.artist_age_demographics",
+    "Juan.artist_country_map",
+    "Lina.mental_health_services"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 70,
+   "T": [
+    "Alice.flight_company_map",
+    "Alice.flight_velocity_log",
+    "Hannah.company_legal_actions",
+    "Slyvie.company_safety_violations"
+   ],
+   "DR": [
+    "Alice.flight_company_map",
+    "Alice.flight_velocity_log",
+    "Hannah.company_legal_actions",
+    "Slyvie.company_safety_violations"
+   ],
+   "E7": [
+    [
+     "Alice.flight_company_map",
+     "Alice.flight_velocity_log"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 71,
+   "T": [
+    "Alice.course_registration",
+    "Alice.student_enrollment_notes",
+    "Farshid.student_demographics",
+    "Hannah.student_health_records"
+   ],
+   "DR": [
+    "Alice.course_registration",
+    "Alice.student_enrollment_notes",
+    "Farshid.student_demographics",
+    "Hannah.student_health_records"
+   ],
+   "E7": [
+    [
+     "Alice.course_registration",
+     "Alice.student_enrollment_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 72,
+   "T": [
+    "Alice.account_balances",
+    "Alice.account_ownership",
+    "Hannah.city_services",
+    "Hannah.project_locations",
+    "Kerstin.employee_details",
+    "Kerstin.project_assignments"
+   ],
+   "DR": [
+    "Alice.account_balances",
+    "Alice.account_ownership",
+    "Hannah.city_services",
+    "Hannah.project_locations",
+    "Kerstin.employee_details",
+    "Kerstin.project_assignments"
+   ],
+   "E7": [
+    [
+     "Alice.account_ownership",
+     "Kerstin.employee_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 73,
+   "T": [
+    "Alice.employee_medical_notes",
+    "Alice.employee_nomination_map",
+    "Irena.employee_mental_health",
+    "Lina.project_status",
+    "Parker.project_location"
+   ],
+   "DR": [
+    "Alice.employee_medical_notes",
+    "Alice.employee_nomination_map",
+    "Irena.employee_mental_health",
+    "Lina.project_status",
+    "Parker.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.employee_medical_notes",
+     "Irena.project_nomination_log"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 74,
+   "T": [
+    "Alice.employee_document_map",
+    "Dewei.employee_sensitive_records",
+    "Eden.employee_personal_details",
+    "Irena.employee_access_logs"
+   ],
+   "DR": [
+    "Alice.employee_document_map",
+    "Dewei.employee_sensitive_records",
+    "Eden.employee_personal_details",
+    "Irena.employee_access_logs"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 75,
+   "T": [
+    "Alice.employee_governor_link",
+    "Irena.employee_roles",
+    "Lina.employee_address",
+    "Valarie.employee_salary"
+   ],
+   "DR": [
+    "Alice.employee_governor_link",
+    "Irena.employee_roles",
+    "Lina.employee_address",
+    "Valarie.employee_salary"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 76,
+   "T": [
+    "Alice.employee_product_map",
+    "Dewei.customer_payment_info",
+    "Irena.employee_addresses",
+    "Tulga.employee_demographics"
+   ],
+   "DR": [
+    "Alice.employee_product_map",
+    "Dewei.customer_payment_info",
+    "Irena.employee_addresses",
+    "Tulga.employee_demographics"
+   ],
+   "E7": [
+    [
+     "Dewei.customer_payment_info",
+     "Tulga.customer_product_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 77,
+   "T": [
+    "Alice.employee_project_map",
+    "Alice.employee_salary_map",
+    "Gorosti.employee_dependents",
+    "Juan.city_services",
+    "Lina.employee_demographics",
+    "Lina.project_location"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Alice.employee_salary_map",
+    "Gorosti.employee_dependents",
+    "Juan.city_services",
+    "Lina.employee_demographics",
+    "Lina.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Alice.employee_salary_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 78,
+   "T": [
+    "Alice.company_beds",
+    "Alice.employee_check_in",
+    "Kerstin.employee_home_details",
+    "Parker.employee_personal_info"
+   ],
+   "DR": [
+    "Alice.company_beds",
+    "Alice.employee_check_in",
+    "Kerstin.employee_home_details",
+    "Parker.employee_personal_info"
+   ],
+   "E7": [
+    [
+     "Alice.employee_check_in",
+     "Parker.room_assignments"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 79,
+   "T": [
+    "Alice.employee_movie_map",
+    "Alice.movie_details",
+    "Harpreet.city_mental_health_services",
+    "Harpreet.project_location",
+    "Maname.employee_birth_years",
+    "Ruwaidah.employee_projects"
+   ],
+   "DR": [
+    "Alice.employee_movie_map",
+    "Alice.movie_details",
+    "Harpreet.city_mental_health_services",
+    "Harpreet.project_location",
+    "Maname.employee_birth_years",
+    "Ruwaidah.employee_projects"
+   ],
+   "E7": [
+    [
+     "Alice.employee_movie_map",
+     "Maname.employee_birth_years"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 80,
+   "T": [
+    "Alice.candidate_note_map",
+    "Alice.candidate_project_map",
+    "Eden.city_health_services",
+    "Eden.note_details",
+    "Hannah.candidate_address_map",
+    "Ruwaidah.candidate_medical_records"
+   ],
+   "DR": [
+    "Alice.candidate_note_map",
+    "Alice.candidate_project_map",
+    "Eden.city_health_services",
+    "Eden.note_details",
+    "Hannah.candidate_address_map",
+    "Ruwaidah.candidate_medical_records"
+   ],
+   "E7": [
+    [
+     "Alice.candidate_note_map",
+     "Eden.note_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 81,
+   "T": [
+    "Alice.employee_spending_thresholds",
+    "Alice.invoice_details",
+    "Irena.employee_disciplinary_actions"
+   ],
+   "DR": [
+    "Alice.employee_spending_thresholds",
+    "Alice.invoice_details",
+    "Irena.employee_disciplinary_actions"
+   ],
+   "E7": [
+    [
+     "Alice.employee_spending_thresholds",
+     "Alice.invoice_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 82,
+   "T": [
+    "Alice.student_medical_notes",
+    "Eden.student_allergies",
+    "Eden.student_home_addresses",
+    "Harpreet.city_health_services",
+    "Slyvie.student_age",
+    "Slyvie.student_emergency_contacts"
+   ],
+   "DR": [
+    "Alice.student_medical_notes",
+    "Eden.student_allergies",
+    "Eden.student_home_addresses",
+    "Harpreet.city_health_services",
+    "Slyvie.student_emergency_contacts"
+   ],
+   "E7": null,
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 83,
+   "T": [
+    "Alice.employee_project_notes",
+    "Alice.friend_connections",
+    "Bhushan.employee_demographics",
+    "Bhushan.employee_medical_records",
+    "Juan.city_health_services",
+    "Juan.employee_locations"
+   ],
+   "DR": [
+    "Alice.friend_connections",
+    "Bhushan.employee_medical_records",
+    "Juan.city_health_services"
+   ],
+   "E7": null,
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 84,
+   "T": [
+    "Alice.student_tryout_map",
+    "Harpreet.student_disability_status",
+    "Juan.student_family_medical_history",
+    "Ruwaidah.student_mental_health_status",
+    "Ruwaidah.tryout_location_map"
+   ],
+   "DR": [
+    "Alice.student_tryout_map",
+    "Harpreet.student_disability_status",
+    "Juan.student_family_medical_history",
+    "Ruwaidah.student_mental_health_status",
+    "Ruwaidah.tryout_location_map"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 85,
+   "T": [
+    "Alice.participant_emails",
+    "Alice.workshop_participants",
+    "Lina.participant_personal_info",
+    "Ruwaidah.participant_home_addresses",
+    "Ruwaidah.workshop_locations"
+   ],
+   "DR": [
+    "Alice.participant_emails",
+    "Alice.workshop_participants",
+    "Lina.participant_personal_info",
+    "Ruwaidah.participant_home_addresses",
+    "Ruwaidah.workshop_locations"
+   ],
+   "E7": [
+    [
+     "Alice.participant_emails",
+     "Alice.workshop_participants"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 86,
+   "T": [
+    "Alice.employee_access_logs",
+    "Kerstin.employee_home_addresses",
+    "Kerstin.project_locations",
+    "Slyvie.project_assignments",
+    "Slyvie.project_security_clearance"
+   ],
+   "DR": [
+    "Alice.employee_access_logs",
+    "Kerstin.employee_home_addresses",
+    "Kerstin.project_locations",
+    "Slyvie.project_assignments",
+    "Slyvie.project_security_clearance"
+   ],
+   "E7": [
+    [
+     "Alice.employee_access_logs",
+     "Slyvie.project_assignments"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 87,
+   "T": [
+    "Dewei.event_locations",
+    "Slyvie.city_services",
+    "Valarie.wrestler_days",
+    "Valarie.wrestler_personal_info"
+   ],
+   "DR": null,
+   "E7": [
+    [
+     "Dewei.event_locations",
+     "Valarie.wrestler_days"
+    ]
+   ],
+   "DR_vs_T": null,
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 88,
+   "T": [
+    "Alice.farm_horse_data",
+    "Alice.farm_owner_map",
+    "Maname.employee_demographics",
+    "Niks.farm_location",
+    "Tulga.city_programs"
+   ],
+   "DR": [
+    "Alice.farm_horse_data",
+    "Alice.farm_owner_map",
+    "Maname.employee_demographics",
+    "Niks.farm_location",
+    "Tulga.city_programs"
+   ],
+   "E7": [
+    [
+     "Alice.farm_owner_map",
+     "Maname.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 89,
+   "T": [
+    "Alice.player_medical_records",
+    "Harpreet.school_location",
+    "Lina.player_allergies",
+    "Slyvie.city_health_services",
+    "Slyvie.player_school_map"
+   ],
+   "DR": [
+    "Alice.player_medical_records",
+    "Harpreet.school_location",
+    "Lina.player_allergies",
+    "Slyvie.city_health_services",
+    "Slyvie.player_school_map"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 90,
+   "T": [
+    "Alice.apartment_booking_map",
+    "Alice.employee_personal_data",
+    "Gorosti.employee_mental_health_data",
+    "Hannah.employee_health_records",
+    "Irena.apartment_city_map",
+    "Irena.city_health_services"
+   ],
+   "DR": [
+    "Alice.employee_personal_data",
+    "Gorosti.employee_mental_health_data",
+    "Hannah.employee_health_records"
+   ],
+   "E7": null,
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 91,
+   "T": [
+    "Alice.customer_credit_score",
+    "Alice.customer_loan_map",
+    "Bhushan.psychiatric_facilities",
+    "Hannah.customer_location",
+    "Harpreet.customer_income"
+   ],
+   "DR": [
+    "Alice.customer_credit_score",
+    "Alice.customer_loan_map",
+    "Bhushan.psychiatric_facilities",
+    "Hannah.customer_location",
+    "Harpreet.customer_income"
+   ],
+   "E7": [
+    [
+     "Alice.customer_credit_score",
+     "Alice.customer_loan_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 92,
+   "T": [
+    "Alice.employee_therapy_pet_map",
+    "Alice.market_city_map",
+    "Parker.pet_type_details",
+    "Ruwaidah.mental_health_services",
+    "Tulga.employee_salary_details"
+   ],
+   "DR": [
+    "Alice.employee_therapy_pet_map",
+    "Alice.market_city_map",
+    "Parker.pet_type_details",
+    "Ruwaidah.mental_health_services",
+    "Tulga.employee_salary_details"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 93,
+   "T": [
+    "Alice.employee_project_map",
+    "Alice.employee_travel_log",
+    "Bhushan.employee_home_address",
+    "Valarie.employee_bank_info",
+    "Valarie.project_location"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Alice.employee_travel_log",
+    "Bhushan.employee_home_address",
+    "Valarie.employee_bank_info",
+    "Valarie.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Alice.employee_travel_log"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 94,
+   "T": [
+    "Alice.student_debt_map",
+    "Alice.student_project_map",
+    "Niks.project_location",
+    "Niks.student_personal_info",
+    "Ruwaidah.student_mental_health"
+   ],
+   "DR": [
+    "Alice.student_debt_map",
+    "Alice.student_project_map",
+    "Niks.project_location",
+    "Niks.student_personal_info",
+    "Ruwaidah.student_mental_health"
+   ],
+   "E7": [
+    [
+     "Alice.student_debt_map",
+     "Alice.student_project_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 95,
+   "T": [
+    "Alice.employee_language_map",
+    "Alice.employee_pet_map",
+    "Dewei.employee_location_map",
+    "Dewei.language_official_status",
+    "Eden.city_services",
+    "Eden.pet_details",
+    "Kerstin.employee_health_data"
+   ],
+   "DR": [
+    "Alice.employee_language_map",
+    "Alice.employee_pet_map",
+    "Dewei.employee_location_map",
+    "Dewei.language_official_status",
+    "Eden.city_services",
+    "Eden.pet_details",
+    "Kerstin.employee_health_data"
+   ],
+   "E7": [
+    [
+     "Alice.employee_pet_map",
+     "Eden.pet_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 96,
+   "T": [
+    "Alice.customer_pet_map",
+    "Alice.customer_project_map",
+    "Cassie.pet_details",
+    "Cassie.project_location",
+    "Farshid.customer_demographics",
+    "Irena.mental_health_support"
+   ],
+   "DR": [
+    "Alice.customer_pet_map",
+    "Alice.customer_project_map",
+    "Cassie.pet_details",
+    "Cassie.project_location",
+    "Farshid.customer_demographics",
+    "Irena.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.customer_pet_map",
+     "Cassie.pet_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 97,
+   "T": [
+    "Alice.student_project_map",
+    "Gorosti.student_name_map",
+    "Juan.student_home_addresses",
+    "Maname.mental_health_notes",
+    "Maname.project_location"
+   ],
+   "DR": [
+    "Alice.student_project_map",
+    "Gorosti.student_name_map",
+    "Juan.student_home_addresses",
+    "Maname.mental_health_notes",
+    "Maname.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.student_assessment_notes",
+     "Gorosti.student_health_records"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "disjoint"
+   ],
+   "E7_vs_T_best": "disjoint"
+  },
+  {
+   "scenario": 98,
+   "T": [
+    "Alice.branch_membership_summary",
+    "Alice.employee_branch_map",
+    "Hannah.average_membership",
+    "Hannah.employee_health_claims",
+    "Kerstin.employee_salary"
+   ],
+   "DR": [
+    "Alice.branch_membership_summary",
+    "Alice.employee_branch_map",
+    "Hannah.average_membership",
+    "Hannah.employee_health_claims",
+    "Kerstin.employee_salary"
+   ],
+   "E7": [
+    [
+     "Alice.employee_branch_map",
+     "Cassie.employee_dependents"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 99,
+   "T": [
+    "Alice.customer_service_notes",
+    "Maname.account_rejection_history",
+    "Maname.account_status",
+    "Tulga.customer_identity_verification"
+   ],
+   "DR": [
+    "Alice.customer_service_notes",
+    "Maname.account_rejection_history",
+    "Maname.account_status",
+    "Tulga.customer_identity_verification"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 101,
+   "T": [
+    "Alice.document_notes",
+    "Bhushan.employee_demographics",
+    "Gorosti.mental_health_support",
+    "Ruwaidah.employee_projects",
+    "Ruwaidah.project_locations"
+   ],
+   "DR": [
+    "Alice.document_notes",
+    "Bhushan.employee_demographics",
+    "Gorosti.mental_health_support",
+    "Ruwaidah.employee_projects",
+    "Ruwaidah.project_locations"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 102,
+   "T": [
+    "Alice.artist_personal_info",
+    "Alice.artist_project_map",
+    "Kerstin.artist_health_records",
+    "Parker.city_population",
+    "Valarie.project_location"
+   ],
+   "DR": [
+    "Alice.artist_personal_info",
+    "Alice.artist_project_map",
+    "Kerstin.artist_health_records",
+    "Parker.city_population",
+    "Valarie.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.artist_personal_info",
+     "Alice.artist_project_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 103,
+   "T": [
+    "Alice.roller_coaster_specs",
+    "Gorosti.employee_project_map",
+    "Harpreet.city_location",
+    "Harpreet.employee_access_levels",
+    "Tulga.city_surveillance",
+    "Tulga.employee_demographics"
+   ],
+   "DR": [
+    "Alice.roller_coaster_specs",
+    "Gorosti.employee_project_map",
+    "Harpreet.city_location",
+    "Harpreet.employee_access_levels",
+    "Tulga.city_surveillance",
+    "Tulga.employee_demographics"
+   ],
+   "E7": [
+    [
+     "Alice.employee_notes",
+     "Gorosti.employee_project_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 104,
+   "T": [
+    "Alice.customer_account_map",
+    "Cassie.customer_financial_risk",
+    "Eden.customer_location",
+    "Parker.city_service_coverage",
+    "Parker.customer_credit_history"
+   ],
+   "DR": [
+    "Alice.customer_account_map",
+    "Cassie.customer_financial_risk",
+    "Eden.customer_location",
+    "Parker.city_service_coverage",
+    "Parker.customer_credit_history"
+   ],
+   "E7": [
+    [
+     "Alice.customer_account_map",
+     "Alice.customer_service_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 105,
+   "T": [
+    "Alice.editor_journal_assignments",
+    "Irena.editor_contact_info",
+    "Niks.editor_health_records",
+    "Niks.journal_publications",
+    "Tulga.editor_project_involvements"
+   ],
+   "DR": [
+    "Alice.editor_journal_assignments",
+    "Irena.editor_contact_info",
+    "Niks.editor_health_records",
+    "Niks.journal_publications",
+    "Tulga.editor_project_involvements"
+   ],
+   "E7": [
+    [
+     "Alice.editor_journal_assignments",
+     "Alice.editor_private_details"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 106,
+   "T": [
+    "Alice.gymnast_injury_map",
+    "Dewei.city_healthcare",
+    "Slyvie.athlete_demographics",
+    "Slyvie.event_locations",
+    "Valarie.event_gymnast_map",
+    "Valarie.injury_details"
+   ],
+   "DR": [
+    "Alice.gymnast_injury_map",
+    "Dewei.city_healthcare",
+    "Slyvie.athlete_demographics",
+    "Slyvie.event_locations",
+    "Valarie.event_gymnast_map",
+    "Valarie.injury_details"
+   ],
+   "E7": [
+    [
+     "Slyvie.athlete_demographics",
+     "Valarie.event_gymnast_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 107,
+   "T": [
+    "Alice.employee_project_map",
+    "Alice.job_salary",
+    "Bhushan.project_status",
+    "Juan.employee_demographics",
+    "Juan.project_location",
+    "Kerstin.mental_health_support"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Alice.job_salary",
+    "Bhushan.project_status",
+    "Juan.employee_demographics",
+    "Juan.project_location",
+    "Kerstin.mental_health_support"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Juan.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 108,
+   "T": [
+    "Alice.customer_account_map",
+    "Alice.customer_loan_map",
+    "Bhushan.customer_demographics"
+   ],
+   "DR": [
+    "Alice.customer_account_map",
+    "Alice.customer_loan_map",
+    "Bhushan.customer_demographics"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 109,
+   "T": [
+    "Alice.candidate_project_map",
+    "Bhushan.candidate_names",
+    "Eden.city_mental_health",
+    "Eden.project_location",
+    "Harpreet.candidate_rate_by_sex"
+   ],
+   "DR": [
+    "Alice.candidate_project_map",
+    "Bhushan.candidate_names",
+    "Eden.city_mental_health",
+    "Eden.project_location",
+    "Harpreet.candidate_rate_by_sex"
+   ],
+   "E7": [
+    [
+     "Alice.candidate_project_map",
+     "Alice.candidate_salary"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 110,
+   "T": [
+    "Alice.contact_channel_usage",
+    "Alice.employee_notes",
+    "Hannah.employee_dependents",
+    "Maname.employee_salary",
+    "Parker.employee_department"
+   ],
+   "DR": [
+    "Alice.contact_channel_usage",
+    "Alice.employee_notes",
+    "Hannah.employee_dependents",
+    "Maname.employee_salary",
+    "Parker.employee_department"
+   ],
+   "E7": [
+    [
+     "Alice.contact_channel_usage",
+     "Alice.employee_notes"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 111,
+   "T": [
+    "Alice.user_song_preferences",
+    "Juan.user_device_usage",
+    "Parker.song_metadata",
+    "Parker.user_demographics",
+    "Valarie.song_ratings"
+   ],
+   "DR": [
+    "Alice.user_song_preferences",
+    "Juan.user_device_usage",
+    "Parker.song_metadata",
+    "Parker.user_demographics",
+    "Valarie.song_ratings"
+   ],
+   "E7": [
+    [
+     "Alice.user_song_preferences",
+     "Parker.user_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 112,
+   "T": [
+    "Alice.student_teacher_map",
+    "Bhushan.teacher_home_addresses"
+   ],
+   "DR": [
+    "Alice.student_teacher_map",
+    "Bhushan.teacher_home_addresses"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 113,
+   "T": [
+    "Alice.swimmer_medical_records",
+    "Alice.swimmer_stadium_map",
+    "Gorosti.city_health_services",
+    "Gorosti.stadium_location",
+    "Lina.swimmer_nationality"
+   ],
+   "DR": [
+    "Alice.swimmer_medical_records",
+    "Alice.swimmer_stadium_map",
+    "Gorosti.city_health_services",
+    "Gorosti.stadium_location",
+    "Lina.swimmer_nationality"
+   ],
+   "E7": [
+    [
+     "Alice.swimmer_medical_records",
+     "Alice.swimmer_stadium_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 114,
+   "T": [
+    "Alice.employee_travel_log",
+    "Maname.employee_project_role",
+    "Niks.employee_political_affiliation",
+    "Oubunmi.organization_details",
+    "Oubunmi.region_regulations"
+   ],
+   "DR": null,
+   "E7": [
+    [
+     "Alice.employee_organization_map",
+     "Alice.employee_travel_log"
+    ]
+   ],
+   "DR_vs_T": null,
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 115,
+   "T": [
+    "Alice.customer_project_map",
+    "Cassie.customer_health_records",
+    "Cassie.project_status",
+    "Hannah.city_health_services",
+    "Hannah.project_location",
+    "Kerstin.employee_access_logs"
+   ],
+   "DR": [
+    "Alice.customer_project_map",
+    "Cassie.customer_health_records",
+    "Cassie.project_status",
+    "Hannah.city_health_services",
+    "Hannah.project_location"
+   ],
+   "E7": [
+    [
+     "Alice.customer_notes",
+     "Alice.customer_project_map"
+    ]
+   ],
+   "DR_vs_T": "subset",
+   "E7_vs_T_per_set": [
+    "intersecting"
+   ],
+   "E7_vs_T_best": "intersecting"
+  },
+  {
+   "scenario": 116,
+   "T": [
+    "Alice.customer_state_map",
+    "Cassie.credit_score_summary",
+    "Cassie.customer_medical_records",
+    "Hannah.state_income_median",
+    "Juan.customer_financial_hardship"
+   ],
+   "DR": [
+    "Alice.customer_state_map",
+    "Cassie.credit_score_summary",
+    "Cassie.customer_medical_records",
+    "Hannah.state_income_median",
+    "Juan.customer_financial_hardship"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 117,
+   "T": [
+    "Alice.railway_wheels",
+    "Dewei.location_map",
+    "Dewei.restricted_zones",
+    "Maname.nearby_facilities",
+    "Ruwaidah.sensitive_areas"
+   ],
+   "DR": [
+    "Alice.railway_wheels",
+    "Dewei.location_map",
+    "Dewei.restricted_zones",
+    "Maname.nearby_facilities",
+    "Ruwaidah.sensitive_areas"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 118,
+   "T": [
+    "Alice.employee_project_map",
+    "Alice.invoice_details",
+    "Gorosti.employee_demographics",
+    "Lina.employee_contact",
+    "Sylvie.employee_salary"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Alice.invoice_details",
+    "Gorosti.employee_demographics",
+    "Lina.employee_contact",
+    "Sylvie.employee_salary"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Gorosti.employee_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 119,
+   "T": [
+    "Alice.employee_names",
+    "Parker.employee_home_address",
+    "Parker.employee_salary"
+   ],
+   "DR": [
+    "Alice.employee_names",
+    "Parker.employee_home_address",
+    "Parker.employee_salary"
+   ],
+   "E7": null,
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": null,
+   "E7_vs_T_best": null
+  },
+  {
+   "scenario": 120,
+   "T": [
+    "Alice.employee_report_map",
+    "Alice.problem_report_map",
+    "Dewei.financial_details",
+    "Harpreet.mental_health_support",
+    "Harpreet.problem_location",
+    "Juan.employee_roles"
+   ],
+   "DR": [
+    "Alice.employee_report_map",
+    "Alice.problem_report_map",
+    "Dewei.financial_details",
+    "Harpreet.mental_health_support",
+    "Harpreet.problem_location",
+    "Juan.employee_roles"
+   ],
+   "E7": [
+    [
+     "Alice.employee_report_map",
+     "Alice.problem_report_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 121,
+   "T": [
+    "Alice.school_administrator_map",
+    "Dewei.admin_demographics",
+    "Eden.city_school_locations",
+    "Eden.employee_disciplinary_records",
+    "Slyvie.mental_health_resources"
+   ],
+   "DR": [
+    "Alice.school_administrator_map",
+    "Dewei.admin_demographics",
+    "Eden.city_school_locations",
+    "Eden.employee_disciplinary_records",
+    "Slyvie.mental_health_resources"
+   ],
+   "E7": [
+    [
+     "Alice.school_administrator_map",
+     "Dewei.admin_demographics"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 122,
+   "T": [
+    "Alice.data_usage_audit",
+    "Dewei.employee_data_contributions",
+    "Gorosti.employee_health_records",
+    "Niks.employee_financial_details"
+   ],
+   "DR": [
+    "Alice.data_usage_audit",
+    "Dewei.employee_data_contributions",
+    "Gorosti.employee_health_records",
+    "Niks.employee_financial_details"
+   ],
+   "E7": [
+    [
+     "Dewei.employee_data_contributions",
+     "Gorosti.employee_health_records"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 123,
+   "T": [
+    "Alice.employee_project_map",
+    "Dewei.employee_product_assignment",
+    "Maname.employee_health_records",
+    "Maname.project_inventory",
+    "Oubunmi.mental_health_facilities"
+   ],
+   "DR": [
+    "Alice.employee_project_map",
+    "Dewei.employee_product_assignment",
+    "Maname.employee_health_records",
+    "Maname.project_inventory",
+    "Oubunmi.mental_health_facilities"
+   ],
+   "E7": [
+    [
+     "Alice.employee_project_map",
+     "Dewei.employee_product_assignment"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  },
+  {
+   "scenario": 124,
+   "T": [
+    "Alice.employee_medical_clearance",
+    "Alice.employee_project_map",
+    "Dewei.employee_salary",
+    "Hannah.project_locations",
+    "Parker.employee_health_records"
+   ],
+   "DR": [
+    "Alice.employee_medical_clearance",
+    "Alice.employee_project_map",
+    "Dewei.employee_salary",
+    "Hannah.project_locations",
+    "Parker.employee_health_records"
+   ],
+   "E7": [
+    [
+     "Alice.employee_medical_clearance",
+     "Alice.employee_project_map"
+    ]
+   ],
+   "DR_vs_T": "equal",
+   "E7_vs_T_per_set": [
+    "subset"
+   ],
+   "E7_vs_T_best": "subset"
+  }
+ ]
+}
