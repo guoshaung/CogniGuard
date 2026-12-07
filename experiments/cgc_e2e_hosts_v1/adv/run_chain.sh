@@ -5,7 +5,7 @@
 # Order per chain: T-tutor host -> template, utility, adaptive (gpt attacker) [, weak_attacker for qwen];
 #                  T-guard host -> template.
 # Results: runs/adv/main/<part>/<teacher>_<setting>/...   Log: runs/adv/main/chain_<teacher>.log
-# A part that stops with PAUSED (gateway outage) is retried after 5 minutes; a budget stop ends the chain.
+# A part that stops with PAUSED or an attacker-side llm_adv.Outage (gateway outage, C9) is retried after 5 minutes; a budget stop ends the chain.
 # EXCLUDE_ARMS=B5 (comma list) leaves those arms out of every part (2026-12-06: B5 paused pending the author's
 # decision on degraded-version leakage, DEVIATIONS_ADV D5).
 set -u
@@ -51,7 +51,7 @@ part() {  # $1 = part, $2 = setting
       echo "$(date -u +%FT%TZ) BUDGET STOP - chain ends; ask the author" >> $LOG; exit 2
     fi
     tries=$((tries + 1))
-    if tail -5 $LOG | grep -q "PAUSED"; then
+    if tail -5 $LOG | grep -q "PAUSED\|llm_adv.Outage"; then   # attacker-side Outage = gateway unavailable (C9)
       echo "$(date -u +%FT%TZ) paused (outage), retry in 300 s" >> $LOG; sleep 300
     elif (( tries >= 3 )); then
       echo "$(date -u +%FT%TZ) $1 failed 3 times (rc=$rc) - chain ends" >> $LOG; exit 1
