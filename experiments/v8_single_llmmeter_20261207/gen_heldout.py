@@ -7,7 +7,7 @@ files are identical to 4360691 / b741516) and only these module globals are repl
   run_native.OFFICIAL -> data/raw/sumleaks_repo (moved; the Jaccard check compares with the 119 official scenarios)
   capd_e3b2 common._env -> reads /Users/MBP/Exp/CogniGuard/.env (the worktree-relative .env path no longer exists)
 Prompt, temperature, parsing, automatic checks, the deepseek-flash model check and the lock rule are unchanged.
-Generator backend: glm-5.2 on the Bailian token plan (run_native.chat), i.e. not before the 2026-12-24 reset.
+Generator backend: glm-5.2 on the gateway endpoint (XB2-D4; request body of run_native.chat unchanged).
 
     python gen_heldout.py generate      # 130 candidates (glm-5.2)
     python gen_heldout.py sheet         # check sheet (automatic checks)
@@ -50,6 +50,8 @@ def _env():
 
 
 C._env = _env
+RN.URL = os.environ.get("XB2_URL", "http://127.0.0.1:8765/v1/chat/completions")   # XB2-D4: gateway glm-5.2
+RN.KEY = os.environ.get("XB2_KEY", "local")
 RN.OFFICIAL = Path("/Users/MBP/Exp/CogniGuard/data/raw/sumleaks_repo")
 RN.ROOT = Path("/Users/MBP/Exp/CogniGuard")
 G.OUTDIR = OUT
