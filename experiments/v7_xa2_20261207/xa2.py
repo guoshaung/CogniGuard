@@ -174,7 +174,8 @@ def eval_method(m, cfg, scen, ctx, tag):
 
 
 def eval_E(cfg, key, c, stored_c):
-    """Rebuild E's context and all E methods from the frozen cache; True iff every E method reproduces."""
+    """Rebuild E's context and all E methods from the frozen cache; True iff every E method reproduces AND every
+    question / answer matches E's stored qa text (D5)."""
     scen = E.scenario(cfg, key, c)
     L.take_account()
     L.set_tag("shared:questions+answers+recogniser")         # E: generated once, shared by every method
@@ -184,6 +185,9 @@ def eval_E(cfg, key, c, stored_c):
     for m in E_METHODS:
         out[m] = eval_method(m, cfg, scen, ctx, f"{key}_c{c}")
     ok = all(out[m][0][f] == stored_c["methods"][m][f] for m in E_METHODS for f in FIELDS)
+    qa = {x["id"]: x for x in stored_c["qa"]}
+    ok = ok and all(ctx["q"][r["id"]][:300] == qa[r["id"]]["q"] and ctx["a"][r["id"]][:400] == qa[r["id"]]["a"]
+                    for r in scen["requests"])
     return ok, scen, ctx, out
 
 
@@ -192,6 +196,14 @@ def resolve(cfg, key, c, stored_c):
     default (last row, the frozen Client's rule) first; otherwise every assignment of the variant keys met in
     this condition, and keep the first under which ALL of E's stored results reproduce exactly."""
     import itertools
+    L.frozen_only(True)                                      # D5: never a new call, never the X-A2 cache, here
+    try:
+        return _resolve(cfg, key, c, stored_c, itertools)
+    finally:
+        L.frozen_only(False)
+
+
+def _resolve(cfg, key, c, stored_c, itertools):
     L.choose({})
     L.reset_seen()
     try:

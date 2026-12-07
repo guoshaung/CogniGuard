@@ -99,6 +99,10 @@ def seen_variant_keys() -> set:
     return getattr(_tl, "seen", set())
 
 
+def frozen_only(flag: bool) -> None:
+    _tl.frozen_only = flag
+
+
 def reset_seen() -> None:
     _tl.seen, _tl.count = set(), {}
 
@@ -167,6 +171,10 @@ def llm(messages, temperature=0.0, sample=0, max_tokens=400) -> str:
     """Drop-in for pc.llm (same key, same failure rule: a failed call is never reused)."""
     fz, nw = _caches()
     k = key(messages, temperature, sample)
+    if getattr(_tl, "frozen_only", False):           # D5: E-context resolution reads the frozen E cache only
+        if k not in fz:
+            raise OfflineMiss(k)
+        nw = {}
     row = fz.get(k) or nw.get(k)
     if row is not None:
         _account(row)
