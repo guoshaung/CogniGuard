@@ -332,6 +332,50 @@ def cmd_online(a):
     (RES / "online.json").write_text(json.dumps(rows, indent=1))
 
 
+def cmd_online_svd(a):
+    """D2 (additional, both reported): the same online audit with the SVD test (AtomSpace.unsafe) instead of the
+    frozen View, because the frozen View's unpivoted-QR rank handling produced false 'unsafe' verdicts; every
+    refusal is re-checked with the exact referee."""
+    S = setup()
+    rep = json.loads((RES / "repro.json").read_text())
+    rows = []
+    for mp, d in S.items():
+        X = AtomSpace(d["g"], d["cellmap"], d["keys"])
+        kidx = {k: i for i, k in enumerate(d["keys"])}
+        for coalition in (True, False):
+            for seed in P.SEEDS:
+                stream = d["base"][:]
+                random.Random(f"oulad-pilot/{d['m']}{d['p']}/{seed}").shuffle(stream)
+                held = {r: [] for r in d["roles"]}
+                joint = []
+                served, times, exact_refusals_ok = 0, [], 0
+                refusals = 0
+                for r, key in stream:
+                    t = time.perf_counter()
+                    i = kidx[key]
+                    cand_r, cand_j = held[r] + [i], joint + [i]
+                    ok = not X.unsafe(cand_r) and (not coalition or not X.unsafe(cand_j))
+                    times.append(time.perf_counter() - t)
+                    if ok:
+                        held[r].append(i)
+                        joint.append(i)
+                        served += 1
+                    else:
+                        refusals += 1
+                        exact_refusals_ok += X.exact_unsafe(cand_r) or (coalition and X.exact_unsafe(cand_j))
+                imm = next(x for x in rep["rows"] if x["mp"] == mp and x["seed"] == seed
+                           and x["view"] == ("coalition" if coalition else "single"))
+                rows.append({"mp": mp, "seed": seed, "view": "coalition" if coalition else "single",
+                             "online_svd_served": served, "refusals": refusals,
+                             "refusals_confirmed_exact": int(exact_refusals_ok),
+                             "IMMEDIATE_le3_served": imm["IMMEDIATE_served"],
+                             "IMMEDIATE_le3_violating": not imm["IMMEDIATE_full_audit_ok"],
+                             "decision_ms_median": float(np.median(times) * 1e3),
+                             "decision_ms_p95": float(np.percentile(times, 95) * 1e3)})
+                print(json.dumps(rows[-1]), flush=True)
+    (RES / "online_svd.json").write_text(json.dumps(rows, indent=1))
+
+
 # ------------------------------------------------------------------ report
 
 def cmd_report(a):
@@ -367,18 +411,20 @@ def cmd_report(a):
            "atoms": cir["atoms"], "runs": runs,
            "enumeration": {k: {kk: v[kk] for kk in ("mp", "k", "units", "atoms", "per_size", "stopped")}
                            for k, v in enums.items()},
-           "online": onl}
+           "online": onl,
+           "online_svd": json.loads((RES / "online_svd.json").read_text()) if (RES / "online_svd.json").exists() else None}
     (RES / "oulad_fa_summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(runs, indent=0)[:4000])
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["repro", "circuits", "enum", "online", "report"])
+    ap.add_argument("cmd", choices=["repro", "circuits", "enum", "online", "online_svd", "report"])
     ap.add_argument("--mp")
     ap.add_argument("--k", type=int, default=3)
     a = ap.parse_args()
-    {"repro": cmd_repro, "circuits": cmd_circuits, "enum": cmd_enum, "online": cmd_online, "report": cmd_report}[a.cmd](a)
+    {"repro": cmd_repro, "circuits": cmd_circuits, "enum": cmd_enum, "online": cmd_online,
+     "online_svd": cmd_online_svd, "report": cmd_report}[a.cmd](a)
 
 
 if __name__ == "__main__":
