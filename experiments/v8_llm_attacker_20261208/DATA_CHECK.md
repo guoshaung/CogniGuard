@@ -1,6 +1,6 @@
 # X-P-ATK 数据核对（生成后、任何模型调用之前）
 
-**时间：** 2026-12-07T16:10Z。**数据：** `data/xpatk_prompts.jsonl.gz`，sha256 见 `data/xpatk_prompts.sha256`。
+**时间：** 2026-12-07T16:05Z。**数据：** `data/xpatk_prompts.jsonl.gz`，sha256 见 `data/xpatk_prompts.sha256`。
 **说明：** 预注册把完整性检查写成“生成时执行”，冻结的生成脚本里没有这一步，改为生成后单独核对（`experiments/v8_scaling_20261207/DEVIATIONS_SCALE.md` 的 D5）。本文件的全部数字由精确计算得到，没有调用任何模型。
 
 ## 1. 规模
