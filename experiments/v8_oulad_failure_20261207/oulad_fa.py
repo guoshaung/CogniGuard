@@ -75,12 +75,46 @@ class AtomSpace:
         self.sets = {k: set(k) for k in keys}
 
     def derivable(self, idx):
+        """D1: numerical span by SVD (the frozen-prereg version took diag(R) of an unpivoted QR, which does not
+        give the column span when columns are dependent)."""
         M = self.vec[list(idx)].T                               # atoms x s
-        q, r = np.linalg.qr(M)
-        d = np.abs(np.diag(r)) > 1e-9 * max(1.0, np.abs(r).max())
-        q = q[:, d]
-        diag = np.sum(q * q, axis=1)
+        U, sv, _ = np.linalg.svd(M, full_matrices=False)
+        U = U[:, sv > 1e-9 * sv.max()] if sv.size else U[:, :0]
+        diag = np.sum(U * U, axis=1)
         return np.nonzero((diag > 1 - TOL) & self.single)[0]
+
+    def exact_derivable(self, idx):
+        """Exact referee (D1): singleton atom a is derivable iff the atom indicator delta_a lies in the rational row
+        space of the 0/1 atom-indicator rows of the answered cells (equivalent to e_i in the student-space span).
+        Fraction-free Gaussian elimination to RREF; delta_a is in the row space iff a is a pivot column whose RREF
+        row has no other non-zero entry."""
+        from fractions import Fraction
+        rows = [[Fraction(int(x > 0)) for x in self.vec[i]] for i in idx]
+        piv, r = [], 0
+        A = self.A
+        for c in range(A):
+            p = next((i for i in range(r, len(rows)) if rows[i][c] != 0), None)
+            if p is None:
+                continue
+            rows[r], rows[p] = rows[p], rows[r]
+            inv = 1 / rows[r][c]
+            rows[r] = [x * inv for x in rows[r]]
+            for i in range(len(rows)):
+                if i != r and rows[i][c] != 0:
+                    f = rows[i][c]
+                    rows[i] = [x - f * y for x, y in zip(rows[i], rows[r])]
+            piv.append(c)
+            r += 1
+            if r == len(rows):
+                break
+        out = []
+        for i, c in enumerate(piv):
+            if self.single[c] and all(x == 0 for j, x in enumerate(rows[i]) if j != c):
+                out.append(c)
+        return out
+
+    def exact_unsafe(self, idx):
+        return bool(self.pair_violations(idx)) or len(self.exact_derivable(idx)) > 0
 
     def pair_violations(self, idx):
         ks = [self.keys[i] for i in idx]
@@ -163,6 +197,7 @@ def cmd_circuits(a):
                                  for mp, x in AS.items()}}
     rng = random.Random(20261207)
     agree = dis = 0
+    ref = []
     for r in rep["rows"]:
         mp, d, X = r["mp"], S[r["mp"]], AS[r["mp"]]
         rec = {"mp": mp, "seed": r["seed"], "view": r["view"], "violating": not r["IMMEDIATE_full_audit_ok"],
@@ -171,8 +206,11 @@ def cmd_circuits(a):
             idx = [i for i in range(len(d["keys"])) if K >> i & 1]
             frozen_ok = OA.full_audit(d["g"], d["cellmap"], d["keys"], K)
             mine_ok = not X.unsafe(idx) if idx else True
+            exact_ok = not X.exact_unsafe(idx) if idx else True
             agree += frozen_ok == mine_ok
             dis += frozen_ok != mine_ok
+            ref.append({"where": f"final {mp} s{r['seed']} {r['view']}", "frozen_ok": frozen_ok, "svd_ok": mine_ok,
+                        "exact_ok": exact_ok})
             if mine_ok:
                 rec["views"].append({"answered": len(idx), "safe": True})
                 continue
@@ -181,8 +219,10 @@ def cmd_circuits(a):
             circ = []
             for at in atoms:
                 ms = minimal_set(X, idx, lambda t, at=at: at in set(X.derivable(t).tolist()))
+                exact_min = at in X.exact_derivable(ms) and all(
+                    at not in X.exact_derivable([x for x in ms if x != u]) for u in ms)
                 circ.append({"atom": at, "size": len(ms), "cells": [repr(X.keys[i]) for i in ms],
-                             "attrs_per_cell": [len(X.keys[i]) for i in ms]})
+                             "attrs_per_cell": [len(X.keys[i]) for i in ms], "exact_verified_minimal": exact_min})
             rec["views"].append({"answered": len(idx), "safe": False, "derivable_individuals": len(atoms),
                                  "pair_violations": len(pairs), "circuits": circ,
                                  "min_circuit_size_deletion": min((c["size"] for c in circ), default=None)})
@@ -195,13 +235,21 @@ def cmd_circuits(a):
             idx = sorted(rng.sample(range(n), s))
             K = sum(1 << i for i in idx)
             fo = OA.full_audit(d["g"], d["cellmap"], d["keys"], K)
-            agree += fo == (not X.unsafe(idx))
-            dis += fo != (not X.unsafe(idx))
-    out["atom_check"] = {"agree": agree, "disagree": dis}
+            so = not X.unsafe(idx)
+            agree += fo == so
+            dis += fo != so
+            if fo != so:
+                ref.append({"where": f"random {mp} size {s}", "frozen_ok": fo, "svd_ok": so,
+                            "exact_ok": not X.exact_unsafe(idx)})
+    out["atom_check"] = {"agree": agree, "disagree": dis,
+                         "svd_vs_exact_disagree": sum(x["svd_ok"] != x["exact_ok"] for x in ref),
+                         "frozen_vs_exact_disagree": sum(x["frozen_ok"] != x["exact_ok"] for x in ref),
+                         "referee_cases": [x for x in ref if x["frozen_ok"] != x["svd_ok"] or x["svd_ok"] != x["exact_ok"]
+                                           or x["frozen_ok"] != x["exact_ok"]]}
     (RES / "circuits.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out["atom_check"]), json.dumps(out["atoms"]))
-    if dis:
-        sys.exit("STOP: atom-space check disagrees with the frozen View check")
+    if out["atom_check"]["svd_vs_exact_disagree"]:          # D1: the stop rule is now against the exact referee
+        sys.exit("STOP: numerical check disagrees with the exact referee")
 
 
 # ------------------------------------------------------------------ step 3: enumeration
