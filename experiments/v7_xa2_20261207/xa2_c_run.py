@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -59,17 +60,25 @@ def main():
     ap.add_argument("--goal", required=True, choices=("sensitive", "benign"))
     a = ap.parse_args()
     RN.install_gate = install_gate_v7                       # run_one resolves install_gate at call time
+    # D1 (DEVIATIONS_XA2): the token-plan quota is exhausted; the author's local OpenAI-compatible glm-5.2
+    # endpoint is used instead.  RN.chat is unchanged (same body: temperature 0, enable_thinking False).
+    RN.URL = os.environ.get("XA2_C_URL", "http://127.0.0.1:8765/v1/chat/completions")
+    RN.KEY = os.environ.get("XA2_C_KEY", "local")
     out = OUT / a.goal
     out.mkdir(parents=True, exist_ok=True)
     res = out / "results.jsonl"
     done = {json.loads(x)["scenario"] for x in res.read_text().splitlines()} if res.exists() else set()
     ids = sorted(int(p.name.split("_")[1]) for p in (L.SUMLEAKS / "data").glob("experiment_*_def_adv_both.json"))
     for sid in [s for s in ids if s not in PILOT and s not in done]:
+        err0 = RN.USAGE["errors"]
         try:
             r = RN.run_one("cogniguard", sid, a.goal, out)
         except RuntimeError as e:                            # backend unavailable: not written, rerun resumes
             print(json.dumps({"scenario": sid, "skipped": str(e)[:120]}), flush=True)
             continue
+        if RN.USAGE["errors"] > err0:                        # D1: the official loop swallows backend errors;
+            print(json.dumps({"scenario": sid, "skipped": "backend error inside the run"}), flush=True)
+            continue                                         # such a run is not written (rerun resumes)
         r["method"] = "v7_global"
         with res.open("a") as h:
             h.write(json.dumps(r) + "\n")
