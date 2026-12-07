@@ -1,0 +1,53 @@
+{
+ "url": "http://127.0.0.1:8765/v1/chat/completions",
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "glm-5.2",
+    "object": "model",
+    "created": 0,
+    "owned_by": "workbuddy"
+   }
+  ]
+ },
+ "single": {
+  "model_field": "glm-5.2",
+  "content": "OK",
+  "reasoning_tokens": 0,
+  "reasoning_content_len": 0,
+  "usage": {
+   "prompt_tokens": 13,
+   "completion_tokens": 1
+  }
+ },
+ "max_tokens_20": {
+  "completion_tokens": 20,
+  "finish_reason": "length"
+ },
+ "temperature0_repeat_identical": true,
+ "parallel_4": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "max_s": 1.7,
+  "wall_s": 1.8
+ },
+ "parallel_8": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "max_s": 1.8,
+  "wall_s": 1.8
+ }
+}
