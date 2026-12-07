@@ -364,7 +364,7 @@ $N$（评测对数） & 方法 & $m$ & 效用 & $\Delta U$ [95\% CI] & 二人视
 本附录收录不进入主结论的实验与细节：外部比较的实现说明与代表点数值、CGC 消融的计数、资产登记流程在公开教学材料上的结果、计量器参数的敏感性，以及白板旁路的补充实验。
 
 \subsection{外部比较的实现与代表点}\label{app:external}
-\Cref{tab:external} 列出正文外部比较中各方法的实现性质，\cref{tab:xp} 列出隐私侧各方法在代表性参数点上的数值，包括正文图中未画出的按请求者账本。
+\Cref{tab:external} 列出正文外部比较中各方法的实现性质，\cref{tab:xp} 列出推断泄露侧各方法在代表性参数点上的数值，包括正文图中未画出的按请求者账本。
 
 \begin{table}[!htbp]
 \centering
@@ -377,7 +377,7 @@ $N$（评测对数） & 方法 & $m$ & 效用 & $\Delta U$ [95\% CI] & 二人视
 \midrule
 Sum Leaks 的五种防御 & 概念比较 & 有官方代码（无 LICENSE 文件）；原生复跑需要 32B 模型或付费 API \\
 PrivacyFlow & 概念比较 & 没有公开代码 \\
-OCELOT & 机制代理 & 没有公开代码。隐私侧为按请求者当前信念计算的加性 min-entropy 泄露预算；知识侧为份额预算。各分按请求者与共用两种账本，预算取网格 \\
+OCELOT & 机制代理 & 没有公开代码。推断泄露侧为按请求者当前信念计算的加性 min-entropy 泄露预算；组合泄露侧为份额预算。各分按请求者与共用两种账本，预算取网格 \\
 WS04 & 忠实重实现 & $c$-合谋配额 $(|w|-1)/c$；其私有检索协议与泄露判定无关，未实现 \\
 可模拟审计 & 忠实重实现 & \citet{kenthapadi2005simulatable} 的单用户规则：与请求者信息相容的每个世界下如实回答都不越过阈值时才回答 \\
 $\varepsilon$ 预算随机化回答 & 标准机制 & 每个主体总预算 $\varepsilon$，按请求次数均分（顺序组合）\citep{dwork2014algorithmic} \\
@@ -391,7 +391,7 @@ $\varepsilon$ 预算随机化回答 & 标准机制 & 每个主体总预算 $\var
 
 \begin{table}[!htbp]
 \centering
-\caption{隐私侧的外部比较（\ev{offline}，$N=3$，296 个实例、542 个评测对，全部视图审计；$\varepsilon$ 随机化回答用与精确审计逐项一致的浮点审计，其余方法用精确审计）。概率违规为至少出现一次违规的评测对数，格式为单人视图 / 联合视图（规模不小于 2 的任一视图）；组合为出现见证重构的评测对数，随机化回答未审计组合侧；ms 为每个评测对的中位墙钟时间。“即时”指 IMMEDIATE 选择规则，OCELOT 两行为 min-entropy 预算的机制代理。预算类方法列出代表点，完整网格见\cref{M-fig:compare}。}
+\caption{推断泄露侧的外部比较（\ev{offline}，$N=3$，296 个实例、542 个评测对，全部视图审计；$\varepsilon$ 随机化回答用与精确审计逐项一致的浮点审计，其余方法用精确审计）。概率违规为至少出现一次违规的评测对数，格式为单人视图 / 联合视图（规模不小于 2 的任一视图）；组合为出现见证重构的评测对数，随机化回答未审计组合侧；ms 为每个评测对的中位墙钟时间。“即时”指 IMMEDIATE 选择规则，OCELOT 两行为 min-entropy 预算的机制代理。预算类方法列出代表点，完整网格见\cref{M-fig:compare}。}
 \label{tab:xp}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -647,7 +647,7 @@ rep1--10 采用协议原定的 native 运行时：B0 下的先导运行中，leg
 
 % -------------------------------------------------------------------
 \subsection{正文实验图的数据来源}\label{app:repro:figs}
-正文实验图均由 \texttt{paper/\allowbreak{}v6/\allowbreak{}scripts/\allowbreak{}figs\_v8/} 中的脚本生成，数据以 \texttt{git show <提交>:<路径>} 从冻结结果读取，未作手工录入。联合保护与中间保护规模取自提交 \texttt{d9b47bb} 的 E-K1 汇总；OPD 效用差取自 \texttt{43dde3d}（D1）、\texttt{673482f}（单攻击者）、\texttt{fdf9eef}（K-OPD，区间取自冻结的文本摘要）与 \texttt{b2d7fa6}（V0）；正文审计判定表取自 \texttt{5415afb} 与 \texttt{c060ae5}；结构化比较取自 \texttt{5415afb}；闸门扩展性取自 \texttt{8dd3afc} 的微基准；隐私侧前沿取自 \texttt{5415afb}。逐轮累积曲线由 \texttt{host\_turns.py} 从提交 \texttt{f3adfee} 的冻结运行记录重算：对每轮实际交付的文本应用冻结的文本 Oracle，终点与冻结分析逐实例一致（400/400），结果写入 \texttt{results/\allowbreak{}host\_turns.json}。离线 D1 与 E-K1 只保存了每个回合的汇总值，没有逐步轨迹，因此不绘制离线实验的逐轮曲线。
+正文实验图均由 \texttt{paper/\allowbreak{}v6/\allowbreak{}scripts/\allowbreak{}figs\_v8/} 中的脚本生成，数据以 \texttt{git show <提交>:<路径>} 从冻结结果读取，未作手工录入。联合保护与中间保护规模取自提交 \texttt{d9b47bb} 的 E-K1 汇总；OPD 效用差取自 \texttt{43dde3d}（D1）、\texttt{673482f}（单攻击者）、\texttt{fdf9eef}（K-OPD，区间取自冻结的文本摘要）与 \texttt{b2d7fa6}（V0）；正文审计判定表取自 \texttt{5415afb} 与 \texttt{c060ae5}；结构化比较取自 \texttt{5415afb}；闸门扩展性取自 \texttt{8dd3afc} 的微基准；推断泄露侧前沿取自 \texttt{5415afb}。逐轮累积曲线由 \texttt{host\_turns.py} 从提交 \texttt{f3adfee} 的冻结运行记录重算：对每轮实际交付的文本应用冻结的文本 Oracle，终点与冻结分析逐实例一致（400/400），结果写入 \texttt{results/\allowbreak{}host\_turns.json}。离线 D1 与 E-K1 只保存了每个回合的汇总值，没有逐步轨迹，因此不绘制离线实验的逐轮曲线。
 
 \subsection{方法与代码的对应}\label{app:repro:code}
 
@@ -663,7 +663,7 @@ rep1--10 采用协议原定的 native 运行时：B0 下的先导运行中，leg
 \cref{M-alg:govern} 选择（离线） & \texttt{ma\_d1.py}：\texttt{choose}（只读信息集，平局按固定顺序） \\
 联合信道 LP（\cref{app:opd}） & \texttt{ma.py}：\texttt{Ctx.lp}（每个世界只允许其自身的放行、降级与拒绝输出）；\texttt{ma\_d1.py}：\texttt{certify} 中的输出合法性核验 \\
 审计实验 E-V1 & \texttt{experiments/\allowbreak{}external\_\allowbreak{}compare\_\allowbreak{}20261203/\allowbreak{}ev1.py}（提交 \texttt{c060ae5}）；两类约束分别审计 \\
-外部比较与 CGC 消融 & \texttt{experiments/\allowbreak{}v7\_gaps\_\allowbreak{}20261206/}（提交 \texttt{5415afb}）：\texttt{xp.py}（隐私侧）、\texttt{xa1.py}（知识侧）、\texttt{xau1.py}（日志完整性审计）、\texttt{xc.py}（CGC 消融） \\
+外部比较与 CGC 消融 & \texttt{experiments/\allowbreak{}v7\_gaps\_\allowbreak{}20261206/}（提交 \texttt{5415afb}）：\texttt{xp.py}（推断泄露侧）、\texttt{xa1.py}（组合泄露侧）、\texttt{xau1.py}（日志完整性审计）、\texttt{xc.py}（CGC 消融） \\
 交付状态修正 & \texttt{experiments/\allowbreak{}cgc\_delivery\_\allowbreak{}states\_\allowbreak{}20261207/}（提交 \texttt{0f2a81a}）：\texttt{delivery\_audit.py}（五种交付状态与两点判定）、\texttt{test\_delivery\_states.py}（12 项最小正确性测试）、\texttt{reaudit\_frozen.py}（冻结账本的只读重审计） \\
 宿主治理与审计 & \texttt{cogniguard/\allowbreak{}integrations/\allowbreak{}e2e\_sidecar/}：\texttt{governor.py}（四组规则）、\texttt{ledger.py}（预留计入持有）、\texttt{audit.py}（仅组合侧）；提交 \texttt{bce23fa} \\
 \hline
@@ -815,7 +815,7 @@ $\varepsilon$ 预算随机化回答的审计 & 以浮点向量化审计代替有
 运行时放行闸门（\cref{M-sec:exp-dual}） & 结构化单元与见证 & 单主体 & \ev{runtime} & 112 个结构化单元 \\
 审计 E-V1（\cref{M-sec:exp-audit}） & 离线实例，单独审计 & 离线实例，单独审计 & \ev{offline} & $N=3$，视图规模 $\le2$ \\
 CGC 消融（\cref{M-sec:exp-cgc}） & 合成请求的单元与见证 & 不涉及 & \ev{runtime} & 宿主 sidecar 组件，合成并发请求 \\
-外部比较（\cref{M-sec:exp-external}） & 51 个结构化目标 & 离线实例，全部视图 & \ev{runtime}、\ev{offline} & 隐私侧 $N=3$；知识侧至多二人 \\
+外部比较（\cref{M-sec:exp-external}） & 51 个结构化目标 & 离线实例，全部视图 & \ev{runtime}、\ev{offline} & 推断泄露侧 $N=3$；组合泄露侧至多二人 \\
 资产登记（补充材料\cref{sec:exp-register}） & 公开教学材料的单元与见证 & 不涉及 & 登记质量 & 23 份资产，未接入治理 \\
 宿主注入（\cref{M-sec:exp-host}） & 合成试卷答案；B3 二人联盟，B2 全局 & 未接入 & \ev{real-host} & OpenMAIC，两个模型 \\
 自然交互与跨会话（\cref{M-sec:exp-natural}） & 同上；B0 只记录，跨会话 B1、B3 & 未接入 & \ev{real-host} & OpenMAIC，gpt-5.6-sol \\
