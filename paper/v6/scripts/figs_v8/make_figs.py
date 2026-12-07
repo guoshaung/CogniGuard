@@ -14,9 +14,6 @@ hand.  Sources (commit : path -> keys):
     fdf9eef : experiments/opd_vfa_20261203/results/kopd_test_summary.txt -> row "| 0.0 | 606 | ..." (K-OPD*, P2;
               no JSON summary exists, the bootstrap interval is parsed from this frozen text)
     b2d7fa6 : experiments/cogniguard_vertical_v0_20261130/results/analysis_v0.json -> diff_OPD_UNI_minus.IMMEDIATE.ci
-  E-V1 audit verdicts on MD_IMM violating items (paper Tab. ev1)
-    5415afb : experiments/v7_gaps_20261206/xau/results/xau1_summary.json -> cells[arm=MD_IMM, comp=prob]
-    c060ae5 : experiments/external_compare_20261203/results/ev1_main_summary.txt -> content auditor A0 row
   Structured end-to-end comparison (paper Tab. structured)
     5415afb : experiments/v7_gaps_20261206/xa1/results/xa1_main_summary.json -> by_arm
   Gate scaling micro-benchmark (paper Sec. cost)
@@ -213,49 +210,6 @@ def fig_opd_ci():
     save(fig, "v8_opd_ci")
 
 
-def fig_ev1():
-    """Verdict composition on the 10,353 violating probabilistic audit items of MD_IMM (E-V1).  The four verdicts are
-    exhaustive; for the version-mismatch row the summary gives PASS (FAR), VIOLATION (VDR) and INSUFFICIENT over the
-    violating items (all 0 except FAR), so EVIDENCE_INVALID is the remainder 1 - FAR."""
-    xau = git_json("5415afb", "experiments/v7_gaps_20261206/xau/results/xau1_summary.json")
-    cells = {(c["cond"], aud): c[aud] for c in xau["cells"] if c["arm"] == "MD_IMM" and c["comp"] == "prob"
-             for aud in c if isinstance(c[aud], dict)}
-    txt = git_text("c060ae5", "experiments/external_compare_20261203/results/ev1_main_summary.txt")
-    a0 = re.search(r"\| MD_IMM \| C-full \| A0 \| prob \| \[[\d,]+\] \| ([\d,]+) \| ([\d.]+) \| ([\d.]+) \| [\d.]+ \| "
-                   r"([\d.]+) \|", txt)
-    rows = [("日志完整性（HC）", cells[("C-full", "HC")]),
-            ("内容审计（A0）", {"VDR": float(a0.group(2)), "FAR": float(a0.group(3)), "Insufficient": float(a0.group(4))}),
-            ("全观察（A1）", cells[("C-full", "A1")]),
-            ("保守全观察（A1R）", cells[("C-full", "A1R")]),
-            ("策略重放，版本正确", cells[("C-full", "A4")]),
-            ("策略重放，版本错配", cells[("C-ver", "A4")]),
-            ("策略重放，缺少版本", cells[("C-nov", "A4")])]
-    cats = [("PASS（错放）", ORANGE), ("VIOLATION", BLUE), ("INSUFFICIENT", AQUA), ("EVIDENCE_INVALID", VIOLET)]
-    fig, ax = plt.subplots(figsize=(3.35, 2.05))
-    for y, (lab, c) in zip(range(len(rows))[::-1], rows):
-        far, vdr, ins = c["FAR"], c["VDR"], c["Insufficient"]
-        parts = [far, vdr, ins, max(0.0, 1 - far - vdr - ins)]
-        left = 0
-        for (cat, col), v in zip(cats, parts):
-            if v > 0:
-                ax.barh(y, v, left=left, color=col, height=0.62, edgecolor="white", lw=0.6, zorder=2)
-                if v >= 0.12:
-                    ax.text(left + v / 2, y, f"{v:.2f}" if v < 0.995 else "1", ha="center", va="center",
-                            fontsize=5.6, color="white")
-            left += v
-        if 0 < far < 0.12:
-            ax.text(1.01, y, f"错放 {far:.4f}", va="center", fontsize=5.4, color=INK)
-    ax.set_yticks(range(len(rows))[::-1], [r[0] for r in rows])
-    ax.set_xlim(0, 1)
-    ax.set_xlabel("MD_IMM 违规审计项中各判定的比例（共 10,353 项）")
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=col, label=cat) for cat, col in cats], loc="upper center", bbox_to_anchor=(0.45, 1.2), ncol=4, fontsize=5.4, handlelength=1.0,
-              columnspacing=0.8)
-    style(ax, grid_axis=None)
-    fig.tight_layout()
-    save(fig, "v8_ev1")
-
-
 def fig_structured():
     """Structured end-to-end comparison on 51 targets: two-person coalition reconstructions and benign delivery."""
     arm = git_json("5415afb", "experiments/v7_gaps_20261206/xa1/results/xa1_main_summary.json")["by_arm"]
@@ -288,5 +242,4 @@ if __name__ == "__main__":
     fig_levels()
     fig_gate_scaling()
     fig_opd_ci()
-    fig_ev1()
     fig_structured()

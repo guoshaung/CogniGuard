@@ -634,15 +634,29 @@ K-OPD 方面，690 个评测对中有 606 个存在生存核非空的任务集�
 部署的词面计量器在 60 个参数点上的敏感性分析见补充材料\cref{S-app:meter}：部署参数位于误判急剧上升之前的平台上，闸门指标对 n-gram 长度与覆盖率阈值不敏感。
 
 \subsection{审计验证（\ev{offline}）}\label{sec:exp-audit}
-\begin{figure}[!tb]
+\begin{table}[!tb]
 \centering
-\includegraphics[width=\columnwidth]{v8_ev1.pdf}
-\caption{审计器在 MD\_IMM 组 10,353 个违规概率审计项上的判定构成（\ev{offline}，E-V1）。版本错配指以 IMMEDIATE 的策略版本审计 MD\_IMM 的证据，缺少版本指审计方没有策略版本。四种判定互斥且穷尽；版本错配一行的 EVIDENCE\_INVALID 由 $1-$ 错放率得到。完整计数见补充材料\cref{S-tab:ev1}。数据与作图脚本见 \texttt{scripts/figs\_v8/}。}
-\label{fig:ev1}
-\end{figure}
+\caption{审计器使用的策略信息与它在 MD\_IMM 组 10,353 个违规概率审计项上的判定（\ev{offline}，E-V1）。判定由\cref{S-prop:L} 决定，各行都是全部或几乎全部审计项落入同一判定。数据来自提交 \texttt{5415afb} 的 \texttt{xau1\_summary.json} 与 \texttt{c060ae5} 的 \texttt{ev1\_main\_summary.txt}；完整计数见补充材料\cref{S-tab:ev1}。}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}L{1.55cm}YL{3.05cm}@{}}
+\toprule
+审计器 & 使用的信息 & 违规项上的判定 \\
+\midrule
+日志完整性 & 哈希链与回执 & 全部 PASS \\
+内容审计 & 实际执行的机制与交付内容 & 全部 PASS \\
+全观察 & 另加各接收者的全部可观察分量 & 全部 PASS \\
+保守全观察 & 同上，无可模拟性证书时不下结论 & 全部 INSUFFICIENT \\
+策略重放 & 经认证的策略版本 & 全部 VIOLATION \\
+策略重放 & 错误的策略版本 & 16 项 PASS，其余 EVIDENCE\_INVALID \\
+策略重放 & 没有策略版本 & 全部 INSUFFICIENT \\
+\bottomrule
+\end{tabularx}
+\end{table}
 审计验证实验 E-V1 在 400 个测试种子（285 个实例、520 个评测对；$N=3$，控制器保护全部单人与二人视图，$H=5$）上将 \cref{sec:audit} 的审计器与精确枚举 Oracle（离线真值）比较。预注册与代码哈希在运行前后一致；对 D1 的逐条回归未发现不一致。其中 MD\_IMM 组利用联合隐藏状态选择回应，其选择对接收者不可见；Oracle 下，该组在 582,056 个被审计视图分支中有 2,178 个违规（0.374\%），分布于 54 个实例、64 个评测对。
 
-内容审计器与全观察审计器只使用实际执行的机制，二者放过了 MD\_IMM 的全部 10,353 个违规审计项（\cref{S-prop:L}）；本实验中机制标记对接收者可见，且没有其他侧信道，所以两者数值相同。对决策只依赖请求者信息的认证组，全观察审计器与 Oracle 逐项一致，即\cref{S-prop:L} 的充分条件。由语言模型读取接收者所收文本作出评判的审计，也只用到实际执行的机制，同样受\cref{S-prop:L} 约束。日志完整性审计器 \citep{snodgrass2004tamper} 只核验哈希链与回执，链完整即判 PASS。它在 MD\_IMM 的全部违规上判 PASS，策略版本被调换时也是如此；在组合侧的 176,806 个违规终点上结果相同。链完整只说明记录没有被改动，不说明交付合规。
+内容审计器与全观察审计器只使用实际执行的机制，二者放过了 MD\_IMM 的全部 10,353 个违规审计项（\cref{tab:audit}；\cref{S-prop:L}）；本实验中机制标记对接收者可见，且没有其他侧信道，所以两者数值相同。对决策只依赖请求者信息的认证组，全观察审计器与 Oracle 逐项一致，即\cref{S-prop:L} 的充分条件。由语言模型读取接收者所收文本作出评判的审计，也只用到实际执行的机制，同样受\cref{S-prop:L} 约束。日志完整性审计器 \citep{snodgrass2004tamper} 只核验哈希链与回执，链完整即判 PASS。它在 MD\_IMM 的全部违规上判 PASS，策略版本被调换时也是如此；在组合侧的 176,806 个违规终点上结果相同。链完整只说明记录没有被改动，不说明交付合规。
 
 策略重放审计器在版本正确时与 Oracle 一致，开销为全观察审计器的 16 至 30 倍。改用 IMMEDIATE 的版本审计 MD\_IMM 的证据时，同一实例中有 16 个违规被判 PASS：两个版本在实际路径上选了相同的回应，路径一致性暴露不了版本错配，策略版本本身因此需要认证。组合侧的两点判定与穷举在 2,885,469 个终点上全部一致（\cref{S-prop:M}）。CogniGuard 的离线控制器满足可模拟性条件，审计其自身用全观察审计器即可；策略重放面向决策依赖隐藏状态的系统。 与 Oracle 的逐项一致性方面：全观察审计器在认证组的 10,805,043 与 10,802,226 个节点级概率审计项上不一致均为 0；策略重放审计器在四组约 4,322 万个单元上不一致为 0；以错误版本审计时，EVIDENCE\_INVALID 占 IMMEDIATE 与 MD\_IMM 全部审计项的 18.19\% 与 18.24\%。
 

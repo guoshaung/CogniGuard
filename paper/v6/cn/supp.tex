@@ -647,7 +647,7 @@ rep1--10 采用协议原定的 native 运行时：B0 下的先导运行中，leg
 
 % -------------------------------------------------------------------
 \subsection{正文实验图的数据来源}\label{app:repro:figs}
-正文实验图均由 \texttt{paper/\allowbreak{}v6/\allowbreak{}scripts/\allowbreak{}figs\_v8/} 中的脚本生成，数据以 \texttt{git show <提交>:<路径>} 从冻结结果读取，未作手工录入。联合保护与中间保护规模取自提交 \texttt{d9b47bb} 的 E-K1 汇总；OPD 效用差取自 \texttt{43dde3d}（D1）、\texttt{673482f}（单攻击者）、\texttt{fdf9eef}（K-OPD，区间取自冻结的文本摘要）与 \texttt{b2d7fa6}（V0）；审计判定取自 \texttt{5415afb} 与 \texttt{c060ae5}；结构化比较取自 \texttt{5415afb}；闸门扩展性取自 \texttt{8dd3afc} 的微基准；隐私侧前沿取自 \texttt{5415afb}。逐轮累积曲线由 \texttt{host\_turns.py} 从提交 \texttt{f3adfee} 的冻结运行记录重算：对每轮实际交付的文本应用冻结的文本 Oracle，终点与冻结分析逐实例一致（400/400），结果写入 \texttt{results/\allowbreak{}host\_turns.json}。离线 D1 与 E-K1 只保存了每个回合的汇总值，没有逐步轨迹，因此不绘制离线实验的逐轮曲线。
+正文实验图均由 \texttt{paper/\allowbreak{}v6/\allowbreak{}scripts/\allowbreak{}figs\_v8/} 中的脚本生成，数据以 \texttt{git show <提交>:<路径>} 从冻结结果读取，未作手工录入。联合保护与中间保护规模取自提交 \texttt{d9b47bb} 的 E-K1 汇总；OPD 效用差取自 \texttt{43dde3d}（D1）、\texttt{673482f}（单攻击者）、\texttt{fdf9eef}（K-OPD，区间取自冻结的文本摘要）与 \texttt{b2d7fa6}（V0）；正文审计判定表取自 \texttt{5415afb} 与 \texttt{c060ae5}；结构化比较取自 \texttt{5415afb}；闸门扩展性取自 \texttt{8dd3afc} 的微基准；隐私侧前沿取自 \texttt{5415afb}。逐轮累积曲线由 \texttt{host\_turns.py} 从提交 \texttt{f3adfee} 的冻结运行记录重算：对每轮实际交付的文本应用冻结的文本 Oracle，终点与冻结分析逐实例一致（400/400），结果写入 \texttt{results/\allowbreak{}host\_turns.json}。离线 D1 与 E-K1 只保存了每个回合的汇总值，没有逐步轨迹，因此不绘制离线实验的逐轮曲线。
 
 \subsection{方法与代码的对应}\label{app:repro:code}
 
