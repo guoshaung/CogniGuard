@@ -57,7 +57,7 @@ out = rf"""%% 由 scripts/make_cas.py 自动生成，请勿直接编辑；正文
 \def\floatpagepagefraction{{1}}
 \def\textpagefraction{{.001}}
 
-\shorttitle{{CogniGuard：双语义披露治理与可审计交付}}
+\shorttitle{{CogniGuard：隐私与知识保护的可审计披露控制}}
 \shortauthors{{郭爽，牛磊}}
 
 \title[mode=title]{{\sffamily {title}}}
