@@ -92,7 +92,9 @@ Sum Leaks 的两种防御都由语言模型作判断：ToM 让回答方推测提
 \small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-机制 & 每步平均效用 & \multicolumn{3}{c}{违规评测对（单人 / 二人 / 三人视图）} & 三人联盟猜中率 \\
+机制 & 每步平均效用 & \multicolumn{3}{c}{违规评测对} & 三人联盟猜中率 \\
+\cmidrule(lr){3-5}
+ & & 单人视图 & 二人视图 & 三人视图 & \\
 \midrule
 CogniGuard（IMMEDIATE） & 0.784 & 0 & 0 & 0 & 0.355 \\
 CogniGuard（OPD） & 0.807 & 0 & 0 & 0 & 0.345 \\
