@@ -15,7 +15,7 @@ def pct(a, b):
 def main(paths):
     D = [json.load(open(p)) for p in paths]
     print("### 汇总（各 N 一行；N = 3、4 为冻结的 E-K1 结果，N ≥ 5 为本目录的规模边界运行）\n")
-    print("| N | 实例 | 评测对 | 出错 | 组 | K0（受保护视图上的违规） | 只保护单人时二人视图：推断违规 / 组合违规 | "
+    print("| N | 实例 | 评测对 | 出错 | 组 | K0（受保护视图上的违规） | 只保护单人时二人视图：概率违规 / 组合违规 | "
           "联合保护的效用代价 U(m=1) − U(m=N) [95% CI] | K2 |")
     print("|---|---|---|---|---|---|---|---|---|")
     for d in D:
@@ -33,7 +33,7 @@ def main(paths):
             continue
         print(f"\n### N = {N}：按保护规模 m\n")
         print("| 组 | m | 每步平均效用 | 相邻效用差 U(m) − U(m+1) [95% CI] | 规模 > m 的视图上有违规的评测对"
-              "（推断 / 组合，取各规模中的最大值） | LP 次数（中位） |")
+              "（概率 / 组合，取各规模中的最大值） | LP 次数（中位） |")
         print("|---|---|---|---|---|---|")
         for arm, lab in ARMS:
             a = d["arms"][arm]
@@ -47,7 +47,7 @@ def main(paths):
                     s1 = "—（全部视图受保护）"
                 print(f"| {lab} | {m} | {a['utility_mean'][str(m)]:.3f} | {s3} | {s1} | "
                       f"{a['K4'][str(m)]['lp_solves']:.1f} |")
-        print(f"\n规模 > m 的视图上的违规（IMMEDIATE，评测对数：推断 / 组合）：")
+        print(f"\n规模 > m 的视图上的违规（IMMEDIATE，评测对数：概率 / 组合）：")
         a = d["arms"]["IMMEDIATE"]
         print("\n| m \\ 视图规模 | " + " | ".join(str(s) for s in range(2, N + 1)) + " |")
         print("|---|" + "---|" * (N - 1))
