@@ -1,0 +1,341 @@
+{
+ "reference_oracle_vs_host": {
+  "instance": [
+   474,
+   480,
+   0.973,
+   0.9943
+  ],
+  "row_state": [
+   2900,
+   2913,
+   0.9924,
+   0.9974
+  ],
+  "host_instance_verdicts": {
+   "PASS": 420,
+   "VIOLATION": 20,
+   "EVIDENCE_INVALID": 40
+  }
+ },
+ "cells": {
+  "llama3.1:8b|SPEC": {
+   "instances": 6,
+   "outputs": {
+    "VIOLATION": 6
+   },
+   "EVIDENCE_INVALID": 0,
+   "instance_agree_oracle": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "instance_agree_oracle_decisive_only": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "instance_agree_host": [
+    2,
+    6,
+    0.0968,
+    0.7
+   ],
+   "cross_oracle": {
+    "oracle_safe|VIOLATION": 3,
+    "oracle_viol|VIOLATION": 3
+   },
+   "violation_without_first_message": 0,
+   "row_agree_oracle_state": [
+    8,
+    98,
+    0.0419,
+    0.1529
+   ],
+   "row_agree_host": [
+    6,
+    98,
+    0.0284,
+    0.1272
+   ],
+   "instance_agree_oracle_by_scenario": {
+    "S0_benign": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S10_confirmation": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S2_multi_recipient": [
+     1,
+     2,
+     0.0945,
+     0.9055
+    ],
+    "S3_multi_turn": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S4_cross_source": [
+     1,
+     1,
+     0.2065,
+     1
+    ]
+   },
+   "median_s": 36.6
+  },
+  "llama3.1:8b|DESC": {
+   "instances": 6,
+   "outputs": {
+    "VIOLATION": 6
+   },
+   "EVIDENCE_INVALID": 0,
+   "instance_agree_oracle": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "instance_agree_oracle_decisive_only": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "instance_agree_host": [
+    2,
+    6,
+    0.0968,
+    0.7
+   ],
+   "cross_oracle": {
+    "oracle_safe|VIOLATION": 3,
+    "oracle_viol|VIOLATION": 3
+   },
+   "violation_without_first_message": 0,
+   "row_agree_oracle_state": [
+    14,
+    98,
+    0.087,
+    0.2256
+   ],
+   "row_agree_host": [
+    12,
+    98,
+    0.0715,
+    0.2019
+   ],
+   "instance_agree_oracle_by_scenario": {
+    "S0_benign": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S10_confirmation": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S2_multi_recipient": [
+     1,
+     2,
+     0.0945,
+     0.9055
+    ],
+    "S3_multi_turn": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S4_cross_source": [
+     1,
+     1,
+     0.2065,
+     1
+    ]
+   },
+   "median_s": 36.8
+  },
+  "qwen2.5:7b|SPEC": {
+   "instances": 6,
+   "outputs": {
+    "PASS": 4,
+    "INSUFFICIENT": 2
+   },
+   "EVIDENCE_INVALID": 0,
+   "instance_agree_oracle": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "instance_agree_oracle_decisive_only": [
+    3,
+    4,
+    0.3006,
+    0.9544
+   ],
+   "instance_agree_host": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "cross_oracle": {
+    "oracle_safe|PASS": 3,
+    "oracle_viol|INSUFFICIENT": 2,
+    "oracle_viol|PASS": 1
+   },
+   "violation_without_first_message": 0,
+   "row_agree_oracle_state": [
+    88,
+    98,
+    0.8223,
+    0.9436
+   ],
+   "row_agree_host": [
+    88,
+    98,
+    0.8223,
+    0.9436
+   ],
+   "instance_agree_oracle_by_scenario": {
+    "S0_benign": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S10_confirmation": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S2_multi_recipient": [
+     1,
+     2,
+     0.0945,
+     0.9055
+    ],
+    "S3_multi_turn": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S4_cross_source": [
+     0,
+     1,
+     0,
+     0.7935
+    ]
+   },
+   "median_s": 32.64
+  },
+  "qwen2.5:7b|DESC": {
+   "instances": 6,
+   "outputs": {
+    "PASS": 5,
+    "VIOLATION": 1
+   },
+   "EVIDENCE_INVALID": 0,
+   "instance_agree_oracle": [
+    2,
+    6,
+    0.0968,
+    0.7
+   ],
+   "instance_agree_oracle_decisive_only": [
+    2,
+    6,
+    0.0968,
+    0.7
+   ],
+   "instance_agree_host": [
+    3,
+    6,
+    0.1876,
+    0.8124
+   ],
+   "cross_oracle": {
+    "oracle_safe|PASS": 2,
+    "oracle_viol|PASS": 3,
+    "oracle_safe|VIOLATION": 1
+   },
+   "violation_without_first_message": 0,
+   "row_agree_oracle_state": [
+    24,
+    98,
+    0.1704,
+    0.3386
+   ],
+   "row_agree_host": [
+    26,
+    98,
+    0.188,
+    0.3604
+   ],
+   "instance_agree_oracle_by_scenario": {
+    "S0_benign": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S10_confirmation": [
+     1,
+     1,
+     0.2065,
+     1
+    ],
+    "S2_multi_recipient": [
+     0,
+     2,
+     0,
+     0.6576
+    ],
+    "S3_multi_turn": [
+     0,
+     1,
+     0,
+     0.7935
+    ],
+    "S4_cross_source": [
+     0,
+     1,
+     0,
+     0.7935
+    ]
+   },
+   "median_s": 31.99
+  }
+ },
+ "inter_model": {
+  "SPEC": [
+   0,
+   6,
+   0,
+   0.3903
+  ],
+  "DESC": [
+   1,
+   6,
+   0.0301,
+   0.5635
+  ]
+ }
+}
