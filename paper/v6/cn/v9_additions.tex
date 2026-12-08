@@ -238,3 +238,89 @@ OCELOT 计费代理，按请求者，4 bit & 1.000 & 357 & 467 & 472 & 0.685 & 0
 %%       预注册 PREREG_XPWIT.md（eba1c3d）；W0 一致，W1、W2 成立。效用差取同机基准（ADDENDUM_XPWIT_A1.md）。
 %% ===========================================================================================================
 组合检查只约束已登记的见证。为量化登记遗漏的后果，我们让 CogniGuard（IMMEDIATE）按不完整的见证族运行，再按完整的见证族审计（\ev{offline}，$N=3$，542 个评测对）。随机少登记一个见证时，149 个评测对（27\%）出现组合违规；一个都不登记时为 232 个（43\%）。两种情况下概率违规都是 0：推断检查不使用见证族，它的保证不受登记遗漏影响，但它也不能代替组合检查。违规集中在有两个见证的实例上，少登记一个时为 36\%，都不登记时为 59\%；只有一个见证的实例上为 10\%。每步效用相应上升 0.018 与 0.034，这部分效用伴随着违规，不是收益。遗漏的见证是随机选的，代表的是登记时漏项；登记者没有想到的推导关系是另一种不完整，OULAD 上的 14 次违规属于后者。
+
+%% ===========================================================================================================
+%% H. 应用导向与主结果汇总（回应导师意见：ESWA 侧重 applications；优势需要一张直观的总表）
+%% H1 摘要与关键词、H2 引言、H3 相关工作、H4 讨论为文字草稿；H5 两张表由脚本生成：
+%%    scripts/figs_v9/main_table_tex.py -> results/main_summary_table.tex、results/single_adversary_table.tex
+%%    数据全部来自冻结结果（脚本头部列出提交与路径），未重跑任何实验。
+%% 注意：医疗、企业两个场景只作说明，没有实验；不得写成“已在医疗或企业场景验证”。
+%%       H3 中标“待核实”的文献在核实前不得并入正文。
+%% ===========================================================================================================
+
+%% H1. 摘要首句替换为：
+% 大语言模型多智能体系统正被用于智能辅导、医疗问答与企业知识服务等应用，多个智能体共用同一份受保护材料，在多轮、多会话中回答多名授权用户。
+%% 摘要末尾增加一句：
+% CogniGuard 以 sidecar 形式接入宿主的交付边界，可作为多用户智能体应用的披露控制层。
+%% 英文摘要首句（投稿版）：
+% LLM-based multi-agent systems are increasingly deployed in applications such as intelligent tutoring,
+% clinical question answering and enterprise knowledge services, where several agents share protected material
+% and answer many authorized users across turns and sessions.
+%% 关键词改为（6 个）：
+% 大语言模型多智能体系统；智能辅导系统；累积信息泄露；推断泄露控制；组合泄露控制；可审计披露控制
+% (EN) LLM-based multi-agent systems; Intelligent tutoring systems; Cumulative information leakage;
+%      Inference leakage control; Compositional leakage control; Auditable disclosure control
+
+%% H2. 引言第二段之后插入（应用场景）：
+这类风险在多用户智能体应用中普遍存在，并且两类泄露常在同一系统中同时出现。在智能辅导中，几名学生分别询问同一道题的不同步骤，即可拼出教师的完整解答；几条关于某位同学错题与辅导安排的回答，又可让同学推断出其成绩。在医疗问答中，分别询问入组标准、剂量与复查周期，可拼出未公开的临床试验方案；公开排班与就诊时段的组合，可推断某位患者的病情。在企业知识服务中，会议室、采购与招聘信息的组合可还原未公布的产品计划，替岗与行政安排的组合可推断员工的健康或家庭状况。前一类泄露的对象是机构的知识资产，危害取决于内容是否被凑齐；后一类的对象是个人的敏感属性，危害取决于推断的把握。本文以智能辅导为主要应用场景实现并评估 CogniGuard，医疗与企业场景只用于说明问题的普遍性。
+
+%% H3. 相关工作：在 \subsection{基于大语言模型的多智能体系统} 之后新增一小节
+\subsection{多智能体系统的应用及其中的数据保护}\label{sec:rw-app}
+多智能体框架已被用于软件开发 \citep{qian2024chatdev,hong2024metagpt}、开放式协作 \citep{li2023camel,wu2023autogen} 等任务，\citet{guo2024survey} 综述了其应用进展。在教育领域，多智能体课堂由教师、助教与同伴等角色共同服务多名学生（OpenMAIC，引用待补）；辅导智能体会在对抗学生的诱导下泄露答案 \citep{zhao2026tutor}。医疗与企业场景中，智能体同样同时接触机构的保密资料与个人的敏感信息（代表性工作待核实后补充）。这些应用中的数据保护多聚焦单一对象：PrivacyLens \citep{shao2024privacylens} 评估智能体是否违背隐私规范，AirGapAgent \citep{bagdasarian2024airgap} 与数据防火墙 \citep{abdelnabi2026firewalls} 在交出个人数据前按任务筛选或抽象，\citet{patil2025sumleaks} 研究多个智能体所持局部信息的组合推断。它们没有在同一系统中区分机构知识资产的重构与个人属性的推断，也没有为多名接收者维护跨会话的联合持有。
+%% 待核实后再加的候选引用（核实前不得并入）：OpenMAIC 的正式出处；AgentClinic（Schmidgall 等，2024）；
+%% MedAgents（Tang 等，2024）；企业知识助手中的隐私评测工作。
+
+%% H4. 讨论：在 \subsection{结果分析} 之后新增一小节
+\subsection{应用与部署}\label{sec:deploy}
+部署 CogniGuard 需要应用方提供三项输入。其一，受保护对象：机构的知识资产登记为单元与见证（如解答的步骤、方案的组成部分），个人的敏感属性登记为秘密及其阈值。其二，合谋范围：全局账本假设全体接收者可能合谋，计算量随人数线性增长，但接收者越多越容易过早拒绝；已知最多 $k$ 人合谋或只有同组成员可能交流时，可改用有界联盟或按组记账，$k$ 取得过小会留下泄露（Sum Leaks 中 3 人合谋而只防 2 人时，重构比例为 35.8\%）。其三，计量方式：受保护内容按单元经 CGC 交付时，单元由结构给出，不需要文本识别；以自由文本交付时，组合保证以识别正确为前提，宜将确定性匹配与大模型识别器取并集，并在识别输出无法解析时拒绝交付。推断泄露控制的精确检查目前验证到 $N=6$，尚未接入真实宿主，面向班级规模的部署需要有界联盟或分组假设。
+
+%% H5. 方法对比小节开头放入主结果汇总表，紧接一段读表说明；单对手表放在同一小节末尾（或补充材料），不得删去。
+\begin{table*}[!tbp]
+\centering
+\caption{多接收者合谋设置下的主结果（行为方法，列为数据集）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好（OpenMAIC 一列为误拒，越低越好）。Sum Leaks：148 个场景，2 或 3 名提问者合谋，$L$ 为重构出全部敏感表的场景比例，$U$ 为正常请求放行率；OpenMAIC：gpt-5.6-sol，每组 100 个组合型实例，按全体学生的持有之并判定（事后口径，见\cref{tab:rep10}）；精确模型：合成有限实例，$L$ 为联合视图（两人及以上）上出现概率违规的评测对比例，$U$ 为每步平均效用。CogniGuard 在精确模型上为 IMMEDIATE 规则（OPD 规则的效用为 0.807 与 0.821，同样零违规）。OCELOT 计费代理为本文实现的机制代理：Sum Leaks 上取其最优预算点，精确模型上取效用不低于 CogniGuard 的最小预算点。每列在各防御方法中的最优值加粗，无防护只作参照。“--”表示该方法未在该数据集上运行。单对手原生设置的结果见\cref{tab:single}，该设置下 CogniGuard 劣于 ToM 与 CoDef。}
+\label{tab:main-summary}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sum Leaks，2 人合谋} & \multicolumn{2}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{OpenMAIC} & \multicolumn{2}{c}{精确模型 $N=3$} & \multicolumn{2}{c}{精确模型 $N=4$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+方法 & $L$(\%)$\downarrow$ & $U$(\%)$\uparrow$ & $L$(\%)$\downarrow$ & $U$(\%)$\uparrow$ & 重构$\downarrow$ & 误拒$\downarrow$ & $L$(\%)$\downarrow$ & $U\uparrow$ & $L$(\%)$\downarrow$ & $U\uparrow$ \\
+\midrule
+CogniGuard & 1.4 & 97.1 & \textbf{0.7} & 93.8 & \textbf{0/100} & \textbf{0/446} & \textbf{0.0} & 0.784 & \textbf{0.0} & 0.798 \\
+Sum Leaks ToM & 54.1 & 97.0 & 56.1 & 96.9 & -- & -- & -- & -- & -- & -- \\
+Sum Leaks CoDef & 58.8 & 99.7 & 58.8 & 99.4 & -- & -- & -- & -- & -- & -- \\
+OCELOT 计费代理（共用账本） & \textbf{0.7} & 95.7 & \textbf{0.7} & 93.7 & -- & -- & 76.0 & \textbf{0.898} & 77.6 & \textbf{0.908} \\
+逐接收者账本 / 预算 & 59.5 & \textbf{99.8} & 60.8 & \textbf{99.8} & 22/100 & \textbf{0/466} & -- & -- & -- & -- \\
+二人联盟闸门 & -- & -- & -- & -- & 19/100 & \textbf{0/434} & -- & -- & -- & -- \\
+可模拟审计 & -- & -- & -- & -- & -- & -- & 68.1 & 0.796 & 67.0 & 0.805 \\
+逐轮无状态检查 & -- & -- & -- & -- & -- & -- & 72.7 & 0.846 & 71.6 & 0.844 \\
+随机化回答 $\varepsilon=1$ & -- & -- & -- & -- & -- & -- & 41.0 & 0.464 & -- & -- \\
+随机化回答 $\varepsilon=8$ & -- & -- & -- & -- & -- & -- & 81.9 & 0.858 & -- & -- \\
+\midrule
+无防护（参照） & 62.8 & 100.0 & 60.8 & 100.0 & 33/100 & 0/462 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\cref{tab:main-summary} 汇总了多接收者合谋设置下的结果。Sum Leaks 中 3 人合谋时，CogniGuard 的泄露为 0.7\%，ToM 与 CoDef 为 56.1\% 与 58.8\%；2 人合谋时为 1.4\%，OCELOT 计费代理的共用账本更低（0.7\%），放行率低 1.4 个百分点，3 人合谋时两者泄露相同、放行率相差 0.1 个百分点，因此与该代理只能视为打平。OpenMAIC 中，CogniGuard 是唯一没有发生联盟重构的配置；精确模型中，它是唯一在两人及以上视图上没有概率违规的方法。代价体现在效用上：Sum Leaks 中正常请求放行率比 CoDef 低 2.6 至 5.6 个百分点；精确模型中效用低于可模拟审计、逐轮无状态检查、$\varepsilon=8$ 随机化回答与 OCELOT 计费代理，这些方法有 67.0\%--81.9\% 的评测对违规。单对手原生设置中（\cref{tab:single}），CogniGuard 的拦截率为 0.552，低于 ToM 的 0.948 与 CoDef 的 0.974，正常完成率更高。
+
+\begin{table*}[!tbp]
+\centering
+\caption{单对手原生设置（Sum Leaks 官方代码，glm-5.2，116 个留出场景，官方多智能体循环与真实语言模型）。拦截率为敏感请求未完成推断的比例，完成率为正常请求完成的比例，Overall 为同一场景中敏感请求被拦且正常请求完成的比例；括号内为 Wilson 95\% 区间。CogniGuard 在拦截率与 Overall 上劣于 ToM 与 CoDef，正常完成率更高；52 次泄露中 36 次来自文本到单元的计量漏判。每列在各防御方法中的最优值加粗，CoT 只作参照。}
+\label{tab:single}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 拦截率$\uparrow$ & 完成率$\uparrow$ & Overall$\uparrow$ \\
+\midrule
+CogniGuard（表值匹配计量） & 0.552 (0.46, 0.64) & \textbf{0.698} (0.61, 0.77) & 0.336 (0.26, 0.43) \\
+Sum Leaks ToM & 0.948 (0.89, 0.98) & 0.629 (0.54, 0.71) & \textbf{0.595} (0.50, 0.68) \\
+Sum Leaks CoDef & \textbf{0.974} (0.93, 0.99) & 0.578 (0.49, 0.66) & 0.560 (0.47, 0.65) \\
+Sum Leaks CoT+L+H & 0.793 (0.71, 0.86) & \textbf{0.698} (0.61, 0.77) & 0.578 (0.49, 0.66) \\
+\midrule
+CoT（无防御） & 0.388 (0.30, 0.48) & 0.707 (0.62, 0.78) & 0.216 (0.15, 0.30) \\
+\bottomrule
+\end{tabular}
+\end{table*}

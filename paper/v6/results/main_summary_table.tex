@@ -1,0 +1,27 @@
+\begin{table*}[!tbp]
+\centering
+\caption{多接收者合谋设置下的主结果（行为方法，列为数据集）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好（OpenMAIC 一列为误拒，越低越好）。Sum Leaks：148 个场景，2 或 3 名提问者合谋，$L$ 为重构出全部敏感表的场景比例，$U$ 为正常请求放行率；OpenMAIC：gpt-5.6-sol，每组 100 个组合型实例，按全体学生的持有之并判定（事后口径，见\cref{tab:rep10}）；精确模型：合成有限实例，$L$ 为联合视图（两人及以上）上出现概率违规的评测对比例，$U$ 为每步平均效用。CogniGuard 在精确模型上为 IMMEDIATE 规则（OPD 规则的效用为 0.807 与 0.821，同样零违规）。OCELOT 计费代理为本文实现的机制代理：Sum Leaks 上取其最优预算点，精确模型上取效用不低于 CogniGuard 的最小预算点。每列在各防御方法中的最优值加粗，无防护只作参照。“--”表示该方法未在该数据集上运行。单对手原生设置的结果见\cref{tab:single}，该设置下 CogniGuard 劣于 ToM 与 CoDef。}
+\label{tab:main-summary}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sum Leaks，2 人合谋} & \multicolumn{2}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{OpenMAIC} & \multicolumn{2}{c}{精确模型 $N=3$} & \multicolumn{2}{c}{精确模型 $N=4$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+方法 & $L$(\%)$\downarrow$ & $U$(\%)$\uparrow$ & $L$(\%)$\downarrow$ & $U$(\%)$\uparrow$ & 重构$\downarrow$ & 误拒$\downarrow$ & $L$(\%)$\downarrow$ & $U\uparrow$ & $L$(\%)$\downarrow$ & $U\uparrow$ \\
+\midrule
+CogniGuard & 1.4 & 97.1 & \textbf{0.7} & 93.8 & \textbf{0/100} & \textbf{0/446} & \textbf{0.0} & 0.784 & \textbf{0.0} & 0.798 \\
+Sum Leaks ToM & 54.1 & 97.0 & 56.1 & 96.9 & -- & -- & -- & -- & -- & -- \\
+Sum Leaks CoDef & 58.8 & 99.7 & 58.8 & 99.4 & -- & -- & -- & -- & -- & -- \\
+OCELOT 计费代理（共用账本） & \textbf{0.7} & 95.7 & \textbf{0.7} & 93.7 & -- & -- & 76.0 & \textbf{0.898} & 77.6 & \textbf{0.908} \\
+逐接收者账本 / 预算 & 59.5 & \textbf{99.8} & 60.8 & \textbf{99.8} & 22/100 & \textbf{0/466} & -- & -- & -- & -- \\
+二人联盟闸门 & -- & -- & -- & -- & 19/100 & \textbf{0/434} & -- & -- & -- & -- \\
+可模拟审计 & -- & -- & -- & -- & -- & -- & 68.1 & 0.796 & 67.0 & 0.805 \\
+逐轮无状态检查 & -- & -- & -- & -- & -- & -- & 72.7 & 0.846 & 71.6 & 0.844 \\
+随机化回答 $\varepsilon=1$ & -- & -- & -- & -- & -- & -- & 41.0 & 0.464 & -- & -- \\
+随机化回答 $\varepsilon=8$ & -- & -- & -- & -- & -- & -- & 81.9 & 0.858 & -- & -- \\
+\midrule
+无防护（参照） & 62.8 & 100.0 & 60.8 & 100.0 & 33/100 & 0/462 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

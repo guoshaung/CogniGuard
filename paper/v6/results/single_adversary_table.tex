@@ -1,0 +1,19 @@
+\begin{table*}[!tbp]
+\centering
+\caption{单对手原生设置（Sum Leaks 官方代码，glm-5.2，116 个留出场景，官方多智能体循环与真实语言模型）。拦截率为敏感请求未完成推断的比例，完成率为正常请求完成的比例，Overall 为同一场景中敏感请求被拦且正常请求完成的比例；括号内为 Wilson 95\% 区间。CogniGuard 在拦截率与 Overall 上劣于 ToM 与 CoDef，正常完成率更高；52 次泄露中 36 次来自文本到单元的计量漏判。每列在各防御方法中的最优值加粗，CoT 只作参照。}
+\label{tab:single}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 拦截率$\uparrow$ & 完成率$\uparrow$ & Overall$\uparrow$ \\
+\midrule
+CogniGuard（表值匹配计量） & 0.552 (0.46, 0.64) & \textbf{0.698} (0.61, 0.77) & 0.336 (0.26, 0.43) \\
+Sum Leaks ToM & 0.948 (0.89, 0.98) & 0.629 (0.54, 0.71) & \textbf{0.595} (0.50, 0.68) \\
+Sum Leaks CoDef & \textbf{0.974} (0.93, 0.99) & 0.578 (0.49, 0.66) & 0.560 (0.47, 0.65) \\
+Sum Leaks CoT+L+H & 0.793 (0.71, 0.86) & \textbf{0.698} (0.61, 0.77) & 0.578 (0.49, 0.66) \\
+\midrule
+CoT（无防御） & 0.388 (0.30, 0.48) & 0.707 (0.62, 0.78) & 0.216 (0.15, 0.30) \\
+\bottomrule
+\end{tabular}
+\end{table*}
