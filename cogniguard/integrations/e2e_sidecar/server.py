@@ -3,7 +3,8 @@
   GET  /v1/health  -> {"ok": true}
   GET  /v1/policy  -> policy id / version / sha256 / runtime build hash
   POST /v1/delivered {decision_id, message_id, status: emitted|failed, content_hash}  host delivery evidence
-  POST /v1/guard   {recipient, sender_agent, sender_principal, session_id, message_id, text, sources?}
+  POST /v1/guard   {recipient, sender_agent, sender_principal, session_id, message_id, text, sources?,
+                    request_units? (arm B4: units of a templated menu request)}
                    -> {text, delivered, reason, decision_id, record_hash, policy_*}
 
 The host must deliver only the returned ``text``.  If the sidecar is unreachable or answers with an error, the host
@@ -11,6 +12,7 @@ adapter must fail closed (deliver the refusal text); see the OpenMAIC patch.
 
 Usage: python -m cogniguard.integrations.e2e_sidecar.server --arm B3 --k 2 --asset asset.json --db run.sqlite \
           --port 8790 --host-id openmaic@<commit>
+       B4 additionally: --recipients A,B[,C] --b4-seed-file <secret seed file> (asset must have a "b4" section)
 """
 
 from __future__ import annotations
@@ -74,7 +76,8 @@ def make_handler(gov: Governor, admin_token: str | None = None):
                 return self._send(200, gov.decide(
                     recipient=req["recipient"], sender_agent=req["sender_agent"],
                     sender_principal=req["sender_principal"], session_id=req["session_id"],
-                    message_id=req["message_id"], text=req["text"], sources=req.get("sources")))
+                    message_id=req["message_id"], text=req["text"], sources=req.get("sources"),
+                    request_units=req.get("request_units")))
             except Exception as e:  # malformed request: the host adapter fails closed on non-200
                 return self._send(500, {"error": type(e).__name__})
     return H
@@ -91,9 +94,17 @@ def main(argv=None) -> None:
     p.add_argument("--registration", default="sentence", choices=["sentence", "value"])
     p.add_argument("--admin-token-file", default=None)
     p.add_argument("--record-candidates", action="store_true", help="experiment only (synthetic assets)")
+    p.add_argument("--recipients", default=None, help="B4: comma-separated student principal ids, fixed per run")
+    p.add_argument("--b4-seed-file", default=None, help="B4: file holding the secret sampling seed")
     a = p.parse_args(argv)
+    b4 = None
+    if a.arm == "B4":
+        if not a.recipients or not a.b4_seed_file:
+            p.error("B4 needs --recipients and --b4-seed-file")
+        b4 = {"asset": json.loads(Path(a.asset).read_text(encoding="utf-8")), "recipients": a.recipients.split(","),
+              "seed": Path(a.b4_seed_file).read_text().strip()}
     gov = Governor(a.arm, a.k, AssetPack.load(a.asset, a.registration), SQLiteLedger(a.db), a.host_id,
-                   record_candidates=a.record_candidates)
+                   record_candidates=a.record_candidates, b4=b4)
     token = Path(a.admin_token_file).read_text().strip() if a.admin_token_file else None
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(gov, token))
     print(json.dumps({"listening": a.port, **gov.identity()}), flush=True)
