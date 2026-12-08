@@ -1,6 +1,8 @@
 """Tabulate the profiling runs (PREREG_PROFILE §3, DEVIATIONS_SCALE D10).  Prints Markdown and writes a JSON summary.
 
-    python3 make_result_profile.py <out_summary.json> <raw_dir> <prof.jsonl> [<prof.jsonl> ...]
+    python3 make_result_profile.py <out_summary.json> <raw_dir> <prof.jsonl> [<prof.jsonl> ...] [<dump_dir>/runs.jsonl]
+A file named runs.jsonl (written by profile_ek1_dump.py, post hoc pass of DEVIATIONS_SCALE D11) supplies the peak
+resident memory; the ru_maxrss recorded by the cProfile-only pass is not used (inherited from the driver, D11).
 raw_dir holds ek1_main_N{N}_raw.json.gz (structural counts of the same instances, from the formal runs).
 Shares are pooled over the profiled instances of one N: sum of self time per category / sum of all self time
 (the aggregation printed by the frozen profile_ek1.py); the range over instances is given next to it.
@@ -18,6 +20,12 @@ MODES = (("cprofile", "只用 cProfile（N = 3–6，跨 N 比较用）"), ("bot
 def main(out, raw_dir, paths):
     rows = defaultdict(dict)
     for p in paths:
+        if p.endswith("runs.jsonl"):
+            for line in open(p):
+                d = json.loads(line)
+                assert d["valid"]
+                rows[("dump", d["N"])][d["seed"]] = d
+            continue
         for line in open(p):
             if line.endswith("\n"):
                 d = json.loads(line)
@@ -46,11 +54,11 @@ def main(out, raw_dir, paths):
         summ["shares"][mode] = {n: {"pooled": pooled[n], "range": rng[n]} for n in ns}
         summ["instances"][mode] = {n: sorted(rows[(mode, n)]) for n in ns}
     print("\n### 内存峰值（MB；中位数，括号内为最大值）\n")
-    ns = sorted({n for (_, n) in rows})
+    ns = sorted({n for (m, n) in rows if m != "dump"})
     print("| 指标 | " + " | ".join(f"N = {n}" for n in ns) + " |")
     print("|---|" + "---|" * len(ns))
     for mode, key, lab in (("both", "peak_mb", "tracemalloc 峰值（Python 对象分配）"),
-                           ("cprofile", "maxrss_mb", "进程常驻内存峰值（含解释器与依赖库）")):
+                           ("dump", "maxrss_mb", "进程常驻内存峰值（含解释器与依赖库；事后一组，cProfile 开启）")):
         cells = []
         for n in ns:
             v = [r[key] for r in rows.get((mode, n), {}).values() if r.get(key) is not None]
@@ -62,7 +70,7 @@ def main(out, raw_dir, paths):
     print("| N | 评测对 | m | 受保护视图数 | 历史树节点数（各回合合计） | LP 求解次数 | LP 约束行数 | 决策次数 |")
     print("|---|---|---|---|---|---|---|---|")
     for n in ns:
-        seeds = set().union(*(set(rows[(m, nn)]) for (m, nn) in rows if nn == n))
+        seeds = set().union(*(set(rows[(m, nn)]) for (m, nn) in rows if nn == n and m != "dump"))
         with gzip.open(f"{raw_dir}/ek1_main_N{n}_raw.json.gz", "rt") as h:
             raw = [r for r in json.load(h) if r["seed"] in seeds]
         assert len(raw) == len(seeds)
