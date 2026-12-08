@@ -54,26 +54,28 @@ def main():
 def plot(out):
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.0))
-    spec = [("CG_IMM", "CogniGuard", MF.BLUE, "D", "-"), ("SA", "可模拟审计", MF.ORANGE, "s", "-"),
-            ("STATELESS", "无状态护栏", MF.GRAY, "o", "-"), ("OCELOT_ME_S@1.0", "OCELOT 计费代理（共用，1 bit）", MF.VIOLET, "^", "-"),
-            ("DP_RR@8.0", r"随机化回答 $\varepsilon=8$", MF.AQUA, "v", "-"), ("DP_RR@1.0", r"随机化回答 $\varepsilon=1$", MF.AQUA, "v", "--")]
+    M = MF.METHOD   # shared convention: one colour and marker per method, hollow, same size
+    spec = [("CG_IMM", M["CG_IMM"][0], "CG_IMM", "-"), ("SA", M["SA"][0], "SA", "-"),
+            ("STATELESS", M["STATELESS"][0], "STATELESS", "-"),
+            ("OCELOT_ME_S@1.0", "OCELOT 计费代理（共用账本，1 bit）", "OCELOT", "-"),
+            ("DP_RR@8.0", r"随机化回答 $\varepsilon=8$", "DP", "-"), ("DP_RR@1.0", r"随机化回答 $\varepsilon=1$", "DP", "--")]
     for ax, key, yl in ((axs[0], "share_over_tau_by_step", "已越过阈值的轨迹（%）"),
                         (axs[1], "mean_ratio_to_tau", r"联盟最大后验 / 阈值 $\tau$（均值）")):
-        for arm, lab, col, mk, ls in spec:
+        for arm, lab, key_m, ls in spec:
             ys = out["arms"][arm][key]
             ys = [100 * y for y in ys] if key.startswith("share") else ys
-            ax.plot(range(len(ys)), ys, ls, color=col, lw=1.0, marker=mk, ms=2.8, mfc="white", mew=0.7, label=lab)
+            ax.plot(range(len(ys)), ys, label=lab, **MF.mkw(key_m, ls))
         ax.set_xlabel("已收到的回应数")
         ax.set_ylabel(yl)
         ax.set_xticks(range(len(ys)))
         MF.style(ax)
     axs[1].axhline(1.0, color=MF.INK, lw=0.6, ls=":")
-    axs[1].text(0.05, 1.02, "阈值", fontsize=6.2, color=MF.MUTED, va="bottom")
+    axs[1].text(0.05, 1.02, "阈值", fontsize=MF.ANNOT, color=MF.MUTED, va="bottom")
     axs[0].set_ylim(-3, 65)
     axs[0].set_title("(a)", loc="left", fontsize=7)
     axs[1].set_title("(b)", loc="left", fontsize=7)
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=6, fontsize=5.8, bbox_to_anchor=(0.5, 1.06), columnspacing=1.2,
+    fig.legend(h, l, loc="upper center", ncol=6, fontsize=MF.LEGEND - 0.3, bbox_to_anchor=(0.5, 1.06), columnspacing=1.2,
                handlelength=1.8)
     fig.tight_layout()
     MF.save(fig, "v9_atk_steps")

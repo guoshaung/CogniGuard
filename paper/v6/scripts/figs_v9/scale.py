@@ -33,12 +33,12 @@ def main():
     ns = sorted(D)
     out = {"sources": {n: f"{c}:{p}" for n, (c, p) in SRC.items()}, "by_n": {}}
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(6.9, 2.0))
-    for arm, lab, col, mk, dx in (("IMMEDIATE", "IMMEDIATE", MF.BLUE, "o", -0.08), ("OPD_UNI", "OPD", MF.ORANGE, "s", 0.08)):
+    for arm, lab, col, mk, dx in (("IMMEDIATE", "IMMEDIATE", MF.BLUE, "o", -0.08), ("OPD_UNI", "OPD", MF.NAVY, "o", 0.08)):
         ys = [D[n]["arms"][arm]["K2"]["diff"] for n in ns]
         lo = [D[n]["arms"][arm]["K2"]["ci"][0] for n in ns]
         hi = [D[n]["arms"][arm]["K2"]["ci"][1] for n in ns]
         a.errorbar([n + dx for n in ns], ys, yerr=[[y - l for y, l in zip(ys, lo)], [h - y for y, h in zip(ys, hi)]],
-                   fmt=mk, color=col, ms=3.2, mfc="white", mew=0.8, lw=0.9, capsize=2, label=lab)
+                   fmt=mk, color=col, ms=MF.MS, mfc="white", mew=MF.MEW, lw=0.9, capsize=2, label=lab)
     a.axhline(0, color=MF.INK, lw=0.5)
     a.set_ylim(0, 0.15)
     a.set_ylabel("联合保护的效用代价 $\\Delta U$")
@@ -68,17 +68,17 @@ def main():
     cols = {3: MF.AQUA, 4: MF.ORANGE, 5: MF.BLUE, 6: MF.VIOLET}
     timed = [n for n in ns if n not in NO_TIMING]
     for n in timed:
-        for arm, ls, mk in (("IMMEDIATE", "-", "o"), ("OPD_UNI", "--", "s")):
+        for arm, ls, mk in (("IMMEDIATE", "-", "o"), ("OPD_UNI", "--", "o")):
             r = D[n]["arms"][arm]["K4_ratio_vs_k1"]
             ms = list(range(1, n + 1))
-            c.plot(ms, [r[str(m)]["wall_ms"] for m in ms], ls, color=cols[n], marker=mk, ms=2.8, mfc="white", mew=0.7,
+            c.plot(ms, [r[str(m)]["wall_ms"] for m in ms], ls, color=cols[n], marker=mk, ms=MF.MS, mfc="white", mew=MF.MEW,
                    lw=1.0, label=f"$N$={n}" if arm == "IMMEDIATE" else None)
     c.plot([], [], "--", color=MF.MUTED, lw=1.0, label="虚线：OPD")
     c.set_xlabel("受保护视图的最大规模 $m$")
     c.set_ylabel("墙钟时间（相对 $m$=1）")
     c.set_xticks(range(1, max(timed) + 1))
     c.set_title("(c) 计算开销（$N$=3–5）", fontsize=6.6, loc="left")
-    c.legend(loc="upper left", fontsize=5.8)
+    c.legend(loc="upper left", fontsize=MF.LEGEND - 0.2)
     for ax in (a, b):
         ax.set_xticks(ns, [f"$N$={n}" for n in ns])
     for ax in (a, b, c):

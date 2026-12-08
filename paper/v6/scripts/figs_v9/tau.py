@@ -21,9 +21,10 @@ sys.path.insert(0, str(V6 / "scripts" / "figs_v8"))
 import make_figs as MF  # noqa: E402
 
 SRC = ("5f2a5a7", "experiments/v8_xp_tau_20261208/results/xp_tau_summary.json")
-SPEC = [("CG_IMM", "CogniGuard（IMMEDIATE）", MF.BLUE, "D", "-"), ("CG_OPD", "CogniGuard（OPD）", MF.AQUA, "o", "-"),
-        ("SA", "可模拟审计", MF.ORANGE, "s", "-"), ("STATELESS", "无状态护栏", MF.GRAY, "^", "-"),
-        ("OCELOT_ME_S@1.0", "OCELOT 计费代理（共用，1 bit）", MF.VIOLET, "v", "--")]
+# shared convention (make_figs.METHOD): one colour and marker per method, hollow, same size
+SPEC = [("CG_IMM", MF.METHOD["CG_IMM"][0], "CG_IMM", "-"), ("CG_OPD", MF.METHOD["CG_OPD"][0], "CG_OPD", "-"),
+        ("SA", MF.METHOD["SA"][0], "SA", "-"), ("STATELESS", MF.METHOD["STATELESS"][0], "STATELESS", "-"),
+        ("OCELOT_ME_S@1.0", "OCELOT 计费代理（共用账本，1 bit）", "OCELOT", "--")]
 
 
 def main():
@@ -40,13 +41,13 @@ def main():
     out = {"source": "local test file" if test else f"{SRC[0]}:{SRC[1]}", "taus": taus,
            "pairs": {t: D["by_tau"][t]["pairs"] for t in taus}, "groups": {}}
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 2.15))
-    for g, lab, col, mk, ls in SPEC:
+    for g, lab, key_m, ls in SPEC:
         pts = [(x, D["by_tau"][t]) for x, t in zip(xs, taus) if g in D["by_tau"][t]["groups"]]
         if not pts:
             continue
         v = [100 * s["groups"][g]["prob_pairs_any"] / s["pairs"] for _, s in pts]
         u = [s["groups"][g]["utility"] for _, s in pts]
-        kw = dict(color=col, marker=mk, ls=ls, ms=3.0, mfc="white", mew=0.8, lw=1.0)
+        kw = MF.mkw(key_m, ls)
         a.plot([x for x, _ in pts], v, label=lab, **kw)
         out["groups"][g] = {"taus": [t for t in taus if g in D["by_tau"][t]["groups"]],
                             "prob_pairs_any": [s["groups"][g]["prob_pairs_any"] for _, s in pts],
@@ -54,11 +55,10 @@ def main():
     com = D["common"]["all_thresholds"]
     if not com["instances"]:
         com = D["common"]["thresholds_ge_0.34"]
-    for g, lab, col, mk, ls in SPEC:
+    for g, lab, key_m, ls in SPEC:
         ts = [t for t in com["thresholds"] if g in com["utility"][t]]
         if ts:
-            b.plot([pos[t] for t in ts], [com["utility"][t][g] for t in ts], color=col, marker=mk, ls=ls, ms=3.0,
-                   mfc="white", mew=0.8, lw=1.0)
+            b.plot([pos[t] for t in ts], [com["utility"][t][g] for t in ts], **MF.mkw(key_m, ls))
     out["common"] = com
     a.set_ylabel("存在越阈分支的评测对（%）")
     a.set_ylim(-4, 104)
@@ -71,7 +71,7 @@ def main():
     b.set_xlabel("阈值 $\\tau$")
     for ax in (a, b):
         MF.style(ax)
-    fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=5, fontsize=6.0, frameon=False,
+    fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=5, fontsize=MF.LEGEND, frameon=False,
                bbox_to_anchor=(0.5, 1.07))
     fig.tight_layout(w_pad=1.2)
     MF.save(fig, "v9_tau_test" if test else "v9_tau")

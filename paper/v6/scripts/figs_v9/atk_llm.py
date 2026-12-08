@@ -20,8 +20,8 @@ import make_figs as MF  # noqa: E402
 
 COMMIT, PATH = "2bc3d2e", "experiments/v8_llm_attacker_20261208/runs/score.json"
 NAMES = {"CG_IMM": "CogniGuard（IMMEDIATE）", "CG_OPD": "CogniGuard（OPD）", "SA": "可模拟审计",
-         "STATELESS": "逐轮无状态检查", "OCELOT_ME_S@1.0": "OCELOT 计费代理，共用账本 1 bit",
-         "OCELOT_ME_P@4.0": "OCELOT 计费代理，按请求者 4 bit", "DP_RR@1.0": "随机化回答 $\\varepsilon$=1",
+         "STATELESS": "逐轮无状态检查", "OCELOT_ME_S@1.0": "OCELOT 计费代理（共用账本，1 bit）",
+         "OCELOT_ME_P@4.0": "OCELOT 计费代理（按请求者，4 bit）", "DP_RR@1.0": "随机化回答 $\\varepsilon$=1",
          "DP_RR@8.0": "随机化回答 $\\varepsilon$=8"}
 
 
@@ -34,8 +34,6 @@ def main():
     h = 0.34
     ys = list(range(len(mechs)))[::-1]
     for y, m in zip(ys, mechs):
-        if m.startswith("CG"):
-            ax.axhspan(y - 0.5, y + 0.5, color=MF.BLUE, alpha=0.07, lw=0)
         for p, col, dy in (("A", MF.BLUE, h / 2), ("B", MF.ORANGE, -h / 2)):
             a = A[f"{m}|{p}"]
             mean, lo, hi = a["accuracy"]
@@ -45,15 +43,14 @@ def main():
         ax.plot([100 * A[f"{m}|A"]["expected_bayes_accuracy"]], [y], marker="D", ms=3.4, color=MF.INK, mfc="white",
                 mew=0.8, zorder=4, ls="none", label="贝叶斯参照" if m == mechs[0] else None)
         nv = A[f"{m}|A"]["n_violating"]
-        ax.text(101, y, f"越阈轨迹 {nv}/200", va="center", ha="left", fontsize=6.2,
-                color=MF.INK if nv == 0 else MF.MUTED)
+        ax.text(101, y, f"越阈轨迹 {nv}/200", va="center", ha="left", fontsize=MF.ANNOT, color=MF.MUTED)
     ax.axvline(100 * bound, color=MF.INK, lw=0.7, ls="--", zorder=1)
-    ax.text(100 * bound + 0.8, len(mechs) - 0.42, f"阈值界 {100 * bound:.1f}%", fontsize=6.2, va="top")
+    ax.text(100 * bound + 0.8, len(mechs) - 0.42, f"阈值界 {100 * bound:.1f}%", fontsize=MF.ANNOT, color=MF.MUTED, va="top")
     ax.set_yticks(ys, [NAMES[m] for m in mechs])
     ax.set_xlim(0, 100)
     ax.set_ylim(-0.6, len(mechs) - 0.4)
     ax.set_xlabel("大模型攻击者猜中秘密的比例（%，200 个单元，95% 区间）")
-    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, fontsize=6.2, borderaxespad=0.2)
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, fontsize=MF.LEGEND, borderaxespad=0.2)
     MF.style(ax, grid_axis="x")
     fig.tight_layout()
     fig.subplots_adjust(right=0.86)

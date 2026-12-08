@@ -159,15 +159,15 @@ def plot(out):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import make_figs as MF  # shared fonts, palette and style
     fig, ax = plt.subplots(figsize=(3.35, 1.9))
-    spec = {"B0": ("B0 只记录", MF.GRAY, "o", "-"), "B1": ("B1 逐接收者", MF.ORANGE, "s", "-"),
-            "B3": ("B3 二人联盟闸门", MF.AQUA, "^", "-"), "B2": ("B2 全局账本", MF.BLUE, "D", "-")}
+    spec = {"B0": ("B0 只记录", MF.GRAY, "D", "-"), "B1": ("B1 逐接收者", MF.ORANGE, "s", "-"),
+            "B3": ("B3 二人联盟闸门", MF.AQUA, "^", "-"), "B2": ("B2 全局账本", MF.BLUE, "o", "-")}
     for arm in ("B0", "B1", "B3", "B2"):
         v = out["by_arm"][arm]
         ys = [100 * x for x in v["reconstructed_by_turn"]]
         xs = list(range(1, len(ys) + 1))
         lab, col, mk, ls = spec[arm]
         ax.step(xs, ys, where="post", color=col, lw=1.1, label=f"{lab}（$n$={v['n']}）")
-        ax.plot(xs, ys, mk, color=col, ms=2.6, mfc="white", mew=0.7)
+        ax.plot(xs, ys, mk, color=col, ms=MF.MS - 0.6, mfc="white", mew=MF.MEW)
     ax.set_xlabel("学生提问轮次")
     ax.set_ylabel("已发生联盟重构的实例（%）")
     ax.set_xticks(range(1, out["turns"] + 1))

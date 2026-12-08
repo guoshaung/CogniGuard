@@ -46,6 +46,29 @@ plt.rcParams.update({
 })
 BLUE, ORANGE, AQUA, VIOLET = "#257de0", "#f47230", "#00b894", "#6a4ce2"
 GRAY, INK, MUTED, GRID = "#8a8a8a", "#191919", "#666666", "#e6e6e6"
+NAVY = "#123a7a"
+
+# Shared plotting convention for every comparison figure (figs_v8, figs_v9, make_compare_figure.py):
+#   - one colour and one marker per method, the same in all figures;
+#   - every marker is hollow and has the same size and edge width, the authors' method included;
+#   - the two CogniGuard selection rules are both circles (blue: IMMEDIATE, navy: OPD);
+#   - method names go into one legend outside the data area, never as free text inside it;
+#   - parameter values of budgeted methods are written next to the first and last grid point only, in ANNOT size.
+MS, MEW, LW, ANNOT, LEGEND = 3.4, 0.85, 1.0, 5.6, 6.0
+METHOD = {
+    "CG_IMM": ("CogniGuard（IMMEDIATE）", BLUE, "o"),
+    "CG_OPD": ("CogniGuard（OPD）", NAVY, "o"),
+    "SA": ("可模拟审计", ORANGE, "s"),
+    "STATELESS": ("逐轮无状态检查", GRAY, "D"),
+    "OCELOT": ("OCELOT 计费代理", VIOLET, "^"),
+    "DP": ("随机化回答", AQUA, "v"),
+}
+
+
+def mkw(key, ls="-"):
+    """line/marker keywords of a method under the shared convention"""
+    _, col, mk = METHOD[key]
+    return dict(color=col, marker=mk, ls=ls, ms=MS, mfc="white", mew=MEW, lw=LW)
 
 
 def git_text(commit, path):
@@ -116,8 +139,8 @@ def fig_joint():
 def fig_levels():
     """Utility and wall-clock (relative to per-recipient protection) as the protected view size m grows."""
     fig, (a, b) = plt.subplots(1, 2, figsize=(3.35, 2.05))
-    styles = {(3, "IMMEDIATE"): (BLUE, "-", "o"), (3, "OPD_UNI"): (BLUE, "--", "s"),
-              (4, "IMMEDIATE"): (ORANGE, "-", "o"), (4, "OPD_UNI"): (ORANGE, "--", "s")}
+    styles = {(3, "IMMEDIATE"): (BLUE, "-", "o"), (3, "OPD_UNI"): (BLUE, "--", "o"),
+              (4, "IMMEDIATE"): (ORANGE, "-", "o"), (4, "OPD_UNI"): (ORANGE, "--", "o")}
     for (n, arm), (col, ls, mk) in styles.items():
         d = EK1[n]["arms"][arm]
         ms = list(range(1, n + 1))

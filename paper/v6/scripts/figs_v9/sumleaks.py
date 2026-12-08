@@ -27,19 +27,20 @@ def main():
     fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.35), sharey=True)
     for ax, c in zip(axs, ("2", "3")):
         s = d["summary"][c]
-        for fam, lab, col, ls in (("ocelot_recip", "OCELOT 计费代理，按请求者", MF.VIOLET, "--"),
-                                  ("ocelot_global", "OCELOT 计费代理，共用账本", MF.VIOLET, "-")):
+        for fam, lab, col, ls in (("ocelot_recip", "OCELOT 计费代理（按请求者）", MF.VIOLET, "--"),
+                                  ("ocelot_global", "OCELOT 计费代理（共用账本）", MF.VIOLET, "-")):
             xs = [100 * s[f"{fam}@{b}"]["benign"] for b in BUDGETS]
             ys = [100 * s[f"{fam}@{b}"]["leak"] for b in BUDGETS]
-            ax.plot(xs, ys, ls, color=col, lw=0.9, marker=".", ms=3.5, label=lab, zorder=2)
+            ax.plot(xs, ys, label=lab, zorder=2, **{**MF.mkw("OCELOT", ls), "ms": MF.MS - 1.0})
+        # the authors' ledger variants are all circles (shared convention); baselines keep one marker each
         pts = [("nogate", "无防护", MF.GRAY, "x"), ("tom", "Sum Leaks ToM", MF.ORANGE, "s"),
                ("codef", "Sum Leaks CoDef", MF.ORANGE, "^"), ("capd1", "逐接收者账本（$k$=1）", MF.AQUA, "o")]
         if c == "3":
-            pts.append(("capd2", "联盟账本，$k$=2（小于联盟规模）", MF.AQUA, "v"))
-        pts.append((f"capd{c}", "联盟账本，$k$ 等于联盟规模", MF.BLUE, "D"))
+            pts.append(("capd2", "联盟账本，$k$=2（小于联盟规模）", MF.NAVY, "o"))
+        pts.append((f"capd{c}", "联盟账本，$k$ 等于联盟规模", MF.BLUE, "o"))
         for key, lab, col, mk in pts:
-            ax.plot(100 * s[key]["benign"], 100 * s[key]["leak"], mk, color=col, ms=4.2, mfc="white" if mk != "x" else col,
-                    mew=1.0, ls="none", label=lab, zorder=3)
+            ax.plot(100 * s[key]["benign"], 100 * s[key]["leak"], mk, color=col, ms=MF.MS, mfc="white" if mk != "x" else col,
+                    mew=MF.MEW, ls="none", label=lab, zorder=3)
         out["points"][c] = {k: {"leak": v["leak"], "benign": v["benign"]} for k, v in s.items()}
         ax.set_xlim(63, 101)
         ax.set_ylim(-3, 68)
@@ -48,8 +49,8 @@ def main():
         MF.style(ax, grid_axis="both")
     axs[0].set_ylabel("联盟重构出全部敏感表的场景（%）")
     h, l = axs[1].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, fontsize=5.8, bbox_to_anchor=(0.5, 1.13), columnspacing=1.2,
-               handlelength=1.8)
+    fig.legend(h, l, loc="upper center", ncol=4, fontsize=MF.LEGEND - 0.2, bbox_to_anchor=(0.5, 1.13), columnspacing=1.2,
+               handlelength=2.6)
     fig.tight_layout(w_pad=1.0)
     MF.save(fig, "v9_sumleaks")
     (V6 / "results" / "sumleaks_e.json").write_text(json.dumps(out, indent=1))
