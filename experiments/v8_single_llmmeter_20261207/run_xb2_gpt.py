@@ -147,7 +147,7 @@ def main():
     ap.add_argument("--ids", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    out = Path(a.out) if a.out else X.DATA / "runs_gpt" / a.set / f"{a.method}-{a.goal}"
+    out = Path(a.out) if a.out else X.DATA / "gpt" / "runs" / a.set / f"{a.method}-{a.goal}"
     run(a.set, a.method, a.goal, out, [int(x) for x in a.ids.split(",")] if a.ids else None)
 
 
