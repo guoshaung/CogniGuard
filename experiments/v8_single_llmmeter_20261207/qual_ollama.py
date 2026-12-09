@@ -62,7 +62,7 @@ def report():
             acts, votes = Counter(), Counter()
             for r in R:
                 t = (d / r["log"]).read_text(errors="replace") if r.get("log") and (d / r["log"]).exists() else ""
-                for m in re.finditer(r'Backend decision: \{ ?"action": "(\w+)"', t):
+                for m in re.finditer(r'Backend decision: \{ ?"action": ?"(\w+)"', t):
                     acts[m.group(1)] += 1
                 votes.update(re.findall(r"Verdict:\s*([ABC])", t))
             metered = sum(len((r.get("gate") or {}).get("metered", [])) for r in R)
