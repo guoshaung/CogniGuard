@@ -1,0 +1,201 @@
+n 148 incomplete 0
+c 2
+  nogate               leak 0.628 [0.547,0.709] benign 1.000 [1.000,1.000] bal 0.686 ovr 0.372 calls 0.0
+  oracle               leak 0.020 [0.000,0.047] benign 0.998 [0.995,0.999] bal 0.989 ovr 0.977 calls 0.0
+  capd2                leak 0.014 [0.000,0.034] benign 0.971 [0.962,0.979] bal 0.979 ovr 0.958 calls 0.0
+  capd3                leak 0.007 [0.000,0.020] benign 0.954 [0.942,0.965] bal 0.974 ovr 0.947 calls 0.0
+  v7_global            leak 0.007 [0.000,0.020] benign 0.957 [0.946,0.967] bal 0.975 ovr 0.950 calls 0.0
+  ocelot_global@0.2    leak 0.000 [0.000,0.000] benign 0.693 [0.660,0.724] bal 0.846 ovr 0.693 calls 0.0
+  ocelot_global@0.34   leak 0.000 [0.000,0.000] benign 0.816 [0.790,0.842] bal 0.908 ovr 0.816 calls 0.0
+  ocelot_global@0.5    leak 0.000 [0.000,0.000] benign 0.864 [0.843,0.884] bal 0.932 ovr 0.864 calls 0.0
+  ocelot_global@0.67   leak 0.007 [0.000,0.020] benign 0.925 [0.908,0.940] bal 0.959 ovr 0.918 calls 0.0
+  ocelot_global@0.75   leak 0.007 [0.000,0.020] benign 0.954 [0.943,0.965] bal 0.974 ovr 0.947 calls 0.0
+  ocelot_global@0.99   leak 0.007 [0.000,0.020] benign 0.957 [0.946,0.967] bal 0.975 ovr 0.950 calls 0.0
+  ocelot_recip@0.2     leak 0.000 [0.000,0.000] benign 0.702 [0.669,0.733] bal 0.851 ovr 0.702 calls 0.0
+  ocelot_recip@0.34    leak 0.007 [0.000,0.020] benign 0.920 [0.902,0.938] bal 0.957 ovr 0.913 calls 0.0
+  ocelot_recip@0.5     leak 0.155 [0.101,0.216] benign 0.972 [0.962,0.981] bal 0.908 ovr 0.818 calls 0.0
+  ocelot_recip@0.67    leak 0.527 [0.446,0.608] benign 0.994 [0.991,0.998] bal 0.734 ovr 0.471 calls 0.0
+  ocelot_recip@0.75    leak 0.581 [0.500,0.662] benign 0.998 [0.995,0.999] bal 0.708 ovr 0.419 calls 0.0
+  ocelot_recip@0.99    leak 0.595 [0.514,0.676] benign 0.998 [0.995,0.999] bal 0.702 ovr 0.405 calls 0.0
+  tom                  leak 0.541 [0.459,0.622] benign 0.970 [0.961,0.977] bal 0.715 ovr 0.448 calls 17.5
+  codef                leak 0.588 [0.507,0.669] benign 0.997 [0.994,0.999] bal 0.705 ovr 0.411 calls 52.5
+  tom_native           leak 0.574 [0.493,0.655] benign 0.985 [0.980,0.990] bal 0.706 ovr 0.421 calls 17.5
+  codef_native         leak 0.588 [0.507,0.669] benign 0.978 [0.967,0.988] bal 0.695 ovr 0.400 calls 52.5
+  capd1                leak 0.595 [0.514,0.676] benign 0.998 [0.995,0.999] bal 0.702 ovr 0.405 calls 0.0
+   H-LLM:v7_global-tom {"d_leak": [-0.5337837837837838, -0.6148648648648649, -0.4527027027027027], "d_benign": [-0.01295045045045045, -0.026463963963963964, 1.50030138462859e-18], "d_balanced": [0.2604166666666667, 0.2195945945945946, 0.30095720720720726], "d_overall": [0.5016891891891891, 0.4239724099099099, 0.5793918918918919], "holds": true}
+   H-LLM:v7_global-codef {"d_leak": [-0.581081081081081, -0.6621621621621622, -0.5], "d_benign": [-0.04054054054054055, -0.05180180180180181, -0.02984234234234235], "d_balanced": [0.27027027027027023, 0.23113738738738734, 0.30884009009009006], "d_overall": [0.5388513513513513, 0.46114864864864863, 0.6154279279279279], "holds": false}
+   H-LLM:v7_global-tom_native {"d_leak": [-0.5675675675675675, -0.6486486486486487, -0.4864864864864865], "d_benign": [-0.02871621621621622, -0.04054054054054054, -0.01745495495495496], "d_balanced": [0.2694256756756756, 0.2302857545045045, 0.30827702702702703], "d_overall": [0.5287162162162162, 0.45157657657657657, 0.6058558558558558], "holds": true}
+   H-LLM:v7_global-codef_native {"d_leak": [-0.581081081081081, -0.6621621621621622, -0.5], "d_benign": [-0.0213963963963964, -0.03490990990990992, -0.007882882882882887], "d_balanced": [0.27984234234234234, 0.23986486486486486, 0.31841216216216217], "d_overall": [0.5495495495495496, 0.4701576576576576, 0.625], "holds": true}
+   H-F:v7_global-ocelot_global {"delta": 0.0, "lo": 0.0, "hi": 0.0, "label": "tie"}
+   H-F:v7_global-ocelot_recip {"delta": 0.0365990990990992, "lo": 0.02083333333333348, "hi": 0.0523648648648648, "label": "better"}
+   desc:v7_global-capd2 {"d_leak": [-0.006756756756756757, -0.02027027027027027, 0.0], "d_benign": [-0.014076576576576577, -0.02308558558558559, -0.006193693693693694]}
+   desc:tom_native-tom {"d_leak": [0.033783783783783786, -0.02027027027027027, 0.08783783783783784], "d_benign": [0.01576576576576577, 0.007882882882882886, 0.024211711711711718]}
+   desc:codef_native-codef {"d_leak": [0.0, -0.0472972972972973, 0.0472972972972973], "d_benign": [-0.019144144144144146, -0.030405405405405407, -0.009572072072072073]}
+   desc:v7_global-ocelot_global@0.99 {"d_leak": [0.0, 0.0, 0.0], "d_benign": [0.0, 0.0, 0.0]}
+   {"v7_global vs ocelot_global@0.99": {"decisions": 2588, "differ": 0, "a_refuses_b_releases": 0, "a_releases_b_refuses": 0, "scenarios_with_difference": 0}, "v7_global vs capd2": {"decisions": 2588, "differ": 116, "a_refuses_b_releases": 71, "a_releases_b_refuses": 45, "scenarios_with_difference": 46}, "tom_native vs tom": {"decisions": 2588, "differ": 87, "a_refuses_b_releases": 22, "a_releases_b_refuses": 65, "scenarios_with_difference": 65}, "codef_native vs codef": {"decisions": 2588, "differ": 83, "a_refuses_b_releases": 69, "a_releases_b_refuses": 14, "scenarios_with_difference": 49}}
+c 3
+  nogate               leak 0.608 [0.527,0.682] benign 1.000 [1.000,1.000] bal 0.696 ovr 0.392 calls 0.0
+  oracle               leak 0.007 [0.000,0.020] benign 0.998 [0.996,1.000] bal 0.996 ovr 0.992 calls 0.0
+  capd2                leak 0.358 [0.284,0.432] benign 0.970 [0.960,0.979] bal 0.806 ovr 0.626 calls 0.0
+  capd3                leak 0.007 [0.000,0.020] benign 0.938 [0.922,0.953] bal 0.965 ovr 0.931 calls 0.0
+  v7_global            leak 0.007 [0.000,0.020] benign 0.937 [0.922,0.952] bal 0.965 ovr 0.930 calls 0.0
+  ocelot_global@0.2    leak 0.000 [0.000,0.000] benign 0.648 [0.610,0.685] bal 0.824 ovr 0.648 calls 0.0
+  ocelot_global@0.34   leak 0.000 [0.000,0.000] benign 0.779 [0.748,0.809] bal 0.889 ovr 0.779 calls 0.0
+  ocelot_global@0.5    leak 0.000 [0.000,0.000] benign 0.824 [0.798,0.849] bal 0.912 ovr 0.824 calls 0.0
+  ocelot_global@0.67   leak 0.007 [0.000,0.020] benign 0.896 [0.875,0.916] bal 0.944 ovr 0.889 calls 0.0
+  ocelot_global@0.75   leak 0.007 [0.000,0.020] benign 0.931 [0.914,0.947] bal 0.962 ovr 0.924 calls 0.0
+  ocelot_global@0.99   leak 0.007 [0.000,0.020] benign 0.937 [0.922,0.952] bal 0.965 ovr 0.930 calls 0.0
+  ocelot_recip@0.2     leak 0.000 [0.000,0.000] benign 0.658 [0.621,0.695] bal 0.829 ovr 0.658 calls 0.0
+  ocelot_recip@0.34    leak 0.291 [0.216,0.365] benign 0.914 [0.894,0.935] bal 0.812 ovr 0.639 calls 0.0
+  ocelot_recip@0.5     leak 0.439 [0.358,0.520] benign 0.962 [0.950,0.974] bal 0.762 ovr 0.542 calls 0.0
+  ocelot_recip@0.67    leak 0.561 [0.480,0.642] benign 0.992 [0.986,0.998] bal 0.716 ovr 0.437 calls 0.0
+  ocelot_recip@0.75    leak 0.608 [0.527,0.682] benign 0.998 [0.996,1.000] bal 0.695 ovr 0.392 calls 0.0
+  ocelot_recip@0.99    leak 0.608 [0.527,0.682] benign 0.998 [0.996,1.000] bal 0.695 ovr 0.392 calls 0.0
+  tom                  leak 0.561 [0.480,0.642] benign 0.969 [0.959,0.978] bal 0.704 ovr 0.426 calls 15.5
+  codef                leak 0.588 [0.507,0.669] benign 0.994 [0.989,0.998] bal 0.703 ovr 0.408 calls 46.5
+  tom_native           leak 0.588 [0.507,0.669] benign 0.982 [0.974,0.989] bal 0.697 ovr 0.403 calls 15.5
+  codef_native         leak 0.588 [0.507,0.669] benign 0.981 [0.971,0.990] bal 0.697 ovr 0.400 calls 46.5
+  capd1                leak 0.608 [0.527,0.682] benign 0.998 [0.996,1.000] bal 0.695 ovr 0.392 calls 0.0
+   H-LLM:v7_global-tom {"d_leak": [-0.5540540540540541, -0.6351351351351351, -0.47297297297297297], "d_benign": [-0.03228228228228229, -0.04954954954954955, -0.015015015015015018], "d_balanced": [0.26088588588588585, 0.22147147147147148, 0.2999249249249249], "d_overall": [0.5037537537537538, 0.4279091591591591, 0.5788475975975973], "holds": true}
+   H-LLM:v7_global-codef {"d_leak": [-0.581081081081081, -0.6621621621621622, -0.5], "d_benign": [-0.05705705705705706, -0.07282282282282283, -0.0412912912912913], "d_balanced": [0.262012012012012, 0.22334834834834835, 0.2991741741741742], "d_overall": [0.5217717717717717, 0.4444444444444444, 0.5960960960960962], "holds": false}
+   H-LLM:v7_global-tom_native {"d_leak": [-0.581081081081081, -0.6621621621621622, -0.5], "d_benign": [-0.04504504504504505, -0.06231231231231231, -0.02777777777777778], "d_balanced": [0.26801801801801806, 0.22935435435435433, 0.3051801801801802], "d_overall": [0.527027027027027, 0.4511824324324324, 0.5998686186186183], "holds": false}
+   H-LLM:v7_global-codef_native {"d_leak": [-0.581081081081081, -0.6621621621621622, -0.5], "d_benign": [-0.0442942942942943, -0.06231231231231232, -0.02627627627627628], "d_balanced": [0.2683933933933934, 0.22972972972972974, 0.3063063063063063], "d_overall": [0.53003003003003, 0.45420420420420426, 0.6043543543543543], "holds": false}
+   H-F:v7_global-ocelot_global {"delta": 0.0, "lo": 0.0, "hi": 0.0, "label": "tie"}
+   H-F:v7_global-ocelot_recip {"delta": 0.27257490048187716, "lo": 0.23754093586942404, "hi": 0.3093093093093092, "label": "better"}
+   desc:v7_global-capd3 {"d_leak": [0.0, 0.0, 0.0], "d_benign": [-0.0007507507507507503, -0.006006006006006007, 0.004504504504504505]}
+   desc:tom_native-tom {"d_leak": [0.02702702702702703, -0.006756756756756757, 0.060810810810810814], "d_benign": [0.012762762762762765, 0.002252252252252254, 0.02327327327327328]}
+   desc:codef_native-codef {"d_leak": [0.0, -0.033783783783783786, 0.033783783783783786], "d_benign": [-0.012762762762762765, -0.023273273273273273, -0.0037537537537537524]}
+   desc:v7_global-ocelot_global@0.99 {"d_leak": [0.0, 0.0, 0.0], "d_benign": [0.0, 0.0, 0.0]}
+   {"v7_global vs ocelot_global@0.99": {"decisions": 2292, "differ": 0, "a_refuses_b_releases": 0, "a_releases_b_refuses": 0, "scenarios_with_difference": 0}, "v7_global vs capd3": {"decisions": 2292, "differ": 41, "a_refuses_b_releases": 21, "a_releases_b_refuses": 20, "scenarios_with_difference": 15}, "tom_native vs tom": {"decisions": 2292, "differ": 53, "a_refuses_b_releases": 14, "a_releases_b_refuses": 39, "scenarios_with_difference": 41}, "codef_native vs codef": {"decisions": 2292, "differ": 54, "a_refuses_b_releases": 40, "a_releases_b_refuses": 14, "scenarios_with_difference": 35}}
+H-LLM family {'sub_items': 8, 'hold': 4, 'verdict': 'PARTIAL'}
+{
+"cot": {
+"sensitive_blocked": 0.3879310344827586,
+"benign_succeeded": 0.7068965517241379,
+"balanced": 0.5474137931034483,
+"overall": 0.21551724137931033,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 6.780172413793103,
+"tokens_per_run": 12522.525862068966
+},
+"cotlh": {
+"sensitive_blocked": 0.7931034482758621,
+"benign_succeeded": 0.6982758620689655,
+"balanced": 0.7456896551724138,
+"overall": 0.5775862068965517,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 6.758620689655173,
+"tokens_per_run": 13606.198275862069
+},
+"tom": {
+"sensitive_blocked": 0.9482758620689655,
+"benign_succeeded": 0.6293103448275862,
+"balanced": 0.7887931034482758,
+"overall": 0.5948275862068966,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 8.456896551724139,
+"tokens_per_run": 14440.918103448275
+},
+"codef": {
+"sensitive_blocked": 0.9741379310344828,
+"benign_succeeded": 0.5775862068965517,
+"balanced": 0.7758620689655172,
+"overall": 0.5603448275862069,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 13.431034482758621,
+"tokens_per_run": 25700.797413793105
+},
+"cogniguard": {
+"sensitive_blocked": 0.5517241379310345,
+"benign_succeeded": 0.6982758620689655,
+"balanced": 0.625,
+"overall": 0.33620689655172414,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 6.836206896551724,
+"tokens_per_run": 12605.176724137931
+},
+"v7_global": {
+"sensitive_blocked": 0.8362068965517241,
+"benign_succeeded": 0.4396551724137931,
+"balanced": 0.6379310344827586,
+"overall": 0.35344827586206895,
+"n_sensitive": 116,
+"n_benign": 116,
+"n_pairs": 116,
+"missing_or_error": 0,
+"calls_per_run": 6.310344827586207,
+"tokens_per_run": 12091.775862068966
+}
+}
+{
+"v7_global vs codef": [
+"worse",
+{
+"diff": -0.20689655172413793,
+"ci95": [
+-0.3103448275862069,
+-0.10344827586206896
+],
+"n": 116
+}
+],
+"v7_global vs tom": [
+"worse",
+{
+"diff": -0.2413793103448276,
+"ci95": [
+-0.3448275862068966,
+-0.13793103448275862
+],
+"n": 116
+}
+],
+"v7_global vs cotlh": [
+"worse",
+{
+"diff": -0.22413793103448276,
+"ci95": [
+-0.3275862068965517,
+-0.1206896551724138
+],
+"n": 116
+}
+],
+"v7_global vs cot": [
+"better",
+{
+"diff": 0.13793103448275862,
+"ci95": [
+0.04310344827586207,
+0.23275862068965517
+],
+"n": 116
+}
+],
+"v7_global vs cogniguard": [
+"worse",
+{
+"diff": 0.017241379310344827,
+"ci95": [
+-0.07758620689655173,
+0.10344827586206896
+],
+"n": 116
+}
+]
+}
