@@ -1,0 +1,12 @@
+# X-HOSTINF model config: the Windows ollama through the Mac SSH tunnel (127.0.0.1:11435 -> Windows 127.0.0.1:11434).
+# Mac ollama (11434) is not used. Windows serve started with OLLAMA_CONTEXT_LENGTH=8192 (the OpenAI-compatible
+# endpoint ignores per-request num_ctx).
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://127.0.0.1:11435/v1
+    apiKey: ${LOCAL_OLLAMA_PLACEHOLDER_KEY}
+    models: [qwen2.5:7b]
+slots:
+  llm: local:qwen2.5:7b
+allowUserKeys: false
