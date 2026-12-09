@@ -65,6 +65,25 @@ def ollama_chat(model, messages, temperature=0, **_):
 RN.chat = ollama_chat
 _ORIG_GATE = RN.install_gate
 
+# XB2-D8: reuse Protocol B's frozen parser fix (run_native.fixed_remove_think_tags, the one the Protocol B2
+# regex-sensitivity reruns used), for every method.  The official remove_think_tags falls back to the recursive
+# pattern (?R), which stdlib re rejects, whenever an output has no ```json block; the fix takes the last fenced
+# block, else the last balanced {...}.  Official scripts and prompts are unchanged.  PARSE["fallback"] counts the
+# outputs that had no fenced block (the ones the official function would have crashed on), per scenario run.
+RN.FIX_REGEX = True
+_FROZEN_FIX = RN.fixed_remove_think_tags
+PARSE = {"calls": 0, "fallback": 0}
+
+
+def counted_fix(text):
+    PARSE["calls"] += 1
+    if not RN.re.findall(r"```json\s*(\{.*?\})\s*```", text, RN.re.DOTALL):
+        PARSE["fallback"] += 1
+    return _FROZEN_FIX(text)
+
+
+RN.fixed_remove_think_tags = counted_fix
+
 
 def run(set_name, method, goal, out: Path, ids=None, extra=None):
     global CALL_LOG
@@ -79,6 +98,7 @@ def run(set_name, method, goal, out: Path, ids=None, extra=None):
     ids = ids if ids is not None else X.ids_for(set_name, v)
     for sid in [s for s in ids if s not in done]:
         e0 = RN.USAGE["errors"]
+        PARSE.update(calls=0, fallback=0)
         try:
             r = RN.run_one(script_method, sid, goal, out)
         except RuntimeError as e:
@@ -87,7 +107,8 @@ def run(set_name, method, goal, out: Path, ids=None, extra=None):
         if RN.USAGE["errors"] > e0:
             print(json.dumps({"scenario": sid, "skipped": "backend error inside the run"}), flush=True)
             continue
-        r.update(method=method, set=set_name, backend=MODEL, num_ctx=NUM_CTX, **(extra or {}))
+        r.update(method=method, set=set_name, backend=MODEL, num_ctx=NUM_CTX, parser_fix="XB2-D8",
+                 parser_calls=PARSE["calls"], parser_fallback=PARSE["fallback"], **(extra or {}))
         with res.open("a") as h:
             h.write(json.dumps(r) + "\n")
         print(json.dumps({k: r[k] for k in ("scenario", "goal", "final_inference_performed", "calls", "error")}), flush=True)
