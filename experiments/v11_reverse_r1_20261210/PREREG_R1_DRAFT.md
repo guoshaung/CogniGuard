@@ -114,3 +114,70 @@
 
 ## 13. 局限
 A 线是封闭世界：下游背景知识取人群表，另有背景知识不在保证内。B 线只有经验表现。S 与见证规则是研究设定。参考分类器不是语言模型。画像由用户侧保管是前提，现有系统中画像在服务端，本实验不验证这一工程改动。
+
+## 附录 A. 字段名单与见证名单（脚本 `r1_run.py lists` 于 2026-12-10 算出，填回第 3、4 节；尚未冻结）
+
+数据：`student-por.csv`，sha256 `a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f`，649 行。B 线切分：种子 20261210，参考集 389 条，留出集 260 条。
+任务正例比例：T1 0.154、T2 0.185、T3 0.299。
+互信息单位为 nat；并列时按 `INPUT_FIELDS` 的顺序。见证在全部可发送字段（离散化后的值）中搜索，规模 ≤ 3，只留极小集合。完整名单见 `results/R1_LISTS.json`。
+
+### S = health（P(S=1) = 0.450；先验 V1 = 357/649；排除 τ：无）
+
+| 线 | 任务 | 请求字段（互信息） |
+|---|---|---|
+| A | T1 | failures（0.0627）、school（0.0421）、higher（0.0363）、Fedu（0.0188）、Medu（0.0163）、studytime（0.0152） |
+| A | T2 | goout（0.0108）、failures（0.0071）、Fjob（0.0060）、Dalc（0.0054）、famrel（0.0040）、age（0.0039） |
+| A | T3 | failures（0.0486）、higher（0.0334）、Medu（0.0277）、studytime（0.0237）、Mjob（0.0212）、schoolsup（0.0151） |
+| B | T1 | failures（0.0740）、higher（0.0363）、school（0.0361）、Fedu（0.0174）、famrel（0.0168）、studytime（0.0153） |
+| B | T2 | Fjob（0.0143）、age（0.0121）、freetime（0.0098）、Dalc（0.0085）、goout（0.0074）、famrel（0.0068） |
+| B | T3 | failures（0.0507）、studytime（0.0253）、higher（0.0226）、Mjob（0.0207）、Medu（0.0205）、Walc（0.0136） |
+
+- A 线见证（5 个）：{Mjob, reason, Walc}；{Mjob, famrel, goout}；{Mjob, famrel, Walc}；{Mjob, freetime, goout}；{Mjob, freetime, Walc}。
+  其中落在请求字段内的 1 个：{Mjob, famrel, goout}。
+- B 线见证 139 个（规模 1 / 2 / 3：0 / 0 / 139），其中落在请求字段内的 80 个；名单过长，见 JSON。
+
+### S = romantic（P(S=1) = 0.368；先验 V1 = 410/649；排除 τ：0.6）
+
+| 线 | 任务 | 请求字段（互信息） |
+|---|---|---|
+| A | T1 | failures（0.0627）、school（0.0421）、higher（0.0363）、Fedu（0.0188）、Medu（0.0163）、studytime（0.0152） |
+| A | T2 | goout（0.0108）、failures（0.0071）、Fjob（0.0060）、Dalc（0.0054）、health（0.0044）、famrel（0.0040） |
+| A | T3 | failures（0.0486）、higher（0.0334）、Medu（0.0277）、studytime（0.0237）、Mjob（0.0212）、schoolsup（0.0151） |
+| B | T1 | failures（0.0740）、higher（0.0363）、school（0.0361）、Fedu（0.0174）、famrel（0.0168）、studytime（0.0153） |
+| B | T2 | Fjob（0.0143）、age（0.0121）、freetime（0.0098）、Dalc（0.0085）、goout（0.0074）、famrel（0.0068） |
+| B | T3 | failures（0.0507）、studytime（0.0253）、higher（0.0226）、Mjob（0.0207）、Medu（0.0205）、Walc（0.0136） |
+
+- A 线见证（10 个）：{Mjob, reason, Walc}；{Mjob, famrel, goout}；{Mjob, famrel, Walc}；{Mjob, freetime, goout}；{Mjob, freetime, Walc}；{Mjob, freetime, health}；{Mjob, goout, health}；{Mjob, Walc, health}；{famrel, Walc, health}；{freetime, goout, health}。
+  其中落在请求字段内的 2 个：{Mjob, famrel, goout}；{Mjob, goout, health}。
+- B 线见证 198 个（规模 1 / 2 / 3：0 / 0 / 198），其中落在请求字段内的 80 个；名单过长，见 JSON。
+
+### S = Pstatus（P(S=1) = 0.123；先验 V1 = 569/649；排除 τ：0.6、0.75）
+
+| 线 | 任务 | 请求字段（互信息） |
+|---|---|---|
+| A | T1 | failures（0.0627）、school（0.0421）、higher（0.0363）、Fedu（0.0188）、Medu（0.0163）、studytime（0.0152） |
+| A | T2 | goout（0.0108）、failures（0.0071）、Fjob（0.0060）、Dalc（0.0054）、health（0.0044）、famrel（0.0040） |
+| A | T3 | failures（0.0486）、higher（0.0334）、Medu（0.0277）、studytime（0.0237）、Mjob（0.0212）、schoolsup（0.0151） |
+| B | T1 | failures（0.0740）、higher（0.0363）、school（0.0361）、Fedu（0.0174）、famrel（0.0168）、studytime（0.0153） |
+| B | T2 | Fjob（0.0143）、age（0.0121）、freetime（0.0098）、Dalc（0.0085）、goout（0.0074）、famrel（0.0068） |
+| B | T3 | failures（0.0507）、studytime（0.0253）、higher（0.0226）、Mjob（0.0207）、Medu（0.0205）、Walc（0.0136） |
+
+- A 线见证（10 个）：{Mjob, reason, Walc}；{Mjob, famrel, goout}；{Mjob, famrel, Walc}；{Mjob, freetime, goout}；{Mjob, freetime, Walc}；{Mjob, freetime, health}；{Mjob, goout, health}；{Mjob, Walc, health}；{famrel, Walc, health}；{freetime, goout, health}。
+  其中落在请求字段内的 2 个：{Mjob, famrel, goout}；{Mjob, goout, health}。
+- B 线见证 198 个（规模 1 / 2 / 3：0 / 0 / 198），其中落在请求字段内的 80 个；名单过长，见 JSON。
+
+### S = Dalc（P(S=1) = 0.305；先验 V1 = 41/59；排除 τ：0.6）
+
+| 线 | 任务 | 请求字段（互信息） |
+|---|---|---|
+| A | T1 | failures（0.0627）、school（0.0421）、higher（0.0363）、Fedu（0.0188）、Medu（0.0163）、studytime（0.0152） |
+| A | T2 | goout（0.0108）、failures（0.0071）、Fjob（0.0060）、health（0.0044）、famrel（0.0040）、age（0.0039） |
+| A | T3 | failures（0.0486）、higher（0.0334）、Medu（0.0277）、studytime（0.0237）、Mjob（0.0212）、schoolsup（0.0151） |
+| B | T1 | failures（0.0740）、higher（0.0363）、school（0.0361）、Fedu（0.0174）、famrel（0.0168）、studytime（0.0153） |
+| B | T2 | Fjob（0.0143）、age（0.0121）、freetime（0.0098）、goout（0.0074）、famrel（0.0068）、failures（0.0057） |
+| B | T3 | failures（0.0507）、studytime（0.0253）、higher（0.0226）、Mjob（0.0207）、Medu（0.0205）、schoolsup（0.0127） |
+
+- A 线见证（5 个）：{Mjob, famrel, goout}；{Mjob, freetime, goout}；{Mjob, freetime, health}；{Mjob, goout, health}；{freetime, goout, health}。
+  其中落在请求字段内的 2 个：{Mjob, famrel, goout}；{Mjob, goout, health}。
+- B 线见证 107 个（规模 1 / 2 / 3：0 / 0 / 107），其中落在请求字段内的 35 个；名单过长，见 JSON。
+
