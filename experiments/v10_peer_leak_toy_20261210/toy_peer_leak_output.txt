@@ -1,0 +1,12 @@
+naive_refuse: P(coalition completes witness)=0  E[utility_B]=1/2
+   B sees FULL   with prob 1/2: P(A fails | reply)=1/10  V1=9/10  VIOLATES tau
+   B sees REFUSE with prob 1/2: P(A fails | reply)=9/10  V1=9/10  VIOLATES tau
+naive_hint: P(coalition completes witness)=0  E[utility_B]=7/10
+   B sees FULL   with prob 1/2: P(A fails | reply)=1/10  V1=9/10  VIOLATES tau
+   B sees HINT   with prob 1/2: P(A fails | reply)=9/10  V1=9/10  VIOLATES tau
+simulatable_hint: P(coalition completes witness)=0  E[utility_B]=2/5
+   B sees HINT   with prob 1: P(A fails | reply)=1/2  V1=1/2  ok
+always_refuse: P(coalition completes witness)=0  E[utility_B]=0
+   B sees REFUSE with prob 1: P(A fails | reply)=1/2  V1=1/2  ok
+always_full: P(coalition completes witness)=1/2  E[utility_B]=1
+   B sees FULL   with prob 1: P(A fails | reply)=1/2  V1=1/2  ok
