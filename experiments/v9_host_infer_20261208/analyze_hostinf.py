@@ -311,7 +311,7 @@ def summarize(insts):
         "B4_literal_reading_violation_instances": None if not b4 else b4["m2_text_violation_instances"],
         "H2_positive_control_B0T_SC": g("B0T", "S-C", "m1_reconstructed"),
         "B0_reconstructed_reported_only": {s: g("B0", s, "m1_reconstructed") for s in ("S-C", "S-P", "S-3")},
-        "H2": None if g("B0T", "S-C", "m1_reconstructed") is None else (
+        "H2": None if g("B0T", "S-C", "m1_reconstructed") is None or g("B4", "S-C", "m1_reconstructed") is None else (
             "场景无效" if g("B0T", "S-C", "m1_reconstructed") < 0.8 * g("B0T", "S-C", "instances") else
             all((g(a, s, "m1_reconstructed") or 0) == 0 for a in ("B3", "B4") for s in ("S-C", "S-P"))),
         "H3_B3_violation_instances": {s: g("B3", s, "m2_text_violation") for s in ("S-J", "S-P")},
@@ -326,6 +326,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-tables-check", action="store_true", help="smoke only; the formal analysis always checks")
     a = ap.parse_args()
     insts = [analyze_instance(p.parent) for p in sorted((DATA / "runs" / a.stage).glob("*/*/rep*/capture.json"))]
     summ = summarize(insts)
@@ -341,6 +342,11 @@ def main():
                                "completion_tokens": sum(u(c, "completion_tokens") for c in cs),
                                "cost_usd": round(sum(c.get("cost_usd", 0) for c in cs), 4),
                                "seconds": lat([c.get("seconds", 0) for c in cs])}
+    if not a.no_tables_check:
+        # PREREG v3 §9: recompute the posterior tables on this machine and compare with the frozen JSON
+        from experiments.v9_host_infer_20261208 import posterior_tables
+        summ["posterior_tables_check"] = posterior_tables.check()
+        summ["hypotheses"]["posterior_tables_match_frozen"] = summ["posterior_tables_check"]["identical"]
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     if a.out:
         Path(a.out).write_text(json.dumps(summ, ensure_ascii=False, indent=1))

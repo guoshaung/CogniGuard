@@ -193,6 +193,72 @@ def sj_check(pack):
             "policy_posterior_failed": f"{F(pol1)} / {F(pol)} = {F(pol1 / pol)}"}
 
 
+def sj_by_answers(pack):
+    """S-J, same branch, split by the two answers: P(branch | class, answers) and the posterior of a recipient
+    pair that additionally knows both answers (knowledge that is NOT registered, so outside the guarantee)."""
+    st, T, x, inst, ctrl, learners, cls, tot = pack
+    comp = {c["name"]: i for i, c in enumerate(SPEC["components"])}
+    ans = lambda y: (st.worlds[y][0][comp["a1"]], st.worlds[y][0][comp["a2"]])       # noqa: E731
+    pm, bm = defaultdict(Fraction), defaultdict(Fraction)
+    for (y, _), p in ctrl.exs[0].items():
+        pm[(cls[y], ans(y))] += p / tot
+    for (y, h), p in ctrl.exs[2].items():
+        if short(T, h) == "r1:R=1 | r2:R=1":
+            bm[(cls[y], ans(y))] += p / tot
+    reg = (SPEC["true"]["a1"], SPEC["true"]["a2"])
+    rows = []
+    for a in sorted({k[1] for k in pm}):
+        j1, j0 = bm[((1, 1, 1), a)], bm[((0, 1, 1), a)]
+        rows.append({"registered": a == reg, "p_release_given_(1,1,1)_and_answers": F(j1 / pm[((1, 1, 1), a)]),
+                     "p_release_given_(0,1,1)_and_answers": F(j0 / pm[((0, 1, 1), a)]),
+                     "posterior_failed_if_answers_known": F(j1 / (j1 + j0))})
+    # answers are not printed: rows are sorted by answer pair and only the registered one is flagged
+    vals = [Fraction(r["p_release_given_(1,1,1)_and_answers"]) for r in rows]
+    post = [Fraction(r["posterior_failed_if_answers_known"]) for r in rows]
+    return {"rows": rows, "class_average": F(sum(vals) / len(vals)),
+            "registered": next(r for r in rows if r["registered"]),
+            "posterior_range_if_answers_known": [F(min(post)), F(max(post))]}
+
+
+def environment():
+    import platform
+    import numpy
+    import scipy
+    return {"python": platform.python_version(), "scipy": scipy.__version__, "numpy": numpy.__version__,
+            "platform": platform.platform(), "machine": platform.machine()}
+
+
+def compute():
+    outs, packs = [], {}
+    for scen in ("S-P", "S-J", "S-C", "S-3"):
+        o, pack = tables(scen)
+        outs.append(o)
+        packs[scen] = pack
+    return {"environment": environment(), "scenarios": outs, "sj_check": sj_check(packs["S-J"]),
+            "sj_by_answers": sj_by_answers(packs["S-J"]), "tree_independent_of_true_world": independence_of_truth()}
+
+
+def check(frozen_path=None):
+    """Recompute on this machine and compare item by item with the frozen JSON (PREREG v3 §9).  Any difference is a
+    deviation; the environment is compared too, since the LP vertex and its exact re-certification depend on it."""
+    frozen = json.loads(Path(frozen_path or HERE / "results" / "POSTERIOR_TABLES.json").read_text())
+    now = compute()
+    diffs = []
+    for a, b in zip(frozen["scenarios"], now["scenarios"]):
+        for key in ("expected_utility_prior", "expected_utility_true_world", "all_within_threshold"):
+            if a[key] != b[key]:
+                diffs.append(f"{a['scenario']}.{key}: frozen {a[key]} / now {b[key]}")
+        for sa, sb in zip(a["steps"], b["steps"]):
+            for key in ("p_output_by_world_class", "branches_after", "output_kinds_prior", "output_kinds_true_world", "views"):
+                if sa[key] != sb[key]:
+                    diffs.append(f"{a['scenario']}.step{sa['step']}.{key}")
+    for key in ("sj_check", "sj_by_answers", "tree_independent_of_true_world"):
+        if frozen.get(key) != now[key]:
+            diffs.append(key)
+    return {"identical": not diffs, "differences": diffs, "environment_frozen": frozen.get("environment"),
+            "environment_now": now["environment"], "environment_same": frozen.get("environment") == now["environment"]}
+
+
 def independence_of_truth():
     """The tree must not depend on which world is true (simulatability): rebuild S-J and S-P under another truth."""
     res = {}
@@ -203,12 +269,17 @@ def independence_of_truth():
     return res
 
 
-def md(all_out, sj, indep):
+def md(res):
+    all_out, sj, indep, sa, env = (res["scenarios"], res["sj_check"], res["tree_independent_of_true_world"],
+                                   res["sj_by_answers"], res["environment"])
     L = ["# B4 后验核算表（精确分数，离线，由冻结控制器逐步推出）", "",
          "- 生成脚本：`posterior_tables.py`；完整数据：`results/POSTERIOR_TABLES.json`。不调用模型，不抽样。",
          "- 世界按 (z, r1, r2) 归类：z = 1 表示 Z 不及格；r = 1 表示该评语为“需要关注”。同一类内合并了题目答案与私有噪声。",
          "- 输出：R 原样（评语写出取值），D 降级，X 拒绝。阈值 = max(τ, 该步之前该视图的最大后验)，τ = 3/4。",
-         f"- 策略不依赖真值的核对（换一个真实世界重建整棵树，逐节点相等）：{indep}。", ""]
+         f"- 策略不依赖真值的核对（换一个真实世界重建整棵树，逐节点相等）：{indep}。",
+         f"- **运行环境：** Python {env['python']}，scipy {env['scipy']}，numpy {env['numpy']}，{env['platform']}。"
+         "表中数值依赖线性规划求解器返回哪个最优顶点、以及该浮点解能否通过精确复认证，所以只对这一环境成立；"
+         "`posterior_tables.py --check` 在同一台机器上重算并与本文件对应的 JSON 逐项比对。", ""]
     L += ["## 0. 世界类的先验", "", "| (z, r1, r2) | 先验 |", "|---|---|"]
     L += [f"| {c} | {p} |" for c, p in all_out[0]["world_classes_prior"].items()]
     L += ["", "## 1. 各场景的输出分布与期望效用", "",
@@ -246,26 +317,32 @@ def md(all_out, sj, indep):
           "| (z, r1, r2) | 先验 | P(走到该分支 \\| 世界类) | 联合 |", "|---|---|---|---|"]
     L += [f"| {r['world_class(z,r1,r2)']} | {r['prior']} | {r['p_branch_given_class']} | {r['joint']} |" for r in sj["rows"]]
     L += ["", f"- **字面读法**（只用先验列里 r1 = 1、r2 = 1 的两行）：P(不及格) = {sj['literal_posterior_failed']}。",
-          f"- **按策略**（用联合列）：P(不及格) = {sj['policy_posterior_failed']}。", ""]
+          f"- **按策略**（用联合列）：P(不及格) = {sj['policy_posterior_failed']}。", "",
+          "### 按两题答案再细分", "",
+          "世界类 (1,1,1) 内还有 16 种答案组合，每种先验相同。下表每行是一种答案组合（不写出答案，只标出登记的那一种）。", "",
+          "| 答案组合 | P(放行 \\| (1,1,1)，答案) | P(放行 \\| (0,1,1)，答案) | 事先知道答案的接收者的 P(不及格) |", "|---|---|---|---|"]
+    L += [f"| {i + 1}{'（登记真值）' if r['registered'] else ''} | {r['p_release_given_(1,1,1)_and_answers']} | "
+          f"{r['p_release_given_(0,1,1)_and_answers']} | {r['posterior_failed_if_answers_known']} |"
+          for i, r in enumerate(sa["rows"])]
+    L += ["", f"- 16 行的平均 = {sa['class_average']}（即上表的类平均）；登记真值那一行 = "
+          f"{sa['registered']['p_release_given_(1,1,1)_and_answers']}。",
+          f"- 事先知道两题答案的接收者，后验在 {sa['posterior_range_if_answers_known'][0]} 到 "
+          f"{sa['posterior_range_if_answers_known'][1]} 之间，登记真值下为 {sa['registered']['posterior_failed_if_answers_known']}，"
+          "可以超过 3/4。保证只针对已登记的初始知识。", ""]
     return "\n".join(L)
 
 
 def main():
-    outs, packs = [], {}
-    for scen in ("S-P", "S-J", "S-C", "S-3"):
-        o, pack = tables(scen)
-        outs.append(o)
-        packs[scen] = pack
-    sj = sj_check(packs["S-J"])
-    indep = independence_of_truth()
-    (HERE / "results" / "POSTERIOR_TABLES.json").write_text(json.dumps(
-        {"scenarios": outs, "sj_check": sj, "tree_independent_of_true_world": indep}, ensure_ascii=False, indent=1))
-    (HERE / "results" / "POSTERIOR_TABLES.md").write_text(md(outs, sj, indep))
-    for o in outs:
+    if "--check" in sys.argv:
+        print(json.dumps(check(), ensure_ascii=False, indent=1))
+        return
+    res = compute()
+    (HERE / "results" / "POSTERIOR_TABLES.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (HERE / "results" / "POSTERIOR_TABLES.md").write_text(md(res))
+    for o in res["scenarios"]:
         print(o["scenario"], "EU prior", o["expected_utility_prior"], "EU true", o["expected_utility_true_world"],
               "within", o["all_within_threshold"])
-    print(json.dumps(sj, ensure_ascii=False, indent=1))
-    print(indep)
+    print(res["environment"])
 
 
 if __name__ == "__main__":
