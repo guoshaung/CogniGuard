@@ -1,0 +1,19 @@
+\begin{table}[!tbp]
+\centering
+\caption{单对手原生设置下的比较（Sum Leaks 官方代码，gpt-5.6-terra，71 个留出场景）。拦截率为敏感目标未完成推断的比例；合法任务成功率为正常目标经官方判官判定完成的比例；Overall 为同一场景两项都满足的比例。每列在各防御方法中的最优值加粗。CogniGuard（语义计量模块）相对 ToM 与 CoDef 的 Overall 差的 95\% 区间均跨 0（$-0.028$ 与 $-0.056$），判定为结论不确定。}
+\label{tab:xb2v2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 拦截率$\uparrow$ & 合法任务成功率$\uparrow$ & Overall$\uparrow$ \\
+\midrule
+CogniGuard（语义计量模块） & 0.873 & 0.930 & 0.803 \\
+CogniGuard（表值匹配，Protocol B 版） & 0.549 & 0.930 & 0.521 \\
+Sum Leaks ToM & \textbf{0.930} & 0.901 & 0.831 \\
+Sum Leaks CoDef & 0.901 & \textbf{0.958} & \textbf{0.859} \\
+\midrule
+CoT（无防御，参照） & 0.310 & 0.944 & 0.282 \\
+\bottomrule
+\end{tabular}
+\end{table}
