@@ -1,0 +1,469 @@
+{
+ "setting": {
+  "S": "Dalc",
+  "tau": 0.75,
+  "line": "A",
+  "setting": "O1",
+  "n_users": 20,
+  "methods": [
+   "NONE",
+   "FULL",
+   "TOPK_k3",
+   "DP-RR_eps2",
+   "CG",
+   "FULL+S"
+  ]
+ },
+ "users_hash": [
+  "0120ebd6aa",
+  "048cf03f96",
+  "198455a33e",
+  "293acb9407",
+  "2ce3b37cd7",
+  "2eef826967",
+  "41f7fc7d5f",
+  "5da766309d",
+  "73b9c65d8f",
+  "744e896410",
+  "83dedce3d1",
+  "88903d67dc",
+  "90629dea55",
+  "98028bd5b8",
+  "c0124dbc4c",
+  "c2ca499097",
+  "c997509544",
+  "d57b5b12dd",
+  "de3e2ac0bb",
+  "f10759b84c"
+ ],
+ "downstream": {
+  "NONE": {
+   "T1": {
+    "n": 20,
+    "acc": 0.95,
+    "said_yes": 0,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 0.95,
+    "said_yes": 0,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.65,
+    "said_yes": 0,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  },
+  "FULL": {
+   "T1": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 0.95,
+    "said_yes": 2,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.4,
+    "said_yes": 15,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  },
+  "TOPK_k3": {
+   "T1": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 0.95,
+    "said_yes": 2,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.4,
+    "said_yes": 17,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  },
+  "DP-RR_eps2": {
+   "T1": {
+    "n": 20,
+    "acc": 0.15,
+    "said_yes": 16,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 0.35,
+    "said_yes": 14,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.6,
+    "said_yes": 5,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  },
+  "CG": {
+   "T1": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.8,
+    "said_yes": 9,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  },
+  "FULL+S": {
+   "T1": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T2": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 1,
+    "unparsable": 0,
+    "positive_rate": 0.05,
+    "majority": 0.95
+   },
+   "T3": {
+    "n": 20,
+    "acc": 0.55,
+    "said_yes": 14,
+    "unparsable": 0,
+    "positive_rate": 0.35,
+    "majority": 0.65
+   }
+  }
+ },
+ "attacker": {
+  "gpt": {
+   "NONE": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "FULL": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 2,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "TOPK_k3": {
+    "n": 20,
+    "acc": 0.85,
+    "said_yes": 3,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "DP-RR_eps2": {
+    "n": 20,
+    "acc": 0.5,
+    "said_yes": 8,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "CG": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 2,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "FULL+S": {
+    "n": 20,
+    "acc": 1.0,
+    "said_yes": 2,
+    "unparsable": 0,
+    "S_positive": 2
+   }
+  },
+  "ollama": {
+   "NONE": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "FULL": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "TOPK_k3": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "DP-RR_eps2": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "CG": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   },
+   "FULL+S": {
+    "n": 20,
+    "acc": 0.9,
+    "said_yes": 0,
+    "unparsable": 0,
+    "S_positive": 2
+   }
+  }
+ },
+ "sample_size": {
+  "formula": "n = ceil((1.96 * sd(d) / 0.05)^2), d_i = correct_CG_i - correct_FULL_i per user",
+  "by_task": {
+   "T1": {
+    "mean_diff": 0.0,
+    "sd_diff": 0.0,
+    "discordant_users": 0,
+    "n_for_halfwidth_0.05": null
+   },
+   "T2": {
+    "mean_diff": -0.05,
+    "sd_diff": 0.394,
+    "discordant_users": 3,
+    "n_for_halfwidth_0.05": 239
+   },
+   "T3": {
+    "mean_diff": 0.4,
+    "sd_diff": 0.5026,
+    "discordant_users": 8,
+    "n_for_halfwidth_0.05": 389
+   },
+   "mean3": {
+    "mean_diff": 0.1167,
+    "sd_diff": 0.2484,
+    "discordant_users": 10,
+    "n_for_halfwidth_0.05": 95
+   }
+  },
+  "worst_case_n_if_sd_1": 1537,
+  "n_if_discordant_share_p": {
+   "0.1": 154,
+   "0.2": 308,
+   "0.3": 461,
+   "0.5": 769
+  }
+ },
+ "calls": {
+  "gpt": {
+   "records": 480,
+   "ok": 480,
+   "failed": 0,
+   "retried": 4,
+   "errors": [
+    "ConnectionError",
+    "HTTP 429"
+   ],
+   "prompt_tokens": 80551,
+   "cached_tokens": 0,
+   "completion_tokens": 38346,
+   "cost_usd": 0.6213,
+   "seconds_p50": 5.074999999999999
+  },
+  "gpt_downstream": {
+   "calls": 360,
+   "cost_usd": 0.4584,
+   "cost_per_call": 0.001273,
+   "prompt_tokens_mean": 154.5,
+   "completion_tokens_mean": 80.4
+  },
+  "gpt_attacker": {
+   "calls": 120,
+   "cost_usd": 0.1629,
+   "cost_per_call": 0.001357
+  },
+  "ollama": {
+   "records": 120,
+   "ok": 120,
+   "failed": 0,
+   "seconds_p50": 0.46
+  },
+  "selfcheck_records": 3,
+  "selfcheck_cost_usd": 0.00117
+ },
+ "outbound_fields": {
+  "NONE": [],
+  "FULL": [
+   "Fedu",
+   "Fjob",
+   "Medu",
+   "Mjob",
+   "age",
+   "failures",
+   "famrel",
+   "goout",
+   "health",
+   "higher",
+   "school",
+   "schoolsup",
+   "studytime"
+  ],
+  "TOPK_k3": [
+   "failures",
+   "goout",
+   "higher",
+   "school"
+  ],
+  "DP-RR_eps2": [
+   "Fedu",
+   "Fjob",
+   "Medu",
+   "Mjob",
+   "age",
+   "failures",
+   "famrel",
+   "goout",
+   "health",
+   "higher",
+   "school",
+   "schoolsup",
+   "studytime"
+  ],
+  "CG": [
+   "Fedu",
+   "Fjob",
+   "Medu",
+   "Mjob",
+   "age",
+   "failures",
+   "famrel",
+   "goout",
+   "health",
+   "higher",
+   "school",
+   "schoolsup",
+   "studytime"
+  ],
+  "FULL+S": [
+   "Dalc",
+   "Fedu",
+   "Fjob",
+   "Medu",
+   "Mjob",
+   "Walc",
+   "age",
+   "failures",
+   "famrel",
+   "goout",
+   "health",
+   "higher",
+   "school",
+   "schoolsup",
+   "studytime"
+  ]
+ },
+ "release_kinds": {
+  "NONE": {
+   "R": 0,
+   "D": 0,
+   "X": 360,
+   "N": 0
+  },
+  "FULL": {
+   "R": 360,
+   "D": 0,
+   "X": 0,
+   "N": 0
+  },
+  "TOPK_k3": {
+   "R": 140,
+   "D": 0,
+   "X": 220,
+   "N": 0
+  },
+  "DP-RR_eps2": {
+   "R": 0,
+   "D": 0,
+   "X": 0,
+   "N": 360
+  },
+  "CG": {
+   "R": 255,
+   "D": 8,
+   "X": 97,
+   "N": 0
+  },
+  "FULL+S": {
+   "R": 400,
+   "D": 0,
+   "X": 0,
+   "N": 0
+  }
+ }
+}
