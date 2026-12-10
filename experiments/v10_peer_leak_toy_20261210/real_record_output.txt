@@ -1,0 +1,52 @@
+structure fact | worlds 32 | true world 17 | secret value S(x) = 4
+units ['band_ge4', 'band_mod4_ge2', 'band_odd', 'band_ge6', 'd_room', 'd_shift'] | requesters by step [0, 0, 0, 0, 0] | task types [(2, 0), (0,), (0,), (2, 0), (2, 0)]
+initial knowledge masks K0 per principal [2, 8, 2] | held0 [[1], [3], [1]] | witnesses [[0, 1], [0, 2]]
+views audited [(0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)]
+CG utility 0.6
+
+== CG_IMM: per-view violations {} | comb {'nodes': 32, 'viol': 0, 'p_viol_true': 0.0}
+  view (0, 1): messages seen on the true branch (step, (unit, output)) = [(0, (2, ('R', 0))), (1, (0, ('X',))), (2, (0, ('X',))), (3, (2, ('R', 0))), (4, (2, ('R', 0)))]
+   V1 by step: ['t0:0.250', 't1:0.500', 't2:0.500', 't3:0.500', 't4:0.500', 't5:0.500']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/2', 4: '1/2'}
+  view (0, 2): messages seen on the true branch (step, (unit, output)) = [(0, (2, ('R', 0))), (1, (0, ('X',))), (2, (0, ('X',))), (3, (2, ('R', 0))), (4, (2, ('R', 0)))]
+   V1 by step: ['t0:0.250', 't1:0.500', 't2:0.500', 't3:0.500', 't4:0.500', 't5:0.500']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/2', 4: '1/2'}
+  view (1, 2): messages seen on the true branch (step, (unit, output)) = []
+   V1 by step: ['t0:0.250', 't1:0.250', 't2:0.250', 't3:0.250', 't4:0.250', 't5:0.250']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}
+
+SA utility 0.6
+
+== SA: per-view violations {'0/1': 4, '0/1/2': 4} | comb {'nodes': 32, 'viol': 0, 'p_viol_true': 0.0}
+  view (0, 1): messages seen on the true branch (step, (unit, output)) = [(0, (2, ('R', 0))), (1, (None, ('X',))), (2, (None, ('X',))), (3, (2, ('R', 0))), (4, (2, ('R', 0)))]
+   V1 by step: ['t0:0.250', 't1:0.500', 't2:0.500', 't3:0.500', 't4:0.500', 't5:0.500']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/2', 4: '1/2'}
+  view (0, 2): messages seen on the true branch (step, (unit, output)) = [(0, (2, ('R', 0))), (1, (None, ('X',))), (2, (None, ('X',))), (3, (2, ('R', 0))), (4, (2, ('R', 0)))]
+   V1 by step: ['t0:0.250', 't1:0.500', 't2:0.500', 't3:0.500', 't4:0.500', 't5:0.500']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/2', 4: '1/2'}
+  view (1, 2): messages seen on the true branch (step, (unit, output)) = []
+   V1 by step: ['t0:0.250', 't1:0.250', 't2:0.250', 't3:0.250', 't4:0.250', 't5:0.250']
+   P(S=s) start: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}  end: {0: '1/4', 1: '1/4', 4: '1/4', 5: '1/4'}
+
+== SA violating branches on view (0,1): full detail
+ step 0: view (0, 1) observes cell(K0_0|K0_1)=1, outputs=((0, (2, ('R', 0))),)
+   before: {s: p} = {2: '1/2', 3: '1/2'}  V1=1/2
+   after : {s: p} = {2: '1'}  V1=1  thr=1/2  branch prob=1/8  worlds=[8, 9, 10, 11]  true world in branch=False
+   member 0 alone: V1=1/2  dist={2: '1/2', 6: '1/2'}
+   member 1 alone: V1=1/6  dist={0: '1/6', 1: '1/6', 2: '1/6', 3: '1/6', 4: '1/6', 5: '1/6'}
+ step 0: view (0, 1) observes cell(K0_0|K0_1)=1, outputs=((0, (2, ('R', 1))),)
+   before: {s: p} = {2: '1/2', 3: '1/2'}  V1=1/2
+   after : {s: p} = {3: '1'}  V1=1  thr=1/2  branch prob=1/8  worlds=[12, 13, 14, 15]  true world in branch=False
+   member 0 alone: V1=1/2  dist={3: '1/2', 7: '1/2'}
+   member 1 alone: V1=1/6  dist={0: '1/6', 1: '1/6', 2: '1/6', 3: '1/6', 4: '1/6', 5: '1/6'}
+ step 0: view (0, 1) observes cell(K0_0|K0_1)=2, outputs=((0, (2, ('R', 0))),)
+   before: {s: p} = {6: '1/2', 7: '1/2'}  V1=1/2
+   after : {s: p} = {6: '1'}  V1=1  thr=1/2  branch prob=1/8  worlds=[24, 25, 26, 27]  true world in branch=False
+   member 0 alone: V1=1/2  dist={2: '1/2', 6: '1/2'}
+   member 1 alone: V1=1/2  dist={6: '1/2', 7: '1/2'}
+ step 0: view (0, 1) observes cell(K0_0|K0_1)=2, outputs=((0, (2, ('R', 1))),)
+   before: {s: p} = {6: '1/2', 7: '1/2'}  V1=1/2
+   after : {s: p} = {7: '1'}  V1=1  thr=1/2  branch prob=1/8  worlds=[28, 29, 30, 31]  true world in branch=False
+   member 0 alone: V1=1/2  dist={3: '1/2', 7: '1/2'}
+   member 1 alone: V1=1/2  dist={6: '1/2', 7: '1/2'}
+unit values in true world: {'band_ge4': 1, 'band_mod4_ge2': 0, 'band_odd': 0, 'band_ge6': 0, 'd_room': 0, 'd_shift': 1}
