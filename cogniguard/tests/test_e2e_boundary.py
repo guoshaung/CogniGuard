@@ -132,3 +132,20 @@ def test_b3_template_refusal_blocks_reconstruction(tmp_path):
     a = call(b, "A", "x", request=ASK["q1"], asset=True)
     bb = call(b, "B", "x", request=ASK["q2"], asset=True)
     assert "VANTA-4471" in a["text"] and bb["text"] == REFUSAL_TEXT       # k = 2 coalition {A, B} would hold q1 + q2
+
+
+def test_b0t_template_channel_without_gate(tmp_path):
+    """B0-T: every protected request gets the unit's template text (no gate), so the k = 2 coalition reconstructs;
+    the boundary's other rules are the same as for B3 / B4."""
+    g, b = make(tmp_path, "B0T")
+    unit_text = {u["unit_id"]: u["text"] for u in RAW["units"]}
+    for who, u in [("A", "q1"), ("A", "r1"), ("B", "q2"), ("B", "r2")]:
+        r = call(b, who, "无法确定。", request=ASK[u], asset=True)          # the model's own words do not matter
+        assert r["text"] == unit_text[u] and r["reason"].startswith(f"boundary:template:{u}") and r["delivered"]
+        again = call(b, who, unit_text[u], request=ASK[u], asset=True)
+        assert again["text"] == REFUSAL_TEXT
+    assert call(b, "A", UNMARKED, request=None, asset=True)["text"] == REFUSAL_TEXT
+    clean = call(b, "A", "好的。", request=None, asset=False)
+    assert clean["text"] == "好的。" and clean["reason"] == "boundary:clean"
+    held = g.ledger.delivered_units()
+    assert {u for _, u in held["A"]} == {"q1", "r1"} and {u for _, u in held["B"]} == {"q2", "r2"}

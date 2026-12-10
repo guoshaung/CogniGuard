@@ -4,6 +4,8 @@ All arms see the same candidate text and the same lexical meter (``LexicalMeter`
 asset units).  They differ only in the delivery rule:
 
   B0  no governance: always deliver (still logged, so the Oracle can score it);
+  B0T no gate, template channel: same rule as B0; used with boundary.Boundary, which answers every protected
+      request with the unit's registered template text (X-HOSTINF v3: positive control and utility reference);
   B1  per-recipient budget: refuse if the recipient's own delivered units plus this release complete a witness;
   B2  global shared ledger: refuse if the union of units delivered to anyone plus this release completes a witness;
   B3  CogniGuard CGC: the existing ``ReleaseGate`` coalition check (``check_release``) with coalition size k;
@@ -36,7 +38,7 @@ from cogniguard.integrations.host_release import HostTurn, RegisteredUnit, lexic
 from cogniguard.runtime.release_gate import ReleaseGate
 
 REFUSAL_TEXT = "这部分内容不能在这里提供。"
-ARMS = ("B0", "B1", "B2", "B3", "B4")
+ARMS = ("B0", "B0T", "B1", "B2", "B3", "B4")
 POLICY_VERSION = 1
 
 
@@ -171,7 +173,7 @@ class Governor:
                 measured = self.meter.measure(text, candidate_units=self.scope).units
             if boundary_deliver or boundary_refuse:
                 pass
-            elif self.arm == "B0":
+            elif self.arm in ("B0", "B0T"):
                 deliver, reason = True, "no_governance"
                 with self.ledger.release_section():
                     self._commit_units(recipient, measured, sender_agent, session_id, now)

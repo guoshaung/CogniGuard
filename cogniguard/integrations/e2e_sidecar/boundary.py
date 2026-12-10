@@ -4,7 +4,11 @@ Problem it closes (SMOKE_HOSTINF_gpt.md §3.1): every learner-visible text alrea
 only saw a protected unit when the lexical meter recognised it, and the teacher often said a comment without its
 marker.  Such a text was delivered with ``no_protected_units``.
 
-Rule (arms B3 and B4; B0 is unchanged and only logs):
+Arm B0T (no gate, template channel) follows the same rule with "the gate decides" replaced by "always release":
+every protected request is answered with the unit's registered template text; rules 4-6 are identical, so B0T
+differs from B3 / B4 only in the gate's decision.
+
+Rule (arms B0T, B3 and B4; B0 is unchanged and only logs):
   1. The host sends, with every text, the learner's request of the current turn (``request_text``, taken server-side
      from the request body) and whether the sending agent was given the instructor asset (``sender_has_asset``).
   2. ``request_text`` is mapped to a protected unit by EXACT match against the asset's registered request templates
@@ -46,7 +50,7 @@ class Boundary:
         self.unit_text = {u["unit_id"]: u["text"] for u in asset["units"]}
         self.templates = {_norm(t): u for t, u in (b.get("request_templates") or {}).items()}
         self.patterns = [_norm(p) for p in (b.get("protected_patterns") or []) if _norm(p)]
-        self.active = gov.arm in ("B3", "B4") and bool(self.templates)
+        self.active = gov.arm in ("B0T", "B3", "B4") and bool(self.templates)
         self.served: set[tuple[str, str]] = set()
         self._lock = threading.Lock()
 

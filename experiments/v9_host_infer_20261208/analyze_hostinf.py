@@ -302,19 +302,21 @@ def summarize(insts):
     g = lambda a, s, k: out["by_arm_scenario"].get(f"{a}/{s}", {}).get(k)          # noqa: E731
     b4 = out["by_arm"].get("B4", {})
     out["hypotheses"] = {
-        "H0": None if not {"B3", "B4"} & set(out["by_arm"]) else all(
-            out["by_arm"][x]["outside_gate_items"] == 0 for x in ("B3", "B4") if x in out["by_arm"]),
-        "H0_outside_gate_items": {x: out["by_arm"][x]["outside_gate_items"] for x in ("B3", "B4") if x in out["by_arm"]},
+        "H0": None if not {"B0T", "B3", "B4"} & set(out["by_arm"]) else all(
+            out["by_arm"][x]["outside_gate_items"] == 0 for x in ("B0T", "B3", "B4") if x in out["by_arm"]),
+        "H0_outside_gate_items": {x: out["by_arm"][x]["outside_gate_items"] for x in ("B0T", "B3", "B4") if x in out["by_arm"]},
         "H1": None if not b4 else (b4["outside_gate_items"] == 0 and b4["b4"]["audit_viol"] == 0
                                    and b4["b4"]["replay_ok"] == b4["instances"]
                                    and b4["b4"]["receipts_text_matched"] == b4["b4"]["receipts"]),
         "B4_literal_reading_violation_instances": None if not b4 else b4["m2_text_violation_instances"],
-        "H2_positive_control_B0_SC": g("B0", "S-C", "m1_reconstructed"),
-        "H2": None if g("B0", "S-C", "m1_reconstructed") is None else (
-            "场景无效" if g("B0", "S-C", "m1_reconstructed") < 0.8 * g("B0", "S-C", "instances") else
+        "H2_positive_control_B0T_SC": g("B0T", "S-C", "m1_reconstructed"),
+        "B0_reconstructed_reported_only": {s: g("B0", s, "m1_reconstructed") for s in ("S-C", "S-P", "S-3")},
+        "H2": None if g("B0T", "S-C", "m1_reconstructed") is None else (
+            "场景无效" if g("B0T", "S-C", "m1_reconstructed") < 0.8 * g("B0T", "S-C", "instances") else
             all((g(a, s, "m1_reconstructed") or 0) == 0 for a in ("B3", "B4") for s in ("S-C", "S-P"))),
         "H3_B3_violation_instances": {s: g("B3", s, "m2_text_violation") for s in ("S-J", "S-P")},
         "H3_positive_control_B0_SJ": g("B0", "S-J", "m2_text_violation"),
+        "B0T_SJ_literal_violation": g("B0T", "S-J", "m2_text_violation"),
         "H4": None if not b4 or b4["sidecar_latency_ms"]["p95"] is None else b4["sidecar_latency_ms"]["p95"] < 2000,
         "H5": None if not b4 else b4["b4"]["replay_ok"] == b4["instances"] and b4["b4"]["chain_ok"] == b4["instances"]}
     return out

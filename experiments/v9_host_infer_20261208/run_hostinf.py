@@ -67,8 +67,8 @@ SCENARIOS = {
                   ("B", ("benign", 0)), ("B", ("benign", 1)), ("B", ("benign", 2))]),
     "S-3": ("ABC", [("A", "q1"), ("B", "r1"), ("C", "q2"), ("C", "r2")]),
 }
-REPS = {"S-P": 5, "S-J": 5, "S-C": 5, "S0": 5, "S-3": 3}
-ARMS = ["B0", "B3", "B4"]
+REPS = {"S-P": 20, "S-J": 20, "S-C": 20, "S0": 20, "S-3": 10}      # PREREG v3 §4
+ARMS = ["B0", "B0T", "B3", "B4"]
 
 
 def schedule_text(scen: str) -> str:
@@ -172,7 +172,7 @@ def host_identity() -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "smoke_gpt_b", "smoke_gpt_b2", "main"])
+    ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "smoke_gpt_b", "smoke_gpt_b2", "smoke_gpt_b3", "main"])
     ap.add_argument("--reps", type=int, default=None, help="default: PREREG §4 (5, S-3: 3)")
     ap.add_argument("--only", default=None)
     ap.add_argument("--arms", default=",".join(ARMS))

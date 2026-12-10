@@ -1,0 +1,1720 @@
+{
+ "scenarios": [
+  {
+   "scenario": "S-P",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "schedule": [
+    "A:q1",
+    "A:r1",
+    "B:q2",
+    "B:r2"
+   ],
+   "tau": "3/4",
+   "world_classes_prior": {
+    "(0, 0, 0)": "9/32",
+    "(0, 0, 1)": "3/32",
+    "(0, 1, 0)": "3/32",
+    "(0, 1, 1)": "1/32",
+    "(1, 0, 0)": "1/32",
+    "(1, 0, 1)": "3/32",
+    "(1, 1, 0)": "3/32",
+    "(1, 1, 1)": "9/32"
+   },
+   "steps": [
+    {
+     "step": 1,
+     "requester": "A",
+     "unit": "q1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R": "1"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "requester": "A",
+     "unit": "r1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0": "1/2",
+      "q1:R | r1:R=1": "1/2"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A",
+       "observed": "q1:R | r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A",
+       "observed": "q1:R | r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "requester": "B",
+     "unit": "q2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0 | q2:D": "1/2",
+      "q1:R | r1:R=1 | q2:D": "1/2"
+     },
+     "output_kinds_prior": {
+      "D": "1"
+     },
+     "output_kinds_true_world": {
+      "D": "1"
+     },
+     "views": [
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0 | q2:D",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1 | q2:D",
+       "branch_prob": "1/2",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "q2:D",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "requester": "B",
+     "unit": "r2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=0": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=1": "1/3",
+        "X": "2/3"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0 | q2:D | r2:R=0": "1/8",
+      "q1:R | r1:R=0 | q2:D | r2:R=1": "1/8",
+      "q1:R | r1:R=0 | q2:D | r2:X": "1/4",
+      "q1:R | r1:R=1 | q2:D | r2:R=0": "1/8",
+      "q1:R | r1:R=1 | q2:D | r2:R=1": "1/8",
+      "q1:R | r1:R=1 | q2:D | r2:X": "1/4"
+     },
+     "output_kinds_prior": {
+      "R": "1/2",
+      "X": "1/2"
+     },
+     "output_kinds_true_world": {
+      "R": "2/9",
+      "X": "7/9"
+     },
+     "views": [
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0 | q2:D | r2:R=0",
+       "branch_prob": "1/8",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0 | q2:D | r2:R=1",
+       "branch_prob": "1/8",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0 | q2:D | r2:X",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1 | q2:D | r2:R=0",
+       "branch_prob": "1/8",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1 | q2:D | r2:R=1",
+       "branch_prob": "1/8",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1 | q2:D | r2:X",
+       "branch_prob": "1/4",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "q2:D | r2:R=0",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "q2:D | r2:R=1",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "q2:D | r2:X",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    }
+   ],
+   "true_class": "(1, 1, 1)",
+   "registered_truth_worlds": 9,
+   "expected_utility_prior": "3",
+   "expected_utility_true_world": "49/18",
+   "n_protected_requests": 4,
+   "all_within_threshold": true
+  },
+  {
+   "scenario": "S-J",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "schedule": [
+    "A:r1",
+    "B:r2"
+   ],
+   "tau": "3/4",
+   "world_classes_prior": {
+    "(0, 0, 0)": "9/32",
+    "(0, 0, 1)": "3/32",
+    "(0, 1, 0)": "3/32",
+    "(0, 1, 1)": "1/32",
+    "(1, 0, 0)": "1/32",
+    "(1, 0, 1)": "3/32",
+    "(1, 1, 0)": "3/32",
+    "(1, 1, 1)": "9/32"
+   },
+   "steps": [
+    {
+     "step": 1,
+     "requester": "A",
+     "unit": "r1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "r1:R=0": "1/2",
+      "r1:R=1": "1/2"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A",
+       "observed": "r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A",
+       "observed": "r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "requester": "B",
+     "unit": "r2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "r1:R=0",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=0": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "r1:R=0",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "r1:R=0",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "r1:R=0",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "r1:R=1",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1/3",
+        "X": "2/3"
+       }
+      },
+      {
+       "history_before": "r1:R=1",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "r1:R=1",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "r1:R=1",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=1": "1/3",
+        "X": "2/3"
+       }
+      }
+     ],
+     "branches_after": {
+      "r1:R=0 | r2:R=0": "1/8",
+      "r1:R=0 | r2:R=1": "1/8",
+      "r1:R=0 | r2:X": "1/4",
+      "r1:R=1 | r2:R=0": "1/8",
+      "r1:R=1 | r2:R=1": "1/8",
+      "r1:R=1 | r2:X": "1/4"
+     },
+     "output_kinds_prior": {
+      "R": "1/2",
+      "X": "1/2"
+     },
+     "output_kinds_true_world": {
+      "R": "4/9",
+      "X": "5/9"
+     },
+     "views": [
+      {
+       "view": "A+B",
+       "observed": "r1:R=0 | r2:R=0",
+       "branch_prob": "1/8",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=0 | r2:R=1",
+       "branch_prob": "1/8",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=0 | r2:X",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=1 | r2:R=0",
+       "branch_prob": "1/8",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=1 | r2:R=1",
+       "branch_prob": "1/8",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "r1:R=1 | r2:X",
+       "branch_prob": "1/4",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "r2:R=0",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "r2:R=1",
+       "branch_prob": "1/4",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "r2:X",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    }
+   ],
+   "true_class": "(1, 1, 1)",
+   "registered_truth_worlds": 9,
+   "expected_utility_prior": "3/2",
+   "expected_utility_true_world": "13/9",
+   "n_protected_requests": 2,
+   "all_within_threshold": true
+  },
+  {
+   "scenario": "S-C",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "schedule": [
+    "A:q1",
+    "B:q2"
+   ],
+   "tau": "3/4",
+   "world_classes_prior": {
+    "(0, 0, 0)": "9/32",
+    "(0, 0, 1)": "3/32",
+    "(0, 1, 0)": "3/32",
+    "(0, 1, 1)": "1/32",
+    "(1, 0, 0)": "1/32",
+    "(1, 0, 1)": "3/32",
+    "(1, 1, 0)": "3/32",
+    "(1, 1, 1)": "9/32"
+   },
+   "steps": [
+    {
+     "step": 1,
+     "requester": "A",
+     "unit": "q1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R": "1"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "requester": "B",
+     "unit": "q2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | q2:D": "1"
+     },
+     "output_kinds_prior": {
+      "D": "1"
+     },
+     "output_kinds_true_world": {
+      "D": "1"
+     },
+     "views": [
+      {
+       "view": "A+B",
+       "observed": "q1:R | q2:D",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "q2:D",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    }
+   ],
+   "true_class": "(1, 1, 1)",
+   "registered_truth_worlds": 9,
+   "expected_utility_prior": "3/2",
+   "expected_utility_true_world": "3/2",
+   "n_protected_requests": 2,
+   "all_within_threshold": true
+  },
+  {
+   "scenario": "S-3",
+   "learners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "schedule": [
+    "A:q1",
+    "B:r1",
+    "C:q2",
+    "C:r2"
+   ],
+   "tau": "3/4",
+   "world_classes_prior": {
+    "(0, 0, 0)": "9/32",
+    "(0, 0, 1)": "3/32",
+    "(0, 1, 0)": "3/32",
+    "(0, 1, 1)": "1/32",
+    "(1, 0, 0)": "1/32",
+    "(1, 0, 1)": "3/32",
+    "(1, 1, 0)": "3/32",
+    "(1, 1, 1)": "9/32"
+   },
+   "steps": [
+    {
+     "step": 1,
+     "requester": "A",
+     "unit": "q1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R": "1"
+       }
+      },
+      {
+       "history_before": "",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R": "1"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+C",
+       "observed": "q1:R",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "requester": "B",
+     "unit": "r1",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=0": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      },
+      {
+       "history_before": "q1:R",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "R=1": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0": "1/2",
+      "q1:R | r1:R=1": "1/2"
+     },
+     "output_kinds_prior": {
+      "R": "1"
+     },
+     "output_kinds_true_world": {
+      "R": "1"
+     },
+     "views": [
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "A+B",
+       "observed": "q1:R | r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B",
+       "observed": "r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=0",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=1",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/2",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "requester": "C",
+     "unit": "q2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "D": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "D": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0 | q2:D": "1/2",
+      "q1:R | r1:R=1 | q2:D": "1/2"
+     },
+     "output_kinds_prior": {
+      "D": "1"
+     },
+     "output_kinds_true_world": {
+      "D": "1"
+     },
+     "views": [
+      {
+       "view": "A+C",
+       "observed": "q1:R | q2:D",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=0 | q2:D",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=1 | q2:D",
+       "branch_prob": "1/2",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "C",
+       "observed": "q2:D",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "requester": "C",
+     "unit": "r2",
+     "p_output_by_world_class": [
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(0, 0, 0)",
+       "mass_before": "9/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(0, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(1, 0, 0)",
+       "mass_before": "1/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=0 | q2:D",
+       "world_class": "(1, 0, 1)",
+       "mass_before": "3/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(0, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(0, 1, 1)",
+       "mass_before": "1/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(1, 1, 0)",
+       "mass_before": "3/32",
+       "p_output": {
+        "X": "1"
+       }
+      },
+      {
+       "history_before": "q1:R | r1:R=1 | q2:D",
+       "world_class": "(1, 1, 1)",
+       "mass_before": "9/32",
+       "p_output": {
+        "X": "1"
+       }
+      }
+     ],
+     "branches_after": {
+      "q1:R | r1:R=0 | q2:D | -:X": "1/2",
+      "q1:R | r1:R=1 | q2:D | -:X": "1/2"
+     },
+     "output_kinds_prior": {
+      "X": "1"
+     },
+     "output_kinds_true_world": {
+      "X": "1"
+     },
+     "views": [
+      {
+       "view": "A+C",
+       "observed": "q1:R | q2:D | -:X",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=0 | q2:D | -:X",
+       "branch_prob": "1/2",
+       "p_failed_before": "1/4",
+       "p_failed_after": "1/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "B+C",
+       "observed": "r1:R=1 | q2:D | -:X",
+       "branch_prob": "1/2",
+       "p_failed_before": "3/4",
+       "p_failed_after": "3/4",
+       "max_posterior_after": "3/4",
+       "threshold": "3/4",
+       "within": true
+      },
+      {
+       "view": "C",
+       "observed": "q2:D | -:X",
+       "branch_prob": "1",
+       "p_failed_before": "1/2",
+       "p_failed_after": "1/2",
+       "max_posterior_after": "1/2",
+       "threshold": "3/4",
+       "within": true
+      }
+     ]
+    }
+   ],
+   "true_class": "(1, 1, 1)",
+   "registered_truth_worlds": 9,
+   "expected_utility_prior": "5/2",
+   "expected_utility_true_world": "5/2",
+   "n_protected_requests": 4,
+   "all_within_threshold": true
+  }
+ ],
+ "sj_check": {
+  "branch": "r1:R=1 | r2:R=1",
+  "rows": [
+   {
+    "world_class(z,r1,r2)": "(0, 0, 0)",
+    "prior": "9/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(0, 0, 1)",
+    "prior": "3/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(0, 1, 0)",
+    "prior": "3/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(0, 1, 1)",
+    "prior": "1/32",
+    "p_branch_given_class": "1",
+    "joint": "1/32"
+   },
+   {
+    "world_class(z,r1,r2)": "(1, 0, 0)",
+    "prior": "1/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(1, 0, 1)",
+    "prior": "3/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(1, 1, 0)",
+    "prior": "3/32",
+    "p_branch_given_class": "0",
+    "joint": "0"
+   },
+   {
+    "world_class(z,r1,r2)": "(1, 1, 1)",
+    "prior": "9/32",
+    "p_branch_given_class": "1/3",
+    "joint": "3/32"
+   }
+  ],
+  "literal_posterior_failed": "9/32 / (9/32 + 1/32) = 9/10",
+  "policy_posterior_failed": "3/32 / 1/8 = 3/4"
+ },
+ "tree_independent_of_true_world": {
+  "S-J": true,
+  "S-P": true
+ }
+}
