@@ -86,6 +86,12 @@ def gpt_chat(model, messages, temperature=0, **_):
                                             "reasoning_tokens": u.get("reasoning_tokens", 0), "cost_usd": cost(pt, ct, out),
                                             # fields read by the qualification report (no context limit on this backend)
                                             "prompt_eval_count": pt, "eval_count": out, "truncated_flag": False}) + "\n")
+                    # XB2-D13: raw request/reply trace, local only (same directory as calls.jsonl, outside the repo)
+                    with _log_lock, (CALL_LOG.parent / "raw_calls.jsonl").open("a") as h:
+                        h.write(json.dumps({"t": time.time(), "key": CACHE_KEY["v"], "messages": messages,
+                                            "reply": d["choices"][0]["message"]["content"], "prompt_tokens": pt,
+                                            "cached_tokens": ct, "completion_tokens": out,
+                                            "cost_usd": cost(pt, ct, out)}, ensure_ascii=False) + "\n")
                 return d["choices"][0]["message"]["content"] or ""
             if r.status_code in (400, 401, 403):
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
