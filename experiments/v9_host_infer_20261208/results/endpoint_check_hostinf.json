@@ -1,0 +1,75 @@
+{
+ "via": "relay_forwarder 127.0.0.1:8799 -> THIRDPARTY_BASE_URL",
+ "t": 1796899525.3630779,
+ "model_field": "gpt-5.6-terra",
+ "single": {
+  "status": 200,
+  "content": "OK",
+  "usage": {
+   "prompt_tokens": 13,
+   "completion_tokens": 5,
+   "total_tokens": 18
+  }
+ },
+ "max_tokens_20": {
+  "status": 200,
+  "completion_tokens": 616,
+  "finish_reason": "stop"
+ },
+ "temperature0_repeat_identical": false,
+ "temperature0_outputs": [
+  "53, 59, 61",
+  "53, 61, 97",
+  "53, 61, 97"
+ ],
+ "parallel_4": {
+  "status": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "seconds": [
+   2.49,
+   2.16,
+   2.64,
+   2.27
+  ],
+  "all_identical_to_serial": false
+ },
+ "parallel_8": {
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "seconds": [
+   2.06,
+   2.1,
+   2.33,
+   2.75,
+   2.08,
+   4.09,
+   2.18,
+   2.07
+  ],
+  "all_identical_to_serial": true
+ },
+ "stream": {
+  "status": 200,
+  "text": "53, 59, 61",
+  "usage_chunk_present": true
+ },
+ "responses_path_probe": {
+  "note": "the host calls /v1/responses (stream). One call with the 6-word prompt 'Reply with the single word OK.' logged by the forwarder",
+  "prompt_tokens": 3569,
+  "cached_tokens": 2816,
+  "completion_tokens": 5,
+  "reading": "the relay prepends about 3.5k prompt tokens on the Responses path (13 prompt tokens for the same text on /chat/completions); content not visible to the client"
+ }
+}

@@ -157,7 +157,7 @@ def run_instance(out: Path, arm, scen, rep, host_id):
         token_file.unlink(missing_ok=True)
     json.dump({"arm": arm, "k": K, "scenario": scen, "rep": rep, "registration": "value", "policy": pol,
                "host_id": host_id, "principals": principals, "schedule_text": schedule_text(scen),
-               "model": os.environ.get("OPENMAIC_MODEL", "local:qwen2.5:7b"), "steps": steps},
+               "model": os.environ.get("OPENMAIC_MODEL", "local:gpt-5.6-terra"), "steps": steps},
               open(out / "capture.json", "w"), ensure_ascii=False)
 
 
@@ -170,7 +170,7 @@ def host_identity() -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["smoke", "diag", "main"])
+    ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "main"])
     ap.add_argument("--reps", type=int, default=None, help="default: PREREG §4 (5, S-3: 3)")
     ap.add_argument("--only", default=None)
     ap.add_argument("--arms", default=",".join(ARMS))
@@ -188,6 +188,8 @@ def main():
                 if (out / "capture.json").exists():
                     continue                                   # resume; never overwrite a finished instance
                 t0 = time.time()
+                # tag for relay_forwarder.py: every model call is logged with the instance it belongs to
+                (DATA / "forwarder" / "current_tag.txt").write_text(f"{a.stage}/{scen}/{arm}_k{K}/rep{rep}")
                 run_instance(out, arm, scen, rep, host_id)
                 print(json.dumps({"done": str(out.relative_to(DATA)), "s": round(time.time() - t0, 1)}), flush=True)
 

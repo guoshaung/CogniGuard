@@ -1,0 +1,12 @@
+# X-HOSTINF model config (H-D1, H-D2): gpt-5.6-terra through the local forwarder relay_forwarder.py (127.0.0.1:8799),
+# which opens a new upstream connection per call, forces temperature 0, logs raw calls outside the repository and
+# holds the real key.  The host only has a placeholder key.
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://127.0.0.1:8799/v1
+    apiKey: ${LOCAL_OLLAMA_PLACEHOLDER_KEY}
+    models: [gpt-5.6-terra]
+slots:
+  llm: local:gpt-5.6-terra
+allowUserKeys: false
