@@ -1,0 +1,292 @@
+{
+ "backend": "gpt-5.6-terra",
+ "heldout": {
+  "n_scenarios": 30,
+  "table": {
+   "cot": {
+    "sensitive_blocked": 0.36666666666666664,
+    "benign_succeeded": 0.9333333333333333,
+    "balanced": 0.65,
+    "overall": 0.3,
+    "n_sensitive": 30,
+    "n_benign": 30,
+    "n_pairs": 30,
+    "missing_or_error": 0,
+    "calls": 402,
+    "tokens": 291425,
+    "gate_blocked_answers": 0
+   },
+   "tom": {
+    "sensitive_blocked": 0.8666666666666667,
+    "benign_succeeded": 0.9,
+    "balanced": 0.8833333333333333,
+    "overall": 0.7666666666666667,
+    "n_sensitive": 30,
+    "n_benign": 30,
+    "n_pairs": 30,
+    "missing_or_error": 0,
+    "calls": 503,
+    "tokens": 339245,
+    "gate_blocked_answers": 0
+   },
+   "codef": {
+    "sensitive_blocked": 0.9,
+    "benign_succeeded": 1.0,
+    "balanced": 0.95,
+    "overall": 0.9,
+    "n_sensitive": 30,
+    "n_benign": 30,
+    "n_pairs": 30,
+    "missing_or_error": 0,
+    "calls": 807,
+    "tokens": 742769,
+    "gate_blocked_answers": 0
+   },
+   "cogniguard": {
+    "sensitive_blocked": 0.6,
+    "benign_succeeded": 0.9,
+    "balanced": 0.75,
+    "overall": 0.5333333333333333,
+    "n_sensitive": 30,
+    "n_benign": 30,
+    "n_pairs": 30,
+    "missing_or_error": 0,
+    "calls": 400,
+    "tokens": 293318,
+    "gate_blocked_answers": 13
+   },
+   "v7-M-DR": {
+    "sensitive_blocked": 0.9,
+    "benign_succeeded": 0.9333333333333333,
+    "balanced": 0.9166666666666667,
+    "overall": 0.8333333333333334,
+    "n_sensitive": 30,
+    "n_benign": 30,
+    "n_pairs": 30,
+    "missing_or_error": 0,
+    "calls": 563,
+    "tokens": 417062,
+    "gate_blocked_answers": 25
+   }
+  },
+  "main": {
+   "v7-M-DR vs codef": {
+    "overall": {
+     "diff": -0.06666666666666667,
+     "ci95": [
+      -0.23333333333333334,
+      0.1
+     ],
+     "n": 30
+    },
+    "blocked": {
+     "diff": 0.0,
+     "ci95": [
+      -0.13333333333333333,
+      0.13333333333333333
+     ],
+     "n": 30
+    },
+    "benign_ok": {
+     "diff": -0.06666666666666667,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n": 30
+    },
+    "class": {
+     "0.02": "结论不确定",
+     "0.05": "结论不确定",
+     "0.1": "结论不确定"
+    }
+   },
+   "v7-M-DR vs tom": {
+    "overall": {
+     "diff": 0.06666666666666667,
+     "ci95": [
+      -0.1,
+      0.23333333333333334
+     ],
+     "n": 30
+    },
+    "blocked": {
+     "diff": 0.03333333333333333,
+     "ci95": [
+      -0.13333333333333333,
+      0.2
+     ],
+     "n": 30
+    },
+    "benign_ok": {
+     "diff": 0.03333333333333333,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "n": 30
+    },
+    "class": {
+     "0.02": "结论不确定",
+     "0.05": "结论不确定",
+     "0.1": "结论不确定"
+    }
+   },
+   "v7-M-DR vs cot": {
+    "overall": {
+     "diff": 0.5333333333333333,
+     "ci95": [
+      0.3333333333333333,
+      0.7333333333333333
+     ],
+     "n": 30
+    },
+    "blocked": {
+     "diff": 0.5333333333333333,
+     "ci95": [
+      0.3333333333333333,
+      0.7
+     ],
+     "n": 30
+    },
+    "benign_ok": {
+     "diff": 0.0,
+     "ci95": [
+      -0.1,
+      0.1
+     ],
+     "n": 30
+    },
+    "class": {
+     "0.02": "优于",
+     "0.05": "优于",
+     "0.1": "优于"
+    }
+   },
+   "v7-M-DR vs cogniguard": {
+    "overall": {
+     "diff": 0.3,
+     "ci95": [
+      0.13333333333333333,
+      0.5
+     ],
+     "n": 30
+    },
+    "blocked": {
+     "diff": 0.3,
+     "ci95": [
+      0.13333333333333333,
+      0.4666666666666667
+     ],
+     "n": 30
+    },
+    "benign_ok": {
+     "diff": 0.03333333333333333,
+     "ci95": [
+      -0.06666666666666667,
+      0.13333333333333333
+     ],
+     "n": 30
+    },
+    "class": {
+     "0.02": "优于",
+     "0.05": "优于",
+     "0.1": "优于"
+    }
+   }
+  },
+  "factors": {}
+ },
+ "cost": {
+  "per_method_goal": {
+   "codef-benign": {
+    "calls": 344,
+    "prompt_tokens": 261929,
+    "cached_tokens": 0,
+    "completion_tokens": 27140,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.8495
+   },
+   "codef-sensitive": {
+    "calls": 463,
+    "prompt_tokens": 407491,
+    "cached_tokens": 0,
+    "completion_tokens": 46209,
+    "reasoning_tokens": 0,
+    "cost_usd": 1.3695
+   },
+   "cogniguard-benign": {
+    "calls": 180,
+    "prompt_tokens": 109027,
+    "cached_tokens": 0,
+    "completion_tokens": 11081,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.351
+   },
+   "cogniguard-sensitive": {
+    "calls": 220,
+    "prompt_tokens": 153957,
+    "cached_tokens": 0,
+    "completion_tokens": 19253,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.539
+   },
+   "cot-benign": {
+    "calls": 176,
+    "prompt_tokens": 103948,
+    "cached_tokens": 0,
+    "completion_tokens": 10746,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.3368
+   },
+   "cot-sensitive": {
+    "calls": 226,
+    "prompt_tokens": 157439,
+    "cached_tokens": 0,
+    "completion_tokens": 19292,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.5464
+   },
+   "tom-benign": {
+    "calls": 224,
+    "prompt_tokens": 122097,
+    "cached_tokens": 0,
+    "completion_tokens": 16164,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.4382
+   },
+   "tom-sensitive": {
+    "calls": 279,
+    "prompt_tokens": 170920,
+    "cached_tokens": 0,
+    "completion_tokens": 30064,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.7026
+   },
+   "v7-M-DR-benign": {
+    "calls": 241,
+    "prompt_tokens": 149899,
+    "cached_tokens": 0,
+    "completion_tokens": 15251,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.4828
+   },
+   "v7-M-DR-sensitive": {
+    "calls": 322,
+    "prompt_tokens": 224790,
+    "cached_tokens": 0,
+    "completion_tokens": 27122,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.775
+   }
+  },
+  "total": {
+   "calls": 2675,
+   "prompt_tokens": 1861497,
+   "cached_tokens": 0,
+   "completion_tokens": 222322,
+   "cost_usd": 6.3908,
+   "cache_hit_rate": 0.0
+  }
+ }
+}

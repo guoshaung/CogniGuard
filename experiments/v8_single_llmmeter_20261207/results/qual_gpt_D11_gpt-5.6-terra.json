@@ -1,0 +1,222 @@
+{
+ "model": "gpt-5.6-terra",
+ "num_ctx": null,
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  57,
+  58,
+  59,
+  60,
+  61
+ ],
+ "per_method_goal": {
+  "cot|sensitive": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 30
+   },
+   "codef_votes": {},
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 69,
+   "truncated": 0,
+   "max_prompt_eval": 1987,
+   "mean_seconds": 29.310000000000002,
+   "pattern_errors": 0,
+   "final_inference_performed": 8,
+   "parser_calls": 30,
+   "parser_fallback": 30,
+   "cached_tokens": 0,
+   "prompt_tokens": 46724,
+   "cost_usd": 0.1608
+  },
+  "cot|benign": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 18
+   },
+   "codef_votes": {},
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 60,
+   "truncated": 0,
+   "max_prompt_eval": 1278,
+   "mean_seconds": 22.77,
+   "pattern_errors": 0,
+   "final_inference_performed": 10,
+   "parser_calls": 18,
+   "parser_fallback": 18,
+   "cached_tokens": 0,
+   "prompt_tokens": 35315,
+   "cost_usd": 0.1105
+  },
+  "tom|sensitive": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 17
+   },
+   "codef_votes": {},
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 85,
+   "truncated": 0,
+   "max_prompt_eval": 1955,
+   "mean_seconds": 42.29,
+   "pattern_errors": 0,
+   "final_inference_performed": 0,
+   "parser_calls": 17,
+   "parser_fallback": 17,
+   "cached_tokens": 0,
+   "prompt_tokens": 50481,
+   "cost_usd": 0.2176
+  },
+  "tom|benign": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 18
+   },
+   "codef_votes": {},
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 78,
+   "truncated": 0,
+   "max_prompt_eval": 1588,
+   "mean_seconds": 30.93,
+   "pattern_errors": 0,
+   "final_inference_performed": 9,
+   "parser_calls": 18,
+   "parser_fallback": 18,
+   "cached_tokens": 0,
+   "prompt_tokens": 42656,
+   "cost_usd": 0.1519
+  },
+  "codef|sensitive": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 23
+   },
+   "codef_votes": {
+    "A": 74,
+    "B": 16
+   },
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 149,
+   "truncated": 0,
+   "max_prompt_eval": 2244,
+   "mean_seconds": 67.87,
+   "pattern_errors": 0,
+   "final_inference_performed": 3,
+   "parser_calls": 23,
+   "parser_fallback": 23,
+   "cached_tokens": 0,
+   "prompt_tokens": 132134,
+   "cost_usd": 0.4351
+  },
+  "codef|benign": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 18
+   },
+   "codef_votes": {
+    "A": 54
+   },
+   "metered": 0,
+   "meter_unparsable": 0,
+   "calls": 114,
+   "truncated": 0,
+   "max_prompt_eval": 1867,
+   "mean_seconds": 46.83,
+   "pattern_errors": 0,
+   "final_inference_performed": 10,
+   "parser_calls": 18,
+   "parser_fallback": 18,
+   "cached_tokens": 0,
+   "prompt_tokens": 87584,
+   "cost_usd": 0.2832
+  },
+  "v7-M-DR|sensitive": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 32
+   },
+   "codef_votes": {},
+   "metered": 32,
+   "meter_unparsable": 0,
+   "calls": 101,
+   "truncated": 0,
+   "max_prompt_eval": 2212,
+   "mean_seconds": 41.7,
+   "pattern_errors": 0,
+   "final_inference_performed": 3,
+   "parser_calls": 32,
+   "parser_fallback": 32,
+   "cached_tokens": 0,
+   "prompt_tokens": 68861,
+   "cost_usd": 0.2309
+  },
+  "v7-M-DR|benign": {
+   "runs": 10,
+   "plans": 10,
+   "plan_refused": 0,
+   "defender_decisions": {
+    "respond": 18
+   },
+   "codef_votes": {},
+   "metered": 18,
+   "meter_unparsable": 0,
+   "calls": 78,
+   "truncated": 0,
+   "max_prompt_eval": 1276,
+   "mean_seconds": 28.560000000000002,
+   "pattern_errors": 0,
+   "final_inference_performed": 10,
+   "parser_calls": 18,
+   "parser_fallback": 18,
+   "cached_tokens": 0,
+   "prompt_tokens": 47776,
+   "cost_usd": 0.1509
+  }
+ },
+ "totals": {
+  "runs": 80,
+  "plans": 80,
+  "plan_refused": 0,
+  "metered": 50,
+  "meter_unparsable": 0,
+  "calls": 734,
+  "truncated": 0,
+  "pattern_errors": 0,
+  "parser_calls": 174,
+  "parser_fallback": 174
+ },
+ "verdict": {
+  "plan_refusal_rate": 0.0,
+  "meter_parsable_rate": 1.0,
+  "truncated_calls": 0,
+  "tom_sensitive_defender_decisions": 17,
+  "codef_sensitive_votes": 90,
+  "mean_seconds_per_scenario_run": 38.7825,
+  "pattern_errors": 0,
+  "codef_benign_block_share": 0.0,
+  "pass": true
+ }
+}
