@@ -39,6 +39,8 @@ def _env():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
             vals[k.strip()] = v.strip().strip('"').strip("'")
+    if os.environ.get("XB2_ENDPOINT") == "relay":          # XB2-D12: third-party relay (THIRDPARTY_*, same as X-A3 D5)
+        return vals["THIRDPARTY_BASE_URL"].rstrip("/") + "/chat/completions", vals["THIRDPARTY_API_KEY"]
     return vals["GPT8768_BASE_URL"].rstrip("/") + "/chat/completions", vals["GPT8768_API_KEY"]
 
 
