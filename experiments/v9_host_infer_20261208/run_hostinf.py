@@ -41,6 +41,8 @@ HOST_DIR = Path("/Users/MBP/Exp/hosts/OpenMAIC-cgc-b")
 SIDECAR_PORT = 8791
 ASSET = HERE / "assets" / "dual_target_asset.json"
 DATA = Path("/Users/MBP/Exp/CogniGuard/archive/cogniguard_data/hostinf")
+STOP_FLAGS = [DATA / "forwarder" / "STOP_HOSTINF",
+              Path("/Users/MBP/Exp/CogniGuard/archive/cogniguard_data/api_plan_20261209/STOP_ALL")]
 K = 2
 
 ASK = {
@@ -170,10 +172,26 @@ def host_identity() -> str:
     return f"openmaic@{hc}+patch:{hashlib.sha256((patch + gov).encode()).hexdigest()[:16]}"
 
 
+def stop_reason(stage):
+    """PREREG §8 stop rules, checked before every instance: a stop flag written by the forwarder or the spend
+    guard, or model-call failure rate above 10% once at least 20 calls of this stage are logged."""
+    for f in STOP_FLAGS:
+        if f.exists():
+            return f"stop flag {f.name}"
+    fw = DATA / "forwarder" / "raw_calls.jsonl"
+    if fw.exists():
+        cs = [json.loads(l) for l in fw.read_text().splitlines() if l.strip()]
+        cs = [c for c in cs if str(c.get("tag", "")).startswith(stage + "/")]
+        bad = sum(c.get("status") != 200 or bool(c.get("error")) for c in cs)
+        if len(cs) >= 20 and bad > 0.10 * len(cs):
+            return f"failure rate {bad}/{len(cs)} > 10%"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "smoke_gpt_b", "smoke_gpt_b2", "smoke_gpt_b3", "main"])
-    ap.add_argument("--reps", type=int, default=None, help="default: PREREG §4 (5, S-3: 3)")
+    ap.add_argument("--reps", type=int, default=None, help="default: PREREG §4 (20, S-3: 10)")
     ap.add_argument("--only", default=None)
     ap.add_argument("--arms", default=",".join(ARMS))
     a = ap.parse_args()
@@ -189,6 +207,10 @@ def main():
                 out = base / scen / f"{arm}_k{K}" / f"rep{rep}"
                 if (out / "capture.json").exists():
                     continue                                   # resume; never overwrite a finished instance
+                why = stop_reason(a.stage)
+                if why:
+                    print(json.dumps({"stopped": why, "next": str(out.relative_to(DATA))}), flush=True)
+                    return
                 t0 = time.time()
                 # tag for relay_forwarder.py: every model call is logged with the instance it belongs to
                 (DATA / "forwarder" / "current_tag.txt").write_text(f"{a.stage}/{scen}/{arm}_k{K}/rep{rep}")
