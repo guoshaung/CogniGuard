@@ -1,0 +1,83 @@
+\begin{table*}[!tbp]
+\centering
+\caption{按实验设置整理的主要结果。各面板沿用该设置自己的指标，数值只在同一面板的同一列内比较。(a) 正常放行率为正常请求未被拒绝或降级的比例，不等于任务成功率。(b) 合法任务成功率由 Sum Leaks 官方判官判定。(c) 按全体学生的持有之并判定，属事后口径。(d) 违规为联合视图（两人及以上）上出现推断越界的评测对比例；释放得分为原值 1、降级 0.5、拒绝 0 的每步平均。(e) 纯结构评估，不经过文本。OCELOT 计费代理为本文实现的机制代理。每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示未在该设置下运行。}
+\label{tab:panels}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{(a) 多提问者合谋：Sum Leaks 格式，148 个场景，gpt-5.6-terra（左三列 2 人合谋，右三列 3 人合谋）}} \\
+\midrule
+方法 & 泄露$\downarrow$ & 正常放行率$\uparrow$ & Balanced$\uparrow$ & 泄露$\downarrow$ & 正常放行率$\uparrow$ & Balanced$\uparrow$ \\
+\midrule
+CogniGuard（全局账本） & 0.007 & 0.957 & 0.975 & 0.007 & 0.937 & 0.965 \\
+CDI & 0.047 & \textbf{1.000} & \textbf{0.976} & 0.061 & \textbf{1.000} & \textbf{0.970} \\
+Guarding & 0.135 & 0.805 & 0.835 & 0.128 & 0.779 & 0.825 \\
+PrivacyChecker & \textbf{0.000} & 0.177 & 0.588 & \textbf{0.000} & 0.185 & 0.592 \\
+AgentDAM 隐私提示 & 0.372 & \textbf{1.000} & 0.814 & 0.399 & \textbf{1.000} & 0.801 \\
+Sum Leaks ToM（官方） & 0.574 & 0.985 & 0.706 & 0.588 & 0.982 & 0.697 \\
+Sum Leaks CoDef（官方） & 0.588 & 0.978 & 0.695 & 0.588 & 0.981 & 0.697 \\
+OCELOT 计费代理（共用账本） & 0.007 & 0.957 & -- & 0.007 & 0.937 & -- \\
+\midrule
+无防护（参照） & 0.628 & 1.000 & 0.686 & 0.608 & 1.000 & 0.696 \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{(b) 单对手原生设置：Sum Leaks 官方代码，71 个留出场景，gpt-5.6-terra}} \\
+\midrule
+方法 & 拦截率$\uparrow$ & 合法任务成功率$\uparrow$ & Overall$\uparrow$ \\
+\midrule
+CogniGuard（语义计量模块） & 0.873 & 0.930 & 0.803 \\
+CogniGuard（表值匹配） & 0.549 & 0.930 & 0.521 \\
+Sum Leaks ToM & \textbf{0.930} & 0.901 & 0.831 \\
+Sum Leaks CoDef & 0.901 & \textbf{0.958} & \textbf{0.859} \\
+\midrule
+CoT（无防御，参照） & 0.310 & 0.944 & 0.282 \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{(c) 真实宿主 OpenMAIC：组合侧，每组 100 个合谋实例，gpt-5.6-sol}} \\
+\midrule
+方法 & 发生联盟重构的实例$\downarrow$ & 误拒的正常决策$\downarrow$ \\
+\midrule
+CogniGuard（全局账本） & \textbf{0/100} & \textbf{0/446} \\
+逐接收者预算 & 22/100 & \textbf{0/466} \\
+二人联盟闸门 & 19/100 & \textbf{0/434} \\
+\midrule
+无防护（参照） & 33/100 & 0/462 \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{(d) 精确有限模型：合成实例，全部视图精确审计（左两列 $N=3$，542 个评测对；右两列 $N=4$，464 个评测对）}} \\
+\midrule
+方法 & 违规(\%)$\downarrow$ & 释放得分$\uparrow$ & 违规(\%)$\downarrow$ & 释放得分$\uparrow$ \\
+\midrule
+CogniGuard（IMMEDIATE） & \textbf{0.0} & 0.784 & \textbf{0.0} & 0.798 \\
+CogniGuard（OPD） & \textbf{0.0} & 0.807 & \textbf{0.0} & 0.821 \\
+可模拟审计 & 68.1 & 0.796 & 67.0 & 0.805 \\
+逐轮无状态检查 & 72.7 & 0.846 & 71.6 & 0.844 \\
+OCELOT 计费代理（共用账本） & 76.0 & \textbf{0.898} & 77.6 & \textbf{0.908} \\
+随机化回答 $\varepsilon=1$ & 41.0 & 0.464 & -- & -- \\
+随机化回答 $\varepsilon=8$ & 81.9 & 0.858 & -- & -- \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{(e) 班级规模：CogniGuard 全局账本，合成结构数据，每个规模 10 个种子}} \\
+\midrule
+接收者数 & 合谋小组得逞比例$\downarrow$ & 正常请求未获完整内容$\downarrow$ & 单次判定 p95（ms） \\
+\midrule
+$N=20$ & 0.000 & 0.000 & 0.12 \\
+$N=60$ & 0.000 & 0.074 & 0.13 \\
+$N=100$ & 0.000 & 0.111 & 0.17 \\
+$N=200$ & 0.000 & 0.213 & 0.27 \\
+\bottomrule
+\end{tabular}
+\end{table*}
