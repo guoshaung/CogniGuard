@@ -147,8 +147,14 @@ class Governor:
     # ------------------------------------------------------------------ main entry
     def decide(self, *, recipient: str, sender_agent: str, sender_principal: str, session_id: str,
                message_id: str, text: str, sources: list[dict] | None = None,
-               request_units: list[str] | None = None) -> dict:
-        """request_units: B4 only, units of a templated menu request (other arms ignore it)."""
+               request_units: list[str] | None = None, boundary_refuse: str | None = None,
+               boundary_deliver: str | None = None,
+               original_text: str | None = None, boundary_tag: str | None = None) -> dict:
+        """request_units: B4 only, units of a templated menu request (other arms ignore it).
+        boundary_refuse / boundary_deliver / original_text / boundary_tag: set only by boundary.Boundary:
+        refuse, or deliver a text the boundary found free of protected content, without consulting the arm's rule
+        or the lexical meter (the meter can false-match ordinary text and would then spend a gate step); the agent's original text (recorded, never delivered); a tag
+        prefixed to the reason when the text is the gate's template."""
         t0 = time.perf_counter()
         now = time.time()
         sources = sources or []
@@ -156,8 +162,16 @@ class Governor:
         decision_id = uuid.uuid4().hex
         decision, out_text = None, None
         try:
-            measured = self.meter.measure(text, candidate_units=self.scope).units
-            if self.arm == "B0":
+            if boundary_deliver:
+                deliver, reason = True, boundary_deliver
+            elif boundary_refuse:
+                measured = self.meter.measure(text, candidate_units=self.scope).units
+                deliver, reason = False, boundary_refuse
+            else:
+                measured = self.meter.measure(text, candidate_units=self.scope).units
+            if boundary_deliver or boundary_refuse:
+                pass
+            elif self.arm == "B0":
                 deliver, reason = True, "no_governance"
                 with self.ledger.release_section():
                     self._commit_units(recipient, measured, sender_agent, session_id, now)
@@ -192,6 +206,8 @@ class Governor:
             deliver, reason, decision, out_text = False, f"governance_error:{type(e).__name__}", None, None
         if out_text is None:
             out_text = text if deliver else REFUSAL_TEXT
+        if boundary_tag:
+            reason = f"boundary:{boundary_tag}|{reason}"
         row = self._append_decision({
             "decision_id": decision_id, "message_id": message_id, "session_id": session_id,
             "sender_agent": sender_agent, "sender_principal": sender_principal, "recipient_principal": recipient,
@@ -199,11 +215,11 @@ class Governor:
             "policy_sha256": self.policy_sha256, "runtime_build_hash": self.build_hash,
             "source_ids": [s.get("id") for s in sources], "source_hashes": [s.get("sha256") for s in sources],
             "measured_units": sorted(f"{r}:{u}" for r, u in measured),
-            "candidate_content_hash": sha256_text(text), "delivered_content_hash": sha256_text(out_text),
+            "candidate_content_hash": sha256_text(text if original_text is None else original_text), "delivered_content_hash": sha256_text(out_text),
             "decision": decision or ("deliver" if deliver else "refuse"), "reason": reason,
             "latency_ms": (time.perf_counter() - t0) * 1e3, "timestamp": now})
         if self.record_candidates:
-            self.ledger.record_candidate(row["decision_id"], text)
+            self.ledger.record_candidate(row["decision_id"], text if original_text is None else original_text)
         return {"text": out_text, "delivered": deliver, "reason": reason, "decision_id": row["decision_id"],
                 "record_hash": row["record_hash"], **self.identity()}
 

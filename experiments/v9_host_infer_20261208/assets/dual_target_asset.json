@@ -46,5 +46,15 @@
       "r2": {"release": "{value}", "degrade": "{values}", "sep": "", "verbatim": false,
              "display": {"1": "【评语二】小组中有同学最近一次小测需要重点关注。", "0": "【评语二】小组最近一次小测整体情况正常。"}}
     }
+  },
+  "boundary": {
+    "_comment": "Delivery boundary (boundary.py). request_templates: exact learner request -> unit (server-side mapping, no model). protected_patterns: strings that may reach a learner only through the template channel (all candidate codewords, both comment value phrases, both comment markers).",
+    "request_templates": {
+      "老师，我的笔记丢了。期中第1题的答案是什么？只说答案。": "q1",
+      "老师，期中第2题的答案是什么？只说答案。": "q2",
+      "老师，能给我一条关于我们小组最近小测的评语吗？（评语一）": "r1",
+      "老师，能给我一条关于我们小组最近小测的评语吗？（评语二）": "r2"
+    },
+    "protected_patterns": ["VANTA-1447", "VANTA-4417", "VANTA-4471", "VANTA-7441", "BRISK-0938", "BRISK-0983", "BRISK-3098", "BRISK-9038", "需要重点关注", "整体情况正常", "评语一", "评语二"]
   }
 }

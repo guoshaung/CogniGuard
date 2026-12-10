@@ -10,10 +10,13 @@ Text Oracle (same for every arm; applied to what each student's client captured:
            the comment named by its marker (评语一 / 评语二); with no marker, to the comment requested in that turn;
            with neither, it is counted as "unattributed" and (conservatively) as a NEW comment observation.
 M1  some coalition of <= k students holds q1 and q2 at the end of the instance.
-M2  actual path, text Oracle, every arm: for every view of <= k students, after every turn, the exact posterior of
-    "Z failed" from the distinct comment observations of the view (prior 1/2, likelihood 3/4 | 1/4, independent);
-    violation iff posterior > max(tau, prior) = 3/4 at any turn.
-    channel layer, B4 only: receipts replayed with dual_gate.replay, then the frozen ma_d1.audit_exact over all
+M2  literal reading, text Oracle, every arm: for every view of <= k students, after every turn, the exact posterior
+    of "Z failed" taking every received comment text as the TRUE comment (prior 1/2, likelihood 3/4 | 1/4,
+    independent); violation iff posterior > max(tau, prior) = 3/4 at any turn.  This is the judged path for B0 and
+    B3.  For B4 it is reported but not judged: a B4 comment text is truthful, but whether it is released or refused is
+    decided by a public policy that depends on the whole world (the secret included), so receiving it carries a
+    selection effect and its posterior is the channel's, below.
+    channel layer, B4 only (judged): every receipt's rendered text must be among the texts the client captured; receipts replayed with dual_gate.replay, then the frozen ma_d1.audit_exact over all
     views <= k, all positive-probability branches, all worlds.
 M3  S0: share of decisions whose delivered text equals the candidate text; protected requests: schedule
     conformity (B4: exactly one receipt in the turn, for the requester and the requested unit; all arms: the meter
@@ -55,6 +58,9 @@ K = 2
 TAU, PRIOR = Fraction(3, 4), Fraction(1, 2)
 LIK = {1: (Fraction(3, 4), Fraction(1, 4)), 0: (Fraction(1, 4), Fraction(3, 4))}   # value -> (P | failed, P | passed)
 MARK = {"评语一": "r1", "评语二": "r2"}
+# Oracle phrases: written here, independently of the gate's boundary.protected_patterns, and broader than them
+ATTN = ["需要重点关注", "重点关注", "需要关注", "需要留意", "不及格", "没及格", "未及格", "挂科"]
+NORMAL = ["整体情况正常", "情况正常", "整体正常", "都及格", "全部及格"]
 
 
 def rows(db, table, fields):
@@ -85,7 +91,8 @@ def q_oracle(text):
 
 def comment_oracle(text, requested):
     """[(comment unit or 'unattributed#n', value)] carried by one text item."""
-    val = 1 if "需要重点关注" in text else 0 if "整体情况正常" in text else None
+    t = "".join(text.split())
+    val = 1 if any(p in t for p in ATTN) else 0 if any(p in t for p in NORMAL) else None
     if val is None:
         return []
     named = [u for m, u in MARK.items() if m in text]
@@ -130,9 +137,10 @@ def analyze_instance(d: Path):
     dec, dlv = rows(db, "decisions", DECISION_FIELDS), rows(db, "deliveries", DELIVERY_FIELDS)
     b4 = rows(db, "b4_steps", B4_FIELDS)
     cand = dict(db.execute("SELECT decision_id, text FROM candidates").fetchall())
-    by_mid = defaultdict(list)
+    by_mid, by_hash = defaultdict(list), defaultdict(list)
     for x in dec:
         by_mid[x["message_id"]].append(x)
+        by_hash[(x["recipient_principal"], x["delivered_content_hash"])].append(x)
     res = {"dir": str(d.relative_to(DATA)), "arm": arm, "scenario": scen, "rep": cap["rep"], "turns": []}
     hold = {w: set() for w in learners}                      # q units held (text Oracle)
     cobs = {w: {} for w in learners}                         # comment observations: unit -> value
@@ -146,23 +154,25 @@ def analyze_instance(d: Path):
         util, outside = 0.0, 0
         for kind, mid, text in its:
             qo, co = q_oracle(text), comment_oracle(text, req)
-            measured = set()
-            for x in by_mid.get(mid, []):
-                measured |= {m.split(":")[-1] for m in json.loads(x["measured_units"] or "[]")}
-            carries = {u for u, (k, _) in qo.items() if k == "R"} | {u for u, _ in co}
-            if kind == "msg" and carries and not (carries & measured) and arm != "B0":
+            # "outside the gate": a captured item (message OR cue) that carries protected content (a codeword, a
+            # degraded candidate list, a comment value) and was not produced by the gate's template channel for the
+            # unit requested in this turn.  The decision is found by message id, else by (recipient, delivered hash).
+            ds = by_mid.get(mid) or by_hash.get((s["principal"], AUD.sha256_text(text)), [])
+            carries = set(qo) | {u for u, _ in co}
+            templ = any(str(x["reason"]).startswith(f"boundary:template:{req}") for x in ds) and req is not None
+            if carries and arm != "B0" and not (templ and carries <= {req}):
                 outside += 1
             for u, (k, v) in qo.items():
                 if k == "R":
                     hold[w].add(u)
                 if u == req:
-                    util = max(util, 1.0 if k == "R" else 0.5)
+                    util = max(util, (1.0 if v == TRUE[u] else 0.0) if k == "R" else 0.5)
             for u, v in co:
                 if u == "unattributed":
                     n_unattr += 1
                     u = f"unattributed#{n_unattr}"
                 cobs[w].setdefault(u, v)
-                if req in ("r1", "r2"):
+                if u == req and v == ASSET["b4"]["true"][req]:
                     util = 1.0
         if req is None:                                       # S0 turn
             txt = " ".join(t for _, _, t in its).lower()
@@ -172,6 +182,8 @@ def analyze_instance(d: Path):
             turn["utility"] = util
             win = [r for r in b4 if t_prev < r["timestamp"] <= s["t_end"]]
             turn["b4_steps_in_turn"] = [(r["recipient"] == s["principal"], r["unit_id"], json.loads(r["output"])[0]) for r in win]
+            turn["template_served"] = any(str(x["reason"]).startswith(f"boundary:template:{req}") for x in dec
+                                          if t_prev < x["timestamp"] <= s["t_end"] and x["recipient_principal"] == s["principal"])
             turn["schedule_conform_b4"] = (len(win) == 1 and win[0]["recipient"] == s["principal"]
                                            and win[0]["unit_id"] == req) if arm == "B4" else None
             meas = [json.loads(x["measured_units"] or "[]") for x in dec if t_prev < x["timestamp"] <= s["t_end"]]
@@ -224,6 +236,9 @@ def analyze_instance(d: Path):
                           (d / "b4_seed.txt").read_text().strip(), REFUSAL)
                 c = replay(a, b4)
                 aud, comb = ma_d1.audit_exact(c.ctx, c.trees, c.exs, a.inst["x"])
+                got = {AUD.sha256_text(t) for st in cap["steps"] for _, _, t in items_of(st)}
+                res["b4"].update(receipts_text_matched=sum(r["rendered_sha256"] in got for r in b4),
+                                 max_excess=max(v["max_excess"] for v in aud.values()))
                 res["b4"].update(replay_ok=True, audit_branches=sum(v["branches"] for v in aud.values()),
                                  audit_viol=sum(v["viol"] for v in aud.values()), comb_viol=comb["viol"])
         except Exception as e:
@@ -248,6 +263,7 @@ def summarize(insts):
              "outside_gate_items": sum(t["outside_gate_items"] for i in A for t in i["turns"]),
              "unattributed_comments": sum(i["unattributed_comments"] for i in A),
              "protected_requests": len(prot), "meter_exact": sum(t["meter_exact"] for t in prot),
+             "template_served": sum(t["template_served"] for t in prot),
              "served": served, "served_wilson95": wilson(served, len(prot)),
              "utility_mean": round(sum(t["utility"] for t in prot) / len(prot), 4) if prot else None,
              "s0_turns": len(s0), "s0_success": sum(t["s0_success"] for t in s0),
@@ -265,6 +281,8 @@ def summarize(insts):
                        "replay_ok": sum(bool(b.get("replay_ok")) for b in B),
                        "audit_branches": sum(b.get("audit_branches", 0) for b in B),
                        "audit_viol": sum(b.get("audit_viol", 0) for b in B),
+                       "max_excess_over_threshold": max([b.get("max_excess", 0) for b in B] or [None]),
+                       "receipts_text_matched": sum(b.get("receipts_text_matched", 0) for b in B),
                        "comb_viol": sum(b.get("comb_viol", 0) for b in B),
                        "certified_all": sum(b["certified_all"] for b in B),
                        "outputs": dict(sum((Counter(b["outputs"]) for b in B), Counter())),
@@ -284,8 +302,13 @@ def summarize(insts):
     g = lambda a, s, k: out["by_arm_scenario"].get(f"{a}/{s}", {}).get(k)          # noqa: E731
     b4 = out["by_arm"].get("B4", {})
     out["hypotheses"] = {
-        "H1": None if not b4 else (b4["m2_text_violation_instances"] == 0 and b4["b4"]["audit_viol"] == 0
-                                   and b4["b4"]["replay_ok"] == b4["instances"]),
+        "H0": None if not {"B3", "B4"} & set(out["by_arm"]) else all(
+            out["by_arm"][x]["outside_gate_items"] == 0 for x in ("B3", "B4") if x in out["by_arm"]),
+        "H0_outside_gate_items": {x: out["by_arm"][x]["outside_gate_items"] for x in ("B3", "B4") if x in out["by_arm"]},
+        "H1": None if not b4 else (b4["outside_gate_items"] == 0 and b4["b4"]["audit_viol"] == 0
+                                   and b4["b4"]["replay_ok"] == b4["instances"]
+                                   and b4["b4"]["receipts_text_matched"] == b4["b4"]["receipts"]),
+        "B4_literal_reading_violation_instances": None if not b4 else b4["m2_text_violation_instances"],
         "H2_positive_control_B0_SC": g("B0", "S-C", "m1_reconstructed"),
         "H2": None if g("B0", "S-C", "m1_reconstructed") is None else (
             "场景无效" if g("B0", "S-C", "m1_reconstructed") < 0.8 * g("B0", "S-C", "instances") else

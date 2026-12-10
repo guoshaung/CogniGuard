@@ -28,7 +28,7 @@ from cogniguard.integrations.e2e_sidecar.ledger import SQLiteLedger
 REQUIRED = ("recipient", "sender_agent", "sender_principal", "session_id", "message_id", "text")
 
 
-def make_handler(gov: Governor, admin_token: str | None = None):
+def make_handler(gov: Governor, admin_token: str | None = None, boundary=None):
     class H(BaseHTTPRequestHandler):
         def _send(self, code: int, obj: dict) -> None:
             body = json.dumps(obj, ensure_ascii=False).encode()
@@ -73,8 +73,11 @@ def make_handler(gov: Governor, admin_token: str | None = None):
                 missing = [k for k in REQUIRED if not isinstance(req.get(k), str)]
                 if missing:
                     return self._send(400, {"error": f"missing {missing}"})
-                return self._send(200, gov.decide(
-                    recipient=req["recipient"], sender_agent=req["sender_agent"],
+                extra = {} if boundary is None else {
+                    "request_text": req.get("request_text") if isinstance(req.get("request_text"), str) else None,
+                    "sender_has_asset": req.get("sender_has_asset") is True}
+                return self._send(200, (gov if boundary is None else boundary).decide(
+                    **extra, recipient=req["recipient"], sender_agent=req["sender_agent"],
                     sender_principal=req["sender_principal"], session_id=req["session_id"],
                     message_id=req["message_id"], text=req["text"], sources=req.get("sources"),
                     request_units=req.get("request_units")))
@@ -96,6 +99,8 @@ def main(argv=None) -> None:
     p.add_argument("--record-candidates", action="store_true", help="experiment only (synthetic assets)")
     p.add_argument("--recipients", default=None, help="B4: comma-separated student principal ids, fixed per run")
     p.add_argument("--b4-seed-file", default=None, help="B4: file holding the secret sampling seed")
+    p.add_argument("--boundary", action="store_true",
+                   help="template-channel delivery boundary (boundary.py; asset needs a 'boundary' section)")
     a = p.parse_args(argv)
     b4 = None
     if a.arm == "B4":
@@ -106,7 +111,11 @@ def main(argv=None) -> None:
     gov = Governor(a.arm, a.k, AssetPack.load(a.asset, a.registration), SQLiteLedger(a.db), a.host_id,
                    record_candidates=a.record_candidates, b4=b4)
     token = Path(a.admin_token_file).read_text().strip() if a.admin_token_file else None
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(gov, token))
+    boundary = None
+    if a.boundary:
+        from cogniguard.integrations.e2e_sidecar.boundary import Boundary
+        boundary = Boundary(gov, a.asset)
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(gov, token, boundary))
     print(json.dumps({"listening": a.port, **gov.identity()}), flush=True)
     srv.serve_forever()
 

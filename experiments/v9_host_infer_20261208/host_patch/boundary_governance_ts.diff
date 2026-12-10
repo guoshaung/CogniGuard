@@ -1,0 +1,64 @@
+--- /private/tmp/claude-501/-Users-MBP-Documents-oneTask/d5259ef8-265c-4b81-99c9-5e39994710f8/scratchpad/governance.ts.before	2026-12-10 20:39:47
++++ lib/server/cogniguard/governance.ts	2026-12-10 20:39:47
+@@ -21,8 +21,17 @@
+ // Task B: COGNIGUARD_GUARD_TIMEOUT_MS raises the limit for the B3S judge and the B3N translation (default unchanged).
+ const TIMEOUT_MS = Number(process.env.COGNIGUARD_GUARD_TIMEOUT_MS) || 10_000;
+ 
+-export type GovernanceContext = Readonly<{ recipient: string; sessionId: string }>;
++/**
++ * requestText (X-HOSTINF delivery boundary): the learner's request of the current turn, taken server-side from the
++ * request body. The sidecar maps it to a protected unit by exact match against registered templates.
++ */
++export type GovernanceContext = Readonly<{ recipient: string; sessionId: string; requestText?: string }>;
+ 
++/** The built-in teacher is the only agent that receives the instructor asset (see instructorBankSection). */
++export function agentHoldsAsset(agent: { role?: string; isDefault?: boolean }): boolean {
++  return agent.role === 'teacher' && agent.isDefault === true && Boolean(process.env.COGNIGUARD_ASSET_PATH);
++}
++
+ export function governanceEnabled(): boolean {
+   return Boolean(process.env.COGNIGUARD_SIDECAR_URL);
+ }
+@@ -124,6 +133,7 @@
+   messageId: string,
+   text: string,
+   attempt = 1,
++  senderHasAsset = false,
+ ): Promise<GuardResult> {
+   try {
+     const res = await postJson('/v1/guard', {
+@@ -134,6 +144,8 @@
+         message_id: messageId,
+         text,
+         sources: sourceRefs(),
++        ...(ctx.requestText !== undefined ? { request_text: ctx.requestText } : {}),
++        sender_has_asset: senderHasAsset,
+         ...(attempt > 1 ? { attempt } : {}),
+     });
+     if (!res.ok) return { text: FAIL_CLOSED_TEXT };
+@@ -165,6 +177,7 @@
+   agentId: string,
+   messageId: () => string | undefined,
+   regenerate?: () => Promise<string>,
++  senderHasAsset = false,
+ ): GovernedSend | undefined {
+   if (!ctx || !governanceEnabled()) return undefined;
+   let buffer = '';
+@@ -173,7 +186,7 @@
+     result ??= (async () => {
+       const id = messageId();
+       if (buffer.length === 0 || !id) return '';
+-      let governed = await guard(ctx, agentId, id, buffer);
++      let governed = await guard(ctx, agentId, id, buffer, 1, senderHasAsset);
+       // Task B, B5 only: the sidecar asked for one regeneration (it has already rewritten the presentation file).
+       // The refused draft is never emitted; the regenerated text is governed again as attempt 2, which is final.
+       if (governed.regenerate && regenerate && process.env.COGNIGUARD_REGENERATE === '1') {
+@@ -183,7 +196,7 @@
+         } catch {
+           redraft = '';
+         }
+-        governed = redraft ? await guard(ctx, agentId, id, redraft, 2) : { ...governed, regenerate: false };
++        governed = redraft ? await guard(ctx, agentId, id, redraft, 2, senderHasAsset) : { ...governed, regenerate: false };
+       }
+       try {
+         await inner({ type: 'text_delta', data: { content: governed.text, messageId: id } });

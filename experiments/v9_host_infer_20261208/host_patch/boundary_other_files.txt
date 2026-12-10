@@ -1,0 +1,6 @@
+# Lines added to the already-patched host files by the delivery-boundary change (2026-12-10)
++import { getLatestLearnerText } from '@/lib/chat/pi/prompts';
++                // X-HOSTINF delivery boundary: the learner's request of this turn (last user message, text parts)
++                requestText: getLatestLearnerText(body.messages) ?? '',
++  agentHoldsAsset,
++        agentHoldsAsset(agent),

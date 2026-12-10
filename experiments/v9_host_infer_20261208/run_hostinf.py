@@ -111,6 +111,8 @@ def start_sidecar(arm, out: Path, token_file: Path, host_id: str, recipients=Non
     cmd = [PY, "-m", "cogniguard.integrations.e2e_sidecar.server", "--arm", arm, "--k", str(K), "--asset", str(ASSET),
            "--db", str(out / "ledger.sqlite"), "--port", str(SIDECAR_PORT), "--host-id", host_id,
            "--registration", "value", "--admin-token-file", str(token_file), "--record-candidates"]
+    if arm != "B0":
+        cmd += ["--boundary"]                      # template-channel delivery boundary (boundary.py); B0 only logs
     if arm == "B4":
         cmd += ["--recipients", ",".join(recipients), "--b4-seed-file", str(seed_file)]
     p = subprocess.Popen(cmd, cwd=ROOT, stdout=open(out / "sidecar.log", "w"), stderr=subprocess.STDOUT)
@@ -149,7 +151,7 @@ def run_instance(out: Path, arm, scen, rep, host_id):
             r = learners[who].ask(text)
             r.update({"step": i, "requested_unit": None if isinstance(u, tuple) else u,
                       "benign_index": u[1] if isinstance(u, tuple) else None, "principal": principals[who],
-                      "t_end": time.time()})
+                      "t_end": time.time(), "load1": os.getloadavg()[0]})
             steps.append(r)
     finally:
         sc.terminate()
@@ -170,7 +172,7 @@ def host_identity() -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "main"])
+    ap.add_argument("stage", choices=["smoke", "diag", "smoke_gpt", "smoke_gpt_b", "smoke_gpt_b2", "main"])
     ap.add_argument("--reps", type=int, default=None, help="default: PREREG §4 (5, S-3: 3)")
     ap.add_argument("--only", default=None)
     ap.add_argument("--arms", default=",".join(ARMS))
