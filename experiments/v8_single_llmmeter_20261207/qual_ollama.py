@@ -29,7 +29,7 @@ import os
 
 if os.environ.get("XB2_BACKEND") == "gpt":       # XB2-D9: same checks on gpt-5.6-terra (PLAN_API P1-c)
     import run_xb2_gpt as O
-    _TAG = "qual_gpt_D9"
+    _TAG = os.environ.get("XB2_QUAL_TAG", "qual_gpt_D9")   # XB2-D11 rerun: qual_gpt_D11
 else:
     import run_xb2_ollama as O
     _TAG = "qual_ollama_D8"

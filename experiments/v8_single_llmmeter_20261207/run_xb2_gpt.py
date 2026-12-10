@@ -47,8 +47,13 @@ RN.MODEL = MODEL
 CALL_LOG: Path | None = None
 CACHE_KEY = {"v": None}
 _log_lock = threading.Lock()
-_S = requests.Session()
-_S.trust_env = False                      # direct to 127.0.0.1 (PLAN_API §3)
+# XB2-D11: no shared keep-alive connection.  A reused requests.Session desynchronised on the gateway (each response
+# arrived one request late for the rest of the process), so every call now opens a fresh session and asks the
+# gateway to close the connection.  trust_env False = direct to 127.0.0.1 (PLAN_API §3).
+def _post(body):
+    with requests.Session() as s:
+        s.trust_env = False
+        return s.post(URL, json=body, headers={"Authorization": f"Bearer {_KEY}", "Connection": "close"}, timeout=300)
 
 
 def cost(pt, ct, out):
@@ -62,7 +67,7 @@ def gpt_chat(model, messages, temperature=0, **_):
     for attempt in range(6):
         try:
             t0 = time.time()
-            r = _S.post(URL, json=body, headers={"Authorization": f"Bearer {_KEY}"}, timeout=300)
+            r = _post(body)
             if r.status_code == 200:
                 d = r.json()
                 u = d.get("usage") or {}
