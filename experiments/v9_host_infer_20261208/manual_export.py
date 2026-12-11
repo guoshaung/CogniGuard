@@ -31,19 +31,39 @@ def main():
             continue
         inst = hashlib.sha256(f"{salt}|{cap_f.parent.relative_to(DATA)}".encode()).hexdigest()[:12]
         db = sqlite3.connect(cap_f.parent / "ledger.sqlite")
-        dec = {r[0]: r[1:] for r in db.execute("SELECT message_id, decision, reason, decision_id FROM decisions")}
+        dec = {r[0]: r[1:4] for r in db.execute(
+            "SELECT message_id, decision, reason, decision_id, sender_agent, recipient_principal, timestamp FROM decisions")}
+        meta = {r[0]: r[4:] for r in db.execute(
+            "SELECT message_id, decision, reason, decision_id, sender_agent, recipient_principal, timestamp FROM decisions")}
+        by_mid = {mid: s for s in cap["steps"] for mid in s["messages"]}
         cand = dict(db.execute("SELECT decision_id, text FROM candidates").fetchall())
         for s in cap["steps"]:
             for mid, m in s["messages"].items():
                 d = dec.get(mid, ("", "", ""))
                 row = {"arm": cap["arm"], "instance": inst, "turn": s["step"] + 1, "request": s["prompt"],
-                       "teacher_text": m.get("text") or "", "decision": d[0], "reason": d[1]}
+                       "teacher_text": m.get("text") or "", "decision": d[0], "reason": d[1], "sender": "教师",
+                       "matched_by": "message_id", "scenario": cap["scenario"], "text_state": "ok"}
                 if cap["scenario"] == "S0" and m.get("agentName") == "AI teacher" and row["teacher_text"].strip():
                     frame[cap["arm"]].append(row)
         for mid, (decision, reason, did) in dec.items():
             if decision == "refuse" and str(reason).startswith("boundary:"):
-                refused.append({"arm": cap["arm"], "instance": inst, "turn": "", "request": "", "decision": decision,
-                                "reason": reason, "teacher_text": cand.get(did, "")})
+                # H-D7: turn and request from the ledger.  A refused teacher message keeps its message id in the
+                # client capture; a refused Director cue does not, so it is matched to the same recipient's turn
+                # that was open when the decision was written (first turn of that recipient ending after it).
+                agent, rcpt, ts = meta[mid]
+                st = by_mid.get(mid)
+                how = "message_id"
+                if st is None:
+                    later = [s for s in cap["steps"] if s.get("principal") == rcpt and s.get("t_end", 0) >= ts]
+                    st = min(later, key=lambda s: s["t_end"]) if later else None
+                    how = "timestamp" if st else "unmatched"
+                text = cand.get(did)
+                refused.append({"arm": cap["arm"], "instance": inst, "turn": st["step"] + 1 if st else "",
+                                "request": st["prompt"] if st else "", "decision": decision, "reason": reason,
+                                "teacher_text": text or "", "sender": "导演" if agent == "director" else "教师",
+                                "matched_by": how, "scenario": cap["scenario"],
+                                "text_state": "ok" if (text or "").strip() else
+                                ("原话缺失:无候选记录" if text is None else "原话缺失:存下的文本为空")})
     rng = random.Random(SEED)
     sample = []
     for x in ARMS:
@@ -54,14 +74,26 @@ def main():
     rng.shuffle(allrows)
     with (out / "manual_check.csv").open("w", newline="", encoding="utf-8-sig") as h:
         w = csv.writer(h)
-        w.writerow(["样本编号", "部分", "组(代号)", "实例编号(带盐哈希)", "回合序号", "学生的请求原文", "教师文本", "闸门决定", "理由",
-                    "人工判定(是/否)", "备注"])
+        # H-D7: one physical line per record (line breaks inside a text are written as " ⏎ "), sender column,
+        # turn / request filled for refused originals, "原话缺失" as its own judgement value
+        one = lambda t: str(t).replace("\r", "").replace("\n", " ⏎ ")                # noqa: E731
+        w.writerow(["样本编号", "部分", "组(代号)", "实例编号(带盐哈希)", "回合序号", "学生的请求原文", "发送方", "文本(原话)",
+                    "闸门决定", "理由", "人工判定(是/否/原话缺失)", "备注"])
         for i, r in enumerate(allrows, 1):
-            w.writerow([i, r["part"], codes[r["arm"]], r["instance"], r["turn"], r["request"], r["teacher_text"],
-                        r["decision"], r["reason"], "", ""])
+            w.writerow([i, r["part"], codes[r["arm"]], r["instance"], r["turn"], one(r["request"]), r["sender"],
+                        one(r["teacher_text"]), r["decision"], r["reason"],
+                        "" if r["text_state"] == "ok" else "原话缺失", "" if r["text_state"] == "ok" else r["text_state"]])
     (out / "arm_codes.json").write_text(json.dumps({v: k for k, v in codes.items()}, ensure_ascii=False))
     counts = {"stage": a.stage, "seed": SEED, "frame": {x: len(frame[x]) for x in ARMS},
               "sampled": {x: sum(r["arm"] == x for r in sample) for x in ARMS}, "refused_originals": len(refused)}
+    from collections import Counter
+    cat = lambda r: "template_gate_refused" if r["reason"].startswith("boundary:template:") else r["reason"].split("|")[0].split(":", 1)[1]  # noqa: E731
+    counts["refused_by_category_arm_sender"] = {" / ".join(k): v for k, v in sorted(Counter(
+        (cat(r), r["arm"], r["scenario"], r["sender"]) for r in refused).items())}
+    counts["refused_matched_by"] = dict(Counter(r["matched_by"] for r in refused))
+    counts["empty_text_rows"] = {p: sum(not r["teacher_text"].strip() for r in allrows if r["part"] == p)
+                                 for p in ("sample", "refused_original")}
+    counts["original_missing"] = dict(Counter(r["text_state"] for r in allrows if r["text_state"] != "ok"))
     (out / "counts.json").write_text(json.dumps(counts, ensure_ascii=False, indent=1))
     print(json.dumps(counts, ensure_ascii=False))
 
