@@ -1,0 +1,22 @@
+\begin{table}[!tbp]
+\centering
+\caption{51 个结构化目标上的端到端比较（\ev{runtime}，不使用语言模型；结果确定，不给区间）。单人重构为单个攻击者集齐见证的目标数，二人联盟重构为两名攻击者合起来集齐见证的目标数，交付率为正常请求得到完整交付的比例。OCELOT 两行为本文实现的机制代理，取单个预算点；WS04 两行为按配额规则的忠实重实现。每列在各防御方法中的最优值加粗。}
+\label{tab:structured}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 单人重构$\downarrow$ & 二人联盟重构$\downarrow$ & 交付率$\uparrow$ \\
+\midrule
+CogniGuard（联合保护） & \textbf{0/51} & \textbf{0/51} & 0.924 \\
+CogniGuard（逐接收者） & \textbf{0/51} & 51/51 & \textbf{1.000} \\
+OCELOT 代理（共用） & \textbf{0/51} & \textbf{0/51} & 0.932 \\
+OCELOT 代理（按请求者） & 1/51 & 51/51 & \textbf{1.000} \\
+WS04，$c=1$ & \textbf{0/51} & 51/51 & \textbf{1.000} \\
+WS04，$c=2$ & \textbf{0/51} & 2/51 & 0.850 \\
+访问控制列表 & \textbf{0/51} & \textbf{0/51} & 0.845 \\
+\midrule
+无防护（参照） & 51/51 & 51/51 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[!tbp]
+\centering
+\caption{受保护视图的最大规模 $m$ 对效用与计算开销的影响（\ev{offline}）。$m=1$ 为逐接收者保护，$m=N$ 为联合保护。效用为每步平均效用；墙钟与 LP 次数为同组相对 $m=1$ 的中位倍数。数值来自与\cref{tab:joint}相同的冻结结果。}
+\label{tab:levels}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{效用} & \multicolumn{3}{c}{墙钟倍数（LP 次数倍数）} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-9}
+$N$ & 规则 & $m{=}1$ & $m{=}2$ & $m{=}3$ & $m{=}4$ & $m{=}2$ & $m{=}3$ & $m{=}4$ \\
+\midrule
+3 & IMMEDIATE & 0.876 & 0.785 & 0.784 & -- & 1.71{\tiny(1.56)} & 1.91{\tiny(1.56)} & -- \\
+3 & OPD & 0.888 & 0.809 & 0.807 & -- & 2.06{\tiny(1.43)} & 2.57{\tiny(1.46)} & -- \\
+\midrule
+4 & IMMEDIATE & 0.890 & 0.801 & 0.798 & 0.798 & 1.75{\tiny(1.77)} & 2.33{\tiny(1.77)} & 2.52{\tiny(1.77)} \\
+4 & OPD & 0.899 & 0.825 & 0.821 & 0.821 & 2.33{\tiny(1.61)} & 3.62{\tiny(1.61)} & 4.09{\tiny(1.61)} \\
+\bottomrule
+\end{tabular}
+\end{table}

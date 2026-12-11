@@ -49,6 +49,12 @@ def main(out):
     fig = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{v8_opd_ci\.pdf\}.*?\\end\{figure\}", sec, re.S)
     sec = sec[: fig.start()] + r"\input{../results/opd_table}" + sec[fig.end():]
     sec = sec.replace("fig:opd", "tab:opd")
+    # author 12-11: figures whose content is a handful of numbers become tables
+    for figname, tab in (("v8_joint", "joint_table"), ("v8_levels", "levels_table"), ("v8_structured", "structured_table")):
+        f = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{" + figname + r"\.pdf\}.*?\\end\{figure\}", sec, re.S)
+        sec = sec[: f.start()] + r"\input{../results/" + tab + "}" + sec[f.end():]
+    for lab in ("joint", "levels", "structured"):
+        sec = re.sub(r"\\cref\{fig:" + lab + r"\}[ab]?", lambda m: r"\cref{tab:" + lab + "}", sec)
     # author 12-11: the per-turn accumulation plot (v8_host_turns) is removed; it is not referenced in the text
     t = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{v8_host_turns\.pdf\}.*?\\end\{figure\}\s*", sec, re.S)
     sec = sec[: t.start()] + sec[t.end():]

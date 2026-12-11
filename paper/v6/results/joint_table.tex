@@ -1,0 +1,20 @@
+\begin{table}[!tbp]
+\centering
+\caption{联合保护与逐接收者保护（\ev{offline}；$N=3$ 时 542 个评测对，$N=4$ 时 464 个）。效用为每步平均效用；$\Delta U$ 为逐接收者保护减联合保护，括号内为配对 bootstrap 95\% 区间。违规列为逐接收者保护下至少在一个二人视图上出现该类违规的评测对数（占评测对的 65\%--81\%）；联合保护下全部视图的两类违规均为 0。}
+\label{tab:joint}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{效用} & \multicolumn{2}{c}{逐接收者保护下的违规} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+$N$ & 规则 & 逐接收者 & 联合 & $\Delta U$ & 概率 & 组合 \\
+\midrule
+3 & IMMEDIATE & 0.876 & 0.784 & 0.092\,{\tiny(0.08, 0.10)} & 441/542 & 382/542 \\
+3 & OPD & 0.888 & 0.807 & 0.081\,{\tiny(0.07, 0.09)} & 401/542 & 365/542 \\
+\midrule
+4 & IMMEDIATE & 0.890 & 0.798 & 0.092\,{\tiny(0.08, 0.10)} & 371/464 & 318/464 \\
+4 & OPD & 0.899 & 0.821 & 0.078\,{\tiny(0.07, 0.09)} & 334/464 & 300/464 \\
+\bottomrule
+\end{tabular}
+\end{table}

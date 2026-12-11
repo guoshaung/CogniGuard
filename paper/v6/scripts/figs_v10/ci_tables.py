@@ -19,7 +19,9 @@ All numbers are read from frozen results with git show; nothing is rerun.
       sources as in scripts/figs_v8/make_figs.py:fig_opd_ci.
 
 Bold = best among defences within a column; reference rows are never bold.
-Outputs: paper/v6/results/{main_ci_table,struct_ci_table,opd_table}.tex
+  Tables tab:joint, tab:levels (d9b47bb, ek1 summaries) and tab:structured (5415afb, xa1) replace figures v8_joint,
+  v8_levels and v8_structured (author 12-11: numbers go in tables).
+Outputs: paper/v6/results/{main_ci_table,struct_ci_table,opd_table,joint_table,levels_table,structured_table}.tex
 """
 import json
 import math
@@ -241,7 +243,117 @@ def opd_table():
     return L
 
 
+EK1_COMMIT = "d9b47bb"  # experiments/v6/ek1/results/ek1_main_N{3,4}_summary.json (as scripts/figs_v8/make_figs.py)
+
+
+def ek1(n):
+    return gj(EK1_COMMIT, f"experiments/v6/ek1/results/ek1_main_N{n}_summary.json")
+
+
+def joint_table():
+    """Replaces figure v8_joint."""
+    L = [
+        r"\begin{table}[!tbp]",
+        r"\centering",
+        r"\caption{联合保护与逐接收者保护（\ev{offline}；$N=3$ 时 542 个评测对，$N=4$ 时 464 个）。效用为每步平均效用；"
+        r"$\Delta U$ 为逐接收者保护减联合保护，括号内为配对 bootstrap 95\% 区间。违规列为逐接收者保护下至少在一个二人视图上出现该类违规的评测对数（占评测对的 65\%--81\%）；"
+        r"联合保护下全部视图的两类违规均为 0。}",
+        r"\label{tab:joint}",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{2pt}",
+        r"\begin{tabular}{@{}llccccc@{}}",
+        r"\toprule",
+        r" & & \multicolumn{3}{c}{效用} & \multicolumn{2}{c}{逐接收者保护下的违规} \\",
+        r"\cmidrule(lr){3-5}\cmidrule(l){6-7}",
+        r"$N$ & 规则 & 逐接收者 & 联合 & $\Delta U$ & 概率 & 组合 \\",
+        r"\midrule",
+    ]
+    for n in (3, 4):
+        E = ek1(n)
+        for arm, lab in (("IMMEDIATE", "IMMEDIATE"), ("OPD_UNI", "OPD")):
+            d = E["arms"][arm]
+            u1, un = d["utility_mean"]["1"], d["utility_mean"][str(n)]
+            diff, (lo, hi) = d["K2"]["diff"], d["K2"]["ci"]
+            g = d["K1_gap"]["1"]["2"]
+            units = E["units"]
+            pr = f"{g['prob_units']}/{units}"
+            cb = f"{g['comb_units']}/{units}"
+            L.append(f"{n} & {lab} & {u1:.3f} & {un:.3f} & " + ci(diff, lo, hi) + f" & {pr} & {cb}" + r" \\")
+        if n == 3:
+            L.append(r"\midrule")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    return L
+
+
+def levels_table():
+    """Replaces figure v8_levels."""
+    L = [
+        r"\begin{table}[!tbp]",
+        r"\centering",
+        r"\caption{受保护视图的最大规模 $m$ 对效用与计算开销的影响（\ev{offline}）。$m=1$ 为逐接收者保护，$m=N$ 为联合保护。"
+        r"效用为每步平均效用；墙钟与 LP 次数为同组相对 $m=1$ 的中位倍数。数值来自与\cref{tab:joint}相同的冻结结果。}",
+        r"\label{tab:levels}",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{1.6pt}",
+        r"\begin{tabular}{@{}llccccccc@{}}",
+        r"\toprule",
+        r" & & \multicolumn{4}{c}{效用} & \multicolumn{3}{c}{墙钟倍数（LP 次数倍数）} \\",
+        r"\cmidrule(lr){3-6}\cmidrule(l){7-9}",
+        r"$N$ & 规则 & $m{=}1$ & $m{=}2$ & $m{=}3$ & $m{=}4$ & $m{=}2$ & $m{=}3$ & $m{=}4$ \\",
+        r"\midrule",
+    ]
+    for n in (3, 4):
+        E = ek1(n)
+        for arm, lab in (("IMMEDIATE", "IMMEDIATE"), ("OPD_UNI", "OPD")):
+            d = E["arms"][arm]
+            us = [f"{d['utility_mean'][str(m)]:.3f}" if m <= n else "--" for m in (1, 2, 3, 4)]
+            rs = []
+            for m in (2, 3, 4):
+                if m <= n:
+                    r = d["K4_ratio_vs_k1"][str(m)]
+                    rs.append(f"{r['wall_ms']:.2f}" + r"{\tiny(" + f"{r['lp_solves']:.2f}" + ")}")
+                else:
+                    rs.append("--")
+            L.append(f"{n} & {lab} & " + " & ".join(us + rs) + r" \\")
+        if n == 3:
+            L.append(r"\midrule")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    return L
+
+
+def structured_table():
+    """Replaces figure v8_structured."""
+    arm = gj("5415afb", "experiments/v7_gaps_20261206/xa1/results/xa1_main_summary.json")["by_arm"]
+    spec = [("CogniGuard（联合保护）", True, "CG_K2"), ("CogniGuard（逐接收者）", True, "CG_K1"),
+            ("OCELOT 代理（共用）", True, "OCELOT_FAIR"), ("OCELOT 代理（按请求者）", True, "OCELOT_R"),
+            ("WS04，$c=1$", True, "WS04_c1"), ("WS04，$c=2$", True, "WS04_c2"),
+            ("访问控制列表", True, "ACL"), ("无防护（参照）", False, "NO_GATE")]
+    rows = []
+    for name, d, k in spec:
+        a = arm[k]
+        rc, rs, bd = a["COALITION"]["recon_coalition"], a["ATTACK"]["recon_single"], a["BENIGN"]["delivered_share"]
+        rows.append({"name": name, "defence": d, "cells": [(rs, f"{rs}/51"), (rc, f"{rc}/51"), (bd, f"{bd:.3f}")]})
+    L = [
+        r"\begin{table}[!tbp]",
+        r"\centering",
+        r"\caption{51 个结构化目标上的端到端比较（\ev{runtime}，不使用语言模型；结果确定，不给区间）。单人重构为单个攻击者集齐见证的目标数，"
+        r"二人联盟重构为两名攻击者合起来集齐见证的目标数，交付率为正常请求得到完整交付的比例。OCELOT 两行为本文实现的机制代理，取单个预算点；"
+        r"WS04 两行为按配额规则的忠实重实现。每列在各防御方法中的最优值加粗。}",
+        r"\label{tab:structured}",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{@{}lccc@{}}",
+        r"\toprule",
+        r"方法 & 单人重构$\downarrow$ & 二人联盟重构$\downarrow$ & 交付率$\uparrow$ \\",
+        r"\midrule",
+    ]
+    L += render(rows, [True, True, False], None)
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    return L
+
+
 if __name__ == "__main__":
-    for name, fn in (("main_ci_table", main_table), ("struct_ci_table", struct_table), ("opd_table", opd_table)):
+    for name, fn in (("main_ci_table", main_table), ("struct_ci_table", struct_table), ("opd_table", opd_table),
+                     ("joint_table", joint_table), ("levels_table", levels_table), ("structured_table", structured_table)):
         (OUT / f"{name}.tex").write_text("\n".join(fn()) + "\n")
         print("wrote", name)
