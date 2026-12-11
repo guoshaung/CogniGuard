@@ -49,6 +49,9 @@ def main(out):
     fig = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{v8_opd_ci\.pdf\}.*?\\end\{figure\}", sec, re.S)
     sec = sec[: fig.start()] + r"\input{../results/opd_table}" + sec[fig.end():]
     sec = sec.replace("fig:opd", "tab:opd")
+    # author 12-11: the per-turn accumulation plot (v8_host_turns) is removed; it is not referenced in the text
+    t = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{v8_host_turns\.pdf\}.*?\\end\{figure\}\s*", sec, re.S)
+    sec = sec[: t.start()] + sec[t.end():]
     pre = pre.replace(r"\externaldocument[S-]{../cn/supp}", r"\externaldocument[S-]{../cn/supp}" + "\n" + r"\externaldocument{../cn/main}")
     doc = (pre + r"\begin{document}" + "\n"
            + r"{\centering\Large 第 5 节 实验评估（预览，工作稿）\par\vspace{2pt}{\small 表中“待测”为正在运行的实验；置信区间一律在表内给出。}\par\vspace{6pt}}" + "\n"

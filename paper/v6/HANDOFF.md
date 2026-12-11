@@ -72,7 +72,7 @@ API 累计约 123 美元（硬上限 850）。
 | AgentLeak | 暂停 | 不动 |
 | X-H2（GSM8K 宿主资产） | 不运行；偏离已记录（`exp/v8-l3-xh2` @ `68abc10`，`DEVIATIONS_XH2.md` D1） | 无 |
 | 注入测量、跨端 2×2 | 暂缓 | 不动 |
-| 写作 | 草稿；12-11 起草 `v9_additions.tex` 第 L 节（带区间主表 `tab:main-ci`、`tab:struct-ci`，OPD 森林图改为表 `tab:opd`，Agent Mosaic 与 X-CU 的方法与设置）。预览：`python3 paper/v6/scripts/figs_v10/build_exp_preview.py OUT` | X-CU、Agent Mosaic 出结果后重跑 `scripts/figs_v10/ci_tables.py` 填“待测”格；证据齐后改摘要、贡献、引言、图 1，草稿并入正文，英文稿，ESWA 格式项。**作者要求：置信区间一律在表内以“点估计（区间）”给出，不画点线图** |
+| 写作 | 草稿；12-11 起草 `v9_additions.tex` 第 L 节（带区间主表 `tab:main-ci`、`tab:struct-ci`，OPD 森林图改为表 `tab:opd`，Agent Mosaic 与 X-CU 的方法与设置）。预览：`python3 paper/v6/scripts/figs_v10/build_exp_preview.py OUT` | X-CU、Agent Mosaic 出结果后重跑 `scripts/figs_v10/ci_tables.py` 填“待测”格；证据齐后改摘要、贡献、引言、图 1，草稿并入正文，英文稿，ESWA 格式项。**作者要求：置信区间一律在表内以“点估计（区间）”给出，不画点线图**；12-11 作者决定删去图 `v8_host_turns`（学生提问轮次累积图，正文未引用），其余图的去留待定，配色暂不改 |
 
 若不补第二个外部组合基准，摘要中“优于现有智能体防御”与任何“多个基准、泛化”的说法必须删去，只能写“在 Sum Leaks 派生的合谋场景上”；“知识保护”在实验中只有合成资产支撑。
 
