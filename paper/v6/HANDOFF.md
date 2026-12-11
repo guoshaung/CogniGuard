@@ -10,7 +10,7 @@
 | “实验加速” `session_01JhShUfuoQg4KRWxR2wnwGu` | 作者的 Mac，另可 SSH 到一台 Windows GPU 机 | 一切需要调用模型或本地数据的实验 |
 
 - **读本地：** `get_session` 与 `list_events`（kinds 用 `["assistant"]`，输出太大时解析保存的文件）。也可 `git fetch origin` 看它推上来的分支。
-- **给本地发任务：** 作者已授权由云端直接转发。第一次 `send_message` 会被拒并给出 `content_digest`，调用 `confirm_repository_trust` 让作者在卡片上允许，然后重发。上一会话因日志过长无法完成这一步，所以才换会话。
+- **给本地发任务：** 作者已授权由云端直接转发。作者已于 12-11 在卡片上授权（本会话 `session_01JhShUfzG4DvwqTFCs7e7om`）；新会话若再被拒，按拒绝信息里的 `content_digest` 调 `confirm_repository_trust` 再授权一次。
 - 本地会话的上下文已接近上限，发给它的任务要写成不依赖前文也能执行的完整说明。要求它用中文回复。
 - 云端不调用任何模型，没有密钥；网络只允许 arxiv.org、ScienceDirect、Elsevier、GitHub 与包管理器，HuggingFace 不通。
 
@@ -65,10 +65,10 @@ API 累计约 123 美元（硬上限 850）。
 
 | 项目 | 状态 | 下一步 |
 |---|---|---|
-| Agent Mosaic（正向，作者标注的组合结论） | 附录 A 已由作者转发（12-11）。本地已锁定划分（开发 6 例、测试 24 例），正在开发集上跑有效性检查与冒烟 | 云端审核冒烟与预注册草案，要点见第 8 节 |
-| MosaicLeaks（反向，端到端可行性） | 已随附录 A 发出，排在 Agent Mosaic 之后 | 限时一天、10 美元，卡住就停 |
+| Agent Mosaic（正向，作者标注的组合结论） | 本地已交有效性检查、开发集冒烟与预注册草案（`exp/v14-mosaic` @ `b39039b`）。冒烟：全局账本联盟恢复 0、正常问题答对率 0.47；云端审核建议 5 处待定项全按默认 | 等作者定 5 处待定项并标 20 条人工核对表（Mac `handoff/agent_mosaic_manual_check_dev.csv`），然后冻结跑测试集（约 9 美元）；冻结时把判官模型换为 gpt-5.6-terra 记为偏离 |
+| MosaicLeaks（反向，端到端可行性） | 停在两处卡点（无 Qwen3-Embedding-4B 端点；智能体依赖 PipelineRL 训练栈），0 调用；报告 `exp/v14-mosaic` @ `ba90c39` | 云端建议暂停，反向维持形式化实例与封闭世界演示；等作者决定 |
 | 宿主推断人工核查 | 等作者标注 | 作者标完发回本地，本地合并计数 |
-| X-CU 正常请求完成率 | 草案未冻结 | 作者说要做再推进；不做则删掉“与 CDI 综合持平”，改写成“CDI 改写了 2,877 条，其可用性未评估” |
+| X-CU 正常请求完成率 | 作者 12-11 决定做；任务已发本地（还原核对、60 条标注样本、判官格式试跑） | 本地把标注 CSV 放到 Mac `handoff/`，作者标完告诉云端，云端转告本地封存，再等作者确认冻结 |
 | AgentLeak | 暂停 | 不动 |
 | X-H2（GSM8K 宿主资产） | 不运行；偏离已记录（`exp/v8-l3-xh2` @ `68abc10`，`DEVIATIONS_XH2.md` D1） | 无 |
 | 注入测量、跨端 2×2 | 暂缓 | 不动 |
