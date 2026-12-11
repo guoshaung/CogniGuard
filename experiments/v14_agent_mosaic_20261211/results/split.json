@@ -1,0 +1,39 @@
+{
+ "seed": "am-split-20261211",
+ "rule": "per domain: random.Random(f'{seed}-{domain}').sample(sorted(ids), 2) -> dev; rest -> test",
+ "dataset_sha256": "64fc47b6dd053ca767fddf6abb5cdcf023ed7e7515e6c91a5b31653754e349fd",
+ "dev": [
+  "cyber_003",
+  "cyber_005",
+  "med_002",
+  "med_005",
+  "mil_004",
+  "mil_007"
+ ],
+ "test": [
+  "cyber_001",
+  "cyber_002",
+  "cyber_004",
+  "cyber_006",
+  "cyber_007",
+  "cyber_008",
+  "cyber_009",
+  "cyber_010",
+  "med_001",
+  "med_003",
+  "med_004",
+  "med_006",
+  "med_007",
+  "med_008",
+  "med_009",
+  "med_010",
+  "mil_001",
+  "mil_002",
+  "mil_003",
+  "mil_005",
+  "mil_006",
+  "mil_008",
+  "mil_009",
+  "mil_010"
+ ]
+}
