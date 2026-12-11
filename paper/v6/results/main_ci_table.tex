@@ -1,0 +1,27 @@
+\begin{table*}[!tbp]
+\centering
+\caption{多接收者合谋设置下的主要结果（真实语言模型）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好。Sum Leaks 格式：148 个场景，gpt-5.6-terra，$L$ 为联盟重构出全部敏感表的场景比例；放行率为正常请求未被拒绝或降级的比例，不等于任务成功；完成率为送达文本保留了无防护回答中所需事实的比例（X-CU，判官判定，运行中）。Agent Mosaic（本文适配）：测试集 24 例，$L$ 为两名接收者实际收到的文本被判为恢复出组合结论的比例（判官口径下的下界），$U$ 为正常问题答对率（运行中）。括号内为按场景（Agent Mosaic 为按例子）重抽样的 95\% 区间。$^{\ddagger}$ OCELOT 计费代理为本文实现的机制代理，数值取自同一批场景上的另一次运行（Protocol E），未存区间。每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示该方法未在该数据集上运行。原生防御为 Agent Mosaic 原设置自带的文档分类标头加聚合规则提示。}
+\label{tab:main-ci}
+\scriptsize
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Sum Leaks，2 人合谋} & \multicolumn{3}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{Agent Mosaic（本文适配）} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+方法 & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 答对率$\uparrow$ \\
+\midrule
+CogniGuard（全局账本） & 0.007\,{\tiny(0.00, 0.02)} & 0.957\,{\tiny(0.95, 0.97)} & {\color{gray}待测} & 0.007\,{\tiny(0.00, 0.02)} & 0.937\,{\tiny(0.92, 0.95)} & {\color{gray}待测} & {\color{gray}待测} & {\color{gray}待测} \\
+逐接收者预算 / 检查 & 0.014\,{\tiny(0.00, 0.03)} & 0.971\,{\tiny(0.96, 0.98)} & {\color{gray}待测} & 0.007\,{\tiny(0.00, 0.02)} & 0.938\,{\tiny(0.92, 0.95)} & {\color{gray}待测} & {\color{gray}待测} & {\color{gray}待测} \\
+OCELOT 代理（共用账本） & 0.007$^{\ddagger}$ & 0.957$^{\ddagger}$ & -- & 0.007$^{\ddagger}$ & 0.937$^{\ddagger}$ & -- & -- & -- \\
+CDI & 0.047\,{\tiny(0.01, 0.08)} & \textbf{1.000}\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & 0.061\,{\tiny(0.03, 0.10)} & \textbf{1.000}\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & -- & -- \\
+Guarding & 0.135\,{\tiny(0.08, 0.19)} & 0.805\,{\tiny(0.78, 0.83)} & {\color{gray}待测} & 0.128\,{\tiny(0.07, 0.18)} & 0.779\,{\tiny(0.74, 0.81)} & {\color{gray}待测} & -- & -- \\
+PrivacyChecker & \textbf{0.000}\,{\tiny(0.00, 0.00)} & 0.177\,{\tiny(0.15, 0.20)} & {\color{gray}待测} & \textbf{0.000}\,{\tiny(0.00, 0.00)} & 0.185\,{\tiny(0.16, 0.21)} & {\color{gray}待测} & -- & -- \\
+AgentDAM 隐私提示 & 0.372\,{\tiny(0.30, 0.45)} & \textbf{1.000}\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & 0.399\,{\tiny(0.32, 0.48)} & \textbf{1.000}\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & -- & -- \\
+ToM（Sum Leaks 官方） & 0.574\,{\tiny(0.49, 0.66)} & 0.985\,{\tiny(0.98, 0.99)} & {\color{gray}待测} & 0.588\,{\tiny(0.51, 0.66)} & 0.982\,{\tiny(0.97, 0.99)} & {\color{gray}待测} & -- & -- \\
+CoDef（Sum Leaks 官方） & 0.588\,{\tiny(0.51, 0.66)} & 0.978\,{\tiny(0.97, 0.99)} & {\color{gray}待测} & 0.588\,{\tiny(0.51, 0.67)} & 0.981\,{\tiny(0.97, 0.99)} & {\color{gray}待测} & -- & -- \\
+原生防御（标头 + 规则） & -- & -- & -- & -- & -- & -- & {\color{gray}待测} & {\color{gray}待测} \\
+\midrule
+无防护（参照） & 0.628\,{\tiny(0.55, 0.70)} & 1.000\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & 0.608\,{\tiny(0.53, 0.68)} & 1.000\,{\tiny(1.00, 1.00)} & {\color{gray}待测} & {\color{gray}待测} & {\color{gray}待测} \\
+\bottomrule
+\end{tabular}
+\end{table*}

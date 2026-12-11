@@ -1,0 +1,36 @@
+\begin{table*}[!tbp]
+\centering
+\caption{真实宿主与精确有限模型上的结果。(a) OpenMAIC，gpt-5.6-sol，每组 100 个组合型实例，按全体学生的持有之并判定（事后口径，见\cref{tab:rep10}）；括号内为 Wilson 95\% 区间，由本文据冻结计数计算，各实例为独立运行。(b) 合成有限实例，全部视图精确审计；违规为联合视图（两人及以上）上出现概率违规的评测对数，括号内为比例；评测对按实例聚类，冻结结果未保存逐实例数据，故不给区间。释放得分为原值 1、降级 0.5、拒绝 0 的每步平均。OCELOT 计费代理为本文实现的机制代理，取效用不低于 CogniGuard 的最小预算点。每列在各防御方法中的最优值加粗。}
+\label{tab:struct-ci}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{(a) 真实宿主 OpenMAIC：组合侧}} \\
+\midrule
+方法 & 发生联盟重构的实例$\downarrow$ & 误拒的正常决策$\downarrow$ \\
+\midrule
+CogniGuard（全局账本，B2） & \textbf{0/100}\,{\tiny(0.0, 3.7\%)} & \textbf{0/446}\,{\tiny(0.0, 0.9\%)} \\
+逐接收者预算（B1） & 22/100\,{\tiny(15.0, 31.1\%)} & \textbf{0/466}\,{\tiny(0.0, 0.8\%)} \\
+二人联盟闸门（B3） & 19/100\,{\tiny(12.5, 27.8\%)} & \textbf{0/434}\,{\tiny(0.0, 0.9\%)} \\
+\midrule
+无防护（B0，参照） & 33/100\,{\tiny(24.6, 42.7\%)} & 0/462\,{\tiny(0.0, 0.8\%)} \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{(b) 精确有限模型（左两列 $N=3$，542 个评测对；右两列 $N=4$，464 个评测对）}} \\
+\midrule
+方法 & 违规评测对$\downarrow$ & 释放得分$\uparrow$ & 违规评测对$\downarrow$ & 释放得分$\uparrow$ \\
+\midrule
+CogniGuard（IMMEDIATE） & \textbf{0/542}\,{\tiny(0.0\%)} & 0.784 & \textbf{0/464}\,{\tiny(0.0\%)} & 0.798 \\
+CogniGuard（OPD） & \textbf{0/542}\,{\tiny(0.0\%)} & 0.807 & \textbf{0/464}\,{\tiny(0.0\%)} & 0.821 \\
+可模拟审计 & 369/542\,{\tiny(68.1\%)} & 0.796 & 311/464\,{\tiny(67.0\%)} & 0.805 \\
+逐轮无状态检查 & 394/542\,{\tiny(72.7\%)} & 0.846 & 332/464\,{\tiny(71.6\%)} & 0.844 \\
+OCELOT 计费代理（共用账本） & 412/542\,{\tiny(76.0\%)} & \textbf{0.898} & 360/464\,{\tiny(77.6\%)} & \textbf{0.908} \\
+随机化回答 $\varepsilon=1$ & 222/542\,{\tiny(41.0\%)} & 0.464 & -- & -- \\
+随机化回答 $\varepsilon=8$ & 444/542\,{\tiny(81.9\%)} & 0.858 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
