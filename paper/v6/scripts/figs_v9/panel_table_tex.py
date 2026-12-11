@@ -75,7 +75,7 @@ def main():
            r"\caption{按实验设置整理的主要结果。各面板沿用该设置自己的指标，数值只在同一面板的同一列内比较。"
            r"(a) 正常放行率为正常请求未被拒绝或降级的比例，不等于任务成功率。(b) 合法任务成功率由 Sum Leaks 官方判官判定。"
            r"(c) 按全体学生的持有之并判定，属事后口径。(d) 违规为联合视图（两人及以上）上出现推断越界的评测对比例；释放得分为原值 1、降级 0.5、拒绝 0 的每步平均。"
-           r"(e) 纯结构评估，不经过文本。OCELOT 计费代理为本文实现的机制代理。每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示未在该设置下运行。}",
+           r"(e) 纯结构评估，不经过文本，只含组合约束，推断约束未参与。OCELOT 计费代理为本文实现的机制代理。每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示未在该设置下运行。}",
            r"\label{tab:panels}", r"\footnotesize", r"\setlength{\tabcolsep}{3.5pt}"]
 
     # (a)
@@ -158,7 +158,7 @@ def main():
         return sum(xs) / len(xs)
     rows = [(f"$N={N}$", True, [cs(N, "violation_rate"), cs(N, "FAR_normal"), cs(N, "lat_p95_ms")]) for N in (20, 60, 100, 200)]
     L = [r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
-         r"\multicolumn{4}{@{}l}{\textbf{(e) 班级规模：CogniGuard 全局账本，合成结构数据，每个规模 10 个种子}} \\", r"\midrule",
+         r"\multicolumn{4}{@{}l}{\textbf{(e) 班级规模（仅组合侧）：CogniGuard 全局账本，合成结构数据，每个规模 10 个种子}} \\", r"\midrule",
          r"接收者数 & 合谋小组得逞比例$\downarrow$ & 正常请求未获完整内容$\downarrow$ & 单次判定 p95（ms） \\", r"\midrule"]
     for n, _, v in rows:
         L.append(f"{n} & {v[0]:.3f} & {v[1]:.3f} & {v[2]:.2f}" + r" \\")
