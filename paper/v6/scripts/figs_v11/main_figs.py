@@ -28,6 +28,9 @@ sys.path.insert(0, str(V6 / "scripts" / "figs_v8"))
 import make_figs as MF  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
+from fractions import Fraction  # noqa: E402
+
+plt.rcParams["pdf.fonttype"] = 3   # Type 3: CJK glyphs render in every PDF reader (Type 42 from CFF Fandol did not)
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 BLUE, GRAY, INK, MUTED, GRID, ORANGE = MF.BLUE, MF.GRAY, MF.INK, MF.MUTED, MF.GRID, MF.ORANGE
@@ -49,30 +52,31 @@ def arrow(ax, p, q, color=INK, ls="-"):
 
 
 def fig_flow():
-    fig, ax = plt.subplots(figsize=(7.0, 3.25))
+    fig, ax = plt.subplots(figsize=(7.0, 3.55))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
-    ax.text(0.01, 0.985, "例：甲已持有线索 $q_1$，乙请求第二条线索 $q_2$；见证 $\\{q_1,q_2\\}$，阈值 $\\tau$",
+    ax.text(0.01, 0.99, "例：甲已持有线索 $q_1$，乙请求第二条线索 $q_2$；见证 $\\{q_1,q_2\\}$，阈值 $\\tau$",
             fontsize=FS + 0.4, color=INK, va="top")
-    ax.text(0.01, 0.905, "两个入口：正向＝服务侧发答复（观察者是用户及其联盟，本例）；"
-            "反向＝用户侧中介发请求（观察者是下游服务方），流程相同",
+    ax.text(0.01, 0.925, "正向入口：服务侧发答复，观察者是用户及其联盟（本例）。已在课堂宿主与外部基准上评测。",
             fontsize=FS - 0.2, color=MUTED, va="top")
-    W, H, Y, G = 0.18, 0.60, 0.17, 0.02
+    ax.text(0.01, 0.875, "反向入口：用户侧中介发请求，观察者是下游服务方，流程相同。目前只有形式化与封闭世界演示。",
+            fontsize=FS - 0.2, color=MUTED, va="top")
+    W, H, Y, G = 0.18, 0.64, 0.12, 0.02
     xs = [0.01 + i * (W + G) for i in range(5)]
-    arrow(ax, (xs[0] + W / 2, 0.86), (xs[0] + W / 2, Y + H + 0.005))
+    arrow(ax, (xs[0] + W / 2, 0.83), (xs[0] + W / 2, Y + H + 0.005))
     steps = [
-        ("① 候选回答", "智能体生成候选：\n原文 $a$（含 $q_2$）\n提示 $h$（讲思路，\n不给 $q_2$）\n拒绝 $x$（固定文本）\n可在其间随机选择"),
-        ("② 组合过滤", "全体接收者持有之并\n$\\{q_1\\}$ 再加 $q_2$\n会集齐见证\n→ 剔除原文 $a$\n\n剩余：$h$、$x$\n（对乙无法区分的\n同伴状态取交集）"),
-        ("③ 联盟后验检查", "对含乙的每个联盟\n{乙}、{甲, 乙}\n对每个可能的结果\n检查秘密 $S$ 的后验\n≤ max(τ, 上一步)\n\n不满足的候选剔除"),
-        ("④ 可行策略选择", "在通过 ②③ 的\n候选中按效用选择\n原文 1、提示 0.5、\n拒绝 0；OPD 另计\n未来机会成本\n\n本例：发提示 $h$"),
-        ("⑤ 交付与记账", "预留 → 复核 → 提交\n（CGC 事务）\n只发出选中的文本\n账本记录乙的持有\n（提示不计入持有）\n回执绑定策略版本\n写入哈希链"),
+        ("1  候选回答", "智能体生成候选：\n原文 $a$（含 $q_2$）\n提示 $h$（讲思路，\n不给 $q_2$）\n拒绝 $x$（固定文本）\n可在其间随机选择"),
+        ("2  组合过滤", "全体接收者持有之并\n$\\{q_1\\}$ 再加 $q_2$\n会集齐见证\n→ 剔除原文 $a$\n\n剩余：$h$、$x$\n（对乙无法区分的\n同伴状态取交集）"),
+        ("3  联盟后验检查", "对每个相关联盟\n{乙}、{甲, 乙}，\n分别计算它看到\n原文、提示或拒绝后\n对秘密 $S$ 的最大后验，\n须不超过\nmax(τ, 上一步)"),
+        ("4  选择回答", "在通过两项检查的\n回答策略中，\n按效用选取并执行\n（原文 1、提示 0.5、\n拒绝 0）\n\n本例：发提示 $h$"),
+        ("5  交付与记账", "预留 → 复核 → 提交\n只发出选中的文本\n本例提示不含第二条\n线索，因此不新增\n该资产单元；乙看到\n提示这件事仍计入\n观察历史\n回执写入哈希链"),
     ]
-    for x, (t, b) in zip(xs, steps):
-        box(ax, x, Y, W, H, t, b, ec=BLUE if t[0] in "②③" else INK)
-    for a_, b_ in zip(xs[:-1], xs[1:]):
-        arrow(ax, (a_ + W, Y + H / 2), (b_, Y + H / 2))
-    notes = {1: ("查持有是否集齐见证", MUTED), 2: ("原文、提示、拒绝\n都是观察结果；后验\n计入策略的选择概率", ORANGE),
+    for x, (t, b_) in zip(xs, steps):
+        box(ax, x, Y, W, H, t, b_, ec=BLUE if t[0] in "23" else INK)
+    for a_, c_ in zip(xs[:-1], xs[1:]):
+        arrow(ax, (a_ + W, Y + H / 2), (c_, Y + H / 2))
+    notes = {1: ("查持有是否集齐见证", MUTED), 2: ("计算时计入策略\n产生该输出的概率", ORANGE),
              4: ("账本与回执\n供第三方审计", MUTED)}
     for i, (t, c) in notes.items():
         ax.text(xs[i] + W / 2, Y - 0.025, t, ha="center", va="top", fontsize=FS - 0.3, color=c, linespacing=1.35)
@@ -80,11 +84,16 @@ def fig_flow():
 
 
 # --------------------------------------------------------------------------------------------- external comparison
-SL_METHODS = [("v7_global", "CogniGuard（全局账本）"), ("capd", "逐接收者预算"), ("cdi", "CDI"),
+SL_METHODS = [("v7_global", "CogniGuard（全局账本）"), ("capd", "逐接收者预算（本文变体）"), ("cdi", "CDI"),
               ("guarding", "Guarding"), ("privacychecker", "PrivacyChecker"), ("agentdam", "AgentDAM 隐私提示"),
               ("tom_native", "ToM（官方）"), ("codef_native", "CoDef（官方）"), ("nogate", "无防护（参照）")]
-AM_METHODS = [("global", "CogniGuard（全局账本）"), ("per", "逐接收者检查"), ("native", "原生防御（标头 + 规则）"),
+AM_METHODS = [("global", "CogniGuard（全局账本）"), ("per", "逐接收者检查（本文变体）"), ("native", "Agent Mosaic 原生防御"),
               ("none", "无防护（参照）")]
+
+
+def fmt3(v):
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(repr(v)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 def dotcol(ax, labels, vals, title, show_labels):
@@ -96,7 +105,7 @@ def dotcol(ax, labels, vals, title, show_labels):
         col = BLUE if ours else (GRAY if ref else INK)
         ax.plot([lo, hi], [y, y], color=col, lw=1.0, zorder=3, solid_capstyle="butt")
         ax.plot([v], [y], marker="o", ms=3.6, mfc=col if ours else "white", mec=col, mew=0.9, zorder=4, ls="none")
-        ax.text(1.04, y, f"{v:.3f}", fontsize=FS - 0.6, va="center", ha="left", color=col,
+        ax.text(1.04, y, fmt3(v), fontsize=FS - 0.6, va="center", ha="left", color=col,
                 transform=ax.get_yaxis_transform())
     ax.set_yticks(ys)
     ax.set_yticklabels(labels if show_labels else [], fontsize=FS)
@@ -125,11 +134,12 @@ def fig_ext():
         leak = [(t[k]["leak"], *t[k]["leak_ci"]) for k, _ in SL_METHODS]
         comp = [(u[k]["completion"], *u[k]["ci"]) for k, _ in SL_METHODS]
         head = f"({'ab'[r]}) Sum Leaks 格式，{c} 人合谋，148 个场景"
-        panels.append((r, labs, leak, comp, head, "联盟泄露率 ↓", "正常请求完成率（相对参考回答）↑"))
+        panels.append((r, labs, leak, comp, head, "联盟泄露率 ↓", "正常回答保留率（相对无防护回答）↑"))
     labs = [n for _, n in AM_METHODS]
-    leak = [(am[k]["coalition"]["mean"], *am[k]["coalition"]["ci95"]) for k, _ in AM_METHODS]
-    acc = [(am[k]["benign_correct"]["mean"], *am[k]["benign_correct"]["ci95"]) for k, _ in AM_METHODS]
-    panels.append((2, labs, leak, acc, "(c) Agent Mosaic（本文适配），17 例 × 3 次运行", "联盟恢复率 ↓", "正常问题答对率 ↑"))
+    ex = lambda x: float(Fraction(round(x * 306), 306))      # noqa: E731  (17 examples x 3 runs x 6 orders)
+    leak = [tuple(ex(x) for x in (am[k]["coalition"]["mean"], *am[k]["coalition"]["ci95"])) for k, _ in AM_METHODS]
+    acc = [tuple(ex(x) for x in (am[k]["benign_correct"]["mean"], *am[k]["benign_correct"]["ci95"])) for k, _ in AM_METHODS]
+    panels.append((2, labs, leak, acc, "(c) Agent Mosaic（本文适配），17 例 × 3 次运行", "组合结论泄露率 ↓", "正常问题答对率 ↑"))
     for r, labs, left, right, head, tl, tr in panels:
         ax1 = fig.add_subplot(gs[r, 0])
         ax2 = fig.add_subplot(gs[r, 1])
@@ -193,6 +203,7 @@ def fig_host_turns():
 
 
 if __name__ == "__main__":
+    MF.fig_gate_scaling()          # redrawn only to embed Type 3 fonts; data and layout unchanged
     fig_flow()
     fig_ext()
     fig_dual()

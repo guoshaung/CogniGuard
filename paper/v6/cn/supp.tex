@@ -416,6 +416,14 @@ OCELOT，共用 & $B=1$ & 0.766 & 190 / 356 & 321 & 142 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\columnwidth]{compare_external.pdf}
+\caption{推断泄露侧的外部比较（$N=3$，542 个评测对，全部视图审计；$\varepsilon$ 随机化回答用与精确审计逐项一致的浮点审计，其余方法用精确审计）。纵轴为在某个规模不小于 2 的视图上出现概率违规的评测对比例。预算类方法画出整个参数网格：点为网格取值，线段为相邻预算的随机混合。min-entropy 预算为 OCELOT 计费规则的机制代理（本文实现），图中只画共用账本；按请求者账本与各点数值见\cref{tab:xp}。}
+\label{fig:compare}
+\end{figure}
+
+
 \subsection{CGC 消融的设置与计数}\label{app:cgc}
 本实验使用宿主 sidecar 的真实运行时组件（放行闸门、带哈希链的 SQLite 账本、策略版本登记与审计中的证据检查）和合成请求，每组只去掉 CGC 的一个环节（\cref{tab:cgc}）。并发场景中，2 或 3 名学生同时各请求同一见证的不同单元，授权与发出之间的延迟 $d\in\{0,5\}$\,ms，每格 300 次；版本变更场景在授权与提交之间（W1）或提交与宿主交付记录之间（W2）提升策略版本，每格 200 次；篡改场景对 20 条已完成的决策记录分别做五种篡改，每种 50 次。预注册的五项判定均成立。
 

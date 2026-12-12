@@ -1,49 +1,27 @@
-"""Preview PDF of section 5 with the 12-12 figures (method flow, external comparison, host per-turn).
+"""Stand-alone preview PDF: the method flow figure, then section 5 of cn/main.tex as it stands.
 
     python3 paper/v6/scripts/figs_v11/build_preview_v11.py OUT_DIR
 
-Runs scripts/figs_v10/build_exp_preview.py into OUT_DIR, then patches OUT_DIR/work/exp_preview.tex:
-  * the method-section flow figure (v11_flow) is shown first, as it would appear in section 4;
-  * fig:compare (budget curves) is removed from section 5 (to be moved to the supplement / mechanism analysis);
-  * fig:ext (v11_ext) is inserted before the Agent Mosaic subsection;
-  * fig:host-turns (v11_host_turns) is inserted after tab:rep10.
-fig:dual (v11_dual) is already in cn/main.tex. Nothing in the repository is modified.
+Section 5 is taken verbatim from cn/main.tex (the tables, figures and texts are in the manuscript itself since 12-12);
+the flow figure (v11_flow, intended for section 4) is placed first. Labels of the other sections and of the
+supplement resolve through compiled copies of cn/main.tex and cn/supp.tex. Nothing in the repository is modified.
 Run scripts/figs_v10/ci_tables.py and scripts/figs_v11/main_figs.py first.
 """
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "figs_v10"))
-import build_exp_preview as B  # noqa: E402
+V6 = Path(__file__).resolve().parents[2]
 
 FLOW = r"""
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{v11_flow.pdf}
-\caption{CogniGuard 对一条回答的处理流程（方法节主图，预览）。例子为甲已持有线索 $q_1$、乙请求第二条线索 $q_2$。② 组合过滤在全体接收者的持有之并上检查见证，对请求者无法区分的同伴状态取交集；③ 对含请求者的每个联盟，把原文、提示与拒绝都当作观察结果，按策略选中各输出的概率计算后验；④ 在通过两项检查的候选中按效用选择；⑤ 以 CGC 事务交付，并记账、写回执。反向端点（用户侧中介发出请求，观察者为下游服务方）使用同一流程。}
+\caption{CogniGuard 对一条回答的处理流程（方法节主图）。例子为甲已持有线索 $q_1$、乙请求第二条线索 $q_2$。步骤 2 在全体接收者的持有之并上检查见证，对请求者无法区分的同伴状态取交集；步骤 3 对每个相关联盟，分别计算它看到原文、提示或拒绝后对秘密的最大后验，计算时计入策略产生该输出的概率；步骤 4 在通过两项检查的回答策略中按效用选取并执行；步骤 5 以交付事务发出选中的文本并记账。本例的提示不含第二条线索，因此不新增该资产单元，但乙看到提示这件事仍计入观察历史。反向端点（用户侧中介发出请求，观察者为下游服务方）使用同一流程，目前只有形式化与封闭世界演示。}
 \label{fig:flow}
 \end{figure*}
-"""
-
-EXT = r"""
-\begin{figure*}[!tbp]
-\centering
-\includegraphics[width=0.94\textwidth]{v11_ext.pdf}
-\caption{与外部防御的比较。(a)(b) Sum Leaks 格式，148 个场景，gpt-5.6-terra；左列为联盟泄露率，右列为正常请求完成率（以无防护回答为参考，判官判定；无防护组的 1.000 由评分规则决定，不等于问题被客观答对）。(c) Agent Mosaic（本文适配），测试集中满足组合前提的 17 例，每例 3 次运行；左列为两名接收者实际收到的文本被判恢复出组合结论的比例（判官口径下的下界），右列为正常问题答对率。线段为 95\% 区间（Sum Leaks 按场景、Agent Mosaic 按例子重抽样），实心点为 CogniGuard。OCELOT 计费代理（本文实现）取自另一次运行、没有区间，未画出，数值见\cref{tab:main-ci}。作图脚本 \texttt{scripts/figs\_v11/main\_figs.py}。}
-\label{fig:ext}
-\end{figure*}
-"""
-
-TURNS = r"""
-\begin{figure}[!tb]
-\centering
-\includegraphics[width=\columnwidth]{v11_host_turns.pdf}
-\caption{OpenMAIC 上的逐轮累计重构（\ev{real-host}，gpt-5.6-sol，每组 100 个实例）。纵轴为截至该轮已重构资产的实例比例，按全体学生的持有之并判定，属事后分析；交互不足 4 轮的实例以其终态计入此后各轮。第 4 轮的值与\cref{tab:rep10}的重构实例数一致（逐实例终态与冻结分析 400/400 一致）。数据 \texttt{results/host\_turns.json}，作图脚本 \texttt{scripts/figs\_v11/main\_figs.py}。}
-\label{fig:host-turns}
-\end{figure}
 """
 
 
@@ -53,29 +31,38 @@ def run(cmd, cwd):
 
 def main(out):
     out = Path(out).resolve()
-    B.main(out)
+    for d in ("cn", "work"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    for name in ("figures", "results", "refs.bib"):
+        link = out / name
+        if not link.exists():
+            link.symlink_to(V6 / name)
+    shutil.copy(V6 / "cn/supp.tex", out / "cn/supp.tex")
+    shutil.copy(V6 / "cn/main.tex", out / "cn/main.tex")
+    for _ in range(2):
+        run(["xelatex", "-interaction=nonstopmode", "supp.tex"], out / "cn")
+        run(["xelatex", "-interaction=nonstopmode", "main.tex"], out / "cn")
+    main_tex = (V6 / "cn/main.tex").read_text()
+    pre = main_tex[: main_tex.index(r"\begin{document}")]
+    sec = main_tex[main_tex.index(r"\section{实验评估}"): main_tex.index(r"\section{系统实现与运行展示}")]
+    # labels of the other sections come from the compiled manuscript; those defined in the preview itself are dropped
+    # from that copy so that nothing is defined twice
+    own = set(re.findall(r"\\label\{([^}]+)\}", sec + FLOW))
+    for inc in re.findall(r"\\input\{\.\./results/([^}]+)\}", sec):
+        own |= set(re.findall(r"\\label\{([^}]+)\}", (V6 / "results" / f"{inc}.tex").read_text()))
+    aux = (out / "cn/main.aux").read_text().splitlines()
+    keep = [l for l in aux if not (l.startswith("\\newlabel{") and l[len("\\newlabel{"):].split("}")[0].split("@cref")[0] in own)]
+    (out / "cn/main_ext.aux").write_text("\n".join(keep) + "\n")
+    pre = pre.replace(r"\externaldocument[S-]{../cn/supp}", r"\externaldocument[S-]{../cn/supp}" + "\n" + r"\externaldocument{../cn/main_ext}")
+    doc = (pre + r"\begin{document}" + "\n"
+           + r"{\centering\Large CogniGuard 方法主图与第 5 节实验评估（预览）\par\vspace{6pt}}" + "\n"
+           + FLOW + "\n" + r"\setcounter{section}{4}" + "\n" + sec
+           + "\n\\bibliographystyle{elsarticle-harv}\n\\bibliography{../refs}\n\\end{document}\n")
     w = out / "work"
-    tex = (w / "exp_preview.tex").read_text()
-    # flow figure first
-    i = tex.index(r"\setcounter{section}{4}")
-    tex = tex[:i] + FLOW + "\n" + tex[i:]
-    # drop fig:compare
-    m = re.search(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{compare_external\.pdf\}.*?\\end\{figure\}\s*",
-                  tex, re.S)
-    tex = tex[: m.start()] + tex[m.end():]
-    tex = re.sub(r"[（(]\\cref\{fig:compare\}[）)]", "", tex)
-    tex = tex.replace(r"\cref{fig:compare}", "补充材料中的预算曲线图")
-    # external comparison before the Agent Mosaic subsection
-    anchor = r"\subsubsection{外部组合基准：Agent Mosaic（本文适配）}"
-    tex = tex.replace(anchor, EXT + "\n" + anchor, 1)
-    # per-turn host figure after tab:rep10
-    k = tex.index(r"\label{tab:rep10}")
-    e = tex.index(r"\end{table", k)
-    e = tex.index("}", tex.index("}", e) + 1) if False else tex.index("\n", e)
-    tex = tex[: e + 1] + TURNS + tex[e + 1:]
-    (w / "exp_preview.tex").write_text(tex)
+    (w / "exp_preview.tex").write_text(doc)
     run(["xelatex", "-interaction=nonstopmode", "exp_preview.tex"], w)
     run(["bibtex", "exp_preview"], w)
+    rc = 0
     for _ in range(2):
         rc = run(["xelatex", "-interaction=nonstopmode", "exp_preview.tex"], w)
     print("pdf:", w / "exp_preview.pdf", "exit", rc)

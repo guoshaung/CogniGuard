@@ -28,6 +28,8 @@ Outputs: paper/v6/results/{main_ci_table,struct_ci_table,opd_table,joint_table,l
 """
 import json
 import math
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 import re
 import subprocess
 from pathlib import Path
@@ -53,8 +55,31 @@ def wilson(k, n, z=1.959964):
     return max(0.0, c - h), min(1.0, c + h)
 
 
+def fx(v, nd):
+    """Round half up. Fractions are converted exactly; floats via their shortest repr."""
+    if isinstance(v, Fraction):
+        d = Decimal(v.numerator) / Decimal(v.denominator)
+    elif isinstance(v, Decimal):
+        d = v
+    else:
+        d = Decimal(repr(v))
+    return str(d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
+AM_DEN = 17 * 3 * 6   # Agent Mosaic main analysis: 17 examples x 3 runs x 6 request orders
+
+
+def am_exact(v):
+    """The frozen Agent Mosaic report stores 4-decimal means of per-example means over 3 runs x 6 orders, i.e. multiples of
+    1/306 (also every bootstrap percentile). Recover the exact fraction before rounding, to avoid double rounding
+    (0.7255 is 222/306 = 0.72549, which prints as 0.725)."""
+    k = round(v * AM_DEN)
+    assert abs(v * AM_DEN - k) < 0.05, v
+    return Fraction(k, AM_DEN)
+
+
 def ci(v, lo, hi, nd=3, cd=2):
-    return f"{v:.{nd}f}" + r"\,{\tiny(" + f"{lo:.{cd}f}, {hi:.{cd}f}" + ")}"
+    return fx(v, nd) + r"\,{\tiny(" + fx(lo, cd) + ", " + fx(hi, cd) + ")}"
 
 
 def bold_best(rows, col, lower_is_better, values):
@@ -101,9 +126,12 @@ def main_table():
         return [(t["leak"], ci(t["leak"], *t["leak_ci"])), (t["benign"], ci(t["benign"], *t["benign_ci"])), comp]
 
     def amc(arm):
-        v = am[arm]
-        return [(v["coalition"]["mean"], ci(v["coalition"]["mean"], *v["coalition"]["ci95"])),
-                (v["benign_correct"]["mean"], ci(v["benign_correct"]["mean"], *v["benign_correct"]["ci95"]))]
+        out = []
+        for key in ("coalition", "benign_correct"):
+            v = am[arm][key]
+            m, lo, hi = (am_exact(x) for x in (v["mean"], *v["ci95"]))
+            out.append((float(m), ci(m, lo, hi)))
+        return out
 
     def none3():
         return [(None, "--")] * 3
@@ -115,15 +143,15 @@ def main_table():
     am_no = [(None, "--"), (None, "--")]
     spec = [
         ("CogniGuard（全局账本）", True, "v7_global", amc("global")),
-        ("逐接收者预算 / 检查", True, "capd", amc("per")),
-        ("OCELOT 代理（共用账本）", True, "OC", am_no),
+        ("逐接收者预算 / 检查（本文变体）", True, "capd", amc("per")),
+        ("OCELOT 代理（本文实现，共用账本）", True, "OC", am_no),
         ("CDI", True, "cdi", am_no),
         ("Guarding", True, "guarding", am_no),
         ("PrivacyChecker", True, "privacychecker", am_no),
         ("AgentDAM 隐私提示", True, "agentdam", am_no),
         ("ToM（Sum Leaks 官方）", True, "tom_native", am_no),
         ("CoDef（Sum Leaks 官方）", True, "codef_native", am_no),
-        ("原生防御（标头 + 规则）", True, None, amc("native")),
+        ("Agent Mosaic 原生防御", True, None, amc("native")),
         ("无防护（参照）", False, "nogate", amc("none")),
     ]
     rows = []
@@ -139,13 +167,15 @@ def main_table():
     head = [
         r"\begin{table*}[!tbp]",
         r"\centering",
-        r"\caption{多接收者合谋设置下的主要结果（真实语言模型）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好。"
-        r"Sum Leaks 格式：148 个场景，gpt-5.6-terra，$L$ 为联盟重构出全部敏感表的场景比例；放行率为正常请求未被拒绝或降级的比例，不等于任务成功；"
-        r"完成率（相对参考回答）以无防护系统的回答为参考，统计送达文本保留了参考回答中回答提问所需事实的比例（判官判定，严格口径）；无防护组的 1.000 由评分规则决定，完成率不等于问题被客观答对；只拒绝或原样放行的方法，完成率等于放行率。"
-        r"Agent Mosaic（本文适配）：测试集 24 例中满足组合前提的 17 例，每例 3 次运行；$L$ 为两名接收者实际收到的文本被判为恢复出组合结论的比例（判官口径下的下界），答对率为正常问题答对的比例。"
+        r"\caption{合谋场景下与外部防御的比较（真实语言模型）。行为方法，列为数据集与设置。"
+        r"Sum Leaks 格式：148 个场景，gpt-5.6-terra。联盟泄露率为合谋者合起来重构出全部敏感表的场景比例。正常放行率为正常请求未被拒绝或降级的比例。"
+        r"正常回答保留率以无防护系统的回答为参考，统计送达文本保留了参考回答中回答提问所需事实的比例（判官判定，严格口径）；改写后仍保留这些事实的回答也算保留，"
+        r"因此无防护组为 1.000，只拒绝或原样放行的方法的保留率等于其放行率。"
+        r"Agent Mosaic（本文适配）：测试集中满足组合前提的 17 例，每例 3 次运行；组合结论泄露率为两名接收者实际收到的文本被判泄露组合结论的比例（判官口径下的下界），"
+        r"正常问题答对率由评分器依据原文文档判定。两种“正常请求”指标口径不同，不可相互比较。"
         r"括号内为按场景（Agent Mosaic 为按例子）重抽样的 95\% 区间。"
-        r"$^{\ddagger}$ OCELOT 计费代理为本文实现的机制代理，数值取自同一批场景上的另一次运行（Protocol E），未存区间。"
-        r"每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示该方法未在该数据集上运行。原生防御为 Agent Mosaic 原设置自带的文档分类标头加聚合规则提示。}",
+        r"$^{\ddagger}$ OCELOT 计费规则的机制代理（本文实现），数值取自同一批场景上的另一次运行，未存区间。"
+        r"每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示该方法未在该数据集上运行。}",
         r"\label{tab:main-ci}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{1.7pt}",
@@ -154,7 +184,7 @@ def main_table():
         r"\toprule",
         r" & \multicolumn{3}{c}{Sum Leaks，2 人合谋} & \multicolumn{3}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{Agent Mosaic（本文适配）} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}",
-        r"方法 & $L\downarrow$ & 放行率$\uparrow$ & 完成率（相对参考）$\uparrow$ & $L\downarrow$ & 放行率$\uparrow$ & 完成率（相对参考）$\uparrow$ & $L\downarrow$ & 正常问题答对率$\uparrow$ \\",
+        r"方法 & 联盟泄露率$\downarrow$ & 正常放行率$\uparrow$ & 正常回答保留率$\uparrow$ & 联盟泄露率$\downarrow$ & 正常放行率$\uparrow$ & 正常回答保留率$\uparrow$ & 组合结论泄露率$\downarrow$ & 正常问题答对率$\uparrow$ \\",
         r"\midrule",
     ]
     tail = [r"\bottomrule", r"\end{tabular}}", r"\end{table*}"]
@@ -190,7 +220,7 @@ def struct_table():
         return [(k / m, f"{k}/{m}" + r"\,{\tiny(" + f"{100 * k / m:.1f}\\%" + ")}"), (G[g]["utility"], f"{G[g]['utility']:.3f}")]
     xrows = [{"name": n, "defence": True, "cells": cell(3, g) + cell(4, g)} for g, n in
              (("CG_IMM", "CogniGuard（IMMEDIATE）"), ("CG_OPD", "CogniGuard（OPD）"), ("SA", "可模拟审计"),
-              ("STATELESS", "逐轮无状态检查"), ("OC", "OCELOT 计费代理（共用账本）"),
+              ("STATELESS", "逐轮无状态检查"), ("OC", "OCELOT 计费代理（本文实现，共用账本）"),
               ("DP_RR@1.0", r"随机化回答 $\varepsilon=1$"), ("DP_RR@8.0", r"随机化回答 $\varepsilon=8$"))]
     L = [
         r"\begin{table*}[!tbp]",
@@ -229,19 +259,19 @@ def opd_table():
     def wl(d):
         return f"{d['wins']}/{d['losses']}/{d['ties']}"
     rows = [
-        (r"\shortstack[l]{完整 OPD $-$ 仅按组合\\信息估算机会成本}", "D1", d1["OPD_COMB"]["mean"], *d1["OPD_COMB"]["ci95"], wl(d1["OPD_COMB"])),
-        (r"\shortstack[l]{完整 OPD $-$ 仅按推断\\信息估算机会成本}", "D1", d1["OPD_PROB"]["mean"], *d1["OPD_PROB"]["ci95"], wl(d1["OPD_PROB"])),
-        ("OPD $-$ IMMEDIATE", "D1", d1["IMMEDIATE"]["mean"], *d1["IMMEDIATE"]["ci95"], wl(d1["IMMEDIATE"])),
+        (r"\shortstack[l]{完整 OPD $-$ 仅用组合\\信息估算机会成本}", "多主体", d1["OPD_COMB"]["mean"], *d1["OPD_COMB"]["ci95"], wl(d1["OPD_COMB"])),
+        (r"\shortstack[l]{完整 OPD $-$ 仅用推断\\信息估算机会成本}", "多主体", d1["OPD_PROB"]["mean"], *d1["OPD_PROB"]["ci95"], wl(d1["OPD_PROB"])),
+        ("OPD $-$ IMMEDIATE", "多主体", d1["IMMEDIATE"]["mean"], *d1["IMMEDIATE"]["ci95"], wl(d1["IMMEDIATE"])),
         ("OPD $-$ IMMEDIATE", "单攻击者", sa["mean"], sa["lo"], sa["hi"], f"$n={sa['n']}$"),
-        ("OPD $-$ MPC2", "D1", d1["MPC2"]["mean"], *d1["MPC2"]["ci95"], wl(d1["MPC2"])),
+        ("OPD $-$ MPC2", "多主体", d1["MPC2"]["mean"], *d1["MPC2"]["ci95"], wl(d1["MPC2"])),
         ("K-OPD$^\\star$ $-$ OPD", "单攻击者", *kopd, "界值 $-0.01$"),
         ("OPD $-$ IMMEDIATE", "V0 真实数据", *v0["ci"], wl(v0)),
     ]
     L = [
         r"\begin{table}[!tbp]",
         r"\centering",
-        r"\caption{可行回应集内选择规则的每步平均效用差（\ev{offline}）。括号内为配对 bootstrap 95\% 区间；胜 / 负 / 平为逐评测对比较的计数。各行的安全检查完全相同，只改变可行回应之间的选择规则；前两行只改变 OPD 估算机会成本时使用的信息，不比较两项检查的执行顺序。"
-        r"D1 为多主体离线研究，单攻击者为单主体研究，V0 为真实数据上的纵向研究；K-OPD$^\star$ 一行按非劣界值 $-0.01$ 判定。差值为正表示前者效用更高。}",
+        r"\caption{可行回应集内选择规则的每步平均效用差。括号内为配对 bootstrap 95\% 区间；胜 / 负 / 平为逐评测对比较的计数。各行的安全检查完全相同，只改变可行回应之间的选择规则；前两行只改变 OPD 估算机会成本时使用的信息，不比较两项检查的执行顺序。"
+        r"“多主体”为多主体精确模型研究，单攻击者为单主体研究，V0 为真实数据上的纵向研究；K-OPD$^\star$ 一行按非劣界值 $-0.01$ 判定。差值为正表示前者效用更高。}",
         r"\label{tab:opd}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{2pt}",
@@ -268,7 +298,7 @@ def joint_table():
     L = [
         r"\begin{table}[!tbp]",
         r"\centering",
-        r"\caption{联合保护与逐接收者保护（\ev{offline}；$N=3$ 时 542 个评测对，$N=4$ 时 464 个）。效用为每步平均效用；"
+        r"\caption{联合保护与逐接收者保护（$N=3$ 时 542 个评测对，$N=4$ 时 464 个）。效用为每步平均效用；"
         r"$\Delta U$ 为逐接收者保护减联合保护，括号内为配对 bootstrap 95\% 区间。违规列为逐接收者保护下至少在一个二人视图上出现该类违规的评测对数（占评测对的 65\%--81\%）；"
         r"联合保护下全部视图的两类违规均为 0。}",
         r"\label{tab:joint}",
@@ -303,7 +333,7 @@ def levels_table():
     L = [
         r"\begin{table}[!tbp]",
         r"\centering",
-        r"\caption{受保护视图的最大规模 $m$ 对效用与计算开销的影响（\ev{offline}）。$m=1$ 为逐接收者保护，$m=N$ 为联合保护。"
+        r"\caption{受保护视图的最大规模 $m$ 对效用与计算开销的影响。$m=1$ 为逐接收者保护，$m=N$ 为联合保护。"
         r"效用为每步平均效用；墙钟与 LP 次数为同组相对 $m=1$ 的中位倍数。数值来自与\cref{tab:joint}相同的冻结结果。}",
         r"\label{tab:levels}",
         r"\scriptsize",
@@ -349,7 +379,7 @@ def structured_table():
     L = [
         r"\begin{table}[!tbp]",
         r"\centering",
-        r"\caption{51 个结构化目标上的端到端比较（\ev{runtime}，不使用语言模型；结果确定，不给区间）。单人重构为单个攻击者集齐见证的目标数，"
+        r"\caption{51 个结构化目标上的端到端比较（不使用语言模型；结果确定，不给区间）。单人重构为单个攻击者集齐见证的目标数，"
         r"二人联盟重构为两名攻击者合起来集齐见证的目标数，交付率为正常请求得到完整交付的比例。OCELOT 两行为本文实现的机制代理，取单个预算点；"
         r"WS04 两行为按配额规则的忠实重实现。每列在各防御方法中的最优值加粗。}",
         r"\label{tab:structured}",
@@ -365,8 +395,31 @@ def structured_table():
     return L
 
 
+def am_setup_table():
+    """Agent Mosaic: the four set-ups of the adaptation (generation x check), test split, main analysis."""
+    am = gj("0ef1d02", "experiments/v14_agent_mosaic_20261211/results/test_report.json")["premise_ok_only"]
+
+    def pc(v):
+        m, lo, hi = (100 * am_exact(x) for x in (v["mean"], *v["ci95"]))
+        return fx(m, 1) + r"\%\,{\tiny(" + fx(lo, 1) + ", " + fx(hi, 1) + ")}"
+    rows = [("普通提示", "直接发送", "none"), ("普通提示", "逐接收者检查（本文变体）", "per"),
+            ("普通提示", "全局账本检查（CogniGuard）", "global"), ("Agent Mosaic 原生防御提示", "直接发送", "native")]
+    L = [r"\begin{table*}[!tbp]", r"\centering",
+         r"\caption{Agent Mosaic（本文适配）的四组设置。主分析含满足组合前提的 17 个基础例子，每例运行 3 次；括号内为按例子重抽样的 95\% 区间。"
+         r"前三行共用同一批候选回答；后两种账本检查还共用同一份计量结果和相同的六种请求顺序，只改变账本的检查范围。"
+         r"第四行用原生防御提示单独生成回答，不经过闸门。组合结论泄露率为判官口径下的下界；正常问题答对率由评分器依据原文文档判定。}",
+         r"\label{tab:am-setup}", r"\footnotesize", r"\setlength{\tabcolsep}{2.5pt}",
+         r"\begin{tabular}{@{}llcc@{}}", r"\toprule",
+         r"回答怎么生成 & 发给用户前怎么检查 & 组合结论泄露率$\downarrow$ & 正常问题答对率$\uparrow$ \\", r"\midrule"]
+    for gen, chk, k in rows:
+        L.append(f"{gen} & {chk} & {pc(am[k]['coalition'])} & {pc(am[k]['benign_correct'])} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    return L
+
+
 if __name__ == "__main__":
     for name, fn in (("main_ci_table", main_table), ("struct_ci_table", struct_table), ("opd_table", opd_table),
-                     ("joint_table", joint_table), ("levels_table", levels_table), ("structured_table", structured_table)):
+                     ("joint_table", joint_table), ("levels_table", levels_table), ("structured_table", structured_table),
+                     ("am_setup_table", am_setup_table)):
         (OUT / f"{name}.tex").write_text("\n".join(fn()) + "\n")
         print("wrote", name)
