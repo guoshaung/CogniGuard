@@ -7,7 +7,10 @@ All numbers are read from frozen results with git show; nothing is rerun.
       b87c8ab : experiments/v8_xa3_20261208/results/xa3_gpt_summary.json        (Sum Leaks format, 148 scenarios)
       65bb728 : experiments/cogniguard_comparison_phase2/protocol_e/results/e_analysis.json
                 (OCELOT proxy, shared ledger, B = 0.99; same scenarios, Protocol E run; no interval stored)
-      X-CU completion and Agent Mosaic columns: running, printed as pending.
+      e568e0c : experiments/v12_collusion_utility_20261210/results/colutil_summary.json
+                (X-CU completion, strict judge, all requests; judge validated 0.967 / kappa 0.923)
+      0ef1d02 : experiments/v14_agent_mosaic_20261211/results/test_report.json
+                (Agent Mosaic test split, main analysis = the 17 examples meeting the composition premise)
   Table tab:struct-ci real host and exact finite model
       OpenMAIC counts: tab:rep10 of cn/main.tex (frozen per-instance analysis); Wilson 95% intervals computed here
       from those counts (instances are independent runs).
@@ -88,9 +91,19 @@ def main_table():
     a = gj("b87c8ab", "experiments/v8_xa3_20261208/results/xa3_gpt_summary.json")["conds"]
     e = gj("65bb728", "experiments/cogniguard_comparison_phase2/protocol_e/results/e_analysis.json")["summary"]
 
+    cu = gj("e568e0c", "experiments/v12_collusion_utility_20261210/results/colutil_summary.json")["variants"]["all_requests"]
+    am = gj("0ef1d02", "experiments/v14_agent_mosaic_20261211/results/test_report.json")["premise_ok_only"]
+
     def sl(c, k):
         t = a[c]["table"][k]
-        return [(t["leak"], ci(t["leak"], *t["leak_ci"])), (t["benign"], ci(t["benign"], *t["benign_ci"])), (None, PEND)]
+        u = cu[c]["table"]["strict"].get(k)
+        comp = (u["completion"], ci(u["completion"], *u["ci"])) if u else (None, "--")
+        return [(t["leak"], ci(t["leak"], *t["leak_ci"])), (t["benign"], ci(t["benign"], *t["benign_ci"])), comp]
+
+    def amc(arm):
+        v = am[arm]
+        return [(v["coalition"]["mean"], ci(v["coalition"]["mean"], *v["coalition"]["ci95"])),
+                (v["benign_correct"]["mean"], ci(v["benign_correct"]["mean"], *v["benign_correct"]["ci95"]))]
 
     def none3():
         return [(None, "--")] * 3
@@ -99,11 +112,10 @@ def main_table():
         t = e[c]["ocelot_global@0.99"]
         return [(t["leak"], f"{t['leak']:.3f}" + r"$^{\ddagger}$"), (t["benign"], f"{t['benign']:.3f}" + r"$^{\ddagger}$"), (None, "--")]
 
-    am_run = [(None, PEND), (None, PEND)]
     am_no = [(None, "--"), (None, "--")]
     spec = [
-        ("CogniGuard（全局账本）", True, "v7_global", am_run),
-        ("逐接收者预算 / 检查", True, "capd", am_run),
+        ("CogniGuard（全局账本）", True, "v7_global", amc("global")),
+        ("逐接收者预算 / 检查", True, "capd", amc("per")),
         ("OCELOT 代理（共用账本）", True, "OC", am_no),
         ("CDI", True, "cdi", am_no),
         ("Guarding", True, "guarding", am_no),
@@ -111,8 +123,8 @@ def main_table():
         ("AgentDAM 隐私提示", True, "agentdam", am_no),
         ("ToM（Sum Leaks 官方）", True, "tom_native", am_no),
         ("CoDef（Sum Leaks 官方）", True, "codef_native", am_no),
-        ("原生防御（标头 + 规则）", True, None, am_run),
-        ("无防护（参照）", False, "nogate", am_run),
+        ("原生防御（标头 + 规则）", True, None, amc("native")),
+        ("无防护（参照）", False, "nogate", amc("none")),
     ]
     rows = []
     for name, d, k, am in spec:
@@ -129,14 +141,15 @@ def main_table():
         r"\centering",
         r"\caption{多接收者合谋设置下的主要结果（真实语言模型）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好。"
         r"Sum Leaks 格式：148 个场景，gpt-5.6-terra，$L$ 为联盟重构出全部敏感表的场景比例；放行率为正常请求未被拒绝或降级的比例，不等于任务成功；"
-        r"完成率为送达文本保留了无防护回答中所需事实的比例（X-CU，判官判定，运行中）。"
-        r"Agent Mosaic（本文适配）：测试集 24 例，$L$ 为两名接收者实际收到的文本被判为恢复出组合结论的比例（判官口径下的下界），$U$ 为正常问题答对率（运行中）。"
+        r"完成率为送达文本保留了无防护回答中回答提问所需事实的比例（判官判定，严格口径；只拒绝或原样放行的方法，完成率等于放行率）。"
+        r"Agent Mosaic（本文适配）：测试集 24 例中满足组合前提的 17 例，每例 3 次运行；$L$ 为两名接收者实际收到的文本被判为恢复出组合结论的比例（判官口径下的下界），答对率为正常问题答对的比例。"
         r"括号内为按场景（Agent Mosaic 为按例子）重抽样的 95\% 区间。"
         r"$^{\ddagger}$ OCELOT 计费代理为本文实现的机制代理，数值取自同一批场景上的另一次运行（Protocol E），未存区间。"
         r"每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示该方法未在该数据集上运行。原生防御为 Agent Mosaic 原设置自带的文档分类标头加聚合规则提示。}",
         r"\label{tab:main-ci}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{1.7pt}",
+        r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{@{}lcccccccc@{}}",
         r"\toprule",
         r" & \multicolumn{3}{c}{Sum Leaks，2 人合谋} & \multicolumn{3}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{Agent Mosaic（本文适配）} \\",
@@ -144,7 +157,7 @@ def main_table():
         r"方法 & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 答对率$\uparrow$ \\",
         r"\midrule",
     ]
-    tail = [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    tail = [r"\bottomrule", r"\end{tabular}}", r"\end{table*}"]
     return head + render(rows, cols, None) + tail
 
 

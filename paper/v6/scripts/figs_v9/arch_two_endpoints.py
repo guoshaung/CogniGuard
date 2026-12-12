@@ -4,7 +4,7 @@ Run from paper/v6:  python3 scripts/figs_v9/arch_two_endpoints.py
 A schematic, not a data figure.  Status of each box (border style) follows the evidence on 2026-12-10:
   solid  = implemented and evaluated in a real system or in the official benchmark loop
            (OpenMAIC: lexical meter, global ledger arm B2, delivery receipts, audit of the host ledgers;
-           Sum Leaks official loop: semantic meter, X-B2 v2)
+           Sum Leaks official loop: semantic meter, X-B2 v2; Agent Mosaic adaptation: semantic meter + global ledger)
   dashed = verified offline only (inference constraint: exact finite model, host smoke did not pass the text
            mapping; user-side mediator: X-R1 closed-world smoke, preregistration not frozen)
   dotted = proposed deployment, not implemented (profile kept on the user side; profiles are server-side today),
@@ -57,7 +57,7 @@ def main():
     group(ax, 0.66, 0.30, 0.33, 0.68, "服务侧（B 端）")
     box(ax, 0.675, 0.815, 0.30, 0.07, "受保护资产库（单元与见证）", "real")
     box(ax, 0.675, 0.73, 0.30, 0.07, "智能体（教师、助教等）生成候选回答", "real")
-    box(ax, 0.675, 0.60, 0.30, 0.115, "计量模块（文本 → 单元）\n宿主中为词面计量\n语义计量在 Sum Leaks 官方循环中评测", "real", fs=FS - 0.3)
+    box(ax, 0.675, 0.60, 0.30, 0.115, "计量模块（文本 → 单元）\n宿主中为词面计量\n语义计量：Sum Leaks、Agent Mosaic", "real", fs=FS - 0.3)
     box(ax, 0.675, 0.515, 0.30, 0.07, "组合约束：全局账本", "real")
     box(ax, 0.675, 0.43, 0.30, 0.07, "推断约束：逐视图后验", "offline")
     box(ax, 0.675, 0.315, 0.30, 0.10, "交付事务 CGC、回执与审计\n（组合侧）", "real")
