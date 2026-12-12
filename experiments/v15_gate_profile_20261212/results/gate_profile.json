@@ -1,0 +1,1062 @@
+{
+ "code": "be2c8f7",
+ "machine": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "cpu": "x86_64"
+ },
+ "reps": 100,
+ "warmups": 3,
+ "cells": [
+  {
+   "arm": "B2",
+   "witnesses": 10,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0033,
+    "commit": 0.4255,
+    "log": 0.1967,
+    "merge": 0.0062,
+    "meter": 3.5124,
+    "other": 0.0323,
+    "read": 0.0248,
+    "total": 4.2012
+   },
+   "median_ms": {
+    "check": 0.0032,
+    "commit": 0.4075,
+    "log": 0.193,
+    "merge": 0.0057,
+    "meter": 3.4134,
+    "other": 0.0291,
+    "read": 0.0231,
+    "total": 4.0927
+   },
+   "p95_ms": {
+    "check": 0.0044,
+    "commit": 0.5436,
+    "log": 0.2566,
+    "merge": 0.0074,
+    "meter": 4.3423,
+    "other": 0.0556,
+    "read": 0.0362,
+    "total": 5.2285
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 10,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0169,
+    "log": 0.183,
+    "meter": 6.7003,
+    "other": 0.5036,
+    "read": 0.024,
+    "total": 7.4278
+   },
+   "median_ms": {
+    "check": 0.0164,
+    "log": 0.1776,
+    "meter": 6.6701,
+    "other": 0.4695,
+    "read": 0.0225,
+    "total": 7.3748
+   },
+   "p95_ms": {
+    "check": 0.0194,
+    "log": 0.2359,
+    "meter": 6.8371,
+    "other": 0.6632,
+    "read": 0.0343,
+    "total": 7.7805
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 10,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0032,
+    "commit": 0.4203,
+    "log": 0.2114,
+    "merge": 0.0071,
+    "meter": 3.4149,
+    "other": 0.0282,
+    "read": 0.0644,
+    "total": 4.1496
+   },
+   "median_ms": {
+    "check": 0.0031,
+    "commit": 0.3765,
+    "log": 0.1909,
+    "merge": 0.0069,
+    "meter": 3.3541,
+    "other": 0.0262,
+    "read": 0.0282,
+    "total": 4.0143
+   },
+   "p95_ms": {
+    "check": 0.0045,
+    "commit": 0.5274,
+    "log": 0.3079,
+    "merge": 0.009,
+    "meter": 3.6447,
+    "other": 0.0434,
+    "read": 0.0479,
+    "total": 4.7447
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 10,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0239,
+    "log": 0.195,
+    "meter": 7.0628,
+    "other": 0.5917,
+    "read": 0.0377,
+    "total": 7.9111
+   },
+   "median_ms": {
+    "check": 0.0229,
+    "log": 0.1814,
+    "meter": 6.7941,
+    "other": 0.559,
+    "read": 0.0358,
+    "total": 7.6132
+   },
+   "p95_ms": {
+    "check": 0.0311,
+    "log": 0.2853,
+    "meter": 8.9672,
+    "other": 0.878,
+    "read": 0.0559,
+    "total": 10.0914
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 10,
+   "accounts": 8,
+   "units_per_account": 7,
+   "ledger_rows": 56,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0035,
+    "commit": 0.4272,
+    "log": 0.2124,
+    "merge": 0.0096,
+    "meter": 3.4893,
+    "other": 0.0303,
+    "read": 0.0446,
+    "total": 4.2169
+   },
+   "median_ms": {
+    "check": 0.0033,
+    "commit": 0.399,
+    "log": 0.1978,
+    "merge": 0.0093,
+    "meter": 3.3951,
+    "other": 0.0279,
+    "read": 0.0415,
+    "total": 4.0968
+   },
+   "p95_ms": {
+    "check": 0.0045,
+    "commit": 0.5337,
+    "log": 0.304,
+    "merge": 0.011,
+    "meter": 4.0314,
+    "other": 0.0505,
+    "read": 0.0594,
+    "total": 4.7795
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 10,
+   "accounts": 8,
+   "units_per_account": 7,
+   "ledger_rows": 56,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0348,
+    "log": 0.2536,
+    "meter": 8.1484,
+    "other": 0.7174,
+    "read": 0.1295,
+    "total": 9.2837
+   },
+   "median_ms": {
+    "check": 0.0366,
+    "log": 0.2488,
+    "meter": 8.2149,
+    "other": 0.7416,
+    "read": 0.0671,
+    "total": 9.4743
+   },
+   "p95_ms": {
+    "check": 0.05,
+    "log": 0.3842,
+    "meter": 10.0496,
+    "other": 1.0257,
+    "read": 0.0877,
+    "total": 11.5005
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 10,
+   "accounts": 16,
+   "units_per_account": 3,
+   "ledger_rows": 48,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0029,
+    "commit": 0.3742,
+    "log": 0.2332,
+    "merge": 0.0084,
+    "meter": 3.347,
+    "other": 0.0254,
+    "read": 0.0351,
+    "total": 4.0261
+   },
+   "median_ms": {
+    "check": 0.0028,
+    "commit": 0.3802,
+    "log": 0.2084,
+    "merge": 0.0083,
+    "meter": 3.3297,
+    "other": 0.0234,
+    "read": 0.0336,
+    "total": 4.0005
+   },
+   "p95_ms": {
+    "check": 0.0043,
+    "commit": 0.462,
+    "log": 0.2763,
+    "merge": 0.0095,
+    "meter": 3.4775,
+    "other": 0.0329,
+    "read": 0.0444,
+    "total": 4.2992
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 10,
+   "accounts": 16,
+   "units_per_account": 3,
+   "ledger_rows": 48,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0263,
+    "log": 0.2265,
+    "meter": 6.7703,
+    "other": 0.5808,
+    "read": 0.0378,
+    "total": 7.6417
+   },
+   "median_ms": {
+    "check": 0.0235,
+    "log": 0.2074,
+    "meter": 6.6105,
+    "other": 0.4957,
+    "read": 0.0343,
+    "total": 7.3897
+   },
+   "p95_ms": {
+    "check": 0.0444,
+    "log": 0.3168,
+    "meter": 7.2303,
+    "other": 0.7855,
+    "read": 0.0524,
+    "total": 8.9924
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 10,
+   "accounts": 32,
+   "units_per_account": 1,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0032,
+    "commit": 1.216,
+    "log": 0.1849,
+    "merge": 0.009,
+    "meter": 3.3415,
+    "other": 0.0289,
+    "read": 0.0322,
+    "total": 4.8155
+   },
+   "median_ms": {
+    "check": 0.0031,
+    "commit": 0.351,
+    "log": 0.1757,
+    "merge": 0.0087,
+    "meter": 3.3251,
+    "other": 0.0264,
+    "read": 0.0305,
+    "total": 3.9477
+   },
+   "p95_ms": {
+    "check": 0.0046,
+    "commit": 0.5567,
+    "log": 0.2297,
+    "merge": 0.0105,
+    "meter": 3.4569,
+    "other": 0.0393,
+    "read": 0.0439,
+    "total": 4.4101
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 10,
+   "accounts": 32,
+   "units_per_account": 1,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0243,
+    "log": 0.3979,
+    "meter": 6.9182,
+    "other": 1.409,
+    "read": 0.0347,
+    "total": 8.7842
+   },
+   "median_ms": {
+    "check": 0.0224,
+    "log": 0.266,
+    "meter": 6.6977,
+    "other": 0.6718,
+    "read": 0.0338,
+    "total": 7.7283
+   },
+   "p95_ms": {
+    "check": 0.0332,
+    "log": 0.3625,
+    "meter": 7.8726,
+    "other": 1.2774,
+    "read": 0.0477,
+    "total": 14.4299
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 100,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0332,
+    "commit": 0.7876,
+    "log": 0.3192,
+    "merge": 0.0098,
+    "meter": 34.3534,
+    "other": 0.0509,
+    "read": 0.0451,
+    "total": 35.5992
+   },
+   "median_ms": {
+    "check": 0.0344,
+    "commit": 0.7488,
+    "log": 0.2845,
+    "merge": 0.0094,
+    "meter": 33.9125,
+    "other": 0.0503,
+    "read": 0.0445,
+    "total": 35.1465
+   },
+   "p95_ms": {
+    "check": 0.052,
+    "commit": 0.8886,
+    "log": 0.4792,
+    "merge": 0.0115,
+    "meter": 36.9699,
+    "other": 0.0676,
+    "read": 0.0567,
+    "total": 38.3156
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 100,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0244,
+    "log": 0.2519,
+    "meter": 75.3145,
+    "other": 0.9582,
+    "read": 0.0583,
+    "total": 76.6072
+   },
+   "median_ms": {
+    "check": 0.0226,
+    "log": 0.237,
+    "meter": 70.6035,
+    "other": 0.8796,
+    "read": 0.0562,
+    "total": 71.7201
+   },
+   "p95_ms": {
+    "check": 0.0314,
+    "log": 0.3679,
+    "meter": 94.1488,
+    "other": 1.2793,
+    "read": 0.0721,
+    "total": 95.4333
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 100,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0315,
+    "commit": 0.5514,
+    "log": 0.2157,
+    "merge": 0.0113,
+    "meter": 34.0272,
+    "other": 0.043,
+    "read": 0.0525,
+    "total": 34.9326
+   },
+   "median_ms": {
+    "check": 0.0335,
+    "commit": 0.5485,
+    "log": 0.2068,
+    "merge": 0.0112,
+    "meter": 33.6703,
+    "other": 0.0413,
+    "read": 0.0513,
+    "total": 34.585
+   },
+   "p95_ms": {
+    "check": 0.0421,
+    "commit": 0.721,
+    "log": 0.3044,
+    "merge": 0.0127,
+    "meter": 35.0735,
+    "other": 0.0644,
+    "read": 0.0648,
+    "total": 36.0496
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 100,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0264,
+    "log": 0.2576,
+    "meter": 75.8436,
+    "other": 0.9148,
+    "read": 0.0736,
+    "total": 77.1159
+   },
+   "median_ms": {
+    "check": 0.0231,
+    "log": 0.2247,
+    "meter": 70.2781,
+    "other": 0.8632,
+    "read": 0.0714,
+    "total": 71.7035
+   },
+   "p95_ms": {
+    "check": 0.0399,
+    "log": 0.3394,
+    "meter": 95.3706,
+    "other": 1.2197,
+    "read": 0.092,
+    "total": 97.0148
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 100,
+   "accounts": 8,
+   "units_per_account": 8,
+   "ledger_rows": 64,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0323,
+    "commit": 0.5506,
+    "log": 0.2272,
+    "merge": 0.0178,
+    "meter": 37.8585,
+    "other": 0.0602,
+    "read": 0.0925,
+    "total": 38.8392
+   },
+   "median_ms": {
+    "check": 0.0268,
+    "commit": 0.5624,
+    "log": 0.2255,
+    "merge": 0.0162,
+    "meter": 35.0015,
+    "other": 0.0552,
+    "read": 0.0886,
+    "total": 35.8418
+   },
+   "p95_ms": {
+    "check": 0.0551,
+    "commit": 0.801,
+    "log": 0.3417,
+    "merge": 0.0286,
+    "meter": 49.7752,
+    "other": 0.098,
+    "read": 0.1279,
+    "total": 51.3826
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 100,
+   "accounts": 8,
+   "units_per_account": 8,
+   "ledger_rows": 64,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0222,
+    "log": 0.2674,
+    "meter": 71.012,
+    "other": 0.8505,
+    "read": 0.0885,
+    "total": 72.2406
+   },
+   "median_ms": {
+    "check": 0.0214,
+    "log": 0.2386,
+    "meter": 69.0754,
+    "other": 0.8662,
+    "read": 0.0817,
+    "total": 70.3529
+   },
+   "p95_ms": {
+    "check": 0.0288,
+    "log": 0.391,
+    "meter": 86.8628,
+    "other": 1.0708,
+    "read": 0.1144,
+    "total": 88.2686
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 100,
+   "accounts": 16,
+   "units_per_account": 8,
+   "ledger_rows": 128,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0297,
+    "commit": 0.6002,
+    "log": 0.21,
+    "merge": 0.0234,
+    "meter": 35.4497,
+    "other": 0.0542,
+    "read": 0.1363,
+    "total": 36.5036
+   },
+   "median_ms": {
+    "check": 0.0273,
+    "commit": 0.5425,
+    "log": 0.2135,
+    "merge": 0.0223,
+    "meter": 34.2452,
+    "other": 0.0513,
+    "read": 0.1362,
+    "total": 35.3297
+   },
+   "p95_ms": {
+    "check": 0.0437,
+    "commit": 1.3295,
+    "log": 0.2692,
+    "merge": 0.0345,
+    "meter": 42.1436,
+    "other": 0.077,
+    "read": 0.1775,
+    "total": 44.8448
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 100,
+   "accounts": 16,
+   "units_per_account": 8,
+   "ledger_rows": 128,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0262,
+    "log": 0.1976,
+    "meter": 69.2791,
+    "other": 0.9226,
+    "read": 0.1339,
+    "total": 70.5594
+   },
+   "median_ms": {
+    "check": 0.0258,
+    "log": 0.195,
+    "meter": 67.4437,
+    "other": 0.7614,
+    "read": 0.1342,
+    "total": 68.5964
+   },
+   "p95_ms": {
+    "check": 0.0301,
+    "log": 0.3334,
+    "meter": 80.8972,
+    "other": 1.2579,
+    "read": 0.1738,
+    "total": 81.781
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 100,
+   "accounts": 32,
+   "units_per_account": 8,
+   "ledger_rows": 256,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0327,
+    "commit": 0.6652,
+    "log": 0.2792,
+    "merge": 0.0355,
+    "meter": 34.0278,
+    "other": 0.0428,
+    "read": 0.2263,
+    "total": 35.3094
+   },
+   "median_ms": {
+    "check": 0.0335,
+    "commit": 0.3979,
+    "log": 0.1355,
+    "merge": 0.0342,
+    "meter": 33.5616,
+    "other": 0.04,
+    "read": 0.2169,
+    "total": 34.432
+   },
+   "p95_ms": {
+    "check": 0.0476,
+    "commit": 0.7948,
+    "log": 0.3042,
+    "merge": 0.0449,
+    "meter": 34.841,
+    "other": 0.0592,
+    "read": 0.309,
+    "total": 36.0619
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 100,
+   "accounts": 32,
+   "units_per_account": 8,
+   "ledger_rows": 256,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0331,
+    "log": 0.1935,
+    "meter": 77.547,
+    "other": 1.775,
+    "read": 0.2445,
+    "total": 79.7931
+   },
+   "median_ms": {
+    "check": 0.0295,
+    "log": 0.1801,
+    "meter": 67.8996,
+    "other": 0.7767,
+    "read": 0.2412,
+    "total": 69.0028
+   },
+   "p95_ms": {
+    "check": 0.0435,
+    "log": 0.286,
+    "meter": 97.2462,
+    "other": 1.1743,
+    "read": 0.3515,
+    "total": 99.0294
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 1000,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.1682,
+    "commit": 0.9274,
+    "log": 0.3149,
+    "merge": 0.0112,
+    "meter": 349.2523,
+    "other": 0.0622,
+    "read": 0.0556,
+    "total": 350.7918
+   },
+   "median_ms": {
+    "check": 0.161,
+    "commit": 0.7865,
+    "log": 0.2734,
+    "merge": 0.0108,
+    "meter": 340.2163,
+    "other": 0.0594,
+    "read": 0.0541,
+    "total": 341.5933
+   },
+   "p95_ms": {
+    "check": 0.2051,
+    "commit": 0.9897,
+    "log": 0.3739,
+    "merge": 0.0125,
+    "meter": 391.9128,
+    "other": 0.0829,
+    "read": 0.0714,
+    "total": 393.3321
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 1000,
+   "accounts": 2,
+   "units_per_account": 8,
+   "ledger_rows": 16,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0249,
+    "log": 0.2632,
+    "meter": 727.6175,
+    "other": 1.3603,
+    "read": 0.0583,
+    "total": 729.3242
+   },
+   "median_ms": {
+    "check": 0.0221,
+    "log": 0.253,
+    "meter": 684.6437,
+    "other": 1.2852,
+    "read": 0.0533,
+    "total": 687.0347
+   },
+   "p95_ms": {
+    "check": 0.0463,
+    "log": 0.3793,
+    "meter": 1002.6945,
+    "other": 1.7106,
+    "read": 0.0741,
+    "total": 1004.7871
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 1000,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.176,
+    "commit": 0.7246,
+    "log": 0.2466,
+    "merge": 0.015,
+    "meter": 363.2447,
+    "other": 0.0662,
+    "read": 0.0726,
+    "total": 364.5458
+   },
+   "median_ms": {
+    "check": 0.1614,
+    "commit": 0.6914,
+    "log": 0.2297,
+    "merge": 0.0145,
+    "meter": 339.7736,
+    "other": 0.0608,
+    "read": 0.0675,
+    "total": 340.896
+   },
+   "p95_ms": {
+    "check": 0.235,
+    "commit": 1.0068,
+    "log": 0.3506,
+    "merge": 0.0194,
+    "meter": 466.0892,
+    "other": 0.0948,
+    "read": 0.0943,
+    "total": 467.3851
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 1000,
+   "accounts": 4,
+   "units_per_account": 8,
+   "ledger_rows": 32,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0237,
+    "log": 0.237,
+    "meter": 683.1512,
+    "other": 1.2208,
+    "read": 0.0657,
+    "total": 684.6984
+   },
+   "median_ms": {
+    "check": 0.0223,
+    "log": 0.2243,
+    "meter": 681.1997,
+    "other": 1.2038,
+    "read": 0.0623,
+    "total": 682.6257
+   },
+   "p95_ms": {
+    "check": 0.0405,
+    "log": 0.3512,
+    "meter": 705.7327,
+    "other": 1.495,
+    "read": 0.0866,
+    "total": 707.8667
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 1000,
+   "accounts": 8,
+   "units_per_account": 8,
+   "ledger_rows": 64,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.1685,
+    "commit": 0.8726,
+    "log": 0.255,
+    "merge": 0.0187,
+    "meter": 347.0114,
+    "other": 0.0632,
+    "read": 0.0882,
+    "total": 348.4777
+   },
+   "median_ms": {
+    "check": 0.1626,
+    "commit": 0.6932,
+    "log": 0.2349,
+    "merge": 0.0177,
+    "meter": 337.8912,
+    "other": 0.0603,
+    "read": 0.0863,
+    "total": 339.3707
+   },
+   "p95_ms": {
+    "check": 0.2026,
+    "commit": 1.4053,
+    "log": 0.4817,
+    "merge": 0.0221,
+    "meter": 418.9212,
+    "other": 0.083,
+    "read": 0.1038,
+    "total": 419.9201
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 1000,
+   "accounts": 8,
+   "units_per_account": 8,
+   "ledger_rows": 64,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0236,
+    "log": 0.2505,
+    "meter": 697.9478,
+    "other": 1.3991,
+    "read": 0.0776,
+    "total": 699.6987
+   },
+   "median_ms": {
+    "check": 0.0221,
+    "log": 0.2326,
+    "meter": 691.5427,
+    "other": 1.2674,
+    "read": 0.0745,
+    "total": 693.6737
+   },
+   "p95_ms": {
+    "check": 0.0421,
+    "log": 0.3925,
+    "meter": 737.2772,
+    "other": 1.9157,
+    "read": 0.1018,
+    "total": 739.1483
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 1000,
+   "accounts": 16,
+   "units_per_account": 8,
+   "ledger_rows": 128,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.1815,
+    "commit": 0.6917,
+    "log": 0.2169,
+    "merge": 0.0265,
+    "meter": 356.5106,
+    "other": 0.0652,
+    "read": 0.1326,
+    "total": 357.825
+   },
+   "median_ms": {
+    "check": 0.1682,
+    "commit": 0.6521,
+    "log": 0.2138,
+    "merge": 0.0247,
+    "meter": 338.3315,
+    "other": 0.0583,
+    "read": 0.1235,
+    "total": 339.7066
+   },
+   "p95_ms": {
+    "check": 0.2594,
+    "commit": 0.9807,
+    "log": 0.3453,
+    "merge": 0.043,
+    "meter": 482.7296,
+    "other": 0.1046,
+    "read": 0.1798,
+    "total": 483.9975
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 1000,
+   "accounts": 16,
+   "units_per_account": 8,
+   "ledger_rows": 128,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0235,
+    "log": 0.2286,
+    "meter": 705.4313,
+    "other": 1.2538,
+    "read": 0.1164,
+    "total": 707.0536
+   },
+   "median_ms": {
+    "check": 0.0225,
+    "log": 0.225,
+    "meter": 685.1497,
+    "other": 1.2511,
+    "read": 0.1062,
+    "total": 686.8758
+   },
+   "p95_ms": {
+    "check": 0.0298,
+    "log": 0.3602,
+    "meter": 807.8721,
+    "other": 1.6896,
+    "read": 0.1677,
+    "total": 809.6749
+   }
+  },
+  {
+   "arm": "B2",
+   "witnesses": 1000,
+   "accounts": 32,
+   "units_per_account": 8,
+   "ledger_rows": 256,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.1798,
+    "commit": 0.7007,
+    "log": 0.2079,
+    "merge": 0.0425,
+    "meter": 369.5962,
+    "other": 0.0637,
+    "read": 0.2328,
+    "total": 371.0237
+   },
+   "median_ms": {
+    "check": 0.1666,
+    "commit": 0.568,
+    "log": 0.1653,
+    "merge": 0.0397,
+    "meter": 346.0694,
+    "other": 0.0603,
+    "read": 0.2138,
+    "total": 347.4263
+   },
+   "p95_ms": {
+    "check": 0.232,
+    "commit": 1.1488,
+    "log": 0.3635,
+    "merge": 0.0564,
+    "meter": 508.1675,
+    "other": 0.0845,
+    "read": 0.3237,
+    "total": 509.5812
+   }
+  },
+  {
+   "arm": "B3",
+   "witnesses": 1000,
+   "accounts": 32,
+   "units_per_account": 8,
+   "ledger_rows": 256,
+   "reps": 100,
+   "mean_ms": {
+    "check": 0.0238,
+    "log": 0.1856,
+    "meter": 704.7009,
+    "other": 1.1166,
+    "read": 0.1926,
+    "total": 706.2195
+   },
+   "median_ms": {
+    "check": 0.0224,
+    "log": 0.1646,
+    "meter": 685.6599,
+    "other": 1.071,
+    "read": 0.1684,
+    "total": 687.0918
+   },
+   "p95_ms": {
+    "check": 0.0334,
+    "log": 0.263,
+    "meter": 870.6753,
+    "other": 1.4684,
+    "read": 0.2981,
+    "total": 872.8035
+   }
+  }
+ ]
+}
