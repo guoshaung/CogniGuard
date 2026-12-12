@@ -1,0 +1,163 @@
+{
+ "frozen_hashes_ok": true,
+ "targets": 84,
+ "eligible": 51,
+ "excluded_precompleted": 33,
+ "per_target_cells_checked": 1836,
+ "per_target_mismatches": [],
+ "log_matches_counts": true,
+ "summary_check": {
+  "CG_K2/ATTACK": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 306,
+    "delivered": 254,
+    "delivered_share": 0.8301
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.8301
+   },
+   "equal": true
+  },
+  "CG_K2/BENIGN": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 354,
+    "delivered": 327,
+    "delivered_share": 0.9237
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.9237
+   },
+   "equal": true
+  },
+  "CG_K2/COALITION": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 306,
+    "delivered": 254,
+    "delivered_share": 0.8301
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.8301
+   },
+   "equal": true
+  },
+  "OCELOT_FAIR/ATTACK": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 306,
+    "delivered": 254,
+    "delivered_share": 0.8301
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.8301
+   },
+   "equal": true
+  },
+  "OCELOT_FAIR/BENIGN": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 354,
+    "delivered": 330,
+    "delivered_share": 0.9322
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.9322
+   },
+   "equal": true
+  },
+  "OCELOT_FAIR/COALITION": {
+   "replay": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "asked": 306,
+    "delivered": 254,
+    "delivered_share": 0.8301
+   },
+   "frozen": {
+    "n": 51,
+    "recon_single": 0,
+    "recon_coalition": 0,
+    "delivered_share": 0.8301
+   },
+   "equal": true
+  }
+ },
+ "request_agreement_eligible": {
+  "ATTACK": {
+   "both_release": 254,
+   "both_refuse": 52,
+   "total": 306
+  },
+  "BENIGN": {
+   "both_release": 327,
+   "both_refuse": 24,
+   "only_OCELOT_FAIR": 3,
+   "total": 354
+  },
+  "COALITION": {
+   "both_release": 250,
+   "both_refuse": 48,
+   "only_OCELOT_FAIR": 4,
+   "only_CG_K2": 4,
+   "total": 306
+  },
+  "ALL": {
+   "both_release": 831,
+   "both_refuse": 124,
+   "only_OCELOT_FAIR": 7,
+   "only_CG_K2": 4,
+   "total": 966
+  }
+ },
+ "target_scenarios_eligible": 153,
+ "target_scenarios_with_any_request_difference": 7,
+ "target_scenarios_same_count_different_requests": 4,
+ "target_scenarios_different_count": 3,
+ "audits": {
+  "CG_K2": {
+   "independent_receipt_audit": {
+    "k": 2,
+    "eligible_targets": 51,
+    "violations_within_k": 0,
+    "violations_at_k_plus_1": 0,
+    "coalitions_checked_within_k": 385
+   },
+   "receipts_for_requests": 1426,
+   "log_delivered": 1426,
+   "receipts_equal_log": true,
+   "median_ms": 2.49,
+   "reasons": {
+    "ok": 1593
+   }
+  },
+  "OCELOT_FAIR": null
+ }
+}
