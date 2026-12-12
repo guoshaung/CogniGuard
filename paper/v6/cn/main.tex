@@ -532,7 +532,7 @@ EVIDENCE\_INVALID 表示不存在与证据一致的执行，如策略版本不�
 
 \input{../results/main_ci_table}
 
-\Cref{tab:main-ci} 汇总了使用真实语言模型的两个合谋基准。Sum Leaks 格式的 148 个场景上，全局账本的联盟泄露在 2 人与 3 人合谋下均为 0.007；按 $\delta=0.05$ 的五类判定，它对 CDI、Guarding、AgentDAM 隐私提示与 Sum Leaks 的两种官方防御为优于，对逐接收者预算与 PrivacyChecker 为非劣。PrivacyChecker 泄露为 0，但正常请求放行率只有 0.177 与 0.185。CDI 的放行率为 1.000，但它改写了大部分正常回答，放行率不能说明改写后的回答是否可用，这一点由正常回答保留率一列回答（\cref{sec:exp-colutil}）。
+\Cref{tab:main-ci} 汇总了使用真实语言模型的两个合谋基准。Sum Leaks 格式的 148 个场景上，全局账本的联盟泄露在 2 人与 3 人合谋下均为 0.007；按 $\delta=0.05$ 的五类判定，它对 CDI、Guarding、AgentDAM 隐私提示与 Sum Leaks 的两种官方防御为优于，对逐接收者预算与 PrivacyChecker 为非劣。PrivacyChecker 在 148 个场景中观测到的泄露为 0（双侧 95\% 上界 0.025），但正常请求放行率只有 0.177 与 0.185。CDI 的放行率为 1.000，但它改写了大部分正常回答，放行率不能说明改写后的回答是否可用，这一点由正常回答保留率一列回答（\cref{sec:exp-colutil}）。
 
 \input{../results/struct_ci_table}
 

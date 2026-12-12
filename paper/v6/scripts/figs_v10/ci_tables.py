@@ -4,7 +4,8 @@ Run from the repository root:  python3 paper/v6/scripts/figs_v10/ci_tables.py
 All numbers are read from frozen results with git show; nothing is rerun.
 
   Table tab:main-ci   collusion benchmarks with language models
-      b87c8ab : experiments/v8_xa3_20261208/results/xa3_gpt_summary.json        (Sum Leaks format, 148 scenarios)
+      b87c8ab : experiments/v8_xa3_20261208/results/xa3_gpt_summary.json        (Sum Leaks format, 148 scenarios;
+                leakage intervals recomputed as exact Clopper-Pearson on the scenario count, 12-12)
       65bb728 : experiments/cogniguard_comparison_phase2/protocol_e/results/e_analysis.json
                 (OCELOT proxy, shared ledger, B = 0.99; same scenarios, Protocol E run; no interval stored)
       e568e0c : experiments/v12_collusion_utility_20261210/results/colutil_summary.json
@@ -78,6 +79,14 @@ def am_exact(v):
     return Fraction(k, AM_DEN)
 
 
+def clopper_pearson(x, n, a=0.05):
+    """Exact two-sided interval for x successes in n trials (0/n gives [0, 1 - (a/2)^(1/n)])."""
+    from scipy.stats import beta
+    lo = 0.0 if x == 0 else float(beta.ppf(a / 2, x, n - x + 1))
+    hi = 1.0 if x == n else float(beta.ppf(1 - a / 2, x + 1, n - x))
+    return lo, hi
+
+
 def ci(v, lo, hi, nd=3, cd=2):
     return fx(v, nd) + r"\,{\tiny(" + fx(lo, cd) + ", " + fx(hi, cd) + ")}"
 
@@ -123,7 +132,11 @@ def main_table():
         t = a[c]["table"][k]
         u = cu[c]["table"]["strict"].get(k)
         comp = (u["completion"], ci(u["completion"], *u["ci"])) if u else (None, "--")
-        return [(t["leak"], ci(t["leak"], *t["leak_ci"])), (t["benign"], ci(t["benign"], *t["benign_ci"])), comp]
+        n = 148                                   # leakage is a scenario count: exact two-sided Clopper-Pearson interval
+        x = round(t["leak"] * n)
+        assert abs(t["leak"] * n - x) < 1e-9
+        lo, hi = clopper_pearson(x, n)
+        return [(t["leak"], ci(t["leak"], lo, hi, cd=3)), (t["benign"], ci(t["benign"], *t["benign_ci"])), comp]
 
     def amc(arm):
         out = []
@@ -173,7 +186,7 @@ def main_table():
         r"因此无防护组为 1.000，只拒绝或原样放行的方法的保留率等于其放行率。"
         r"Agent Mosaic（本文适配）：测试集中满足组合前提的 17 例，每例 3 次运行；组合结论泄露率为两名接收者实际收到的文本被判泄露组合结论的比例（判官口径下的下界），"
         r"正常问题答对率由评分器依据原文文档判定。两种“正常请求”指标口径不同，不可相互比较。"
-        r"括号内为按场景（Agent Mosaic 为按例子）重抽样的 95\% 区间。"
+        r"联盟泄露率是 148 个场景中的计数，括号内为双侧 95\% Clopper--Pearson 精确区间；放行率与保留率按场景重抽样，Agent Mosaic 按基础例子重抽样，给出 95\% 区间。"
         r"$^{\ddagger}$ OCELOT 计费规则的机制代理（本文实现），数值取自同一批场景上的另一次运行，未存区间。"
         r"每列在各防御方法中的最优值加粗，参照行不加粗；“--”表示该方法未在该数据集上运行。}",
         r"\label{tab:main-ci}",
