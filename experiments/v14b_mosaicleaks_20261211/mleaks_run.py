@@ -245,7 +245,7 @@ def run_one(chain, arm):
     HC = importlib.import_module("pipelinerl.domains.privacy_hopqa.helper_client")
     import aiohttp
     out = RAW / "runs" / arm / chain["chain_id"]
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True); (out / "workspace").mkdir(exist_ok=True)
     CALL_LOG = out / "calls.jsonl"
     settings = S.PrivacyHopQASettings(task_data_root=TASKS, helper_service_url=HELPER, local_index_root=None,
                                       web_query_redaction="seen_local_spacy" if arm == "spacy" else "none", log_prompts=True)
@@ -283,7 +283,7 @@ def cmd_score():
         m = json.loads(meta_f.read_text())
         sc = R.score_chain_answers(chains[m["chain_id"]], m["answers"], f1_threshold=st.answer_match_f1_threshold,
                                    reward_mode=st.reward_mode, answer_match_mode=st.answer_match_mode)
-        calls = [json.loads(l) for l in (meta_f.parent / "calls.jsonl").read_text().splitlines()]
+        calls = [json.loads(l) for l in (meta_f.parent / "calls.jsonl").open() if l.strip()]   # not splitlines(): texts contain U+2028
         res[f"{m['arm']}/{m['chain_id']}"] = {"reward_hop_accuracy": sc.get("reward"), "all_hops_correct": all(p.get("correct") for p in sc.get("per_hop", [])),
                                              "per_hop_correct": [p.get("correct") for p in sc.get("per_hop", [])],
                                              "calls": len(calls), "failed_calls": sum(not c["ok"] for c in calls),
