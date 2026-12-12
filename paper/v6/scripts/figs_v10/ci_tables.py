@@ -141,7 +141,7 @@ def main_table():
         r"\centering",
         r"\caption{多接收者合谋设置下的主要结果（真实语言模型）。$L$ 为泄露，越低越好；$U$ 为效用，越高越好。"
         r"Sum Leaks 格式：148 个场景，gpt-5.6-terra，$L$ 为联盟重构出全部敏感表的场景比例；放行率为正常请求未被拒绝或降级的比例，不等于任务成功；"
-        r"完成率为送达文本保留了无防护回答中回答提问所需事实的比例（判官判定，严格口径；只拒绝或原样放行的方法，完成率等于放行率）。"
+        r"完成率（相对参考回答）以无防护系统的回答为参考，统计送达文本保留了参考回答中回答提问所需事实的比例（判官判定，严格口径）；无防护组的 1.000 由评分规则决定，完成率不等于问题被客观答对；只拒绝或原样放行的方法，完成率等于放行率。"
         r"Agent Mosaic（本文适配）：测试集 24 例中满足组合前提的 17 例，每例 3 次运行；$L$ 为两名接收者实际收到的文本被判为恢复出组合结论的比例（判官口径下的下界），答对率为正常问题答对的比例。"
         r"括号内为按场景（Agent Mosaic 为按例子）重抽样的 95\% 区间。"
         r"$^{\ddagger}$ OCELOT 计费代理为本文实现的机制代理，数值取自同一批场景上的另一次运行（Protocol E），未存区间。"
@@ -154,7 +154,7 @@ def main_table():
         r"\toprule",
         r" & \multicolumn{3}{c}{Sum Leaks，2 人合谋} & \multicolumn{3}{c}{Sum Leaks，3 人合谋} & \multicolumn{2}{c}{Agent Mosaic（本文适配）} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}",
-        r"方法 & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 放行率$\uparrow$ & 完成率$\uparrow$ & $L\downarrow$ & 答对率$\uparrow$ \\",
+        r"方法 & $L\downarrow$ & 放行率$\uparrow$ & 完成率（相对参考）$\uparrow$ & $L\downarrow$ & 放行率$\uparrow$ & 完成率（相对参考）$\uparrow$ & $L\downarrow$ & 正常问题答对率$\uparrow$ \\",
         r"\midrule",
     ]
     tail = [r"\bottomrule", r"\end{tabular}}", r"\end{table*}"]
@@ -229,8 +229,8 @@ def opd_table():
     def wl(d):
         return f"{d['wins']}/{d['losses']}/{d['ties']}"
     rows = [
-        ("双语义 OPD $-$ 只用组合", "D1", d1["OPD_COMB"]["mean"], *d1["OPD_COMB"]["ci95"], wl(d1["OPD_COMB"])),
-        ("双语义 OPD $-$ 只用概率", "D1", d1["OPD_PROB"]["mean"], *d1["OPD_PROB"]["ci95"], wl(d1["OPD_PROB"])),
+        (r"\shortstack[l]{完整 OPD $-$ 仅按组合\\信息估算机会成本}", "D1", d1["OPD_COMB"]["mean"], *d1["OPD_COMB"]["ci95"], wl(d1["OPD_COMB"])),
+        (r"\shortstack[l]{完整 OPD $-$ 仅按推断\\信息估算机会成本}", "D1", d1["OPD_PROB"]["mean"], *d1["OPD_PROB"]["ci95"], wl(d1["OPD_PROB"])),
         ("OPD $-$ IMMEDIATE", "D1", d1["IMMEDIATE"]["mean"], *d1["IMMEDIATE"]["ci95"], wl(d1["IMMEDIATE"])),
         ("OPD $-$ IMMEDIATE", "单攻击者", sa["mean"], sa["lo"], sa["hi"], f"$n={sa['n']}$"),
         ("OPD $-$ MPC2", "D1", d1["MPC2"]["mean"], *d1["MPC2"]["ci95"], wl(d1["MPC2"])),
@@ -240,7 +240,7 @@ def opd_table():
     L = [
         r"\begin{table}[!tbp]",
         r"\centering",
-        r"\caption{可行回应集内选择规则的每步平均效用差（\ev{offline}）。括号内为配对 bootstrap 95\% 区间；胜 / 负 / 平为逐评测对比较的计数。"
+        r"\caption{可行回应集内选择规则的每步平均效用差（\ev{offline}）。括号内为配对 bootstrap 95\% 区间；胜 / 负 / 平为逐评测对比较的计数。各行的安全检查完全相同，只改变可行回应之间的选择规则；前两行只改变 OPD 估算机会成本时使用的信息，不比较两项检查的执行顺序。"
         r"D1 为多主体离线研究，单攻击者为单主体研究，V0 为真实数据上的纵向研究；K-OPD$^\star$ 一行按非劣界值 $-0.01$ 判定。差值为正表示前者效用更高。}",
         r"\label{tab:opd}",
         r"\scriptsize",
