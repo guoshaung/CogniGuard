@@ -205,6 +205,6 @@ def fig_host_turns():
 if __name__ == "__main__":
     MF.fig_gate_scaling()          # redrawn only to embed Type 3 fonts; data and layout unchanged
     fig_flow()
-    fig_ext()
+    # fig_ext() is not drawn: the author asked for intervals in tables only, no point-and-interval plots (tab:main-ci)
     fig_dual()
     fig_host_turns()

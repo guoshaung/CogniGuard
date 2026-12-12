@@ -28,6 +28,8 @@
 - 摘要、贡献、引言、结论在证据边界定下来之前不重写；新内容先写进 `paper/v6/cn/v9_additions.tex`（不被 `main.tex` 引用）。写作避免空话，每个结论只说一次，图要有可追溯的数据和脚本。
 - 投稿目标：Expert Systems with Applications（ESWA）。格式要求见 `paper/v6/ESWA_CHECKLIST.md`（双盲、摘要 ≤ 250 词、阿拉伯数字章节、AI 使用声明、数据存放、Highlights 等）。
 
+- **作者要求：置信区间只在表内以“点估计（区间）”给出，不画任何“圆点加区间横线”的图。** 12-12 曾按外部审阅意见画了这种图（`v11_ext`），违反了这条，已从正文删除。外部意见与作者的既定要求冲突时，先提醒作者，不要直接照做。
+
 ## 3. 文件位置
 
 - 论文分支 `paper/eswa-v4`。中文正文 `paper/v6/cn/main.tex`，补充材料 `paper/v6/cn/supp.tex`，CAS 版由 `paper/v6/scripts/make_cas.py` 生成。

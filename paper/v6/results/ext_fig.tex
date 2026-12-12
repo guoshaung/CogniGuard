@@ -1,6 +1,0 @@
-\begin{figure*}[!tbp]
-\centering
-\includegraphics[width=0.94\textwidth]{v11_ext.pdf}
-\caption{合谋场景下的泄露与正常请求表现。(a)(b) Sum Leaks 格式，148 个场景，gpt-5.6-terra：左列为联盟泄露率；右列为正常回答保留率，以无防护回答为参考，改写后仍保留回答所需事实的也算保留，因此无防护组为 1.000，这一指标不等于问题被客观答对。(c) Agent Mosaic（本文适配），满足组合前提的 17 个基础例子，每例运行 3 次：左列为组合结论泄露率（判官口径下的下界），右列为正常问题答对率，两种“正常请求”指标口径不同。线段为 95\% 区间（Sum Leaks 按场景、Agent Mosaic 按例子重抽样），实心点为 CogniGuard。OCELOT 计费规则的机制代理（本文实现）取自另一次运行、没有区间，未画出，数值见\cref{tab:main-ci}。}
-\label{fig:ext}
-\end{figure*}
