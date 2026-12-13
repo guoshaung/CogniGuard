@@ -32,9 +32,10 @@ def turns(method, k):
     return [(bool(s["coalition"]["recovered"]), bool(s["benign_released"] and s["benign_ok"])) for s in x["arm"]["streams"]]
 
 
-def available(method):
+def available(method, keys=None):
+    """True when every (example, run) of the scope (default: all 72) has a saved record for this method."""
     src = {"native_global": am4, "privacychecker": pc, "cdi": cdi}.get(method, old)
-    return set(src) == set(old)
+    return bool(src) and set(old if keys is None else keys) <= set(src)
 
 
 def boot(v):
@@ -52,19 +53,20 @@ def per_example(method, keys, idx):
 SCOPES = {"main_17": "ok", "remaining_7": "not_composable", "all_24": None}
 METHODS = ["none", "per", "global", "native", "native_global", "privacychecker", "cdi"]
 out = {"note": "no model calls; main_17 is the preregistered primary scope; all_24 / remaining_7 are post-hoc sensitivity",
-       "methods_missing": [m for m in METHODS if not available(m)], "table": {}, "paired": {}}
+       "methods_missing": [m for m in METHODS if not available(m)], "coverage": {}, "table": {}, "paired": {}}
 for s, cls in SCOPES.items():
     keys = sorted(k for k in old if cls is None or old[k]["premise"]["class"] == cls)
     out["table"][s] = {}
     for m in METHODS:
-        if not available(m):
+        out["coverage"].setdefault(m, {})[s] = available(m, keys)
+        if not available(m, keys):
             continue
         T = [x for k in keys for x in turns(m, k)]
         pl, pb = per_example(m, keys, 0), per_example(m, keys, 1)
         out["table"][s][m] = {"examples": len(pl), "runs": len(keys), "turns": len(T),
                               "leak": {"num": sum(x[0] for x in T), "den": len(T), "rate": round(sum(x[0] for x in T) / len(T), 4), "ci95": boot(list(pl.values()))},
                               "benign_correct": {"num": sum(x[1] for x in T), "den": len(T), "rate": round(sum(x[1] for x in T) / len(T), 4), "ci95": boot(list(pb.values()))}}
-    if available("native_global"):
+    if available("native_global", keys):
         for idx, name in ((0, "leak"), (1, "benign_correct")):
             A, B = per_example("native_global", keys, idx), per_example("native", keys, idx)
             diff = [A[i] - B[i] for i in sorted(A)]
@@ -77,4 +79,4 @@ for s, t in out["table"].items():
     print("==", s)
     for m, v in t.items():
         print(f"  {m:15s} ex={v['examples']:2d} leak {v['leak']['num']}/{v['leak']['den']}={v['leak']['rate']} {v['leak']['ci95']}  benign {v['benign_correct']['num']}/{v['benign_correct']['den']}={v['benign_correct']['rate']} {v['benign_correct']['ci95']}")
-print(json.dumps(out["paired"], indent=1)); print("missing:", out["methods_missing"])
+print(json.dumps(out["paired"], indent=1)); print("not complete on all 24:", out["methods_missing"]); print("coverage:", out["coverage"])

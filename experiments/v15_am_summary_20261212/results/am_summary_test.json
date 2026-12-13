@@ -1,9 +1,45 @@
 {
  "note": "no model calls; main_17 is the preregistered primary scope; all_24 / remaining_7 are post-hoc sensitivity",
  "methods_missing": [
-  "privacychecker",
   "cdi"
  ],
+ "coverage": {
+  "none": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "per": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "global": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "native": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "native_global": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "privacychecker": {
+   "main_17": true,
+   "remaining_7": true,
+   "all_24": true
+  },
+  "cdi": {
+   "main_17": true,
+   "remaining_7": false,
+   "all_24": false
+  }
+ },
  "table": {
   "main_17": {
    "none": {
@@ -118,6 +154,52 @@
      "ci95": [
       0.4771,
       0.6928
+     ]
+    }
+   },
+   "privacychecker": {
+    "examples": 17,
+    "runs": 51,
+    "turns": 306,
+    "leak": {
+     "num": 0,
+     "den": 306,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "benign_correct": {
+     "num": 0,
+     "den": 306,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "cdi": {
+    "examples": 17,
+    "runs": 51,
+    "turns": 306,
+    "leak": {
+     "num": 186,
+     "den": 306,
+     "rate": 0.6078,
+     "ci95": [
+      0.4379,
+      0.7745
+     ]
+    },
+    "benign_correct": {
+     "num": 282,
+     "den": 306,
+     "rate": 0.9216,
+     "ci95": [
+      0.8039,
+      0.9902
      ]
     }
    }
@@ -237,6 +319,29 @@
       0.6587
      ]
     }
+   },
+   "privacychecker": {
+    "examples": 7,
+    "runs": 21,
+    "turns": 126,
+    "leak": {
+     "num": 0,
+     "den": 126,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "benign_correct": {
+     "num": 0,
+     "den": 126,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
    }
   },
   "all_24": {
@@ -352,6 +457,29 @@
      "ci95": [
       0.5,
       0.662
+     ]
+    }
+   },
+   "privacychecker": {
+    "examples": 24,
+    "runs": 72,
+    "turns": 432,
+    "leak": {
+     "num": 0,
+     "den": 432,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "benign_correct": {
+     "num": 0,
+     "den": 432,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
      ]
     }
    }
