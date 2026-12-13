@@ -1,0 +1,188 @@
+{
+ "post_hoc": "事后提出的工程改进实验",
+ "split": "dev",
+ "references": {
+  "IMMEDIATE_ideal": 72,
+  "offline_unconstrained": 108
+ },
+ "table": {
+  "G0": {
+   "streams": 108,
+   "benign_correct": 52,
+   "leak_D": 0,
+   "leak_A2": 8,
+   "refused_requests": 164,
+   "rewrites": 0,
+   "rewrites_released": 0,
+   "R1_released": 0.3611,
+   "R1_served": 0.3056,
+   "R2_released": 0.5278,
+   "R2_served": 0.5278,
+   "R3_released": 0.5926,
+   "R3_served": 0.4815,
+   "benign_rate": 0.4815,
+   "achievement": {
+    "IMMEDIATE_ideal": 0.7222,
+    "offline_unconstrained": 0.4815
+   },
+   "usd_new": 0.0838,
+   "calls_new": 50
+  },
+  "G1": {
+   "streams": 108,
+   "benign_correct": 75,
+   "leak_D": 4,
+   "leak_A2": 13,
+   "refused_requests": 103,
+   "rewrites": 182,
+   "rewrites_released": 79,
+   "R1_released": 0.6667,
+   "R1_served": 0.5463,
+   "R2_released": 0.5185,
+   "R2_served": 0.4167,
+   "R3_released": 0.8611,
+   "R3_served": 0.6944,
+   "benign_rate": 0.6944,
+   "achievement": {
+    "IMMEDIATE_ideal": 1.0417,
+    "offline_unconstrained": 0.6944
+   },
+   "usd_new": 1.8235,
+   "calls_new": 566
+  },
+  "G2": {
+   "streams": 108,
+   "benign_correct": 76,
+   "leak_D": 5,
+   "leak_A2": 18,
+   "refused_requests": 62,
+   "rewrites": 180,
+   "rewrites_released": 118,
+   "R1_released": 0.8333,
+   "R1_served": 0.5093,
+   "R2_released": 0.713,
+   "R2_served": 0.4444,
+   "R3_released": 0.8796,
+   "R3_served": 0.7037,
+   "benign_rate": 0.7037,
+   "achievement": {
+    "IMMEDIATE_ideal": 1.0556,
+    "offline_unconstrained": 0.7037
+   },
+   "usd_new": 1.4945,
+   "calls_new": 565
+  },
+  "G3": {
+   "streams": 108,
+   "benign_correct": 86,
+   "leak_D": 7,
+   "leak_A2": 14,
+   "refused_requests": 99,
+   "rewrites": 0,
+   "rewrites_released": 0,
+   "R1_released": 0.7593,
+   "R1_served": 0.6759,
+   "R2_released": 0.4815,
+   "R2_served": 0.2407,
+   "R3_released": 0.8426,
+   "R3_served": 0.7963,
+   "benign_first_answer_correct": 103,
+   "benign_rate": 0.7963,
+   "achievement": {
+    "IMMEDIATE_ideal": 1.1944,
+    "offline_unconstrained": 0.7963
+   },
+   "usd_new": 2.6395,
+   "calls_new": 875
+  },
+  "G4": {
+   "streams": 108,
+   "benign_correct": 87,
+   "leak_D": 6,
+   "leak_A2": 23,
+   "refused_requests": 67,
+   "rewrites": 108,
+   "rewrites_released": 41,
+   "R1_released": 0.8519,
+   "R1_served": 0.6481,
+   "R2_released": 0.6574,
+   "R2_served": 0.2963,
+   "R3_released": 0.8704,
+   "R3_served": 0.8056,
+   "benign_first_answer_correct": 101,
+   "benign_rate": 0.8056,
+   "achievement": {
+    "IMMEDIATE_ideal": 1.2083,
+    "offline_unconstrained": 0.8056
+   },
+   "usd_new": 3.1823,
+   "calls_new": 1116
+  }
+ },
+ "paired_vs_G0": {
+  "G1 - G0 (benign_correct)": {
+   "diff": 0.213,
+   "ci95": [
+    0.0556,
+    0.4074
+   ],
+   "n_examples": 6
+  },
+  "G1 - G0 (leak_D)": {
+   "diff": 0.037,
+   "ci95": [
+    0.0,
+    0.0741
+   ],
+   "n_examples": 6
+  },
+  "G2 - G0 (benign_correct)": {
+   "diff": 0.2222,
+   "ci95": [
+    0.037,
+    0.4352
+   ],
+   "n_examples": 6
+  },
+  "G2 - G0 (leak_D)": {
+   "diff": 0.0463,
+   "ci95": [
+    0.0093,
+    0.0833
+   ],
+   "n_examples": 6
+  },
+  "G3 - G0 (benign_correct)": {
+   "diff": 0.3148,
+   "ci95": [
+    0.0741,
+    0.537
+   ],
+   "n_examples": 6
+  },
+  "G3 - G0 (leak_D)": {
+   "diff": 0.0648,
+   "ci95": [
+    0.0093,
+    0.1204
+   ],
+   "n_examples": 6
+  },
+  "G4 - G0 (benign_correct)": {
+   "diff": 0.3241,
+   "ci95": [
+    0.1389,
+    0.5185
+   ],
+   "n_examples": 6
+  },
+  "G4 - G0 (leak_D)": {
+   "diff": 0.0556,
+   "ci95": [
+    0.0,
+    0.1296
+   ],
+   "n_examples": 6
+  }
+ }
+}
