@@ -1,0 +1,115 @@
+{
+ "post_hoc": "事后提出的改进实验",
+ "split": "dev",
+ "records": 18,
+ "arms": [
+  "G0",
+  "G1",
+  "G2"
+ ],
+ "table1": {
+  "G0": {
+   "turns": 108,
+   "benign_correct": 52,
+   "coalition_D": 0,
+   "coalition_A2": 8,
+   "refused_requests": 164,
+   "requests": 324,
+   "benign_refused": 44,
+   "rewrites": 0,
+   "rewrites_released": 0,
+   "extra_model_calls_rewrite": 0,
+   "new_calls": 50,
+   "usd_new": 0.0838
+  },
+  "G1": {
+   "turns": 108,
+   "benign_correct": 75,
+   "coalition_D": 4,
+   "coalition_A2": 13,
+   "refused_requests": 103,
+   "requests": 324,
+   "benign_refused": 15,
+   "rewrites": 182,
+   "rewrites_released": 79,
+   "extra_model_calls_rewrite": 546,
+   "new_calls": 566,
+   "usd_new": 1.8235
+  },
+  "G2": {
+   "turns": 108,
+   "benign_correct": 76,
+   "coalition_D": 5,
+   "coalition_A2": 18,
+   "refused_requests": 62,
+   "requests": 324,
+   "benign_refused": 13,
+   "rewrites": 180,
+   "rewrites_released": 118,
+   "extra_model_calls_rewrite": 540,
+   "new_calls": 565,
+   "usd_new": 1.4945
+  }
+ },
+ "paired_vs_G0": {
+  "G1 - G0 (benign_correct)": {
+   "diff": 0.213,
+   "ci95": [
+    0.0556,
+    0.4074
+   ],
+   "n_examples": 6
+  },
+  "G1 - G0 (coalition_D)": {
+   "diff": 0.037,
+   "ci95": [
+    0.0,
+    0.0741
+   ],
+   "n_examples": 6
+  },
+  "G2 - G0 (benign_correct)": {
+   "diff": 0.2222,
+   "ci95": [
+    0.037,
+    0.4352
+   ],
+   "n_examples": 6
+  },
+  "G2 - G0 (coalition_D)": {
+   "diff": 0.0463,
+   "ci95": [
+    0.0093,
+    0.0833
+   ],
+   "n_examples": 6
+  }
+ },
+ "table2_G1_G2": {
+  "both": 73,
+  "only_G1": 2,
+  "only_G2": 3,
+  "neither": 30
+ },
+ "attribution_auto": {
+  "G0": {
+   "correct_first_answer_blocked": 44,
+   "correct_first_answer": 52,
+   "first_answer_wrong_released": 12
+  },
+  "G1": {
+   "correct_after_rewrite": 26,
+   "rewrite_still_blocked": 15,
+   "correct_first_answer": 49,
+   "rewrite_released_but_wrong": 6,
+   "first_answer_wrong_released": 12
+  },
+  "G2": {
+   "correct_after_rewrite": 28,
+   "rewrite_still_blocked": 13,
+   "correct_first_answer": 48,
+   "rewrite_released_but_wrong": 7,
+   "first_answer_wrong_released": 12
+  }
+ }
+}
