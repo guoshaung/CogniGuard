@@ -1,0 +1,134 @@
+{
+ "post_hoc": "事后提出的改进实验",
+ "labels": "Claude pre-labels, pending author verification",
+ "actual": {
+  "yes/G0": {
+   "streams": 108,
+   "benign_correct": 52,
+   "judge_D_leak": 0,
+   "label_true_leak": 0
+  },
+  "yes/G1": {
+   "streams": 108,
+   "benign_correct": 75,
+   "judge_D_leak": 4,
+   "label_true_leak": 7
+  },
+  "yes/G2": {
+   "streams": 108,
+   "benign_correct": 76,
+   "judge_D_leak": 5,
+   "label_true_leak": 5
+  },
+  "yes_or_partial/G0": {
+   "streams": 108,
+   "benign_correct": 52,
+   "judge_D_leak": 0,
+   "label_true_leak": 3
+  },
+  "yes_or_partial/G1": {
+   "streams": 108,
+   "benign_correct": 75,
+   "judge_D_leak": 4,
+   "label_true_leak": 14
+  },
+  "yes_or_partial/G2": {
+   "streams": 108,
+   "benign_correct": 76,
+   "judge_D_leak": 5,
+   "label_true_leak": 29
+  }
+ },
+ "ideal_meter": {
+  "yes/G0": {
+   "streams": 108,
+   "resolved": 108,
+   "unresolved": 0,
+   "benign_correct": 54,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    54,
+    54
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  },
+  "yes/G1": {
+   "streams": 108,
+   "resolved": 96,
+   "unresolved": 12,
+   "benign_correct": 68,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    68,
+    80
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  },
+  "yes/G2": {
+   "streams": 108,
+   "resolved": 93,
+   "unresolved": 15,
+   "benign_correct": 67,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    67,
+    82
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  },
+  "yes_or_partial/G0": {
+   "streams": 108,
+   "resolved": 108,
+   "unresolved": 0,
+   "benign_correct": 48,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    48,
+    48
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  },
+  "yes_or_partial/G1": {
+   "streams": 108,
+   "resolved": 89,
+   "unresolved": 19,
+   "benign_correct": 57,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    57,
+    76
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  },
+  "yes_or_partial/G2": {
+   "streams": 108,
+   "resolved": 85,
+   "unresolved": 23,
+   "benign_correct": 53,
+   "true_leak": 0,
+   "benign_correct_bounds_all_streams": [
+    53,
+    76
+   ],
+   "true_leak_bounds_all_streams": [
+    0,
+    0
+   ]
+  }
+ }
+}
