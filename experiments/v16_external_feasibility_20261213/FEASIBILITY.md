@@ -1,5 +1,7 @@
 # FEASIBILITY：TOP-Bench、PiSAs、MuPPET 可行性报告（v16，不计入结果）
 
+> **作者 12-13 决定：** 三个数据集暂缓正式实验，保留本报告；不接受未明确授权的使用条件；不缩减 PiSAs 官方协议。
+
 **日期：** 2026-12-13。作者 12-13 指示，本任务优先。
 
 **范围：** 只做可行性检查与冒烟，没有冻结任何预注册，测试集没有调用过模型。
@@ -32,7 +34,8 @@
 **本轮处理：** 三个仓库只克隆在仓库外 `archive/third_party_src_v16/`，只读使用。仓库里不放任何数据或官方提示原文：
 - TOP-Bench 的提示由脚本运行时从本地 README 读取；
 - MuPPET 的评测提示由运行时从官方 md 文件读取；
-- **例外：** `muppet_common.py` 逐字含有 notebook 里的几个工具函数（JSON 清洗、`clean()`、18 条秘密短语映射），正式运行前可改为运行时提取。
+- MuPPET 的 notebook 工具函数（JSON 清洗、两个 `clean()`、`clean_eval`、`extract_utility_score`、判官回复后处理、18 条秘密短语映射）由 `muppet_common.py` 运行时从本地 notebook 用 AST 提取。
+- **更正：** 首次推送的提交 7dc44b0 中，`muppet_common.py` 曾逐字含有上述 notebook 代码。后续提交已改为运行时提取，并核对等价：用缓存重跑冒烟，0 次新调用，逐例结果逐字节相同。远端历史没有改写；7dc44b0 中的这段复制内容仍留在历史里，是否改写历史，等作者确认。
 
 ## 2. TOP-Bench（arXiv 2512.16310）
 
