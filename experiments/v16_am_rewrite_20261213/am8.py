@@ -97,6 +97,15 @@ def cmd_run(a):
     am6.NEW = am6.OLD.parent / cfg["dir"]; am6.PORT = cfg["port"]
     am6.setup(cfg["budget"])
     if a.arm == "G3F":
+        # DEVIATION D1 (DEVIATIONS_AM_G3_FORMAL.md): G3-Fused runs AFTER G3 and first loads G3's logged calls, so every
+        # input identical to one G3 already sent (CDI instruction / answer, frozen-meter call, judge, scorer) gets
+        # G3's exact output; the two arms then differ only where the fused meter changes a decision.
+        g3 = am6.OLD.parent / CFG["G3"]["dir"] / "calls.jsonl"
+        assert g3.exists(), "run G3 first"
+        for line in g3.read_text().splitlines():
+            rec = json.loads(line)
+            if rec.get("ok"):
+                am._CACHE.setdefault(rec["key"], rec)
         install_fused()
     exs = {e["example_id"]: e for e in am.examples()}
     d = am6.NEW / "test"; d.mkdir(parents=True, exist_ok=True)
