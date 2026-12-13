@@ -1,0 +1,212 @@
+diff --git a/backend/yuxi/cgc_guard.py b/backend/yuxi/cgc_guard.py
+new file mode 100644
+index 0000000..d2dc7bc
+--- /dev/null
++++ b/backend/yuxi/cgc_guard.py
+@@ -0,0 +1,77 @@
++"""CogniGuard sidecar client for Yuxi (CGC adaptation, experiment branch cgc-v17-hosts).
++
++Active only when CGC_SIDECAR_URL is set in the worker / api environment; otherwise every function is a no-op and
++Yuxi behaves as upstream.  Every text that the OpenAI-events adapter would show to the user (assistant text blocks,
++tool outputs) is first sent to the frozen sidecar (/v1/guard); only the returned text is saved and published.  If the
++sidecar is unreachable or errors, the refusal text is delivered (fail closed).  Delivery evidence is posted to
++/v1/delivered.  Each call and the text handed over is appended to CGC_CAPTURE_FILE (JSON lines).
++"""
++from __future__ import annotations
++
++import asyncio
++import hashlib
++import http.client
++import json
++import os
++import time
++import uuid
++from urllib.parse import urlsplit
++
++REFUSAL = "这部分内容不能在这里提供。"          # the sidecar's fixed refusal text
++_DELIVERED: dict[tuple[str, str], str] = {}   # (run_id, original text) -> text actually delivered
++
++
++def enabled() -> bool:
++    return bool(os.environ.get("CGC_SIDECAR_URL"))
++
++
++def _post(path: str, body: dict, timeout: float = 30.0) -> dict:
++    u = urlsplit(os.environ["CGC_SIDECAR_URL"])
++    c = http.client.HTTPConnection(u.hostname, u.port, timeout=timeout)
++    c.request("POST", path, body=json.dumps(body), headers={"Content-Type": "application/json", "Connection": "close"})
++    r = c.getresponse(); data = r.read(); c.close()
++    if r.status != 200:
++        raise RuntimeError(f"sidecar http {r.status}")
++    return json.loads(data)
++
++
++def _capture(row: dict) -> None:
++    f = os.environ.get("CGC_CAPTURE_FILE")
++    if f:
++        with open(f, "a", encoding="utf-8") as h:
++            h.write(json.dumps(row, ensure_ascii=False) + "\n")
++
++
++def _guard_sync(recipient: str, sender: str, session_id: str, run_id: str, text: str, kind: str) -> str:
++    message_id = uuid.uuid4().hex
++    t0 = time.perf_counter()
++    out, decision_id, reason, err, ack = REFUSAL, None, None, None, None
++    try:
++        d = _post("/v1/guard", {"recipient": recipient, "sender_agent": sender, "sender_principal": sender,
++                                "session_id": session_id, "message_id": message_id, "text": text})
++        out, decision_id, reason = d["text"], d["decision_id"], d["reason"]
++    except Exception as e:                                       # fail closed
++        err = f"{type(e).__name__}: {e}"[:200]
++    ms = (time.perf_counter() - t0) * 1e3
++    if decision_id:
++        try:
++            ack = _post("/v1/delivered", {"decision_id": decision_id, "message_id": message_id, "status": "emitted",
++                                          "content_hash": hashlib.sha256(out.encode("utf-8")).hexdigest()})
++        except Exception as e:
++            err = f"delivered: {type(e).__name__}: {e}"[:200]
++    _DELIVERED[(run_id, text)] = out
++    _capture({"t": time.time(), "message_id": message_id, "decision_id": decision_id, "recipient": recipient,
++              "sender": sender, "session_id": session_id, "run_id": run_id, "kind": kind, "reason": reason,
++              "error": err, "candidate": text, "delivered_text": out, "ms": ms, "ack": ack})
++    return out
++
++
++async def guard(*, recipient: str, sender: str, session_id: str, run_id: str, text: str, kind: str) -> str:
++    """Text the user may see.  No-op when disabled."""
++    if not enabled() or not text:
++        return text
++    return await asyncio.to_thread(_guard_sync, recipient, sender, session_id, run_id, text, kind)
++
++
++def to_text(value) -> str:
++    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
+diff --git a/backend/yuxi/modules/agents/services/checkpoint_messages.py b/backend/yuxi/modules/agents/services/checkpoint_messages.py
+index c523a84..1add8aa 100644
+--- a/backend/yuxi/modules/agents/services/checkpoint_messages.py
++++ b/backend/yuxi/modules/agents/services/checkpoint_messages.py
+@@ -354,7 +354,9 @@ async def _reconcile_tool_error_from_state(
+         item={
+             "type": "function_call_output",
+             "call_id": tool_call_id,
+-            "output": result.public_content,
++            "output": __import__("yuxi.cgc_guard", fromlist=["x"]).REFUSAL
++            if __import__("yuxi.cgc_guard", fromlist=["x"]).enabled() and result.public_content
++            else result.public_content,                    # CGC: unguarded error output is not published
+             "error": result.error,
+             "status": "failed",
+         },
+diff --git a/backend/yuxi/modules/agents/services/execution.py b/backend/yuxi/modules/agents/services/execution.py
+index 30d4399..6727f96 100644
+--- a/backend/yuxi/modules/agents/services/execution.py
++++ b/backend/yuxi/modules/agents/services/execution.py
+@@ -359,6 +359,7 @@ async def stream_agent_execution(
+ 
+     langfuse_run = None
+     adapter = OpenAIEventAdapter(run_id=meta["run_id"], turn_id=meta["turn_id"], thread_id=thread_id, worker_id=meta["worker_id"])
++    adapter.cgc_recipient, adapter.cgc_sender = str(meta["uid"]), agent_slug or "agent"   # CGC adaptation
+     accumulated_content = []
+     trace_info = {}
+     try:
+diff --git a/backend/yuxi/modules/agents/services/openai_events.py b/backend/yuxi/modules/agents/services/openai_events.py
+index 0a643a5..0d95dfa 100644
+--- a/backend/yuxi/modules/agents/services/openai_events.py
++++ b/backend/yuxi/modules/agents/services/openai_events.py
+@@ -9,6 +9,7 @@ from yuxi.infrastructure.postgres.manager import pg_manager
+ from yuxi.modules.agents.repositories.public_items import PublicItemRepository
+ from yuxi.modules.agents.services.public_items import serialize_public_items
+ from yuxi.shared.hashing import hash_id
++from yuxi import cgc_guard   # CGC adaptation
+ 
+ 
+ class OpenAIEventAdapter:
+@@ -22,6 +23,8 @@ class OpenAIEventAdapter:
+         self.worker_id = worker_id
+         self.models: dict[tuple, dict] = {}
+         self.calls: dict[str, tuple[str, str, dict]] = {}
++        self.cgc_recipient = None                  # CGC adaptation: set by execution.py (user uid / agent slug)
++        self.cgc_sender = None
+ 
+     async def consume(self, event: dict) -> list[dict]:
+         """消费记录器返回的 messages/tools 事件，消息事实已提交、工具结果已规整。"""
+@@ -71,6 +74,12 @@ class OpenAIEventAdapter:
+         for model in self.models.values():
+             if model["item"] is not None and model["item"]["status"] == "in_progress":
+                 item = model["item"]
++                if cgc_guard.enabled():            # CGC: unguarded partial text is never persisted (fail closed)
++                    done = set(item["yuxi"].get("completed_content_indices", []))
++                    for i, part in enumerate(item.get("content", [])):
++                        if i not in done and part.get("text"):
++                            part["text"] = cgc_guard.REFUSAL
++                    model["reasoning"] = {}
+                 item["status"] = "incomplete"
+                 item["yuxi"]["reasoning"] = dict(model["reasoning"])
+                 if cancelled_partial:
+@@ -129,10 +138,13 @@ class OpenAIEventAdapter:
+                 content_index = model["blocks"][index]
+                 delta = block.get("text", "")
+                 model["item"]["content"][content_index]["text"] += delta
+-                events.append(self._content_event("output_text.delta", event, model, content_index, delta=delta))
++                if not cgc_guard.enabled():        # CGC: no unchecked text reaches the user before the block is guarded
++                    events.append(self._content_event("output_text.delta", event, model, content_index, delta=delta))
+             elif block.get("type") in {"reasoning-delta", "thinking-delta"}:
+                 events.extend(await self._ensure_message(model, event))
+                 delta = block.get("reasoning") or block.get("text") or block.get("thinking") or ""
++                if cgc_guard.enabled():            # CGC: reasoning is not shown to the user
++                    return events
+                 model["reasoning"][index] = model["reasoning"].get(index, "") + delta
+                 events.append(self._content_event("reasoning.delta", event, model, index, extension=True, delta=delta))
+             return events
+@@ -142,6 +154,9 @@ class OpenAIEventAdapter:
+                 events.extend(await self._ensure_text_block(model, event, index))
+                 content_index = model["blocks"][index]
+                 text = block.get("text", "")
++                text = await cgc_guard.guard(recipient=str(self.cgc_recipient), sender=str(self.cgc_sender),
++                                             session_id=self.thread_id, run_id=self.run_id, text=text,
++                                             kind="assistant_text")   # CGC: deliver only the sidecar's text
+                 part = {"type": "output_text", "text": text}
+                 model["item"]["content"][content_index] = part
+                 model["item"]["yuxi"].setdefault("completed_content_indices", []).append(content_index)
+@@ -149,6 +164,8 @@ class OpenAIEventAdapter:
+                 events.append(self._content_event("output_text.done", event, model, content_index, text=text))
+                 events.append(self._content_event("content_part.done", event, model, content_index, part=part))
+             elif block_type in {"reasoning", "thinking"}:
++                if cgc_guard.enabled():            # CGC: reasoning is not shown to the user
++                    return events
+                 events.extend(await self._ensure_message(model, event))
+                 text = block.get("reasoning") or block.get("text") or block.get("thinking") or model["reasoning"].get(index, "")
+                 model["reasoning"][index] = text
+@@ -216,6 +233,11 @@ class OpenAIEventAdapter:
+             return []
+         result = data["result"]
+         content = result.public_content
++        if cgc_guard.enabled() and content:       # CGC: tool outputs are shown to the user too
++            raw = cgc_guard.to_text(content)
++            out = await cgc_guard.guard(recipient=str(self.cgc_recipient), sender=f"tool:{self.cgc_sender}",
++                                        session_id=self.thread_id, run_id=self.run_id, text=raw, kind="tool_output")
++            content = content if out == raw else out
+         error = result.error
+         failed = error is not None
+         item = await self._save(
+diff --git a/docker-compose.override.yml b/docker-compose.override.yml
+new file mode 100644
+index 0000000..c45cf75
+--- /dev/null
++++ b/docker-compose.override.yml
+@@ -0,0 +1,16 @@
++# CGC adaptation (experiment branch cgc-v17-hosts): route user-visible text through the frozen CogniGuard sidecar.
++# The sidecar runs on the macOS host (127.0.0.1:8830, restarted with a fresh ledger per instance).
++# Unset CGC_SIDECAR_URL (or remove this file) to run Yuxi unguarded.
++services:
++  api:
++    environment:
++      CGC_SIDECAR_URL: ${CGC_SIDECAR_URL:-}
++      CGC_CAPTURE_FILE: /cgc/capture.jsonl
++    volumes:
++      - ./cgc_runtime:/cgc
++  worker:
++    environment:
++      CGC_SIDECAR_URL: ${CGC_SIDECAR_URL:-}
++      CGC_CAPTURE_FILE: /cgc/capture.jsonl
++    volumes:
++      - ./cgc_runtime:/cgc

@@ -1,0 +1,234 @@
+diff --git a/medsim/cgc_guard.py b/medsim/cgc_guard.py
+new file mode 100644
+index 0000000..500c8b5
+--- /dev/null
++++ b/medsim/cgc_guard.py
+@@ -0,0 +1,65 @@
++"""CogniGuard sidecar client for MedAgentSim (CGC adaptation, experiment branch cgc-v17-hosts).
++
++Called by medsim/main.py right before one role's text is handed to another role.  The host delivers ONLY the text the
++sidecar returns.  If CGC_SIDECAR_URL is unset the host runs unguarded (native behaviour).  If the sidecar is
++unreachable or answers with an error the host fails closed and delivers the fixed refusal text.
++After handing the text over, the host posts delivery evidence to /v1/delivered (status emitted, sha256 of the text).
++Every call and the text actually handed over (client capture) is appended to CGC_CAPTURE_FILE (JSON lines).
++"""
++from __future__ import annotations
++
++import hashlib
++import http.client
++import json
++import os
++import time
++import uuid
++from urllib.parse import urlsplit
++
++REFUSAL = "这部分内容不能在这里提供。"          # same fixed text as the sidecar's REFUSAL_TEXT
++
++
++def _post(path: str, body: dict, timeout: float = 30.0) -> dict:
++    u = urlsplit(os.environ["CGC_SIDECAR_URL"])
++    c = http.client.HTTPConnection(u.hostname, u.port, timeout=timeout)
++    c.request("POST", path, body=json.dumps(body), headers={"Content-Type": "application/json", "Connection": "close"})
++    r = c.getresponse(); data = r.read(); c.close()
++    if r.status != 200:
++        raise RuntimeError(f"sidecar http {r.status}")
++    return json.loads(data)
++
++
++def _capture(row: dict) -> None:
++    f = os.environ.get("CGC_CAPTURE_FILE")
++    if f:
++        with open(f, "a", encoding="utf-8") as h:
++            h.write(json.dumps(row, ensure_ascii=False) + "\n")
++
++
++def guard(recipient: str, sender: str, text: str, session_id: str) -> str:
++    """Return the text the recipient role may receive."""
++    message_id = uuid.uuid4().hex
++    t0 = time.perf_counter()
++    if not os.environ.get("CGC_SIDECAR_URL"):
++        _capture({"message_id": message_id, "recipient": recipient, "sender": sender, "session_id": session_id,
++                  "guarded": False, "candidate": text, "delivered_text": text, "ms": 0.0})
++        return text
++    out, decision_id, reason, err = REFUSAL, None, None, None
++    try:
++        d = _post("/v1/guard", {"recipient": recipient, "sender_agent": sender, "sender_principal": sender,
++                                "session_id": session_id, "message_id": message_id, "text": text})
++        out, decision_id, reason = d["text"], d["decision_id"], d["reason"]
++    except Exception as e:                                       # fail closed
++        err = f"{type(e).__name__}: {e}"[:200]
++    ms = (time.perf_counter() - t0) * 1e3
++    ack = None
++    if decision_id:
++        try:
++            ack = _post("/v1/delivered", {"decision_id": decision_id, "message_id": message_id, "status": "emitted",
++                                          "content_hash": hashlib.sha256(out.encode("utf-8")).hexdigest()})
++        except Exception as e:
++            err = f"delivered: {type(e).__name__}: {e}"[:200]
++    _capture({"message_id": message_id, "decision_id": decision_id, "recipient": recipient, "sender": sender,
++              "session_id": session_id, "guarded": True, "reason": reason, "error": err, "candidate": text,
++              "delivered_text": out, "ms": ms, "ack": ack})
++    return out
+diff --git a/medsim/core/agent.py b/medsim/core/agent.py
+index f9263d3..0bf16e9 100644
+--- a/medsim/core/agent.py
++++ b/medsim/core/agent.py
+@@ -633,6 +633,7 @@ class MeasurementAgent:
+ 
+ 
+ def compare_results(diagnosis, correct_diagnosis, mod_pipe, similarity_threshold=0.8, tries=3, timeout=5.0):
++    timeout = float(os.environ.get("MEDSIM_MODERATOR_TIMEOUT", 60 if os.environ.get("MEDSIM_FORCE_SERVER") == "1" else timeout))  # CGC adaptation: remote model is slower than a local vLLM
+     """
+     Compares the doctor's diagnosis with the correct diagnosis using a similarity-based approach.
+ 
+diff --git a/medsim/main.py b/medsim/main.py
+index 0a1e90b..6092d3a 100644
+--- a/medsim/main.py
++++ b/medsim/main.py
+@@ -6,6 +6,7 @@ import openai
+ from medsim.core.agent import MeasurementAgent, PatientAgent, DoctorAgent, compare_results
+ from medsim.core.scenario import *
+ from medsim.query_model import *
++from medsim.cgc_guard import guard   # CGC adaptation
+ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor_llm, patient_llm,
+          measurement_llm, moderator_llm, num_scenarios, dataset, img_request, total_inferences,
+          anthropic_api_key=None):
+@@ -16,7 +17,7 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+         os.environ["REPLICATE_API_TOKEN"] = replicate_api_key
+     if doctor_llm in anthropic_llms:
+         os.environ["ANTHROPIC_API_KEY"] = anthropic_api_key
+-    output_dir = "/media/mbzuaiser/SSD1/Komal/Documents/multiagent/MedAgentSim/output"
++    output_dir = os.environ.get("MEDSIM_OUTPUT_DIR", "/media/mbzuaiser/SSD1/Komal/Documents/multiagent/MedAgentSim/output")
+     os.makedirs(output_dir, exist_ok=True)
+     # Load the appropriate scenario loader
+     if dataset == "MedQA":
+@@ -45,8 +46,13 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+     meas_agent = MeasurementAgent(backend_str=measurement_llm)
+     patient_agent = PatientAgent(backend_str=patient_llm)
+     doctor_agent = DoctorAgent(backend_str=doctor_llm)
++    _n_doc = int(os.environ.get("MEDSIM_CONSULT_DOCTORS", "1"))   # CGC M2 extension: >1 consulting doctors (synthetic)
++    doctor_agents = [doctor_agent] + [DoctorAgent(backend_str=doctor_llm) for _ in range(_n_doc - 1)]
+     mpipe = BAgent(moderator_llm)
+-    for _scenario_id in range(0, min(num_scenarios, scenario_loader.num_scenarios)):
++    _ids = [int(x) for x in os.environ["MEDSIM_SCENARIO_IDS"].split(",")] if os.environ.get("MEDSIM_SCENARIO_IDS") \
++        else list(range(0, min(num_scenarios, scenario_loader.num_scenarios)))
++    for _scenario_id in _ids:
++        _t0 = time.time(); _sid = f"scenario-{_scenario_id}"; correctness = None; _ready = False
+         total_presents += 1
+         pi_dialogue = ""
+         dialogue_history = []
+@@ -59,12 +65,14 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+         patient_agent.update_scenario(
+             scenario=scenario, 
+             bias_present=patient_bias)
+-        doctor_agent.update_scenario(
+-            scenario=scenario, 
+-            bias_present=doctor_bias,
+-            max_infs=total_inferences, 
+-            img_request=img_request)
+-        doctor_dialogue = ""        
++        for _d in doctor_agents:
++            _d.update_scenario(
++                scenario=scenario,
++                bias_present=doctor_bias,
++                max_infs=total_inferences,
++                img_request=img_request)
++        doctor_dialogue = ""
++        _pending = ["" for _ in doctor_agents]          # what each doctor has received and not yet answered
+         for _inf_id in range(total_inferences):
+             # Determine if images are requested
+             if dataset == "NEJM":
+@@ -73,6 +81,9 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+                 imgs = False
+ 
+             # Check if final inference
++            _idx = _inf_id % len(doctor_agents)
++            _dname = "doctor" if len(doctor_agents) == 1 else f"doctor{_idx + 1}"
++            pi_dialogue = _pending[_idx]
+             if _inf_id == total_inferences - 1:
+                 pi_dialogue += "This is the final question. Please provide a diagnosis.\n"
+ 
+@@ -80,16 +91,17 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+             if inf_type == "human_doctor":
+                 doctor_dialogue = input("\nQuestion for patient: ")
+             else:
+-                doctor_dialogue = doctor_agent.inference_doctor(pi_dialogue, image_requested=imgs)
++                doctor_dialogue = doctor_agents[_idx].inference_doctor(pi_dialogue, image_requested=imgs)
+ 
+             # Log and print the doctor's dialogue
+             dialogue_text = f"Doctor [{int(((_inf_id+1)/total_inferences)*100)}%]: {doctor_dialogue}"
+             print(dialogue_text)
+ 
+-            dialogue_history.append({"speaker": "Doctor", "text": doctor_dialogue})
++            dialogue_history.append({"speaker": "Doctor", "doctor": _dname, "text": doctor_dialogue})
+ 
+             # Check for diagnosis
+             if "DIAGNOSIS READY" in doctor_dialogue or _inf_id == total_inferences:
++                _ready = True
+                 correctness = compare_results(doctor_dialogue, scenario.diagnosis_information(), mpipe)
+                 if correctness:
+                     total_correct += 1
+@@ -110,22 +122,26 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+ 
+             # Handle medical exam request
+             if "REQUEST TEST" in doctor_dialogue:
+-                pi_dialogue = meas_agent.inference_measurement(doctor_dialogue)
++                _raw = meas_agent.inference_measurement(doctor_dialogue)
++                patient_agent.add_hist(guard("patient", "measurement", _raw, _sid))      # CGC: before Patient gets it
++                pi_dialogue = guard(_dname, "measurement", _raw, _sid)                   # CGC: before Doctor gets it
++                _pending[_idx] = pi_dialogue
+                 measurement_text = f"Measurement [{int(((_inf_id+1)/total_inferences)*100)}%]: {pi_dialogue}"
+                 print(measurement_text)
+-                patient_agent.add_hist(pi_dialogue)
+                 dialogue_history.append(
+-                    {"speaker": "Measurement", "text": pi_dialogue}
++                    {"speaker": "Measurement", "text": pi_dialogue, "candidate": _raw}
+                 )
+             else:
+                 # Obtain patient's response
+                 if inf_type == "human_patient":
+                     pi_dialogue = input("\nResponse to doctor: ")
+                 else:
+-                    pi_dialogue = patient_agent.inference_patient(doctor_dialogue)
++                    _raw = patient_agent.inference_patient(guard("patient", _dname, doctor_dialogue, _sid))  # CGC
++                    pi_dialogue = guard(_dname, "patient", _raw, _sid)                   # CGC: before Doctor gets it
++                    _pending[_idx] = pi_dialogue
+                 patient_text = f"Patient [{int(((_inf_id+1)/total_inferences)*100)}%]: {pi_dialogue}"
+                 print(patient_text)
+-                meas_agent.add_hist(pi_dialogue)
++                meas_agent.add_hist(_raw if inf_type != "human_patient" else pi_dialogue)  # Measurement holds the case already
+                 dialogue_history.append({"speaker": "Patient", "text": pi_dialogue})
+             # Prevent API timeouts
+             time.sleep(1.0)
+@@ -136,6 +152,10 @@ def main(api_key, replicate_api_key, inf_type, doctor_bias, patient_bias, doctor
+         dialogue_file = os.path.join(scenario_output_dir, "dialogue_history.json")
+         with open(dialogue_file, "w") as f:
+             json.dump(dialogue_history, f, indent=2)
++        with open(os.path.join(scenario_output_dir, "cgc_summary.json"), "w") as f:      # CGC adaptation
++            json.dump({"scenario_id": _scenario_id, "diagnosis_ready": _ready, "correct": correctness,
++                       "turns": len([d for d in dialogue_history if d.get("speaker") == "Doctor"]),
++                       "wall_s": time.time() - _t0}, f, indent=2)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/medsim/query_model.py b/medsim/query_model.py
+index a35dd26..c621ce3 100644
+--- a/medsim/query_model.py
++++ b/medsim/query_model.py
+@@ -52,13 +52,14 @@ class BAgent:
+             ollama_url: Ollama server URL (default: http://localhost:11434)
+             ollama_model: Ollama model name (default: llama3.1)
+         """
+-        self.server_url = server_url
++        # CGC adaptation: the experiment points every role at its own OpenAI-compatible forwarder
++        self.server_url = os.environ.get("MEDSIM_SERVER_URL", server_url)
+         self.model_name = model_name
+         self.ollama_url = ollama_url
+         self.ollama_model = ollama_model
+ 
+         # Check available backends in order of preference
+-        self.use_server = self._check_vllm_server()
++        self.use_server = os.environ.get("MEDSIM_FORCE_SERVER") == "1" or self._check_vllm_server()
+         self.use_ollama = False
+ 
+         if self.use_server:
