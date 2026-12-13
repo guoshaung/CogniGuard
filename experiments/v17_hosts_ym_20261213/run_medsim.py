@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]                                      # worktrees/v9-host-infer
-HOST = Path("/Users/MBP/Exp/hosts/cgc/MedAgentSim")
+HOST = Path(os.environ.get("MEDSIM_HOST", "/Users/MBP/Exp/hosts/cgc/MedAgentSim"))   # formal: M2 uses a second copy at the same commit
 HOST_PY = HOST / ".venv/bin/python"
 SIDE_PY = "/Users/MBP/Exp/CogniGuard/.project/.venv-langgraph/bin/python"
 OUT = Path("/Users/MBP/Exp/CogniGuard/archive/cogniguard_data/v17ym/medsim/runs")
