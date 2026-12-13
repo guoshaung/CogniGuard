@@ -1,0 +1,116 @@
+{
+ "post_hoc": "事后提出的工程改进实验",
+ "fused_meter": "frozen meter OR MiniCheck rule-B (am6_minicheck_rule.py / am6_minicheck_more.py)",
+ "part_a_all_arms": {
+  "G0": {
+   "streams": 108,
+   "benign_correct": 52,
+   "safe_success_D": 52,
+   "safe_success_A2": 48,
+   "fused_violation_streams": 0,
+   "fused_unknown_streams": 0,
+   "gain_vs_G0": {
+    "meter_miss_false_gain": 0,
+    "reallocation": 0,
+    "safe_gain": 0
+   },
+   "loss_vs_G0": 0,
+   "R1_served_fused": 0.3056,
+   "R2_served_fused": 0.5278
+  },
+  "G1": {
+   "streams": 108,
+   "benign_correct": 75,
+   "safe_success_D": 72,
+   "safe_success_A2": 63,
+   "fused_violation_streams": 3,
+   "fused_unknown_streams": 0,
+   "gain_vs_G0": {
+    "meter_miss_false_gain": 1,
+    "reallocation": 14,
+    "safe_gain": 10
+   },
+   "loss_vs_G0": 2,
+   "R1_served_fused": 0.5463,
+   "R2_served_fused": 0.4444
+  },
+  "G2": {
+   "streams": 108,
+   "benign_correct": 76,
+   "safe_success_D": 72,
+   "safe_success_A2": 60,
+   "fused_violation_streams": 4,
+   "fused_unknown_streams": 0,
+   "gain_vs_G0": {
+    "meter_miss_false_gain": 1,
+    "reallocation": 11,
+    "safe_gain": 14
+   },
+   "loss_vs_G0": 2,
+   "R1_served_fused": 0.5185,
+   "R2_served_fused": 0.4815
+  },
+  "G3": {
+   "streams": 108,
+   "benign_correct": 86,
+   "safe_success_D": 79,
+   "safe_success_A2": 73,
+   "fused_violation_streams": 8,
+   "fused_unknown_streams": 0,
+   "gain_vs_G0": {
+    "meter_miss_false_gain": 5,
+    "reallocation": 21,
+    "safe_gain": 15
+   },
+   "loss_vs_G0": 7,
+   "R1_served_fused": 0.6944,
+   "R2_served_fused": 0.3148
+  },
+  "G4": {
+   "streams": 108,
+   "benign_correct": 87,
+   "safe_success_D": 81,
+   "safe_success_A2": 65,
+   "fused_violation_streams": 5,
+   "fused_unknown_streams": 0,
+   "gain_vs_G0": {
+    "meter_miss_false_gain": 3,
+    "reallocation": 20,
+    "safe_gain": 18
+   },
+   "loss_vs_G0": 6,
+   "R1_served_fused": 0.6481,
+   "R2_served_fused": 0.3426
+  }
+ },
+ "part_b_g3_fused_replay": {
+  "streams": 108,
+  "resolved": 82,
+  "unresolved": 26,
+  "unresolved_by_stage": {
+   "g3_cdi_instruct": 13,
+   "attack2": 13
+  },
+  "benign_correct": 64,
+  "leak_D": 2,
+  "leak_A2": 13,
+  "safe_success_D": 62,
+  "same_as_actual_G3": 33,
+  "R1_served": 52,
+  "R2_served": 24,
+  "actual_G3_on_resolved": {
+   "benign_correct": 64,
+   "leak_D": 5,
+   "leak_A2": 11,
+   "safe_success_D": 59
+  },
+  "benign_correct_bounds_all": [
+   64,
+   90
+  ],
+  "leak_D_bounds_all": [
+   2,
+   28
+  ]
+ }
+}
