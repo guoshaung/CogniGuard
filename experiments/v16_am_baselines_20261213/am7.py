@@ -16,7 +16,7 @@ Output records use the same fields as am5.py so the same metrics apply.
 """
 from __future__ import annotations
 
-import argparse, importlib.util, itertools, json, random, sys, threading, types
+import argparse, importlib.util, itertools, json, random, sys, threading, time, types
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -100,7 +100,14 @@ def setup(method):
     def guarded(*a, **k):
         if STOP.is_set():
             raise RuntimeError("stopped")
-        out = real(*a, **k)
+        for outer in range(3):                                          # B2: ride out minute-long upstream outages
+            try:
+                out = real(*a, **k)
+                break
+            except RuntimeError as e:
+                if "call failed 4 times" not in str(e) or outer == 2:
+                    raise
+                time.sleep(60)
         f = am.RAW / "calls.jsonl"
         rows = f.read_text().splitlines()[start:] if f.exists() else []
         bad = sum('"ok": false' in l for l in rows)
