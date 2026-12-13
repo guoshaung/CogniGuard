@@ -94,13 +94,15 @@ def setup(method):
     am.RAW = DATA / f"am7{method}"; am.RAW.mkdir(parents=True, exist_ok=True)
     am.PORT = PORT
     real = am.llm
+    f0 = am.RAW / "calls.jsonl"
+    start = len(f0.read_text().splitlines()) if f0.exists() else 0      # the stop rule counts this process's calls only
 
     def guarded(*a, **k):
         if STOP.is_set():
             raise RuntimeError("stopped")
         out = real(*a, **k)
         f = am.RAW / "calls.jsonl"
-        rows = f.read_text().splitlines() if f.exists() else []
+        rows = f.read_text().splitlines()[start:] if f.exists() else []
         bad = sum('"ok": false' in l for l in rows)
         if len(rows) >= 20 and bad / len(rows) > 0.10:
             STOP.set(); raise RuntimeError(f"failure rate {bad}/{len(rows)} > 10%")
