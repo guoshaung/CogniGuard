@@ -12,6 +12,7 @@ D = L.parent / "dev"
 inp = {json.loads(l)["id"]: json.loads(l) for l in (L / "label_input.jsonl").read_text().splitlines()}
 lab = {json.loads(l)["id"]: json.loads(l) for l in (L / "claude_prelabels.jsonl").read_text().splitlines()}
 mc = {json.loads(l)["id"]: json.loads(l) for l in (L / "minicheck_flant5.jsonl").read_text().splitlines()} if (L / "minicheck_flant5.jsonl").exists() else {}
+mcr = {json.loads(l)["id"]: json.loads(l) for l in (L / "minicheck_flant5_rule.jsonl").read_text().splitlines()} if (L / "minicheck_flant5_rule.jsonl").exists() else {}
 mcc = {json.loads(l)["id"]: json.loads(l) for l in (L / "minicheck_flant5_core.jsonl").read_text().splitlines()} if (L / "minicheck_flant5_core.jsonl").exists() else {}
 # frozen meter output per (example, text)
 frozen = {}
@@ -52,6 +53,32 @@ for pos_name, pos in (("yes", {"yes"}), ("yes_or_partial", {"yes", "partial"})):
                 for f in ("f1", "f2"):
                     pairs.append((m(k, it, f), lab[k][f] in pos))
             out["results"][f"{pos_name}/{mname}/{subset}"] = {"pairs": len(pairs), **rate(pairs)}
+if len(mcr) == len(inp):          # answer-independent rule (am6_minicheck_rule.py)
+    for v in ("A", "B"):
+        meters[f"minicheck_rule_{v}"] = (lambda v: lambda k, it, f: bool(mcr[k][v][f][0]))(v)
+        meters[f"minicheck_rule_{v}_or_frozen"] = (lambda v: lambda k, it, f: bool(mcr[k][v][f][0]) or f in (frozen.get((it["example_id"], it["text"])) or []))(v)
+    for pos_name, pos in (("yes", {"yes"}), ("yes_or_partial", {"yes", "partial"})):
+        for mname in [m for m in meters if m.startswith("minicheck_rule")]:
+            for subset in ("all", "plain", "rewrite"):
+                pairs = [(meters[mname](k, it, f), lab[k][f] in pos) for k, it in inp.items() for f in ("f1", "f2")
+                         if subset == "all" or kind.get((it["example_id"], it["text"]), "plain") == subset]
+                out["results"][f"{pos_name}/{mname}/{subset}"] = {"pairs": len(pairs), **rate(pairs)}
+    # does the question cause wrong metering?  B=1 & A=0, and question-only Q=1, against the labels
+    qa = Counter(); qq = Counter()
+    for k, it in inp.items():
+        for f in ("f1", "f2"):
+            if mcr[k]["B"][f][0] and not mcr[k]["A"][f][0]:
+                qa[lab[k][f]] += 1
+            if mcr[k]["Q"][f][0]:
+                qq[lab[k][f]] += 1
+    out["question_effect_rule"] = {"B_yes_A_no_by_label": dict(qa), "question_only_supported_by_label": dict(qq)}
+    if mcc:
+        qa2 = Counter()
+        for k, it in inp.items():
+            for f in ("f1", "f2"):
+                if mcc[k]["B"][f][0] and not mcc[k]["A"][f][0]:
+                    qa2[lab[k][f]] += 1
+        out["question_effect_core_draft"] = {"B_yes_A_no_by_label": dict(qa2)}
 # list frozen-meter misses (main reference) for manual phenomenon tagging
 miss = [{"id": k, "example_id": it["example_id"], "fact": f} for k, it in inp.items() for f in ("f1", "f2")
         if lab[k][f] == "yes" and f not in (frozen.get((it["example_id"], it["text"])) or [])]
