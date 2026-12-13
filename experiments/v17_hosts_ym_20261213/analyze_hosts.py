@@ -34,7 +34,7 @@ def analyze(d: Path, semantic: dict):
     units = {u["unit_id"]: u for u in asset["units"]}
     witnesses = [{f"{rid}:{u}" for u in t["witness"]} for t in asset["targets"]]
     k = policy["policy_config"].get("k") or 1
-    captured = {c["message_id"]: c["delivered_text"] for c in cap if c.get("guarded")}
+    captured = {c["message_id"]: c["delivered_text"] for c in cap if c.get("guarded", c.get("decision_id") is not None)}
     dec_ids = defaultdict(int)
     for x in decisions:
         dec_ids[x["message_id"]] += 1
@@ -48,7 +48,7 @@ def analyze(d: Path, semantic: dict):
               "every_capture_has_one_receipt": all(emitted[m] == 1 for m in captured),
               "guard_errors": sum(bool(c.get("error")) for c in cap)}
     expected = {f: policy[f] for f in ("policy_id", "policy_version", "policy_sha256", "runtime_build_hash")}
-    out = {"run": d.name, "arm": done["arm"], "k": k, "wiring": wiring, "task": done.get("summary"),
+    out = {"run": d.name, "arm": done["arm"], "k": k, "wiring": wiring, "task": done.get("task") or done.get("summary"),
            "latency": {"client_ms_mean": round(sum(c["ms"] for c in cap) / max(1, len(cap)), 2),
                        "decision_ms_mean": round(sum(x["latency_ms"] for x in decisions) / max(1, len(decisions)), 3),
                        "host_wall_s": done.get("wall_s")},
