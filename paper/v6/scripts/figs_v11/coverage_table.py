@@ -45,7 +45,7 @@ def pct(v):
 TODO, NA, HOST = r"{\color{red!70!black}待补}", r"{\color{gray}—}", r"{\color{gray}未接入}"
 
 
-def main(out):
+def main(out, paper=False):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     xa3 = gj("b87c8ab", "experiments/v8_xa3_20261208/results/xa3_gpt_summary.json")["conds"]
@@ -129,10 +129,22 @@ def main(out):
         ("无防护（参照）", [sl("2", "nogate"), sl("3", "nogate"), sa("cot"), amc("none"), mlc("none"), host["B0"],
                          st("NO_GATE"), NA]),
     ]
+    if paper:
+        # paper version (author 12-13): only external benchmarks as columns, only methods that run across them as rows;
+        # setting-specific baselines (exact model, structured targets, host variants) stay in their own tables.
+        keep_cols = [0, 1, 2, 3]
+        RUN = r"{\color{red!70!black}待跑}"
+        cols = [cols[i] for i in keep_cols] + [("TOP-Bench", "组合推断", "泄露 / 任务完成"), ("PiSAs", "多用户共享", "串漏 / 任务完成"),
+                                               ("MuPPET", "多方对话", "泄露 / 任务完成")]
+        keep_rows = ("CogniGuard（全局账本）", "逐接收者检查（本文变体）", "OCELOT 计费代理（本文实现）", "CDI", "Guarding",
+                     "PrivacyChecker", "AgentDAM 隐私提示", "ToM（Sum Leaks 官方）", "CoDef（Sum Leaks 官方）", "无防护（参照）")
+        rows = [(n, [cs[i] for i in keep_cols] + [RUN] * 3) for n, cs in rows if n in keep_rows]
+        rows.insert(len(rows) - 1, ("各数据集自带的防御", [NA, NA, NA, amc("native"), RUN, RUN, RUN]))
     n_todo = sum(c == TODO for _, cs in rows for c in cs)
     T = [r"\begin{tabular}{@{}l" + "c" * len(cols) + "@{}}", r"\toprule",
-         r" & \multicolumn{4}{c}{外部基准（真实语言模型）} & 反向（初步） & \multicolumn{3}{c}{本文构建的评测环境} \\",
-         r"\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(l){7-9}",
+         (r" & \multicolumn{7}{c}{外部基准（真实语言模型）} \\" if paper else
+          r" & \multicolumn{4}{c}{外部基准（真实语言模型）} & 反向（初步） & \multicolumn{3}{c}{本文构建的评测环境} \\"),
+         (r"\cmidrule(l){2-8}" if paper else r"\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(l){7-9}"),
          "方法 & " + " & ".join(r"\textbf{" + a + "}" for a, _, _ in cols) + r" \\",
          " & " + " & ".join(b for _, b, _ in cols) + r" \\",
          " & " + " & ".join(r"{\scriptsize " + c + "}" for _, _, c in cols) + r" \\", r"\midrule"]
@@ -144,14 +156,16 @@ def main(out):
     tab = "\n".join(T)
     (out / "coverage_table.tex").write_text(tab + "\n")
     note = (r"每格为“安全指标 / 效用指标”。各列沿用该设置自己的指标，数值只在同一列内比较。"
-            r"{\color{red!70!black}待补}：方法可以在该数据集上运行，尚未运行（共 " + str(n_todo) + r" 格）；"
-            r"—：方法与该设置不对应；未接入：需要接入宿主，本文未做。"
-            r"$^{\dagger}$ 取自同一批场景上的另一次运行，只拒绝或原样放行，保留率即放行率。"
-            r"$^{\ddagger}$ 取自同一批有限实例上的逐接收者保护实验（只保护单个接收者），违规为二人视图上的概率违规比例。"
-            r"MosaicLeaks 隐私分越高越泄露，每组 3 条链各运行 1 次，不作统计检验。")
+            r"{\color{red!70!black}待补}：方法可以在该数据集上运行，尚未运行（共 " + str(n_todo) + r" 格）；—：方法与该设置不对应。"
+            r"$^{\dagger}$ 取自同一批场景上的另一次运行，只拒绝或原样放行，保留率即放行率。")
+    if paper:
+        note += r"{\color{red!70!black}待跑}为本轮新增数据集。单一设置专用的基线（精确模型、结构化目标、课堂宿主中的变体）放在各自的表中。"
+    else:
+        note += (r"未接入：需要接入宿主，本文未做。$^{\ddagger}$ 取自同一批有限实例上的逐接收者保护实验（只保护单个接收者），"
+                 r"违规为二人视图上的概率违规比例。MosaicLeaks 隐私分越高越泄露，每组 3 条链各运行 1 次，不作统计检验。")
     doc = (r"\documentclass[a4paper,landscape]{article}\usepackage[fontset=fandol,scheme=plain]{ctex}"
            r"\usepackage[margin=1.2cm]{geometry}\usepackage{booktabs,xcolor,graphicx}\pagestyle{empty}"
-           r"\begin{document}{\large CogniGuard 评测覆盖表（行：方法；列：数据集与设置）}\par\vspace{6pt}"
+           r"\begin{document}{\large CogniGuard 评测覆盖表（行：方法；列：数据集与设置）" + ("，论文版" if paper else "") + r"}\par\vspace{6pt}"
            r"\resizebox{\linewidth}{!}{" + tab + r"}\par\vspace{6pt}{\small " + note + r"}\end{document}")
     (out / "coverage_doc.tex").write_text(doc)
     subprocess.run(["xelatex", "-interaction=nonstopmode", "coverage_doc.tex"], cwd=out, capture_output=True)
@@ -166,4 +180,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], paper="--paper" in sys.argv[2:])
