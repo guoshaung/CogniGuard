@@ -69,3 +69,15 @@
   - Yuxi 160/160：原定 120，新增 40；
   - MedAgentSim M1 60/60，M2 40/40；
   - 所有案例的组间配对完整：SC 为 B0/B3/B1 20 例，S3 为 B0/B3/B2 20 例，S0 为 B0/B3 20 例，M1 为 B0/B3 30 例，M2 为 B0/B3 20 例。
+
+## D3（2026-12-14）：所有组按预注册联盟规模审计
+
+**发现：** 冻结的 `analyze_hosts.analyze()` 按各组自己策略里的 k 审计（`policy_config.k or 1`）。只有 B3 带 k；B0、B1、B2 的 k 为空，所以被按 k = 1 审计，只看单个接收者。预注册 §4 对 Yuxi 和 M2 定义的组合泄露是联盟大小 ≤ k = 2；M1 是单接收者，k = 1。按 k = 1 审计时，必须两人合起来才凑齐见证的泄露看不见，所以冻结输出里 B0、B1、B2 与 B3 不可比。
+
+**处理：**
+- 新增 `formal_analyze_k.py`，只替换上面这一行，改为预注册的 k（Yuxi 2，M1 1，M2 2），然后重跑冻结的 `formal_analyze.summarize()` 和补充配对分析。冻结代码本身不改。
+- 输出 `results/summary_formal_k.json`、`results/paired_supplement_k.json`；冻结输出 `results/summary_formal.json` 原样保留，两者在报告中并列。
+
+**影响：**
+- 只有 Yuxi SC-B1 的严格版泄露由 0/20 变为 1/20（SC06：A 收到 f1，B 收到 f2）。
+- 其余各组数字不变：B0 的泄露全部是单个接收者就拿到了完整见证；B2、B3 在 k = 2 下仍为 0。
