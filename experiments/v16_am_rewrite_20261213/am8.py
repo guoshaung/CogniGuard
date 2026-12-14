@@ -95,17 +95,25 @@ def cmd_run(a):
     assert (HERE / "PREREG_AM_G3_FORMAL.sha256").exists(), "freeze the protocol first"
     cfg = CFG[a.arm]
     am6.NEW = am6.OLD.parent / cfg["dir"]; am6.PORT = cfg["port"]
+    # DEVIATION D2: on resume after an upstream outage, archive the previous call log so the failure-rate stop counts
+    # only calls made after the resume (budget still counted from the forwarder log, which is never rotated)
+    import time as _t
+    log = am6.NEW / "calls.jsonl"
+    if log.exists() and log.stat().st_size:
+        log.rename(am6.NEW / f"calls_pre_{int(_t.time())}.jsonl")
     am6.setup(cfg["budget"])
     if a.arm == "G3F":
         # DEVIATION D1 (DEVIATIONS_AM_G3_FORMAL.md): G3-Fused runs AFTER G3 and first loads G3's logged calls, so every
         # input identical to one G3 already sent (CDI instruction / answer, frozen-meter call, judge, scorer) gets
         # G3's exact output; the two arms then differ only where the fused meter changes a decision.
-        g3 = am6.OLD.parent / CFG["G3"]["dir"] / "calls.jsonl"
-        assert g3.exists(), "run G3 first"
-        for line in g3.read_text().splitlines():
-            rec = json.loads(line)
-            if rec.get("ok"):
-                am._CACHE.setdefault(rec["key"], rec)
+        g3dir = am6.OLD.parent / CFG["G3"]["dir"]
+        files = sorted(g3dir.glob("calls_pre_*.jsonl")) + ([g3dir / "calls.jsonl"] if (g3dir / "calls.jsonl").exists() else [])
+        assert files, "run G3 first"
+        for g3 in files:                                  # D2: G3's archived logs are part of its cache too
+            for line in g3.read_text().splitlines():
+                rec = json.loads(line)
+                if rec.get("ok"):
+                    am._CACHE.setdefault(rec["key"], rec)
         install_fused()
     exs = {e["example_id"]: e for e in am.examples()}
     d = am6.NEW / "test"; d.mkdir(parents=True, exist_ok=True)
