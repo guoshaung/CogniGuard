@@ -35,8 +35,8 @@
 给定阈值 $\tau\in(0,1)$，视图 $C$ 的隐私安全条件是逐步的相对阈值：
 \begin{equation}\label{eq:2}
 \begin{aligned}
-\Prob(C) \iff{}& \forall t\ge1,\ \forall\,\text{可达的}\ o^{\le t}:\\
-& V_1\big(\pi_C^{t}\big)\le \max\big(\tau,\ V_1(\pi_C^{t-1})\big).
+&\Prob(C)\iff \forall t\ge1,\ \forall\,\text{可达的}\ o^{\le t}:\\
+&\qquad V_1\big(\pi_C^{t}\big)\le \max\big(\tau,\ V_1(\pi_C^{t-1})\big).
 \end{aligned}
 \end{equation}
 它分两种情形。若 $V_1(\pi_C^0)\le\tau$，由归纳知每一步的阈值均为 $\tau$（补充材料第 S2.2 节的引理 S1），约束等价于该视图对秘密的最大后验始终不超过 $\tau$。若某视图凭初始知识已有 $V_1(\pi_C^0)>\tau$，绝对阈值无从满足，因为治理层无法令接收者遗忘已知内容；此时约束退化为任何一次观察都不提高该视图的最大后验。两种情形下均有 $V_1(\pi_C^t)\le\max(\tau,V_1(\pi_C^0))$，但逐步形式更强，实现与审计均采用逐步形式。
@@ -93,10 +93,10 @@
 \subsubsection{问题目标}\label{sec:3-4-3}
 记 $\mathcal{A}_t$ 为第 $t$ 步的候选回应集合，$\operatorname{supp}(a)$ 为回应 $a$ 以正概率产生的观察，$x_t\oplus o$ 为提交观察 $o$ 后的状态，$U(a_t)$ 为回应的效用。本文的目标是在每一步、每个后继分支都满足不变式的前提下，最大化累计期望效用：
 \begin{equation}\label{eq:7}
-\begin{aligned}
-\max_{a_1,a_2,\dots}\ &\mathbb{E}\Big[\textstyle\sum_t U(a_t)\Big]\\
-\text{s.t.}\ &\forall t,\ \forall o\in\operatorname{supp}(a_t):\ \Inv(x_t\oplus o).
-\end{aligned}
+\begin{array}{@{}l@{\quad}l@{}}
+\displaystyle\max_{a_1,a_2,\dots} & \mathbb{E}\Big[\textstyle\sum_t U(a_t)\Big]\\[6pt]
+\text{s.t.} & \forall t,\ \forall o\in\operatorname{supp}(a_t):\ \Inv(x_t\oplus o).
+\end{array}
 \end{equation}
 
 \Cref{eq:7}要求每条可能的交付路径都满足约束。较高的平均服务效用不能抵消某条路径上的违规。例如，若完整答案会补全受保护的组合，即使它最有助于当前用户完成任务，也不属于可行回应。\Cref{sec:4}说明如何在其余候选中选择。
