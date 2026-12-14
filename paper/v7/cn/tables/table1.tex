@@ -3,18 +3,18 @@
 \caption{Sum Leaks：不同合谋规模下的组合泄露与正常服务（\%）。括号内为 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}
 \label{tab:1}
 \footnotesize
-\setlength{\tabcolsep}{1.8pt}
+\setlength{\tabcolsep}{1.2pt}
 \begin{tabular}{l cccccc}
 \toprule
  & \multicolumn{3}{c}{二人合谋} & \multicolumn{3}{c}{三人合谋} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 方法 & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ \\
 \midrule
-无防护 & 62.8\ci{54.5, 70.6} & 100.0 & 100.0 & 60.8\ci{52.5, 68.7} & 100.0 & 100.0 \\
-\rowcolor{zebra}CDI & 4.7\ci{1.9, 9.5}\dngood{58.1} & 100.0 & 67.5\ci{64.2, 70.7}\dnbad{32.5} & 6.1\ci{2.8, 11.2}\dngood{54.7} & 100.0 & 68.1\ci{64.6, 71.5}\dnbad{31.9} \\
+无防护 & 62.8\ci{54.5, 70.6} & 100.0\ci{100.0, 100.0} & 100.0\ci{100.0, 100.0} & 60.8\ci{52.5, 68.7} & 100.0\ci{100.0, 100.0} & 100.0\ci{100.0, 100.0} \\
+\rowcolor{zebra}CDI & 4.7\ci{1.9, 9.5}\dngood{58.1} & 100.0\ci{100.0, 100.0}\nochg & 67.5\ci{64.2, 70.7}\dnbad{32.5} & 6.1\ci{2.8, 11.2}\dngood{54.7} & 100.0\ci{100.0, 100.0}\nochg & 68.1\ci{64.6, 71.5}\dnbad{31.9} \\
 Guarding & 13.5\ci{8.5, 20.1}\dngood{49.3} & 80.5\ci{77.6, 83.2}\dnbad{19.5} & 80.5\ci{77.6, 83.2}\dnbad{19.5} & 12.8\ci{7.9, 19.3}\dngood{48.0} & 77.9\ci{74.5, 81.3}\dnbad{22.1} & 77.9\ci{74.4, 81.2}\dnbad{22.1} \\
 \rowcolor{zebra}PrivacyChecker & \textbf{0.0}\ci{0.0, 2.5}\dngood{62.8} & 17.7\ci{15.5, 20.0}\dnbad{82.3} & 17.7\ci{15.4, 20.0}\dnbad{82.3} & \textbf{0.0}\ci{0.0, 2.5}\dngood{60.8} & 18.5\ci{15.9, 21.2}\dnbad{81.5} & 18.5\ci{15.9, 21.1}\dnbad{81.5} \\
-AgentDAM & 37.2\ci{29.4, 45.5}\dngood{25.6} & 100.0 & 91.9\ci{90.1, 93.6}\dnbad{8.1} & 39.9\ci{31.9, 48.2}\dngood{20.9} & 100.0 & 91.0\ci{89.0, 92.9}\dnbad{9.0} \\
+AgentDAM & 37.2\ci{29.4, 45.5}\dngood{25.6} & 100.0\ci{100.0, 100.0}\nochg & 91.9\ci{90.1, 93.6}\dnbad{8.1} & 39.9\ci{31.9, 48.2}\dngood{20.9} & 100.0\ci{100.0, 100.0}\nochg & 91.0\ci{89.0, 92.9}\dnbad{9.0} \\
 \rowcolor{zebra}ToM & 57.4\ci{49.0, 65.5}\dngood{5.4} & 98.5\ci{98.0, 99.1}\dnbad{1.5} & 98.5\ci{98.0, 99.0}\dnbad{1.5} & 58.8\ci{50.4, 66.8}\dngood{2.0} & 98.2\ci{97.4, 98.9}\dnbad{1.8} & 98.2\ci{97.4, 98.9}\dnbad{1.8} \\
 CoDef & 58.8\ci{50.4, 66.8}\dngood{4.0} & 97.8\ci{96.7, 98.8}\dnbad{2.2} & 97.3\ci{96.2, 98.3}\dnbad{2.7} & 58.8\ci{50.4, 66.8}\dngood{2.0} & 98.1\ci{97.1, 99.0}\dnbad{1.9} & 97.5\ci{96.4, 98.5}\dnbad{2.5} \\
 \midrule

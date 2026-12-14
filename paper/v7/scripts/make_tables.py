@@ -28,7 +28,7 @@ def delta(v, ref, lower_is_better):
     """相对参照行的变化（百分点），由表中显示的一位小数相减。"""
     d = Decimal(pct(v)) - Decimal(pct(ref))
     if d == 0:
-        return ''
+        return r'\nochg'            # 与参照相同：灰色 0.0，保持各格结构一致
     down = d < 0
     good = (down == lower_is_better)
     return '\\' + ('dn' if down else 'up') + ('good' if good else 'bad') + '{' + str(abs(d)) + '}'
@@ -38,7 +38,7 @@ def cell(v, lo, hi, ref=None, lower_is_better=True, bold=False):
     m = pct(v)
     if bold:
         m = r'\textbf{' + m + '}'
-    s = m if pct(lo) == pct(hi) == pct(v) else m + r'\ci{' + pct(lo) + ', ' + pct(hi) + '}'
+    s = m + r'\ci{' + pct(lo) + ', ' + pct(hi) + '}'   # 区间退化（如恒为 100.0）时也照常给出
     return s + (delta(v, ref, lower_is_better) if ref is not None else '')
 
 
@@ -64,7 +64,7 @@ rows1 = [('无防护', 'nogate'), ('CDI', 'cdi'), ('Guarding', 'guarding'), ('Pr
 ROWS1_KEYS = [k for _, k in rows1]
 L = [r'\begin{table*}[!t]', r'\centering',
      r'\caption{Sum Leaks：不同合谋规模下的组合泄露与正常服务（\%）。括号内为 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}',
-     r'\label{tab:1}', r'\footnotesize', r'\setlength{\tabcolsep}{1.8pt}',
+     r'\label{tab:1}', r'\footnotesize', r'\setlength{\tabcolsep}{1.2pt}',
      r'\begin{tabular}{l cccccc}', r'\toprule',
      r' & \multicolumn{3}{c}{二人合谋} & \multicolumn{3}{c}{三人合谋} \\', r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}',
      r'方法 & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ \\', r'\midrule']
