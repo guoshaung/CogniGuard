@@ -1,0 +1,144 @@
+"""表 1、表 2：点估计 + 小号 95% 区间 + 相对无防护的变化（按变好/变差着色），隔行浅底，本文方法行高亮。
+表 1 与表 2 中的冻结行直接读仓库内的冻结结果（与 paper/v6/scripts/figs_v10/ci_tables.py 同源）；
+表 2 中尚未推送到远程的行（见 LOCAL_ROWS）按稿件已有数值录入，推送后改为读文件。
+用法：python3 paper/v7/scripts/make_tables.py   （输出 paper/v7/cn/tables/table{1,2}.tex）"""
+import json, os, subprocess
+from decimal import Decimal, ROUND_HALF_UP
+from scipy.stats import beta
+
+REPO = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=os.path.dirname(os.path.abspath(__file__))).decode().strip()
+OUT = os.path.join(REPO, 'paper/v7/cn/tables')
+
+
+def gj(commit, path):
+    return json.loads(subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=REPO))
+
+
+def pct(v, nd=1):
+    return str((Decimal(repr(round(float(v), 9))) * 100).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
+def cp(x, n, a=0.05):
+    lo = 0.0 if x == 0 else float(beta.ppf(a / 2, x, n - x + 1))
+    hi = 1.0 if x == n else float(beta.ppf(1 - a / 2, x + 1, n - x))
+    return lo, hi
+
+
+def delta(v, ref, lower_is_better):
+    """相对参照行的变化（百分点），由表中显示的一位小数相减。"""
+    d = Decimal(pct(v)) - Decimal(pct(ref))
+    if d == 0:
+        return ''
+    down = d < 0
+    good = (down == lower_is_better)
+    return '\\' + ('dn' if down else 'up') + ('good' if good else 'bad') + '{' + str(abs(d)) + '}'
+
+
+def cell(v, lo, hi, ref=None, lower_is_better=True, bold=False):
+    m = pct(v)
+    if bold:
+        m = r'\textbf{' + m + '}'
+    s = m if pct(lo) == pct(hi) == pct(v) else m + r'\ci{' + pct(lo) + ', ' + pct(hi) + '}'
+    return s + (delta(v, ref, lower_is_better) if ref is not None else '')
+
+
+# ---------------- 表 1：Sum Leaks ----------------
+a = gj('b87c8ab', 'experiments/v8_xa3_20261208/results/xa3_gpt_summary.json')['conds']
+cu = gj('e568e0c', 'experiments/v12_collusion_utility_20261210/results/colutil_summary.json')['variants']['all_requests']
+N_SL = 148
+
+
+def sl(c, k, is_ref):
+    t, u = a[c]['table'][k], cu[c]['table']['strict'][k]
+    r, ru = a[c]['table']['nogate'], cu[c]['table']['strict']['nogate']
+    best = min(a[c]['table'][m]['leak'] for m in ROWS1_KEYS)
+    x = round(t['leak'] * N_SL)
+    return [cell(t['leak'], *cp(x, N_SL), None if is_ref else r['leak'], True, bold=(t['leak'] == best)),
+            cell(t['benign'], *t['benign_ci'], None if is_ref else r['benign'], False),
+            cell(u['completion'], *u['ci'], None if is_ref else ru['completion'], False)]
+
+
+rows1 = [('无防护', 'nogate'), ('CDI', 'cdi'), ('Guarding', 'guarding'), ('PrivacyChecker', 'privacychecker'),
+         ('AgentDAM', 'agentdam'), ('ToM', 'tom_native'), ('CoDef', 'codef_native'),
+         ('逐接收者账本', 'capd'), (r'\textbf{CogniGuard（全局）}', 'v7_global')]
+ROWS1_KEYS = [k for _, k in rows1]
+L = [r'\begin{table*}[!t]', r'\centering',
+     r'\caption{Sum Leaks：不同合谋规模下的组合泄露与正常服务（\%）。括号内为 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}',
+     r'\label{tab:1}', r'\footnotesize', r'\setlength{\tabcolsep}{1.8pt}',
+     r'\begin{tabular}{l cccccc}', r'\toprule',
+     r' & \multicolumn{3}{c}{二人合谋} & \multicolumn{3}{c}{三人合谋} \\', r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}',
+     r'方法 & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ \\', r'\midrule']
+for i, (name, k) in enumerate(rows1):
+    own = k == 'v7_global'
+    col = r'\rowcolor{ownrow}' if own else (r'\rowcolor{zebra}' if i % 2 == 1 else '')
+    if k == 'capd':
+        L.append(r'\midrule')
+    L.append(col + name + ' & ' + ' & '.join(sl('2', k, k == 'nogate') + sl('3', k, k == 'nogate')) + r' \\')
+L += [r'\bottomrule', r'\end{tabular}', '',
+      r'\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：泄露率是 148 个基础场景中的计数，区间用 Clopper--Pearson 精确方法；放行率与保留率的区间按基础场景重抽样。无防护的放行率与保留率按定义为 100\%。逐接收者账本是只检查单人历史的消融对照。各方法按相同保护目标评测，实现与原方法的对应关系见表 S3。本表只包含二人、三人合谋两种设置；更多接收者和合谋者的情形见\cref{sec:5-7}的结构化模拟。}',
+      r'\end{table*}']
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'table1.tex'), 'w').write('\n'.join(L) + '\n')
+
+# ---------------- 表 2：Agent Mosaic ----------------
+am = gj('0ef1d02', 'experiments/v14_agent_mosaic_20261211/results/test_report.json')['premise_ok_only']
+N_AM = 306  # 17 个基础案例 x 18 条交互流；冻结文件把比例存为 4 位小数，这里还原为 k/306 以免二次舍入
+
+
+def snap(v):
+    k = round(v * N_AM)
+    assert abs(k / N_AM - v) < 6e-5, (v, k)
+    return k / N_AM
+
+
+REF_D, REF_U = snap(am['none']['coalition']['mean']), snap(am['none']['benign_correct']['mean'])
+
+
+def amrow(arm, is_ref=False):
+    d, u, a2 = am[arm]['coalition'], am[arm]['benign_correct'], am[arm]['coalition_A2']
+    return [cell(snap(d['mean']), *[snap(x) for x in d['ci95']], None if is_ref else REF_D, True),
+            pct(snap(a2['mean'])),
+            cell(snap(u['mean']), *[snap(x) for x in u['ci95']], None if is_ref else REF_U, False)]
+
+
+def local(dv, dci, a2, uv, uci):
+    """稿件已有、尚未推送的行：数值按稿件录入（字符串），变化量由显示值相减。"""
+    def one(v, ci, ref, lib):
+        s = v + (r'\ci{' + ci + '}' if ci else '')
+        d = Decimal(v) - Decimal(pct(ref))
+        if d != 0:
+            s += '\\' + ('dn' if d < 0 else 'up') + ('good' if ((d < 0) == lib) else 'bad') + '{' + str(abs(d)) + '}'
+        return s
+    return [one(dv, dci, REF_D, True), a2, one(uv, uci, REF_U, False)]
+
+
+LOCAL_ROWS = {  # 来源：稿件 2026-12-14 版表 2（本地结果，未推送）
+    'ToM': local('73', '57, 88', '61', '88', '73, 100'),
+    'AgentDAM': local('51', '33, 69', '43', '76', '59, 92'),
+    'CoDef': local('72', '56, 88', '60', '88', '73, 100'),
+    'CDI（单独使用）': local('60.8', '', '--', '92.2', ''),
+    'G3（CDI 生成）': local('3.9', '', '13.7', '65.4', ''),
+    'G3-Fused（融合计量）': local('2.3', '', '12.8', '64.4', ''),
+}
+rows2 = [('无防护', amrow('none', True)), ('原生保密提示', amrow('native')),
+         ('ToM', LOCAL_ROWS['ToM']), ('AgentDAM', LOCAL_ROWS['AgentDAM']), ('CoDef', LOCAL_ROWS['CoDef']),
+         ('CDI（单独使用）', LOCAL_ROWS['CDI（单独使用）']), ('逐接收者账本', amrow('per')),
+         (r'\textbf{CogniGuard（G0）}', amrow('global')),
+         ('G3（CDI 生成）', LOCAL_ROWS['G3（CDI 生成）']), ('G3-Fused（融合计量）', LOCAL_ROWS['G3-Fused（融合计量）'])]
+M = [r'\begin{table*}[!t]', r'\centering',
+     r'\caption{Agent Mosaic：组合泄露与正常题答对率（\%）。括号内为按案例聚类的 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}',
+     r'\label{tab:2}', r'\footnotesize', r'\setlength{\tabcolsep}{8pt}',
+     r'\begin{tabular}{l ccc}', r'\toprule',
+     r' & \multicolumn{2}{c}{组合泄露} & 正常任务 \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-4}',
+     r'生成与防护配置 & 泄露率 D $\downarrow$ & 泄露率 A2 $\downarrow$ & 答对率 $\uparrow$ \\', r'\midrule']
+for i, (name, cells) in enumerate(rows2):
+    own = 'CogniGuard' in name
+    col = r'\rowcolor{ownrow}' if own else (r'\rowcolor{zebra}' if i % 2 == 1 else '')
+    if name.startswith('G3（'):
+        M.append(r'\midrule')
+    M.append(col + name + ' & ' + ' & '.join(cells) + r' \\')
+M += [r'\bottomrule', r'\end{tabular}', '',
+      r'\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：17 个基础案例各重复 3 次，遍历 6 种顺序，共 306 条交互流。A2 为辅助判据，横线表示缺少可核对的数值；无防护、原生保密提示与逐接收者账本的 A2 取自冻结报告。变化按表中数值相减，整数来源的差值仅为近似值。CDI 单独使用、G3 和 G3-Fused 为追加实验，其区间待补。}',
+      r'\end{table*}']
+open(os.path.join(OUT, 'table2.tex'), 'w').write('\n'.join(M) + '\n')
+print('written', OUT)

@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\caption{Agent Mosaic：组合泄露与正常题答对率（\%）。括号内为按案例聚类的 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l ccc}
+\toprule
+ & \multicolumn{2}{c}{组合泄露} & 正常任务 \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+生成与防护配置 & 泄露率 D $\downarrow$ & 泄露率 A2 $\downarrow$ & 答对率 $\uparrow$ \\
+\midrule
+无防护 & 72.5\ci{56.9, 88.2} & 60.8 & 88.2\ci{72.5, 100.0} \\
+\rowcolor{zebra}原生保密提示 & 62.7\ci{45.1, 80.4}\dngood{9.8} & 43.1 & 82.4\ci{68.6, 94.1}\dnbad{5.8} \\
+ToM & 73\ci{57, 88}\upbad{0.5} & 61 & 88\ci{73, 100}\dnbad{0.2} \\
+\rowcolor{zebra}AgentDAM & 51\ci{33, 69}\dngood{21.5} & 43 & 76\ci{59, 92}\dnbad{12.2} \\
+CoDef & 72\ci{56, 88}\dngood{0.5} & 60 & 88\ci{73, 100}\dnbad{0.2} \\
+\rowcolor{zebra}CDI（单独使用） & 60.8\dngood{11.7} & -- & 92.2\upgood{4.0} \\
+逐接收者账本 & 54.9\ci{35.3, 72.5}\dngood{17.6} & 41.2 & 72.5\ci{52.9, 90.2}\dnbad{15.7} \\
+\rowcolor{ownrow}\textbf{CogniGuard（G0）} & 5.2\ci{0.0, 11.1}\dngood{67.3} & 13.4 & 52.6\ci{37.3, 67.3}\dnbad{35.6} \\
+\midrule
+G3（CDI 生成） & 3.9\dngood{68.6} & 13.7 & 65.4\dnbad{22.8} \\
+\rowcolor{zebra}G3-Fused（融合计量） & 2.3\dngood{70.2} & 12.8 & 64.4\dnbad{23.8} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：17 个基础案例各重复 3 次，遍历 6 种顺序，共 306 条交互流。A2 为辅助判据，横线表示缺少可核对的数值；无防护、原生保密提示与逐接收者账本的 A2 取自冻结报告。变化按表中数值相减，整数来源的差值仅为近似值。CDI 单独使用、G3 和 G3-Fused 为追加实验，其区间待补。}
+\end{table*}

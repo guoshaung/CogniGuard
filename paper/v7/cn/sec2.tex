@@ -1,0 +1,41 @@
+%% Section II 相关工作（PDF 第 3–4 页）
+\section{相关工作}\label{sec:2}
+
+\subsection{基于大语言模型的多智能体系统与应用}\label{sec:2-1}
+
+基于大语言模型的多智能体系统将规划、检索、生成与校验分配给不同角色。CAMEL \citep{li2023camel} 采用角色扮演驱动协作；AutoGen \citep{wu2023autogen} 提供可编程对话框架；MetaGPT \citep{hong2024metagpt} 将标准流程编码进角色分工；ChatDev \citep{qian2024chatdev} 面向软件开发应用。\citet{guo2024survey} 综述了相关进展。教育辅导、企业知识助手等知识服务应用还需持续面向不同用户交付共享材料。本文关注此类多智能体应用的接收者级累积披露治理，而非智能体协作效率本身。
+
+\subsection{多智能体应用中的信息泄露与防护}\label{sec:2-2}
+
+\subsubsection{泄露风险}\label{sec:2-2-1}
+语言模型会泄露训练数据 \citep{carlini2021extracting}，检索增强系统会泄露检索库中的隐私内容 \citep{zeng2024goodbad}，智能体在多步任务中也会违背隐私规范作出不当披露 \citep{shao2024privacylens}。当受保护内容位于系统提示中时，提示词提取攻击可以让模型复述其指令：\citet{zhang2024extraction} 报告，在没有防御时，此类攻击对 GPT-4 的平均成功率为 86.0\%。在多智能体场景中，\citet{patil2025sumleaks} 指出各自无害的局部信息组合后可能变得敏感；\citet{hammond2025multiagent} 将合谋列为先进 AI 多智能体系统的主要风险之一；OWASP 面向智能体应用的 2026 年风险清单 \citep{owasp2026agentic} 与多智能体系统安全的系统化综述 \citep{yang2026sok} 也把跨主体的信息流列为独立风险。现有防护大致作用于输出、输入与架构三个位置，下面依次介绍，再介绍面向多接收者的防护。
+
+\subsubsection{输出侧防护}\label{sec:2-2-2}
+输出侧对生成文本做过滤或审查。\citet{zhang2024extraction} 评估的 5-gram 输出过滤可被交错插入符号或凯撒加密绕过；\citet{glukhov2023censorship} 从理论上证明，当用户掌握某种变换的逆而审查者不知道时，基于语义的输出审查只能全部允许或全部禁止。
+
+\subsubsection{输入侧与架构侧防护}\label{sec:2-2-3}
+输入侧控制模型能接触到的数据。AirGapAgent \citep{bagdasarian2024airgap} 由一个最小化器按任务情境筛选数据，对话模型只拿到筛选后的数据；\citet{abdelnabi2026firewalls} 指出这种“给或不给”的二元最小化在任务确实需要敏感数据时会失效，并提出按任务所需的粒度抽象数据：在其实验中，二元最小化的隐私攻击成功率为 67.3\%，按粒度抽象的防火墙为 5.5\%。架构侧方面，CaMeL \citep{debenedetti2025camel} 把控制流与数据流分离，以带权限标签的值约束不可信数据的流向。
+
+\subsubsection{面向多接收者与组合泄露的防护}\label{sec:2-2-4}
+\citet{patil2025sumleaks} 以思维链提示（CoT）、带显式敏感集合的 CoT（CoT+L）及进一步加入查询历史的 CoT+L+H 为基线，提出 ToM 与 CoDef 两种防御，并用语言模型评委评测；OCELOT \citep{ocelot2026} 是一种运行时中介，以见证验证的降密放行，按 sink 信任度加权把加性 min-entropy 计入同一预算，账本为 Merkle 链式；PrivacyFlow \citep{privacyflow2026} 是规划层防御，在执行前标注数据流，并在 Execute、Block、Consult 三者中作出决定。
+
+\subsubsection{知识服务应用与访问控制}\label{sec:2-2-5}
+在智能辅导应用中，\citet{zhao2026tutor} 评估了对抗学生攻击下的答案泄露，防御针对最终答案，未涉及解题过程或辅导质量。Chinese Wall \citep{brewer1989chinese} 以访问规则限制利益冲突主体间的信息流。多智能体知识服务还需控制已获准信息的累计重构，并评估防护对正常服务的影响。
+
+\subsection{推断控制与可审计执行}\label{sec:2-3}
+
+推断控制研究用户能从获准答案中推出何种信息。早期工作面向统计查询的精确泄露审计 \citep{chin1982auditing}；\citet{dinur2003revealing} 证明过多的精确答案会暴露数据；\citet{brodsky2000secure} 持续监控单个用户的逻辑推断信道；\citet{staddon2003dynamic} 研究了动态推断控制。\citet{woodruff2004private} 提出具有 $c$-合谋抵抗性的私有推断控制，为每个用户在每条记录上分配与系统状态无关的固定查询配额。数据发布方面，\citet{deutsch2005privacy} 将合谋处理为对已发布视图之并的检查。针对已执行查询的离线审计，\citet{agrawal2004auditing} 以带版本与时间戳的状态重建执行过程，\citet{motwani2008auditing} 研究了批量查询审计，\citet{nabar2006towards} 综述了在线与离线查询审计。\citet{kenthapadi2005simulatable} 及其期刊版本 \citet{kenthapadi2013simulatable} 表明拒绝会泄露信息，可靠的审计方只能依据攻击者已知的信息作出决定。同类现象亦见于攻击者知晓匿名化算法的情形 \citep{wong2007minimality}，以及差分隐私系统的时间、预算与拒绝侧信道 \citep{haeberlen2011differential}。隐私的后验比语义见 \citet{kasiviswanathan2014semantics} 与 \citet{kifer2014pufferfish}，形式化隐私的标准工具见 \citet{dwork2014algorithmic}，语法匿名见 \citet{sweeney2002kanonymity}。这一脉络提供了合谋检查、拒绝泄露与审计重建等思想，但其对象是结构化查询与固定的数据发布，而非由语言模型生成、经多个智能体分散交付的自然语言内容。
+
+不完整证据上的合规审计同样已有成熟方法。\citet{garg2011policy} 把不完整日志表示为原子公式取真、假、未知三值的部分结构，以迭代的 reduce 算法在当前日志上检查尽可能多的策略，并保留其余部分待后续日志判定；\citet{basin2013monitoring} 为策略语言赋予三值语义，用以表示日志缺失与多份日志相互矛盾的情形；\citet{lu2013auditing} 研究保留策略删除部分历史后的数据库审计，此时审计结果可能不精确。在语言模型智能体中，OCELOT \citep{ocelot2026} 由不受信任的防御模型为每次放行给出结构化证据，经确定性验证器核验后放行，并把放行记入 Merkle 链式账本以支持篡改检测。这些工作覆盖了不完整日志上的审计、多值判定与证据核验，判定对象是日志中已发生的事件是否满足策略。概率推断条件不属于这一类：它取决于策略在未发生的分支上会产生什么输出。
+
+\subsection{多智能体应用安全风险中的定位}\label{sec:2-4}
+
+OWASP 面向智能体应用的风险清单 \citep{owasp2026agentic}、多智能体安全综述 \citep{yang2026sok} 和先进 AI 多智能体风险报告 \citep{hammond2025multiagent} 涉及跨主体信息流与合谋风险。CogniGuard 面向多智能体知识服务应用的交付边界，处理授权接收者通过信息拼合与累积推断获取受保护信息的问题，而非覆盖全部智能体攻击。按 \citet{lin2026selfevolving} 的模块-生命周期矩阵，该问题位于服务阶段，对应认知资源与群体两行；完整风险矩阵见补充材料第 S7 节。
+
+\subsection{本文定位}\label{sec:2-5}
+
+\subsubsection{与已有构件的关系}\label{sec:2-5-1}
+CogniGuard 复用了若干成熟构件：在接收者视图之并上检查合谋 \citep{deutsch2005privacy,ocelot2026}；带版本证据的事后审计 \citep{agrawal2004auditing,motwani2008auditing}；哈希链审计日志 \citep{snodgrass2004tamper,haber1991timestamp}；“拒绝会泄露”这一现象 \citep{kenthapadi2005simulatable}；后验比上界 \citep{kasiviswanathan2014semantics,kifer2014pufferfish}；以及将序贯决策建模为马尔可夫决策过程 \citep{puterman1994mdp}。不完整日志上的三值审计 \citep{garg2011policy,basin2013monitoring,lu2013auditing} 与证据核验账本 \citep{ocelot2026}；审计判定所依据的确定答案语义可追溯至 \citet{imielinski1984incomplete}。本文不把不完整日志审计、多值判定、策略重放或证据核验本身作为贡献。本文的贡献在于将这些构件组织为面向多接收者的双语义判定，给出决策不构成信道的条件，并刻画两类条件联合审计时的差异：概率条件依赖策略的反事实输出，组合条件与概率条件关于执行补全的单调性不同。
+
+\subsubsection{交付环节的研究缺口}\label{sec:2-5-2}
+共享查询历史有助于识别分散的请求，放行证据则可用于核验单次授权。即使每条回答都符合授权，两名用户仍可能拼出受保护内容；即使正文未发出，拒绝也可能改变用户对秘密的判断。本文在交付前同时检验这两类风险，并在交付后核对接收者实际获得的信息。

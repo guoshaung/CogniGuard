@@ -1,0 +1,42 @@
+%% CogniGuard v7 中文稿（ESWA）。正文按 2026-12-14 修订稿重建为 LaTeX，并落实当日确认的修改：
+%%   摘要三处改动、三点式贡献、表内区间与升降标注、7.3 适用条件与推广、ESWA 声明项、章节阿拉伯数字编号。
+%% 编译：cd paper/v7/cn && xelatex main && bibtex main && xelatex main && xelatex main
+%% 表 1、表 2 由 ../scripts/make_tables.py 从冻结结果生成；图 1–5 位于 figs/（PDF 为构建产物，不入库）。
+\input{preamble}
+\journal{Expert Systems with Applications（中文工作稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向大语言模型多智能体系统隐私与知识保护的可审计披露控制框架}
+
+\author[ccnu]{郭爽}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。电子邮箱：\textcolor{red}{【待补】}}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+在智能教学和企业知识服务等多智能体应用中，用户可以拼合各自获准查看的片段，重构受保护内容；即使系统拒绝回答，拒绝本身也可能暴露敏感属性。本文提出可审计披露控制框架 CogniGuard，在回答交付前同时检查知识重构和属性推断风险。框架按接收者记录跨会话获得的知识单元，检查合并后是否足以重构受保护内容；并依据公开策略下放行、降级和拒绝的概率，约束接收者联盟对敏感属性的后验置信度。授权记录与交付回执关联，使审计方能够核对实际送达的内容。有限模型实验表明两类约束不能相互替代：只检查组合条件时出现 484 次推断违规，只检查推断条件时出现 1,009 次组合违规，两项同时检查时均未出现违规。在 Sum Leaks 多接收者合谋测试中，与 CDI 相比，CogniGuard 将组合泄露率降低了 4.0--5.4 个百分点，正常回答保留率提高了 25.6--28.2 个百分点。在 Agent Mosaic 上，固定初答和计量结果后，全局账本相较于逐接收者账本将组合泄露率降低了 49.7 个百分点，正常题答对率下降了 19.9 个百分点。在包含八名接收者、三名合谋者的结构化模拟中，至第 50 轮，全局账本相较于二人联盟闸门将累计泄露率降低了 13.2 个百分点，正常服务率下降了 1.8 个百分点。在课堂、企业知识检索与模拟问诊三个多智能体应用中，组合检查与交付回执在回答送达前接入运行：课堂中二人闸门将重构率从 17.0\% 降至 3.0\%，另两个应用共 260 次运行的决定链和回执链均通过核验。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 大语言模型 \sep 知识保护 \sep 组合泄露 \sep 推断控制 \sep 可审计交付
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../../v6/refs}
+
+\end{document}
