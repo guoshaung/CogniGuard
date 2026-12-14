@@ -75,7 +75,7 @@ for i, (name, k) in enumerate(rows1):
         L.append(r'\midrule')
     L.append(col + name + ' & ' + ' & '.join(sl('2', k, k == 'nogate') + sl('3', k, k == 'nogate')) + r' \\')
 L += [r'\bottomrule', r'\end{tabular}', '',
-      r'\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：泄露率是 148 个基础场景中的计数，区间用 Clopper--Pearson 精确方法；放行率与保留率的区间按基础场景重抽样。无防护的放行率与保留率按定义为 100\%。逐接收者账本是只检查单人历史的消融对照。各方法按相同保护目标评测，实现与原方法的对应关系见表 S3。本表只包含二人、三人合谋两种设置；更多接收者和合谋者的情形见\cref{sec:5-7}的结构化模拟。}',
+      r'\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：泄露率是 148 个基础场景中的计数，区间用 Clopper--Pearson 精确方法；放行率与保留率的区间按基础场景重抽样。无防护的放行率与保留率按定义为 100\%。逐接收者账本是只检查单人历史的消融对照。各方法按相同保护目标评测，实现与原方法的对应关系见表 S3；CDI、PrivacyChecker 与 AgentDAM 分别出自 \citet{wen2026cdi}、\citet{wang2025privacyinaction} 和 \citet{zharmagambetov2025agentdam}，ToM 与 CoDef 是 Sum Leaks 的官方防御 \citep{patil2025sumleaks}。本表只包含二人、三人合谋两种设置；更多接收者和合谋者的情形见\cref{sec:5-7}的结构化模拟。}',
       r'\end{table*}']
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'table1.tex'), 'w').write('\n'.join(L) + '\n')
