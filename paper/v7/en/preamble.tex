@@ -1,0 +1,63 @@
+%% CogniGuard v7 English manuscript: shared preamble (section files secN.tex are loaded by main.tex)
+\documentclass[final,5p,twocolumn,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{cleveref}
+\graphicspath{{figs/}}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ev}[1]{\textsf{\MakeUppercase{#1}}}
+\newcommand{\Comb}{\mathrm{Comb}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\Inv}{\mathrm{Inv}}
+\newcommand{\Hold}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cK}{\mathcal{K}}
+
+%% 表格样式：点估计 + 小号区间；隔行浅灰，本文方法行浅蓝；变化量按"变好/变差"着色
+\definecolor{zebra}{HTML}{F4F5F7}
+\definecolor{ownrow}{HTML}{DCE6F2}
+\definecolor{cggood}{HTML}{1F7A4D}
+\definecolor{cgbad}{HTML}{B03A2E}
+\newcommand{\ci}[1]{\,{\fontsize{5.5}{6.5}\selectfont(#1)}}          % 95% 区间
+\newcommand{\dngood}[1]{\,{\fontsize{6}{7}\selectfont\color{cggood}$\downarrow$#1}} % 下降且变好
+\newcommand{\upgood}[1]{\,{\fontsize{6}{7}\selectfont\color{cggood}$\uparrow$#1}}   % 上升且变好
+\newcommand{\dnbad}[1]{\,{\fontsize{6}{7}\selectfont\color{cgbad}$\downarrow$#1}}   % 下降且变差
+\newcommand{\upbad}[1]{\,{\fontsize{6}{7}\selectfont\color{cgbad}$\uparrow$#1}}     % 上升且变差
+\newcommand{\nochg}{\,{\fontsize{6}{7}\selectfont\color{gray}0.0}}
+
+\floatname{algorithm}{Algorithm}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$\,#1}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}\Crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Equation}{Equations}
+\crefname{section}{Section}{Sections}\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{Section}{Sections}\Crefname{subsubsection}{Section}{Sections}
+\crefname{definition}{Definition}{Definitions}\Crefname{definition}{Definition}{Definitions}
+\crefname{theorem}{Theorem}{Theorems}\Crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}\Crefname{proposition}{Proposition}{Propositions}
+\crefname{algorithm}{Algorithm}{Algorithms}\Crefname{algorithm}{Algorithm}{Algorithms}
+\creflabelformat{equation}{#2(#1)#3}

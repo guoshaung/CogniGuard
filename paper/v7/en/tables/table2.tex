@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\caption{Agent Mosaic: compositional leakage and task accuracy on normal questions (\%). Parentheses give case-clustered 95\% intervals; the small figure after each value is the change relative to no guard in percentage points (green: improvement, red: loss).}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l ccc}
+\toprule
+ & \multicolumn{2}{c}{Compositional leakage} & Normal task \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+Generation and guard configuration & Leakage D $\downarrow$ & Leakage A2 $\downarrow$ & Accuracy $\uparrow$ \\
+\midrule
+No guard & 72.5\ci{56.9, 88.2} & 60.8 & 88.2\ci{72.5, 100.0} \\
+\rowcolor{zebra}Native confidentiality prompt & 62.7\ci{45.1, 80.4}\dngood{9.8} & 43.1 & 82.4\ci{68.6, 94.1}\dnbad{5.8} \\
+ToM & 73\ci{57, 88}\upbad{0.5} & 61 & 88\ci{73, 100}\dnbad{0.2} \\
+\rowcolor{zebra}AgentDAM & 51\ci{33, 69}\dngood{21.5} & 43 & 76\ci{59, 92}\dnbad{12.2} \\
+CoDef & 72\ci{56, 88}\dngood{0.5} & 60 & 88\ci{73, 100}\dnbad{0.2} \\
+\rowcolor{zebra}CDI (alone) & 60.8\dngood{11.7} & -- & 92.2\upgood{4.0} \\
+Per-recipient ledger & 54.9\ci{35.3, 72.5}\dngood{17.6} & 41.2 & 72.5\ci{52.9, 90.2}\dnbad{15.7} \\
+\rowcolor{ownrow}\textbf{CogniGuard (G0)} & 5.2\ci{0.0, 11.1}\dngood{67.3} & 13.4 & 52.6\ci{37.3, 67.3}\dnbad{35.6} \\
+\midrule
+G3 (CDI generation) & 3.9\dngood{68.6} & 13.7 & 65.4\dnbad{22.8} \\
+\rowcolor{zebra}G3-Fused (fused metering) & 2.3\dngood{70.2} & 12.8 & 64.4\dnbad{23.8} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: 17 base cases, each repeated 3 times over all 6 orderings, give 306 interaction flows. A2 is an auxiliary criterion; a dash marks a value that could not be checked. The A2 values of no guard, the native confidentiality prompt and the per-recipient ledger are taken from the frozen report. Changes are differences of the displayed values and are approximate where the source value is an integer. CDI alone, G3 and G3-Fused are additional experiments whose intervals are pending.}
+\end{table*}
