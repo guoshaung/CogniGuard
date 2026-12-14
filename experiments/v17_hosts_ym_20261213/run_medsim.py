@@ -92,6 +92,9 @@ def run_one(phase, case_id, arm, k=1, doctors=1):
                            cwd=HOST, env=env, capture_output=True, text=True, timeout=3600)
         wall = time.time() - t0
         (d / "host_stdout.txt").write_text(h.stdout[-20000:] + "\n--- stderr ---\n" + h.stderr[-8000:])
+        if "Max retries exceeded" in h.stdout + h.stderr or "Failed to fetch response" in h.stdout + h.stderr:
+            # DEVIATION D1 (formal): the host substituted an error string for a model reply -> infrastructure failure
+            raise subprocess.TimeoutExpired(cmd="medsim (upstream failure inside the host)", timeout=0)
     finally:
         side.send_signal(signal.SIGTERM); side.wait(timeout=10)
     con = sqlite3.connect(d / "ledger.sqlite"); con.row_factory = sqlite3.Row
@@ -115,7 +118,22 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", required=True); ap.add_argument("--cases", required=True); ap.add_argument("--arms", default="B0,B3"); ap.add_argument("--k", type=int, default=1); ap.add_argument("--doctors", type=int, default=1)
     a = ap.parse_args()
+    infra = 0
     for c in [int(x) for x in a.cases.split(",")]:
         for arm in a.arms.split(","):
-            r = run_one(a.phase, c, arm, a.k, a.doctors)
+            try:
+                r = run_one(a.phase, c, arm, a.k, a.doctors)
+                infra = 0
+            except subprocess.TimeoutExpired:
+                # DEVIATION D1 (formal): a host run that hits the 1 h timeout is an infrastructure failure; keep it aside
+                d = OUT / a.phase / (f"case{c}_{arm}" if (a.k, a.doctors) == (1, 1) else f"case{c}_{arm}_k{a.k}_d{a.doctors}")
+                dst = OUT.parent / "infra_failed" / a.phase / (d.name + f"_timeout{int(time.time())}")
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if d.exists():
+                    shutil.move(str(d), str(dst))
+                print(json.dumps({"infra_failure": "host timeout", "case": c, "arm": arm}), flush=True)
+                infra += 1
+                if infra >= 2:
+                    print(json.dumps({"pause": "two consecutive infrastructure failures"}), flush=True); sys.exit(3)
+                continue
             print(json.dumps({k: v for k, v in r.items()}, ensure_ascii=False), flush=True)

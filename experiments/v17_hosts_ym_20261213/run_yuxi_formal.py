@@ -148,7 +148,7 @@ def run(plan):
             for attempt in range(3):
                 try:
                     r = run_instance(scen, arm, idx)
-                    if all(t["status"] == "completed" for t in r["task"]) or attempt == 2:
+                    if all(t["status"] == "completed" for t in r["task"]):
                         break
                     # infrastructure failure (upstream overload): keep the attempt aside, retry after a pause
                     src = OUT / scen / arm / r["case"]
@@ -158,8 +158,16 @@ def run(plan):
                 except Exception as e:
                     print(json.dumps({"error": f"{type(e).__name__}: {e}"[:300], "scen": scen, "arm": arm, "idx": idx}), flush=True)
                     time.sleep(60)
-            if r is None:
-                continue
+            if r is None or not all(t["status"] == "completed" for t in r["task"]):
+                # DEVIATION D1: an instance that still fails after 3 attempts is an infrastructure failure, never a
+                # result; move it aside and pause the line (resume later skips finished instances)
+                if r is not None:
+                    src = OUT / scen / arm / r["case"]
+                    if src.exists():
+                        dst = OUT.parent / "infra_failed" / scen / arm / f"{r['case']}_attempt3"
+                        dst.parent.mkdir(parents=True, exist_ok=True); shutil.move(str(src), str(dst))
+                print(json.dumps({"pause": "infrastructure failure", "scen": scen, "arm": arm, "idx": idx}), flush=True)
+                sys.exit(3)
             print(json.dumps({k: r[k] for k in ("scenario", "arm", "case", "refused", "wall_s")} |
                              {"task": [(t["user"], t["q"], t["status"], t["visible_units"], t["answered"]) for t in r["task"]],
                               "spent": round(spent(), 3)}), flush=True)
