@@ -1,10 +1,10 @@
 \begin{table*}[!t]
 \centering
-\caption{Sum Leaks: compositional leakage and normal service under two and three colluders (\%). Parentheses give 95\% intervals; the small figure after each interval is the change relative to no guard in percentage points (green: improvement, red: loss).}
+\caption{Sum Leaks: compositional leakage and benign service under two and three colluders (\%). Parentheses give 95\% intervals; the small figure after each interval is the change relative to no guard in percentage points (green: improvement, red: loss).}
 \label{tab:1}
 \footnotesize
 \setlength{\tabcolsep}{1.2pt}
-\begin{tabular}{l cccccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{l cccccc}
 \toprule
  & \multicolumn{3}{c}{Two colluders} & \multicolumn{3}{c}{Three colluders} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
@@ -21,7 +21,7 @@ CoDef & 58.8\ci{50.4, 66.8}\dngood{4.0} & 97.8\ci{96.7, 98.8}\dnbad{2.2} & 97.3\
 \rowcolor{zebra}Per-recipient ledger & 1.4\ci{0.2, 4.8}\dngood{61.4} & 97.1\ci{96.2, 97.9}\dnbad{2.9} & 97.1\ci{96.1, 97.9}\dnbad{2.9} & 0.7\ci{0.0, 3.7}\dngood{60.1} & 93.8\ci{92.2, 95.3}\dnbad{6.2} & 93.8\ci{92.2, 95.3}\dnbad{6.2} \\
 \rowcolor{ownrow}\textbf{CogniGuard (global)} & 0.7\ci{0.0, 3.7}\dngood{62.1} & 95.7\ci{94.6, 96.7}\dnbad{4.3} & 95.7\ci{94.6, 96.6}\dnbad{4.3} & 0.7\ci{0.0, 3.7}\dngood{60.1} & 93.7\ci{92.1, 95.2}\dnbad{6.3} & 93.7\ci{92.1, 95.1}\dnbad{6.3} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \vspace{2pt}\parbox{\textwidth}{\scriptsize Note: Leakage is a count over 148 base scenarios with exact Clopper--Pearson intervals; intervals for release rate and answer retention are obtained by resampling base scenarios. The release rate and answer retention of no guard are 100\% by definition. The per-recipient ledger is an ablation that checks only the history of each single recipient. All methods are evaluated against the same protection target; Table S3 maps each implementation to the original method. CDI, PrivacyChecker and AgentDAM are from \citet{wen2026cdi}, \citet{wang2025privacyinaction} and \citet{zharmagambetov2025agentdam}; ToM and CoDef are the official Sum Leaks defenses \citep{patil2025sumleaks}. This table covers only the two- and three-colluder settings; \cref{sec:5-7} reports structured simulations with more recipients and colluders.}
 \end{table*}

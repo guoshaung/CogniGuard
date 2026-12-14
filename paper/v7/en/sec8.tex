@@ -1,0 +1,8 @@
+%% Section 8: Conclusion, and the unnumbered "Data and code availability" statement
+\section{Conclusion}\label{sec:8}
+We propose CogniGuard, which, before a multi-agent application delivers a reply, checks separately for knowledge reconstruction across recipients and for attribute inference caused by observable decisions, and uses delivery evidence to verify whether the authorization was executed. The finite-event experiments show that keeping either constraint alone misses the other class of violation.
+
+On Agent Mosaic, the shared ledger reduced the compositional leakage rate from 54.9\% to 5.2\%, but task accuracy on benign questions also fell by 19.9 percentage points. The long-horizon simulation further shows that when the minimum number of recipients needed for reconstruction exceeds the coverage of the gate, a check of limited size misses the risk. A practical deployment should choose the check scope according to the information that recipients can exchange, and should provide, for benign tasks, alternative replies that do not depend on protected facts.
+
+\section*{Data and code availability}
+The experimental protocols, analysis programs and verification manifests are kept in the project repository. De-identified statistics and raw interaction traces are managed separately. Protected content is not distributed with the code.

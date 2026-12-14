@@ -1,0 +1,27 @@
+%% Section 7.3: Applicability conditions and generalization (limitations are placed in this subsection; Table 6 lists observation, condition and generalization; the running text is kept brief)
+\subsection{Applicability conditions and generalization}\label{sec:7-3}
+The differences in benefit and cost across the experiments can be reduced to three quantities that can be estimated before deployment: the minimum number of recipients $m^\ast$ needed to reconstruct the target, the degree to which benign tasks depend on protected facts, and which user-visible channels the delivery check covers. \Cref{tab:6} organizes the observations of this paper by these three quantities and gives, for each observation, its applicability condition and the general conclusion that follows from it.
+
+\begin{table*}[!t]
+\centering
+\caption{Experimental observations, applicability conditions and generalization. All values are taken from the corresponding tables and sections above.}
+\label{tab:6}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{L{0.36\textwidth} L{0.24\textwidth} Y}
+\toprule
+Observation & Condition & Generalization \\
+\midrule
+On Sum Leaks, the leakage rates of the per-recipient ledger and the global ledger are close: 1.4\% and 0.7\% with two colluders, and 0.7\% for both with three colluders (\cref{tab:1}). & A single recipient can often already hold enough clues, so $m^\ast$ is small. & The check scope should be determined by $m^\ast$. A gap appears only when $m^\ast$ exceeds the number of recipients covered by the gate: with three colluders, the leakage rate of the two-recipient gate is 84.5\% (\cref{sec:5-7-2}). \\
+\rowcolor{zebra}In the 71 single-adversary scenarios of Sum Leaks, the composite scores of CogniGuard (v7-M-DR configuration), ToM and CoDef are 0.803, 0.831 and 0.859, respectively, and the intervals of the paired differences between the first and each of the other two contain zero. & There is only one adversary, and recipients do not exchange fragments. & For a single-user service, one can first assess whether individual controls already cover the risk; if users can exchange fragments, the check scope should then be widened according to the minimal reconstruction coalition and the actual collaboration relationships. \\
+On Agent Mosaic, the global ledger lowers task accuracy on benign questions by 19.9 percentage points relative to the per-recipient ledger (\cref{tab:2}). & Completing the benign task itself requires protected facts. & How much utility a protection policy can retain depends on whether the task must use protected facts. When users need to learn a solution method, a public worked example can replace the unpublished original question; if what the task requires is exactly the last fact that suffices to complete the reconstruction, changing the wording does not remove the conflict. Reporting only the release rate for both kinds of request overestimates the service quality of the latter. \\
+\rowcolor{zebra}In Yuxi, the uncontrolled retrieval tool shows complete documents directly to users; under log-only, every leak found by strict matching could be completed by a single recipient (\cref{sec:6-4-1}). & Protected content arrives through user-visible tool returns and does not pass through reply delivery. & The scope of metering and checking should cover all user-visible channels, including tool returns. \\
+In simulated medical consultation M2, in the leak cases confirmed by the blinded review, a single doctor could obtain two protected facts from the messages that this doctor received; both B3 leaks involve semantic paraphrase (\cref{sec:6-4-3}). & Dispersed holdings rarely arise in natural interaction; strict matching is affected by numerical equivalence and synonymous paraphrase. & The host experiments test disclosure control in multi-turn consultation. The gain from cross-recipient accounting needs to be evaluated separately in scenarios with $m^\ast\geq 2$ (\cref{tab:2}, \cref{sec:5-7}). \\
+\rowcolor{zebra}The inference constraint is verified on finite models and on registered comment templates; free-text generation does not provide a complete counterfactual output distribution (\cref{sec:6-3}). & The secret space is finite, and the output distribution under each state can be recomputed. & Any decision module that can supply the output distribution under each secret state can apply the same constraint; free-text replies must first be restricted to registered templates. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Transfer across applications also depends on knowledge registration and delivery coverage. Numerical equivalence and synonymous paraphrase in consultation can bypass strict matching, and a post hoc blinded review by a model cannot replace expert annotation. When the model family is changed, the scenarios, request order and scoring rules should be fixed, and generation results, semantic metering and final delivery should be tested separately. The current runs on different hosts cannot show that different model families have the same protective effect.
+
+Complete runs are paired by case. The 47 attempts that did not finish because of upstream interruption, timeout or budget shutdown were all replaced by reruns and are not counted in the sample size (Appendix A). The two blinded-review criteria come from the same re-check; their difference reflects judgment uncertainty and does not amount to two independent validations.

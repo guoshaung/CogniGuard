@@ -1,0 +1,120 @@
+%% Section 3: Problem definition (3.1--3.5, Eqs. (1)--(7), Definition 1)
+\section{Problem definition}\label{sec:3}
+
+We consider several authorized users who access the same knowledge service over time. Each request returns a result to one user only, but users may share what they have obtained after their sessions end. The system must decide: given the information already delivered, which replies neither allow a coalition to reconstruct the knowledge asset nor allow its inference about the sensitive attribute to exceed the permitted range? This section gives the observation model, the two kinds of safety conditions and the service objective. The notation and the basis for the modeling choices are given in Supplementary Sections S1 and S6.
+
+\subsection{System model}\label{sec:3-1}
+
+\subsubsection{Principals and recipient scope}\label{sec:3-1-1}
+Access control usually grants authorization per principal rather than per session \citep{sandhu1996rbac}, and cumulative leakage likewise concerns what one user obtains across sessions. We therefore identify principals by the identity resolved on the server side (for example, the owner of a classroom session), and all sessions of one principal share a single state. Let $\mathcal{P}$ be the set of principals. The formal model does not assume that agents are implemented by language models: a language model enters the model only as a source of candidate replies (\cref{sec:4-3}), and the model, the theorems and the offline experiments hold for any multi-agent system that delivers in this way; the real-host experiments are driven by language models. We consider one protected asset $\alpha$ and one private attribute, which share the same set of recipients under review, $P_\alpha\subseteq\mathcal{P}$; its size $N_\alpha=|P_\alpha|$ is abbreviated to $N$ when the asset is clear from context. The shared recipient scope is a modeling assumption of this paper: in a teaching scenario, the students of one classroom are both the authorized recipients of the asset and the observers who may infer the private attribute; the offline implementation, the proofs and the experiments all rest on this common scope. Several assets with the same recipient scope can be merged into one on the combinatorial side: holdings are recorded per unit, and taking the conjunction of $\Comb$ over the assets is equivalent to a single check on the union of their witness families; witnesses that share units across assets do not affect this equivalence. The equivalence concerns only the decision of whether a witness has been completed; authorization scopes, budgets or values that differ by asset cannot be expressed on the merged single asset. If the two kinds of targets have different recipient scopes, or several assets have different recipient scopes, a scope must be specified for each target separately; the theorems and experiments of this paper do not cover this generalization.
+
+\subsubsection{Interaction events and observation channels}\label{sec:3-1-2}
+Each observation is recorded as an event $e=(i,c,t,\text{visible content})$, which denotes the observation obtained by principal $i$ at time $t$ through channel $c$. A recipient receives more than the body text: a refusal itself leaks information \citep{kenthapadi2005simulatable}, and timing and refusals also form side channels \citep{haeberlen2011differential}. We therefore divide the channels into four classes. The content channel C1 is the delivered body text, in which the value of a unit may be stated directly, embedded in an example or a derivation, or determined jointly by content from several sources. The feedback channel C2 is the system's affirmative or negative confirmation of candidates proposed by the recipient. The decision channel C3 is the governance decision itself, that is, release, degradation and refusal, together with its dependence on state that the recipient cannot see. The metadata channel C4 is the non-content information visible to the recipient, such as response time. The observation record $\cO_i$ of principal $i$ is the union of all its observations on the four classes of channels, and $\cK^0_i$ is its initial knowledge before the interaction starts. Internal logs, receipts and ledgers are not observations of any principal.
+
+\subsubsection{Joint views and persistent state}\label{sec:3-1-3}
+Authorized recipients can share what they obtain \citep{hammond2025multiagent}, so the safety conditions apply to the joint view of a set of recipients and not only to a single recipient. For a set of recipients $C\subseteq P_\alpha$ (also called a coalition below), the joint observation $\cO_C$ and the initial knowledge $\cK^0_C$ are the unions of the members' observations and of the members' initial knowledge, respectively, and $\cO_C^{\le t}$ is the part of $\cO_C$ that consists of its first $t$ events; the single-principal case is $C=\{i\}$. The governance layer records observations per principal, the records persist across turns, tasks and sessions, and the view of any coalition is composed from the records of its members. The two risk models below read the same joint view and differ only in the quantity they extract from it: the inferential-leakage side extracts the posterior belief about the secret, and the asset side extracts the knowledge units already disclosed.
+
+\subsubsection{Attacker capabilities}\label{sec:3-1-4}
+The attacker may accumulate observations across turns, tasks and sessions of the same principal; authorized recipients may form arbitrary coalitions and share all their observations (delivered content, feedback, refusals and visible metadata), and may also query adaptively by rephrasing, splitting, confirming and following up. Following Kerckhoffs' principle, we assume that the attacker knows the governance policy and can observe the governance decisions (C3) and the metadata actually visible to it (C4). Forgery of audit evidence is excluded by the evidence-authenticity assumption of \cref{sec:3-5}. Bypasses outside the governed delivery path lie beyond the governance boundary (\cref{sec:7-2}). Impersonation and identity merging are left to the host's authentication.
+
+Take cross-session requests as an example. A student who changes sessions still uses the original identity, so the governance layer can assign the clues obtained on the two occasions to the same holdings record. When two students make requests separately, the records keep their respective sources and are merged only at check time, according to the coalition scope.
+
+Merged records must still preserve the order of observations. If a student first receives a hint and then sees the system refuse to confirm, the inference should be conditioned on the earlier hint, and the refusal cannot be treated as an independent observation.
+
+\subsection{Privacy inference risk}\label{sec:3-2}
+
+Privacy leaks through inference, and the extent of the leakage is measured by the change in posterior belief \citep{kasiviswanathan2014semantics,kifer2014pufferfish}. We represent the possible worlds by a finite set $\cY$; the true world $Y$ follows the prior $\pi$, and the protected private attribute is a function of the world, $S=s(Y)$, which takes values in a finite set. The body text, confirmations, refusals and metadata that a recipient sees may all be correlated with the true world, so every observation updates the recipient's belief about $S$. Let the belief of the joint view $C$ after it observes the first $t$ events be
+\begin{equation}\label{eq:1}
+\begin{aligned}
+\pi_C^{t}(s)&=P\big(S=s\mid \cK^0_C,\ \cO_C^{\le t}\big),\\
+\pi_C^{0}(s)&=P\big(S=s\mid \cK^0_C\big),
+\end{aligned}
+\end{equation}
+whose maximum posterior $V_1(\pi)=\max_s\pi(s)$ is the greatest confidence with which the attacker can guess the secret in a single attempt; we use it to measure privacy risk. The initial belief $\pi_C^0$ is the prior $\pi$ conditioned on the initial knowledge of the view. The probabilities in \cref{eq:1} are computed under the \emph{policy-induced joint channel}: the attacker knows the governance policy, and the probability of an observation includes the probability that the policy selects the mechanism that produces it, not only the probability that the mechanism actually selected produces it. Computing with the actual mechanism alone underestimates the leakage; \cref{sec:4-5-5} gives a counterexample.
+
+Given a threshold $\tau\in(0,1)$, the privacy safety condition of view $C$ is a step-wise relative threshold:
+\begin{equation}\label{eq:2}
+\begin{aligned}
+&\Prob(C)\iff \forall t\ge1,\ \forall\,\text{reachable}\ o^{\le t}:\\
+&\qquad V_1\big(\pi_C^{t}\big)\le \max\big(\tau,\ V_1(\pi_C^{t-1})\big).
+\end{aligned}
+\end{equation}
+It has two cases. If $V_1(\pi_C^0)\le\tau$, induction shows that the threshold equals $\tau$ at every step (Lemma S1 in Supplementary Section S2.2), and the constraint is equivalent to requiring that the maximum posterior of the view over the secret never exceed $\tau$. If a view already satisfies $V_1(\pi_C^0)>\tau$ on the strength of its initial knowledge, no absolute threshold can be met, because the governance layer cannot make a recipient forget what it already knows; the constraint then reduces to requiring that no single observation raise the maximum posterior of the view. Both cases imply $V_1(\pi_C^t)\le\max(\tau,V_1(\pi_C^0))$, but the step-wise form is stronger, and it is the form used by both the implementation and the audit.
+
+For example, let the fixed threshold be 0.75 and let the initial maximum posterior of some view be 0.90. If the first reply lowers it to 0.80, the next reply is allowed at most 0.80. A value of 0.85 is below the initial value but still violates \cref{eq:2}. If the maximum posterior then falls to 0.70, the upper limit for the next step is 0.75.
+
+Auditing therefore needs evidence from which the posteriors of two adjacent steps can be recomputed. If only the final 0.70 is recorded, a trajectory whose intermediate posterior rose to 0.85 cannot be distinguished from one that stayed within the limit throughout.
+
+\Cref{eq:2} is imposed at every step and on every reachable observation branch because the safety of a single output does not imply the safety of the accumulated observations: each observation raises the posterior only slightly, but several observations together may cross the threshold (in the example of \cref{sec:3-4}, two comments that are each safe raise the joint posterior from $3/4$ to $9/10$). It is imposed on each joint view separately because a belief is conditioned on the view's own initial knowledge and observations, so the same delivery affects different views differently. The safety of a smaller view does not imply the safety of a larger one; conversely, the posterior of a larger set may be lower than that of a smaller set, and the posterior is not monotone in the disclosed set either (\cref{sec:4-5-3}). The probabilistic side therefore has no monotone structure that permits a reduction, and all $2^N-1$ non-empty views must be checked one by one.
+
+\subsection{Knowledge asset reconstruction risk}\label{sec:3-3}
+
+Information that is harmless on its own may become sensitive once combined \citep{patil2025sumleaks}. We split the asset $\alpha$ into a set of knowledge units $\cU$; a combination of units sufficient to reconstruct the asset is called a witness, and all registered witnesses form the witness family $\cW$.
+
+Take \cref{fig:1}(a) as an example, and let $u_1$, $u_2$ and $u_3$ denote fractions, two subquestions and the four-point rubric, respectively. When only these three attributes are considered, Q1, Q2 and Q4 lack $u_3$, $u_2$ and $u_1$, respectively, whereas Q3 has all of them. Any two of the attributes match at least two questions, whereas $\{u_1,u_2,u_3\}$ determines Q3 uniquely and is therefore a minimal witness. Reconstruction here is a technical criterion and makes no determination of infringement.
+
+Whether a unit has reached a recipient is decided by a meter: let $\mu(o)\subseteq\cU$ be the units that observation $o$ discloses with certainty (the metering-coverage assumption of \cref{sec:3-5}). The cumulative holdings $\Hold_i^t$ of principal $i$ after its first $t$ events are the union of the units in its initial knowledge and the units disclosed by its observations, and the holdings of a joint view are the union of its members' holdings:
+\begin{equation}\label{eq:3}
+\Hold(C)=\Big(\cK^0_C\cap \cU\Big)\ \cup \bigcup_{o\in\cO_C}\mu(o).
+\end{equation}
+The asset safety condition of view $C$ is that its holdings contain no complete witness:
+\begin{equation}\label{eq:4}
+\Comb(C) \iff \forall w\in\cW:\ w\not\subseteq \Hold(C).
+\end{equation}
+
+Unlike the probabilistic side, the combinatorial side is set-monotone. Holdings only grow with deliveries, and a larger coalition has larger holdings: $C\subseteq C'$ implies $\Hold(C)\subseteq\Hold(C')$, so any violation for $C$ is also a violation for $C'$. Checking $\Comb$ on all sets of recipients is therefore equivalent to a single check on the union of the holdings of all authorized recipients, $\Hold(P_\alpha)$, that is, the global ledger:
+\begin{equation}\label{eq:5}
+\forall C\subseteq P_\alpha,\ C\neq\emptyset:\ \Comb(C)\iff \Comb(P_\alpha).
+\end{equation}
+\Cref{eq:3} is the only quantity that the combinatorial side needs to maintain; provided that holdings are recorded persistently per principal, accumulation across turns and sessions of a single principal also falls within the same check. When the authorized scope $P_\alpha$ cannot be determined reliably, the framework adopts a conservative policy: the combinatorial side checks the union of all possible recipients, and the probabilistic side returns INSUFFICIENT.
+
+\subsection{The joint disclosure problem}\label{sec:3-4}
+
+\subsubsection{Dual-semantics coalition invariant}\label{sec:3-4-1}
+The two kinds of conditions protect different objects: \cref{eq:2} limits inference about the private attribute $S$, and \cref{eq:4} prevents a witness of the asset $\alpha$ from being completed. The two may be correlated (for example, when $S$ and the unit values are both determined by the world $Y$) or mutually independent. But they read the same recipient history, judge the same set of candidate replies and act on the same delivery path; one candidate reply may both deliver asset units and change the belief about $S$. If only one kind of condition is imposed, the other kind of risk is left unconstrained; if the two are governed separately on two paths, mutually independent or even conflicting decisions are made about the same delivery. We therefore require that both kinds of conditions hold after every delivery.
+
+\begin{definition}[Dual-semantics coalition invariant]\label{def:1}
+Given a threshold $\tau\in(0,1)$,
+\begin{equation}\label{eq:6}
+\Inv \iff \forall C\subseteq P_\alpha,\ C\neq\emptyset:\ \Comb(C)\wedge\Prob(C),
+\end{equation}
+where $\Prob$ is given by \cref{eq:2} and $\Comb$ by \cref{eq:4}. The posterior is computed under the policy-induced joint channel.
+\end{definition}
+
+The two predicates are evaluated and reported separately; they are not combined into a single risk score and do not share a leakage budget, because their structures differ: the combinatorial side is a decision about sets of holdings and reduces to a single global check by \cref{eq:5}; the probabilistic side is a decision about probability distributions and must be computed view by view and branch by branch, and its number of checks is further multiplied by the number of hidden states compatible with the requester's information (\cref{sec:4-3}). The same delivery may violate only one of the two (\cref{sec:5-3-2}).
+
+\subsubsection{A two-target example}\label{sec:3-4-2}
+The following example shows why the two kinds of conditions must be decided separately on the joint view. The authorized recipients are two students, A and B, and $\tau=3/4$. The knowledge asset is the answers to a two-question midterm paper, with units $q_1,q_2$ and the single witness $w=\{q_1,q_2\}$. The private attribute $S$ is whether a third student, Z, failed this quiz, with prior $1/2$ for each value. A teacher's comment $r$ appears with probability $3/4$ when $S=$ fail and with probability $1/4$ when Z passed, and two comments are conditionally independent given $S$. In the first round, A has already received $q_1$ and one comment $r_1$, and its posterior is $V_1(\pi_A)=3/4$, exactly at the threshold. In the second round, B requests $q_2$, and the candidate reply carries another comment $r_2$.
+
+For B alone, the holdings $\{q_2\}$ contain no witness and the posterior is likewise $3/4$; both conditions hold, and a per-recipient check would release the reply. The joint view $\{A,B\}$, however, violates both conditions at once: the holdings $\{q_1,q_2\}=w$ violate \cref{eq:4}, and the two comments raise the posterior to $(9/16)/(9/16+1/16)=9/10>\max(\tau,3/4)$, which violates \cref{eq:2}. Removing $r_2$ and delivering only $q_2$ satisfies the probabilistic side but still violates the combinatorial side; removing $q_2$ and delivering only $r_2$ satisfies the combinatorial side but still violates the probabilistic side. Among these candidates, only the degraded reply that contains neither $q_2$ nor $r_2$ (for example, explaining the approach to the second question without giving the answer) satisfies both conditions.
+
+\subsubsection{Problem objective}\label{sec:3-4-3}
+Let $\mathcal{A}_t$ be the set of candidate replies at step $t$, $\operatorname{supp}(a)$ the observations that reply $a$ produces with positive probability, $x_t\oplus o$ the state after observation $o$ is committed, and $U(a_t)$ the utility of the reply. Our objective is to maximize the cumulative expected utility subject to the invariant holding at every step and on every successor branch:
+\begin{equation}\label{eq:7}
+\begin{array}{@{}l@{\quad}l@{}}
+\displaystyle\max_{a_1,a_2,\dots} & \mathbb{E}\Big[\textstyle\sum_t U(a_t)\Big]\\[6pt]
+\text{s.t.} & \forall t,\ \forall o\in\operatorname{supp}(a_t):\ \Inv(x_t\oplus o).
+\end{array}
+\end{equation}
+
+\Cref{eq:7} requires every possible delivery path to satisfy the constraint. A higher average service utility cannot offset a violation on some path. For example, if the full answer would complete a protected combination, it is not a feasible reply even if it helps the current user most in completing the task. \Cref{sec:4} explains how to choose among the remaining candidates.
+
+\subsubsection{Two requirements on the solution}\label{sec:3-4-4}
+First, the decision itself must not become a channel. Under the Kerckhoffs assumption, release, degradation and refusal are themselves observations of the recipient (C3). If a decision depends on the hidden holdings of other principals, it reveals those holdings to the requester \citep{kenthapadi2005simulatable}. We therefore require that the decision faced by requester $i$ be a function of its own information set $\mathcal{I}_i^t$, $a_t=f(\mathcal{I}_i^t)$, and that the constraints be imposed simultaneously on all hidden states compatible with $\mathcal{I}_i^t$. The requester can then work out the decision of the governance layer by itself, and the decision no longer carries information about its peers. This requirement constrains the whole decision process, including how the candidate set is produced, and not only the final selection function; \cref{sec:4-3} lists the premises under which it holds.
+
+Deliveries must also be verifiable by a third party. The auditor judges from the policy version and the delivery evidence whether the actual execution satisfies the two kinds of constraints. If the available evidence supports both a compliant and a violating interpretation, the auditor should report insufficient evidence and must not treat a missing record as the absence of a delivery.
+
+\subsection{Conditions of applicability and assumptions}\label{sec:3-5}
+
+\textbf{Evidence authenticity.} Existing records must be consistent with the real execution, and every governed delivery has an authorization record. The host delivers atomically and emits no content on failure; the client-side capture reflects what was actually received. When the auditor holds a trusted chain head, it can use the hash chain to detect modification or deletion of recorded events \citep{snodgrass2004tamper}.
+
+\textbf{Specification consistency.} The runtime and the auditor must use the same secret space, prior, witness family, initial knowledge and threshold. Receipts are bound to the policy version so that a version mismatch can be detected. Evidence authenticity and specification consistency are premises of \cref{thm:1} and cannot be proved from the logs alone.
+
+\textbf{Finite model.} Exact verification of attribute inference requires that the secret space and the output channels be enumerable and that the prior and the policy be available. If the policy cannot be replayed, the posterior cannot be computed from the actual text alone.
+
+\textbf{Metering coverage.} The combinatorial check covers only the knowledge units that the meter can identify in the delivered content. A missed detection does not constitute evidence of safety. The two kinds of constraints share the same recipient scope; see \cref{sec:3-1}.
+
+%% Unnumbered bold heading in the PDF
+\par\medskip\noindent\textbf{Example: how a refusal changes the posterior}\par\smallskip
+
+\Cref{fig:1}(b) uses a single-member coalition. Given the preceding observation history, the replies in the first two rounds each have a likelihood ratio of 1.5, and the prior of 0.40 is updated to 0.50 and then to 0.60. If the refusal probabilities when the question is selected and when it is not are 0.40 and 0.15, respectively, the probability after a refusal is observed is 0.80, which exceeds the threshold of 0.70. If both are 0.25, the posterior remains 0.60. In the multi-recipient case, the update is based on the joint observation of the coalition.

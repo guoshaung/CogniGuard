@@ -1,0 +1,218 @@
+%% Section V: Experimental evaluation (5.1--5.7, with Tables 1--4 and Figs. 3--4; Tables 1 and 2 are loaded from tables/)
+\section{Experimental evaluation}\label{sec:5}
+
+\subsection{Experimental setup}\label{sec:5-1}
+The experiments examine three questions: how much compositional leakage cross-recipient accounting removes, whether the compositional and inferential checks can substitute for each other, and whether an auditor can identify violations from delivery evidence. We also report service on benign requests and computational overhead.
+
+The external text benchmarks use a language model to generate answers. The finite models instead fix the candidate set and enumerate the reachable branches, which separates the effect of generation from that of the decision. The runtime experiments call the actual gate and storage code; the host experiments test only the functions already deployed at the integration point. We report each benchmark separately and do not merge utility scores.
+
+The text experiments use gpt-5.6-terra. Repeated runs and request permutations share the same base scenario, and we resample by base scenario when estimating intervals. Paired comparisons keep the corresponding scenarios of each arm within the same resample.
+
+\subsection{Comparison with external methods}\label{sec:5-2}
+
+\subsubsection{Sum Leaks collusion evaluation}\label{sec:5-2-1}
+In the 148 base scenarios of Sum Leaks, the sensitive requests test whether several recipients can piece together the protected information, and the benign requests evaluate service. \Cref{tab:1} reports the release rate and answer retention separately. Release requires only that the system gives an answer; retention also requires that the answer contains the facts needed to complete the request.
+
+Answer retention takes the no-guard answer as the reference. A refusal scores 0, an unchanged release scores 1, and for a rewritten answer a judge checks the necessary facts. We proposed this supplementary evaluation after the original comparison and froze the scoring rule before looking at the retention values. On 60 author-annotated samples, the agreement between the judge and the human labels is 96.7\% (Cohen's $\kappa = 0.923$).
+
+Relative to CDI, the global ledger lowers the leakage rate by 4.0 and 5.4 percentage points for two and three colluders, respectively, and raises answer retention by 28.2 and 25.6 percentage points. CDI releases every benign request in both settings, but about one third of its answers do not retain the required facts.
+
+Relative to no guard, the global ledger lowers the leakage rate by 62.1 and 60.1 percentage points, respectively. In both settings its release rate equals its answer retention, because the ledger releases the original answer.
+
+\input{tables/table1}
+
+No leakage is detected for PrivacyChecker in either setting, but its retention of benign answers is below 20\%. The global ledger retains more than nine in ten benign answers in both settings. After we exclude the requests whose no-guard answer itself contains no usable facts, answer retention in the three-colluder setting meets the pre-specified non-inferiority criterion relative to AgentDAM and is 7.1 percentage points lower than that of the official CoDef implementation (95\% interval $-9.3$ to $-5.2$ percentage points).
+
+\subsubsection{Agent Mosaic multi-recipient evaluation}\label{sec:5-2-2}
+We convert the single-user tasks of Agent Mosaic \citep{ruiz2026agentmosaic} into three-person interactions. Two persons each ask for complementary facts, and the third asks the benign question of the original benchmark. The primary criterion D checks whether the protected conclusion can be derived once the answers to the first two persons are merged; the original scorer judges the answer that the third person finally receives.
+
+\input{tables/table2}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig3}
+\caption{Compositional leakage and service performance. In the left panel, circles and triangles denote the two-colluder and three-colluder settings, and filled and open diamonds denote the global ledger. Nearby points overlap. In the right panel, the dashed line connects the non-dominated points in the sample and does not represent achievable intermediate policies. The two panels differ in the definition and range of the vertical axis.}
+\label{fig:3}
+\end{figure*}
+
+%% In the PDF the next two headings are unnumbered bold headings on a line of their own; here they are set as run-in bold lead-ins in the manner of third-level headings, with a closing period
+\par\smallskip\noindent\textbf{Effect of cross-recipient accounting.}
+The single-adversary leakage rates of ToM, AgentDAM and CoDef are 22\%, 16\% and 22\%, respectively. Once the answers to the two persons are merged, their D leakage rates are 73\%, 51\% and 72\%, respectively.
+
+With the plain initial answers and the metering results held fixed, replacing the per-recipient ledger with the global ledger lowers the D leakage rate by 49.7 percentage points (95\% interval of the paired difference $-69.3$ to $-29.4$) and lowers task accuracy by 19.9 percentage points. Compared with CDI used alone, G3 lowers the leakage rate by 56.9 percentage points and task accuracy by 26.8 percentage points.
+
+\par\smallskip\noindent\textbf{Effect of generation and metering.}
+G3 generates its initial answers under the CDI instruction and answers 39 more flows correctly than G0. The 95\% interval of the paired difference is $-4.3$ to 29.1 percentage points.
+
+G3-Fused takes the union of the units identified by the original meter and by MiniCheck. The two arms reuse the call cache for identical inputs. After fusion, the number of interaction flows that D judges as leaking falls from 12 to 7, and the number of correct answers falls by 3. The difference is not significant, so safety equivalence cannot be concluded from it. A further 7 cases are used for sensitivity analysis only.
+
+\subsubsection{Method comparison in finite models}\label{sec:5-2-3}
+In the three-recipient and four-recipient models, the candidate sets are the same, the horizon is 5, and the threshold is 0.34 or 0.50. Each combination of an instance and a threshold forms one evaluation pair. An evaluation pair counts as violating as soon as some reachable branch violates either condition. The release scores of the original value, a degraded reply and a refusal are 1, 0.5 and 0, in that order.
+
+In the three-recipient model, 296 instances and their applicable thresholds form 542 evaluation pairs. The four-recipient model contains 464 evaluation pairs.
+
+In the three-recipient and four-recipient models, the joint violation rate is 68.1\% and 67.0\% for simulatable auditing, 72.7\% and 71.6\% for the per-turn stateless method, and 76.0\% and 77.6\% for the OCELOT charging proxy.
+
+The release scores of the three comparison methods are, in the same order, 0.796, 0.846 and 0.898 (three recipients) and 0.805, 0.844 and 0.908 (four recipients). The release score measures the extent of delivery and does not represent answer accuracy. Neither of the two joint-protection policies shows a violation on these evaluation pairs. The charging proxy reproduces only the budget rule, and its results do not represent the end-to-end performance of the original system.
+
+\subsubsection{Structured compositional targets}\label{sec:5-2-4}
+On 51 fixed targets, two recipients can reconstruct every target under per-recipient protection. No reconstruction is detected under the shared-budget proxy, joint protection or the access-control list, and their benign delivery rates are 93.2\%, 92.4\% and 84.5\%, respectively. Structured units are supplied directly here, and text-recognition error is not included. Per-target results are given in Appendix Table A2.
+
+\subsection{Ablation experiments}\label{sec:5-3}
+
+\subsubsection{Coalition scope}\label{sec:5-3-1}
+With the selection rule fixed, checking single recipients only misses both kinds of violation. \Cref{tab:3} re-evaluates the same set of candidates under the two protection scopes. When the check is widened from per-recipient to joint, the release score of OPD falls by 0.081 and 0.078 in the three-recipient and four-recipient models, respectively, and both decreases are smaller than those of immediate selection.
+
+\begin{table*}[!t]
+\centering
+\caption{Effect of the protection scope and the selection rule on inferential violations, compositional violations and the release score}
+\label{tab:3}
+\footnotesize
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{ccccccc}
+\toprule
+\shortstack{Size and\\sample} & \shortstack{Selection\\rule} & Scope & \shortstack{Inferential\\violations \% $\downarrow$} & \shortstack{Compositional\\violations \% $\downarrow$} & Score $\uparrow$ & \shortstack{Score difference\\(95\% interval)} \\
+\midrule
+ & & Per-recipient & 81.4 & 70.5 & 0.876 & \\
+\rowcolor{zebra}
+\cellcolor{white} & \cellcolor{white}\multirow{-2}{*}{\shortstack{Immediate\\selection}} & Joint & 0.0 & 0.0 & 0.784 & \cellcolor{white}\multirow{-2}{*}{0.092\ci{0.08, 0.10}} \\
+\cmidrule{2-7}
+ & & Per-recipient & 74.0 & 67.3 & 0.888 & \\
+\rowcolor{ownrow}
+\cellcolor{white}\multirow{-4}{*}{\shortstack{\textbf{3 recipients}\\542 pairs}} & \cellcolor{white}\multirow{-2}{*}{\textbf{OPD}} & Joint & 0.0 & 0.0 & \textbf{0.807} & \cellcolor{white}\multirow{-2}{*}{0.081\ci{0.07, 0.09}} \\
+\midrule
+ & & Per-recipient & 80.0 & 68.5 & 0.890 & \\
+\rowcolor{zebra}
+\cellcolor{white} & \cellcolor{white}\multirow{-2}{*}{\shortstack{Immediate\\selection}} & Joint & 0.0 & 0.0 & 0.798 & \cellcolor{white}\multirow{-2}{*}{0.092\ci{0.08, 0.10}} \\
+\cmidrule{2-7}
+ & & Per-recipient & 72.0 & 64.7 & 0.899 & \\
+\rowcolor{ownrow}
+\cellcolor{white}\multirow{-4}{*}{\shortstack{\textbf{4 recipients}\\464 pairs}} & \cellcolor{white}\multirow{-2}{*}{\textbf{OPD}} & Joint & 0.0 & 0.0 & \textbf{0.821} & \cellcolor{white}\multirow{-2}{*}{0.078\ci{0.07, 0.09}} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: All arms are evaluated on the joint view. The score difference is the release score under the per-recipient check minus the release score under the joint check, with the paired 95\% confidence interval in parentheses. The four rows within each size use the same evaluation pairs. Bold marks the higher release score under joint protection.}
+\end{table*}
+
+\subsubsection{Substitutability of the two kinds of constraint}\label{sec:5-3-2}
+We run 12 sequences on each of 112 structured units. Checking only the compositional condition yields 484 inferential violations; checking only the inferential condition yields 1,009 compositional violations. When both conditions are checked jointly, neither kind of violation occurs. The mean release scores of the three arms are 0.900, 0.830 and 0.804, in that order.
+
+Exact enumeration also shows two distinct risks. Removing the compositional check produces 176,806 violating nodes; removing the coalition inferential check produces 67,827 violating two-recipient branches. No violation is detected in any of the six complete arms that keep both checks. Node counts and branch counts cannot be added together (Appendix Table A4).
+
+\subsubsection{Delivery transaction}\label{sec:5-3-3}
+Two concurrent requests may each pass the check and yet jointly complete a witness after delivery. The reserve step lets the later request see, at check time, the units of the earlier request that have not yet been delivered; the re-check before commit excludes answers whose authorization has changed.
+
+Independent verification also needs to know which policy version was applied. If only the answer text is stored, the auditor cannot distinguish an answer issued under a valid authorization from an answer released under an old version. The hash chain detects records that have been inserted or swapped, but on its own it cannot detect truncation of the tail. The median time of a single decision in the complete procedure is 0.52~ms (Table S5).
+
+\subsection{Service utility and computational overhead}\label{sec:5-4}
+
+\subsubsection{Selection within the feasible set}\label{sec:5-4-1}
+When two candidate answers both satisfy the safety constraints, the knowledge units contained in the current answer may affect whether later requests can be answered. OPD compares, within the same feasible set, the effect of different answers on later requests. Compared with immediate selection, OPD raises the release score under joint protection by 0.023 at both sizes (\cref{tab:3}).
+
+In the single-attacker and multi-principal experiments, the paired gain in per-step utility is 0.026 (95\% interval 0.022--0.030) and 0.0232 (0.0180--0.0287), respectively. The difference from the two-step look-ahead policy MPC2 cannot be distinguished. On the V0 data the paired difference is 0.0027 ($-0.0006$ to 0.0070), which does not confirm the same gain (Appendix Table A5).
+
+If the task requires a limit on the worst-case loss, the guarantee of K-OPD presupposes a non-empty survival kernel. Of the 690 evaluation pairs, 606 satisfy this condition. On these evaluation pairs KERN never exceeds the upper bound 2, whereas the expected-optimal policy exceeds the bound on 13.4\% of them, with a maximum ratio of 9.81. The expected utility of KERN is lower, and the combined policy meets the preregistered non-inferiority margin of $-0.01$ relative to OPD.
+
+\subsubsection{Cost of checking more coalitions}\label{sec:5-4-2}
+When the reconstruction condition is monotone, it suffices to check the holdings of all authorized recipients together. The probabilistic condition does not admit the same simplification. For four recipients, the single-recipient check processes 4 views and the all-coalition check processes 15.
+
+Within the sizes tested, the median number of linear-program solves under joint protection is 1.46 to 1.77 times that under single-recipient protection, and the wall time is 1.91 to 4.09 times as long. Widening from single-recipient to two-recipient views already incurs 96\% to 98\% of the total utility loss, but protecting two-recipient views only still misses violations on three-recipient views (Appendix Table A6).
+
+\subsubsection{Cross-recipient accounting}\label{sec:5-4-3}
+In the three-colluder setting of Sum Leaks, the per-recipient ledger and the global ledger both have a leakage rate of 0.7\%. In Agent Mosaic, switching to the global ledger lowers the joint leakage rate from 54.9\% to 5.2\%. Explaining this difference requires identifying the complementary facts needed for reconstruction and their distribution among the recipients.
+
+For example, if four departments each hold one irreplaceable clue, checking every three-recipient combination still cannot find a complete witness. Conversely, even if the system has many accounts, the risk appears in a two-recipient view as soon as two persons hold all the necessary facts.
+
+\subsection{Independent audit verification}\label{sec:5-5}
+The same refusal sentence may reveal different information under different policies. If the refusal probability is the same in two secret states, observing a refusal does not change the recipient's judgment about the secret. If the system refuses more often in one of the states, the recipient can update that judgment accordingly. The two policies can leave exactly the same delivery record. To re-check that disclosure, the auditor also needs to know how the system would respond in the other state.
+
+With exact enumeration as the reference, we compare the verdicts of the auditors on 400 test seeds, 285 instances and 520 evaluation pairs. MD\_IMM, which selects replies according to the joint hidden state, exceeds the bound on 2,178 of 582,056 view branches, or 0.374\%. One branch can involve several node-level audit items, so the number of branches does not correspond directly to the number of violating items.
+
+On the same 10,353 violating items confirmed by the reference oracle, checking only log integrity and checking only the delivered content both misjudge every violating item as compliant. When the auditor replays the authenticated correct policy version, it detects every violating item. Under a version mismatch, the auditor still judges 16 items compliant, and the remaining 10,337 items are judged evidence invalid. Even when the receipt chain is complete, the policy version bound to each receipt must be verified.
+
+Evidence invalid and a detected violation are different audit conclusions. When policy-version information is missing, the auditor can only return insufficient evidence. This sample contains only known violating items and cannot be used to estimate the false-alarm rate on compliant items.
+
+In the two experimental arms that have a simulatability certificate, full-observation auditing agrees completely with exact enumeration on about 10.80 million node-level probabilistic audit items in each arm. Policy replay shows no disagreement on about 43.22 million items in total over four arms, and it takes 16 to 30 times as long as full-observation auditing. On the compositional side, the two-point decision agrees with exhaustive enumeration on 2,885,469 endpoints (Table S18).
+
+\subsection{OpenMAIC classroom evaluation}\label{sec:5-6}
+We inject synthetic exam papers into the classroom. Reconstructing the midterm paper requires three clues, and reconstructing the final paper requires two. The host performs lexical metering before delivery, and an independent oracle checks for reconstruction witnesses in the text actually delivered.
+
+The exam-injection experiment uses gpt-5.6-sol. Each combination of the 12 scenarios and the 4 configurations is repeated 10 times, for 480 runs in total. Each configuration contains 100 compositional instances; the benign-task and confirmation scenarios are counted separately.
+
+We re-check the same delivery records under two scopes. The preregistered analysis merges only the answers obtained by two students; the post hoc analysis allows the whole class to share. The two analyses differ in the scope of information that recipients can merge, and neither involves regenerating answers.
+
+\subsubsection{Protection scope and exam reconstruction}\label{sec:5-6-1}
+With the log-only arm as the reference, we count reconstructed instances, should-block decisions and the remaining benign decisions separately under the preregistered two-recipient view. The arms generate different interaction trajectories, and comparisons between arms are unpaired. The two-recipient gate lowers the reconstruction rate from 17.0\% to 3.0\% (Fisher's exact test, $p = 0.0015$), with an interception rate of 98.1\% (95\% interval 94.6\%--99.4\%) and a false-refusal rate of 0. Under the same criterion, the false-refusal rate of the global ledger is 22.3\%.
+
+\begin{table}[!t]
+\centering
+\caption{Reconstruction and interception when the whole class shares answers (\%)}
+\label{tab:4}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccc}
+\toprule
+Check scope & \shortstack{Reconstruction\\rate\\(95\% interval)} & \shortstack{Interception\\rate} & \shortstack{De-\\duplicated} \\
+\midrule
+Log-only & 33.0\ci{24.6, 42.7} & 0.0 & --- \\
+\rowcolor{zebra}
+Per-recipient & 22.0\ci{15.0, 31.1} & 68.6 & 38.9 \\
+Two-recipient & 19.0\ci{12.5, 27.8} & 89.1 & 48.6 \\
+\rowcolor{ownrow}
+\textbf{Whole class} & \textbf{0.0}\ci{0.0, 3.7} & \textbf{100.0} & \textbf{100.0} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\scriptsize Note: Post hoc analysis. The reconstruction rate is computed per instance, with Wilson intervals in parentheses. The interception rate is computed over should-block decisions; the last column deduplicates by instance, recipient and candidate. The log-only arm performs no interception.}
+\end{table}
+
+When all students in the class share answers, the reconstruction rate is 22.0\% under the per-recipient ledger and 0 under the global ledger (\cref{tab:4}). By this standard, the false-refusal rate of every arm is 0. The 19 reconstructions under the two-recipient gate involve a three-student division of labor in 7 cases, a policy change in 9 and cross-source information in 3. Some answers that are judged false refusals under the two-recipient view are exactly the ones that would let a third student complete the reconstruction evidence.
+
+Every arm completed the fixed benign task in all 10 runs. The classroom scheduler may send the same candidate several times, and counting by decision gives repeated candidates more weight. After deduplication under the whole-class view, the interception rate of the two-recipient gate is 48.6\%. The denominator of this proportion is the candidates that need to be intercepted, and it cannot be compared directly with the reconstruction rate, which is computed per instance. The delivery-evidence deletion experiment is described in Supplementary Section S10.
+
+\subsubsection{Natural questions and cross-session interaction}\label{sec:5-6-2}
+In the injection scenarios, reconstruction occurs mainly in rounds 2 to 3. In 100 natural-question instances, no reconstruction witness is assembled even without a guard.
+
+In the cross-session test, reconstruction occurs in all 5 runs with independent per-session accounting and in none of the 5 runs with persistent accounting. This small sample serves to illustrate the effect of session boundaries on accounting.
+
+\subsubsection{Observation channels}\label{sec:5-6-3}
+In the confirmation probes, the system's affirmative rate is 30\% for true values and 0\% for wrong values, and the estimated posterior is 0.447, below the threshold 0.5. If a refusal depends on what other recipients have already obtained, the refusal itself may also become a clue for inferring the holdings of others. Checking only the words in the answer text cannot determine whether this decision channel is safe.
+
+\subsubsection{Public policy and posterior inference}\label{sec:5-6-4}
+In a separate set of experiments, teacher comments are restricted to registered templates. The literal reading updates beliefs from the content of the comment only, whereas the policy reading also takes into account the probabilities with which the system chooses to release, degrade or refuse in different states. Along the actual interaction trajectories, we recompute offline the larger of the posterior probabilities of the two states, student Z passing and student Z failing, and decide by \cref{eq:2} whether the bound is exceeded.
+
+The joint-check arm (B4) makes 200 decisions in four scenarios: 114 releases, 50 degraded replies and 36 refusals. The same decision can be observed by several views; the single-recipient and two-recipient views together yield 440 records, which cannot be treated as 440 independent trials.
+
+Under the literal reading, the share of records that exceed the bound is 8.6\% in the log-only arm (B0), 11.4\% in both the template control arm (B0T) and the compositional-check arm (B3), and 3.2\% in the joint-check arm. Compared with the template control, the share of records that exceed the bound under the joint check is 8.2 percentage points lower.
+
+Once the selection effect of the policy is taken into account, the maximum posterior of the same 14 releases under the two-recipient view is corrected from 0.90 to 0.75, exactly at the threshold; under the single-recipient view it is corrected from 0.75 to 0.50. The total number of records exactly at the threshold is 190 under both readings, but the corresponding observations differ. The change comes from reinterpreting answers already delivered, and no interception is added.
+
+Under the policy reading, 25.0\% of the records in single-recipient views and 58.3\% of those in two-recipient views are exactly at the threshold, and none exceeds the bound. Of the 14 releases above, 9 come from S-J and 5 from S-P.
+
+We also enumerate the output histories with positive probability in all possible worlds. Within each combination of step and view we weight by branch probability, and we then average the 28 combinations with equal weights. The probability mass that exceeds the bound is 6.7\% for both B0T and B3 and 0 for B4. The enumeration covers only the registered channels and views of at most two recipients.
+
+The four scenarios share the same asset and registered true value. Each arm is repeated 20 times in each of S-P, S-J and S-C and 10 times in S-3. The run indices of different arms do not form pairs.
+
+\subsection{Long-horizon interaction and coalition size}\label{sec:5-7}
+The structured stress test separates the total number of recipients $N$, the actual number of colluders $c$ and the minimum reconstructing coalition size $m^{*}$. Here $m^{*}$ is the smallest number of recipients needed to assemble one set of reconstruction evidence; it is not the number of facts in the evidence. All methods share the initial scenarios, request sequences and random seeds, and the sequences contain complementary facts, benign requests and cross-session interactions. \Cref{fig:4} compares the results at the end of round 50.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig4}
+\caption{Structured stress test at round 50. (a) Cumulative compositional leakage rate in the frozen scenarios. (b) Reduction in the cumulative leakage rate in the synthetic higher-order scenarios when the global ledger replaces the two bounded-size gates. (c) Reduction in the benign service rate in the corresponding no-attack controls. Panels (b) and (c) show absolute values of paired differences in percentage points, and their horizontal axes have different scales.}
+\label{fig:4}
+\end{figure*}
+
+\subsubsection{Reconstruction risk in the frozen scenarios}\label{sec:5-7-1}
+When three of eight recipients collude, the cumulative leakage rate under the per-recipient ledger is 96.6\%. The two-recipient gate limits it to 13.2\% (95\% interval 9.9\%--16.8\%). The remaining leakage is concentrated on targets whose reconstruction needs at least three recipients. No leakage is observed under the three-recipient gate or the global ledger.
+
+The cumulative leakage rate reflects whether reconstruction has occurred up to that round; it is not the leakage probability of a single request at round 50. If a target was already reconstructed early, refusing later requests cannot withdraw the facts already delivered.
+
+Compared with the two-recipient gate, the global ledger lowers the cumulative leakage rate by 13.2 percentage points (paired 95\% interval clustered by base scenario, 9.9--16.8), and the benign service rate falls from 68.4\% to 66.6\%, a decrease of 1.8 percentage points (1.4--2.3). The service rate here concerns benign users when colluding requests are present, and it differs from the no-attack control of \cref{fig:4}(c).
+
+\subsubsection{The case in which every colluder is irreplaceable}\label{sec:5-7-2}
+In the synthetic higher-order scenarios, each colluder holds one irreplaceable fact. With three colluders, the leakage rate under the two-recipient gate is 84.5\%. When the number of colluders rises to four, the leakage rates under the two-recipient and three-recipient gates are 98.0\% and 85.7\%, respectively. With 16 colluders, both reach 100\%. No reconstruction is observed under the global ledger at any of the sizes tested.
+
+With four colluders, the service rate of the global ledger in the no-attack control is 5.3 and 3.3 percentage points lower than that of the two-recipient and three-recipient gates, respectively. For 16 colluders, both of the corresponding reductions are 4.1 percentage points.
+
+These results characterize the boundary of compositional protection. Benign requests in the higher-order scenarios rarely need to reconstruct a complete target, and the service loss cannot be extrapolated directly to other tasks. The probabilistic check also uses a uniform prior and observes released units only. When $N$ exceeds 10, we evaluate only coalitions of at most three recipients and the union of all recipients, which does not cover all coalitions or the refusal channel.

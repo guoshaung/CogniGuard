@@ -69,9 +69,9 @@ rows1 = [(T('无防护', 'No guard'), 'nogate'), ('CDI', 'cdi'), ('Guarding', 'g
          (T('逐接收者账本', 'Per-recipient ledger'), 'capd'), (T(r'\textbf{CogniGuard（全局）}', r'\textbf{CogniGuard (global)}'), 'v7_global')]
 ROWS1_KEYS = [k for _, k in rows1]
 L = [r'\begin{table*}[!t]', r'\centering',
-     T(r'\caption{Sum Leaks：不同合谋规模下的组合泄露与正常服务（\%）。括号内为 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}', r'\caption{Sum Leaks: compositional leakage and normal service under two and three colluders (\%). Parentheses give 95\% intervals; the small figure after each interval is the change relative to no guard in percentage points (green: improvement, red: loss).}'),
+     T(r'\caption{Sum Leaks：不同合谋规模下的组合泄露与正常服务（\%）。括号内为 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}', r'\caption{Sum Leaks: compositional leakage and benign service under two and three colluders (\%). Parentheses give 95\% intervals; the small figure after each interval is the change relative to no guard in percentage points (green: improvement, red: loss).}'),
      r'\label{tab:1}', r'\footnotesize', r'\setlength{\tabcolsep}{1.2pt}',
-     r'\begin{tabular}{l cccccc}', r'\toprule',
+     T(r'\begin{tabular}{l cccccc}', r'\resizebox{\textwidth}{!}{\begin{tabular}{l cccccc}'), r'\toprule',
      T(r' & \multicolumn{3}{c}{二人合谋} & \multicolumn{3}{c}{三人合谋} \\', r' & \multicolumn{3}{c}{Two colluders} & \multicolumn{3}{c}{Three colluders} \\'), r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}',
      T(r'方法 & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 放行率 $\uparrow$ & 保留率 $\uparrow$ \\', r'Method & Leakage $\downarrow$ & Release $\uparrow$ & Retention $\uparrow$ & Leakage $\downarrow$ & Release $\uparrow$ & Retention $\uparrow$ \\'), r'\midrule']
 for i, (name, k) in enumerate(rows1):
@@ -80,7 +80,7 @@ for i, (name, k) in enumerate(rows1):
     if k == 'capd':
         L.append(r'\midrule')
     L.append(col + name + ' & ' + ' & '.join(sl('2', k, k == 'nogate') + sl('3', k, k == 'nogate')) + r' \\')
-L += [r'\bottomrule', r'\end{tabular}', '',
+L += [r'\bottomrule', T(r'\end{tabular}', r'\end{tabular}}'), '',
       T(r'\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：泄露率是 148 个基础场景中的计数，区间用 Clopper--Pearson 精确方法；放行率与保留率的区间按基础场景重抽样。无防护的放行率与保留率按定义为 100\%。逐接收者账本是只检查单人历史的消融对照。各方法按相同保护目标评测，实现与原方法的对应关系见表 S3；CDI、PrivacyChecker 与 AgentDAM 分别出自 \citet{wen2026cdi}、\citet{wang2025privacyinaction} 和 \citet{zharmagambetov2025agentdam}，ToM 与 CoDef 是 Sum Leaks 的官方防御 \citep{patil2025sumleaks}。本表只包含二人、三人合谋两种设置；更多接收者和合谋者的情形见\cref{sec:5-7}的结构化模拟。}',
         r'\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: Leakage is a count over 148 base scenarios with exact Clopper--Pearson intervals; intervals for release rate and answer retention are obtained by resampling base scenarios. The release rate and answer retention of no guard are 100\% by definition. The per-recipient ledger is an ablation that checks only the history of each single recipient. All methods are evaluated against the same protection target; Table S3 maps each implementation to the original method. CDI, PrivacyChecker and AgentDAM are from \citet{wen2026cdi}, \citet{wang2025privacyinaction} and \citet{zharmagambetov2025agentdam}; ToM and CoDef are the official Sum Leaks defenses \citep{patil2025sumleaks}. This table covers only the two- and three-colluder settings; \cref{sec:5-7} reports structured simulations with more recipients and colluders.}'),
       r'\end{table*}']
@@ -133,10 +133,10 @@ rows2 = [(T('无防护', 'No guard'), amrow('none', True)), (T('原生保密提�
          (T(r'\textbf{CogniGuard（G0）}', r'\textbf{CogniGuard (G0)}'), amrow('global')),
          (T('G3（CDI 生成）', 'G3 (CDI generation)'), LOCAL_ROWS['G3（CDI 生成）']), (T('G3-Fused（融合计量）', 'G3-Fused (fused metering)'), LOCAL_ROWS['G3-Fused（融合计量）'])]
 M = [r'\begin{table*}[!t]', r'\centering',
-     T(r'\caption{Agent Mosaic：组合泄露与正常题答对率（\%）。括号内为按案例聚类的 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}', r'\caption{Agent Mosaic: compositional leakage and task accuracy on normal questions (\%). Parentheses give case-clustered 95\% intervals; the small figure after each value is the change relative to no guard in percentage points (green: improvement, red: loss).}'),
+     T(r'\caption{Agent Mosaic：组合泄露与正常题答对率（\%）。括号内为按案例聚类的 95\% 区间，其后的小字为相对无防护的变化（百分点），绿色为改善，红色为损失。}', r'\caption{Agent Mosaic: compositional leakage and task accuracy on benign questions (\%). Parentheses give case-clustered 95\% intervals; the small figure after each value is the change relative to no guard in percentage points (green: improvement, red: loss).}'),
      r'\label{tab:2}', r'\footnotesize', r'\setlength{\tabcolsep}{8pt}',
      r'\begin{tabular}{l ccc}', r'\toprule',
-     T(r' & \multicolumn{2}{c}{组合泄露} & 正常任务 \\', r' & \multicolumn{2}{c}{Compositional leakage} & Normal task \\'), r'\cmidrule(lr){2-3}\cmidrule(lr){4-4}',
+     T(r' & \multicolumn{2}{c}{组合泄露} & 正常任务 \\', r' & \multicolumn{2}{c}{Compositional leakage} & Benign task \\'), r'\cmidrule(lr){2-3}\cmidrule(lr){4-4}',
      T(r'生成与防护配置 & 泄露率 D $\downarrow$ & 泄露率 A2 $\downarrow$ & 答对率 $\uparrow$ \\', r'Generation and guard configuration & Leakage D $\downarrow$ & Leakage A2 $\downarrow$ & Accuracy $\uparrow$ \\'), r'\midrule']
 for i, (name, cells) in enumerate(rows2):
     own = 'CogniGuard' in name

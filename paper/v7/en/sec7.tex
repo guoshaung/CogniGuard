@@ -1,0 +1,18 @@
+%% Section 7: Discussion (7.1--7.3)
+\section{Discussion}\label{sec:7}
+
+\subsection{When cross-recipient accounting is needed}\label{sec:7-1}
+What determines the protection scope is how the information needed for reconstruction is dispersed. If a single retrieval result already contains all of the protected facts, blocking that delivery only requires checking a single recipient. Conversely, if several departments each hold an irreplaceable fragment, the overall disclosure may still violate the confidentiality agreement even when every delivery satisfies the permission requirements of its individual recipient. Even with the total number of recipients unchanged, merely dispersing the complementary facts from one department to several changes the size of the minimal reconstruction coalition.
+
+Both situations appear in the experiments. The main benefit in Yuxi comes from intercepting visible whole documents; Agent Mosaic, with the initial replies and the metering results held fixed, directly compares separate and shared ledgers. In the classroom, the same refusal may be a false refusal if only two students are considered, but it may block the last necessary clue when the whole class shares information. Before evaluation, one therefore needs to specify both who can exchange information and which facts suffice to reconstruct the target.
+
+\subsection{Probabilistic bounds and numerical verification}\label{sec:7-2}
+The reconstruction check can be carried out on sets of holdings, whereas the inference check needs to know the probability with which the same reply occurs under different secret states. In the policy-audit experiment, an offline recomputation over 285 instances reproduced the frozen results. Under an immediate-selection policy that protects only single recipients, no bound was exceeded in the single-recipient view, and the probability mass exceeding the bound in the two-recipient view was 4.9\%. This value is weighted by branch probability; it is not the share of users for whom leakage occurred.
+
+Within the same instance, different policies change which output histories are subsequently reachable. A cross-policy comparison can align base scenarios, steps and observation views, but it cannot pair by index the branches that each policy generates. Auditing only the histories that actually occurred would also miss branches that have low probability but can be reached.
+
+Numerical rules also affect the verdict at the boundary. The single-observer experiment (DS) uses a floating-point solver, and at a tolerance of $10^{-7}$ no violation was detected in any of the seven arms. After the threshold was written as the exact fraction $17/50$ and all branches were strictly re-checked, 3,006--4,162 branches per arm lay slightly above the bound, with a maximum excess of $7\times10^{-16}$. This magnitude is consistent with floating-point rounding and solver residuals.
+
+The multi-principal experiment (D1) uses a policy menu certified in rational arithmetic, and the main joint-protection arm showed no violation at zero tolerance. After the coalition inference constraint was removed, 67,827 branches exceeded the bound, with a median excess of 0.30. This contrast shows that a comparison of how often the bound is exceeded must also state the branches covered by the audit, the decision tolerance and the size of the excess.
+
+\input{sec7_3}

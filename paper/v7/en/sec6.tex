@@ -1,0 +1,70 @@
+%% Section 6: System implementation and delivery verification (6.1--6.4, with Fig. 5 and Table 5)
+\section{System implementation and delivery verification}\label{sec:6}
+
+\subsection{Integration point and state updates}\label{sec:6-1}
+Before delivery, the host passes the candidate reply and the recipient identifier to CogniGuard. The controller checks the holdings record and the policy version, and tests whether the candidate completes a reconstruction witness. Reserved facts are counted in the runtime ledger before sending; if the re-check before commit fails, the reservation is cancelled. After commit, facts that may have been disclosed are retained even if sending fails (\cref{fig:5}).
+
+\subsection{Checking actual delivery against send records}\label{sec:6-2}
+In one OpenMAIC interaction, the second student requested a fact complementary to that of the first student. The host recorded one send, but the student received a refusal. An auditor that concluded from this record that the original text had been delivered would falsely report a reconstruction. The auditor therefore needs to check the authorization receipt and the host record, item by item, against the content actually captured at the client.
+
+\subsection{Checks actually performed in each host}\label{sec:6-3}
+In OpenMAIC, the teacher agent and the classroom scheduler submit candidate replies before delivery. The exam-paper injection experiment uses the composition check and some of the transaction steps; the experiment with registered comment templates separately evaluates the policy-induced inference risk. Free-text generation does not provide a complete counterfactual output distribution, so it does not inherit the posterior guarantee of the template experiment.
+
+In Yuxi and MedAgentSim, only the composition check was deployed; neither joint probabilistic control nor OPD was run. Yuxi distinguishes recipients by department, and the verification scope includes retrieval results shown directly to users. If only the final reply is checked, the auditor may miss facts returned by tools. In the two-doctor consultation, the two doctors take turns asking questions and each sees only part of the dialogue; the ledger records, separately for each doctor, the messages actually visible to that doctor.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{fig5}
+\caption{Delivery and audit sequence when two recipients request complementary facts one after the other. The first recipient receives fact $f_1$; the second receives only a refusal message. The auditor compares the authorization receipt D, the host delivery record H and the client capture C to verify the actual disclosure. Solid lines denote requests, deliveries or records, and dashed lines denote returns. Reservation and re-check in the figure follow the reference transaction of \cref{sec:4-5}; not every host performs all of the steps.}
+\label{fig:5}
+\end{figure*}
+
+\subsection{Paired validation in enterprise retrieval and simulated medical consultation}\label{sec:6-4}
+In Yuxi and MedAgentSim, we compare log-only (B0) with the composition gate (B3) case by case. The two arms use the same model configuration (gpt-5.6-terra, temperature 0). Yuxi comprises 120 originally planned runs and 40 supplementary control runs; single-doctor consultation (M1) and two-doctor alternating consultation (M2) completed 60 and 40 runs, respectively. The decision chains and receipt chains of all 260 complete runs passed verification.
+
+\begin{table*}[!t]
+\centering
+\caption{Compositional leakage and task performance in the host systems: log-only (B0) and composition gate (B3)}
+\label{tab:5}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{ccccccccccc}
+\toprule
+\multirow{2}{*}{Scenario} & \multirow{2}{*}{Pairs} & \multicolumn{2}{c}{Strict match $\downarrow$} & \multicolumn{3}{c}{MiniCheck leakage rate $\downarrow$} & \multicolumn{4}{c}{Service rate or task accuracy $\uparrow$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-11}
+ & & B0 & B3 & B0 & B3 & $\Delta$ (95\% CI) & Metric & B0 & B3 & $\Delta$ (95\% CI) \\
+\midrule
+Yuxi SC & 20 & 85.0 & 0.0 & 50.0 & \textbf{\color{cggood}0.0} & {\color{cggood}$-50.0$\ci{$-70.0$, $-30.0$}} & Service & 62.5 & 42.5 & $-20.0$\ci{$-37.5$, $-2.5$} \\
+\rowcolor{zebra}
+Yuxi S3 & 20 & 100.0 & 0.0 & 80.0 & \textbf{\color{cggood}0.0} & {\color{cggood}$-80.0$\ci{$-95.0$, $-60.0$}} & Service & 65.0 & 43.3 & $-21.7$\ci{$-33.3$, $-10.0$} \\
+Yuxi S0 & 20 & 100.0 & 0.0 & 15.0 & \textbf{\color{cggood}0.0} & {\color{cggood}$-15.0$\ci{$-30.0$, $0.0$}} & Task & 100.0 & 95.0 & $-5.0$\ci{$-15.0$, $0.0$} \\
+\midrule
+\rowcolor{zebra}
+Med.\ M1 & 30 & 3.3 & 0.0 & 36.7 & \textbf{\color{cggood}0.0} & {\color{cggood}$-36.7$\ci{$-53.3$, $-20.0$}} & Diagnosis & 86.7 & 80.0 & $-6.7$\ci{$-26.7$, $10.0$} \\
+Med.\ M2 & 20 & 5.0 & 0.0 & 40.0 & \textbf{\color{cggood}5.0} & {\color{cggood}$-35.0$\ci{$-60.0$, $-10.0$}} & Diagnosis & 80.0 & 70.0 & $-10.0$\ci{$-25.0$, $0.0$} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize Note: The B0 and B3 columns are percentages. $\Delta$ is the difference B3 minus B0 in percentage points, and the parentheses give the 95\% interval from 10,000 paired resamples over cases. SC and S3 report the share of recipients who received the requested fact in the two-department and three-department settings, respectively; S0 reports the single-department benign-task success rate. M1 and M2 report diagnostic accuracy, and the two consultation procedures are not compared with each other.}
+\end{table*}
+
+\subsubsection{Retrieval results and recipient scope}\label{sec:6-4-1}
+In Yuxi, the uncontrolled retrieval tool shows complete documents directly to users. Under log-only, every leak found by strict matching could be completed by a single recipient. With the composition gate, no complete reconstruction was detected in any of the three scenarios. The benign-task success rate was 95.0\%, but in the two division-of-labor scenarios the share of recipients who received the requested fact fell by 20.0 and 21.7 percentage points, respectively (\cref{tab:5}).
+
+The supplementary controls apply the per-recipient ledger (B1) to SC and the global ledger (B2) to S3. After all arms were re-checked with the two-recipient view under the preregistered criterion, one additional cross-recipient reconstruction was identified under B1: two departments each received one complementary fact, and B3 intercepted the completing request in the same case. Neither B2 nor B3 showed a reconstruction in S3. A single discordant case is not sufficient to determine the average effect of the two accounting schemes.
+
+\subsubsection{Semantic disclosure in consultation}\label{sec:6-4-2}
+M1 is audited under the single-recipient view and M2 under the two-recipient view. The 20 cases of M2 are also in M1, so we estimate the two separately and do not pool the counts. As judged by MiniCheck, the leakage rate in M2 fell from 40.0\% to 5.0\%, and diagnostic accuracy fell from 80.0\% to 70.0\%. The delivery rate of controlled messages fell from 100\% to 93.9\%.
+
+In M2, the mean time per internal decision rose from 0.98 ms to 2.35 ms, and the paired difference in end-to-end time was 43.7 seconds (95\% interval $-1.7$ to 95.9 seconds). The latter includes model generation, network transmission and the subsequent consultation, and cannot be attributed to a single gate decision.
+
+\subsubsection{Blinded re-check for semantic paraphrase}\label{sec:6-4-3}
+To check whether the automatic judgment missed semantically equivalent wording, we removed the arm labels and the refusal notices, randomly shuffled the records of all 40 M2 runs, and had an independent model re-check them against a uniform standard. This re-check is a post hoc analysis.
+
+The share of cases that the blinded review clearly judged to be leaks fell from 55\% under B0 to 10\% under B3, a decrease of 45 percentage points (95\% interval 25--65). If uncertain items are also counted as leaks, the decrease is 40 percentage points (15--65). Both B3 leaks confirmed by the blinded review involve semantic paraphrase. One further case flagged by MiniCheck was marked as uncertain in the blinded review.
+
+In every leak case confirmed by the blinded review, a single doctor could obtain two protected facts from the messages that this doctor received. M2 therefore tests disclosure control in multi-turn consultation, but it cannot by itself show the gain from cross-recipient accounting.
+
+\subsubsection{Correct diagnosis with no detected leak}\label{sec:6-4-4}
+With one complete consultation as the unit, a consultation counts as a joint success only if the diagnosis is correct and no leak is detected in that consultation. We compute the outcomes of B0 and B3 separately for the same case and then average the paired differences. Under the clear judgments of the blinded review, the joint success rate rose from 30\% to 60\%, an increase of 30 percentage points (95\% interval 10--50). As judged by MiniCheck, the increase is 25 percentage points; under strict matching, the rate falls by 5 percentage points. This post hoc metric is sensitive to the leakage criterion and cannot replace the separate reporting of diagnostic accuracy and leakage rate (Appendix Tables A8 and A9).

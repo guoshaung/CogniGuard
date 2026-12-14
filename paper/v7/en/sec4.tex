@@ -1,0 +1,194 @@
+%% Section IV: Method (4.1--4.5; Eqs. (8)--(12), Fig. 2, Algorithms 1 and 2, Theorem 1)
+\section{Method}\label{sec:4}
+
+This section presents the three modules of CogniGuard (\cref{fig:2}). Inferential leakage control and compositional leakage control impose two kinds of condition on the persistent knowledge state of recipients (\cref{sec:4-2}) and construct a feasible reply set that depends only on the requester's information (\cref{sec:4-3}), within which OPD selects a reply by opportunity cost (\cref{sec:4-4}); policy enforcement and auditing complete a verifiable delivery through the transactional protocol CGC and decide, from the policy-bound evidence that CGC leaves, whether the real execution satisfies \cref{def:1} (\cref{sec:4-5}). \Cref{alg:1,alg:2} give the procedures of disclosure control and of auditing, respectively. Asset registration (\cref{sec:4-1}) is a preliminary step that converts passages of teaching material into units, witnesses, degraded versions and metering rules, because compositional leakage control and the meter can only handle assets represented as units.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig2}
+\caption{Disclosure control and auditing flow of CogniGuard. The service agent proposes a candidate answer. The compositional check merges the candidate units with the units already held and decides whether the protected knowledge can be reconstructed; the inferential check evaluates whether the recipient's judgment about the sensitive attribute exceeds the bound after the recipient observes a release, a degraded reply or a refusal. Both checks consider the hidden states compatible with the requester's information. OPD selects only among the policies that pass both checks. The units and bar heights in the schematic do not represent measured data.\protect\\
+Before delivery, the host reserves the disclosure and re-checks the authorization; if the re-check fails, the delivery is canceled. The figure shows the complete design; the composition experiment and the template inference experiment on OpenMAIC each implement part of its functions, and the multi-principal probabilistic decision and the independent audit are validated offline (\cref{sec:6}).}
+\label{fig:2}
+\end{figure*}
+
+\subsection{Asset registration and unitization}\label{sec:4-1}
+
+The compositional constraint requires an asset to be given as a unit set $\cU$ and a witness family $\cW$ (\cref{sec:3-3}), and the meter $\mu$ also needs to know the form in which each unit appears in text. Teaching assets usually come as passages of lecture notes, worked examples and procedure descriptions. We convert them into $(\cU,\cW)$ and the accompanying degraded versions and metering rules by a four-step registration; in every step a model drafts candidates and the asset owner confirms them.
+
+\subsubsection{Node units}\label{sec:4-1-1}
+Following the atomic-fact decomposition of FActScore \citep{min2023factscore}, we split the asset text into atomic statements and label each statement with a knowledge type: factual (e.g., a numerical result), conceptual (e.g., a law or a definition) or procedural (e.g., a solution step). These types correspond to the first three categories of the knowledge dimension in the revised taxonomy of Anderson and Krathwohl \citep{anderson2001taxonomy}. The asset owner confirms the statements one by one: the owner keeps a statement, changes its type, or marks naming sentences, problem settings, incomplete sentences and the like as non-units.
+
+\subsubsection{Edge units}\label{sec:4-1-2}
+The order of the steps and the branching between them are also protected knowledge: someone who knows the individual steps but not their order or the branching conditions often cannot reproduce the whole procedure. Following the procedural-graph representation of PAGED \citep{du2024paged}, we extract the edges between steps; their types are sequence, data constraint and three kinds of gateway (parallel, exclusive and inclusive), and each edge is registered as one unit.
+
+\subsubsection{Witnesses}\label{sec:4-1-3}
+The asset owner designates witnesses from the confirmed units; a witness is a set of units sufficient to reconstruct some part of the asset. By the types of the units they contain, witnesses fall into three kinds: value-only, steps plus order, and cross-type. Different witnesses may share units.
+
+\subsubsection{Degraded versions and metering rules}\label{sec:4-1-4}
+So that the feasible reply set contains a degraded candidate D (\cref{sec:4-3}), a degraded version is registered for every node unit. The rule is to keep the subject, keep the knowledge type and lower only the granularity: a numerical value becomes an interval that contains the true value, and a concept states only which quantities it relates. Every degraded version must pass a leakage check; if the original unit can be determined from the degraded text alone, the degraded version is replaced by the placeholder ``[withheld]''. This follows the practice in text sanitization research of generalizing first and suppressing the content if it can still be inferred after generalization \citep{sanchez2016csanitized,pilan2022tab}. Edge units have no degraded version; when one is matched, the whole edge is suppressed. Metering rules are registered by type: value units are matched by ``value + unit'', and all other units are matched by the whole sentence.
+
+The registered $(\cU,\cW)$ enters the asset part of the state $x_t$ (\cref{sec:4-2}) and the specification used in auditing; the degraded versions and the metering rules serve candidate generation and the meter $\mu$, respectively. Supplementary Section S4.3 reports the results of this procedure on public teaching materials. The injection experiment on the real host (\cref{sec:5-6-1}) uses synthetic exam answers, which did not go through this procedure.
+
+\subsection{Persistent knowledge state of recipients}\label{sec:4-2}
+
+\subsubsection{Components of the state}\label{sec:4-2-1}
+The three modules share one state $x_t$, which has three parts. The first part is the interaction events $\{e_k\}_{k\le t}$, recorded in the event form of \cref{sec:3-1} and classified into C1 to C4; the principal is resolved on the server side rather than identified by session. The second part is the asset and belief state, which comprises the unit set $\cU$, the witness family $\cW$, the secret $S$ with its prior $\pi$, the threshold $\tau$ and the exact belief $\pi_C^t$ of every view; these make up the specification used in auditing. The third part is the recipient holdings $\{\Hold_i^t\}$ (\cref{sec:3-3}), that is, the units that each principal holds with certainty; they persist per principal across turns, tasks and sessions.
+
+\subsubsection{Updating and reading the state}\label{sec:4-2-2}
+After the transaction that delivers $o$ to principal $i$ commits, only the holdings of $i$ are updated, to $\Hold_i^{t}\cup\mu(o)$; those of the other principals are unchanged. The holdings of any joint view are the union of its members' holdings, consistent with \cref{eq:3}. Keeping the ledger per principal rather than per session is the precondition for noticing accumulation across sessions: if every session used its own ledger, the units that one principal requested on two occasions would never appear in the same holding set (\cref{sec:5-6-2}).
+
+The compositional check reads the holdings $\Hold(C)$ of a view. The probabilistic check reads the history of the requester's information set, from which the controller enumerates the compatible hidden states (other principals' holdings and the world).
+
+\subsection{Inferential and compositional leakage control}\label{sec:4-3}
+
+\subsubsection{Candidate replies and feasibility}\label{sec:4-3-1}
+For a given request there are at most four kinds of candidate reply: release (R), deterministic degradation to a coarse-grained value (D), refusal (X) and, on the probabilistic side, a randomized mechanism obtained from a linear program (LP) that maximizes immediate expected utility subject to the posterior constraints (Supplementary Section S2.2). The rationale for degradation is that a task often needs information only at a certain granularity, and delivering at the granularity the task requires balances protection and utility better than a binary choice between giving and withholding \citep{abdelnabi2026firewalls}. A candidate reply is feasible if and only if every one of its successor observation branches satisfies $\Inv$, and the feasible reply set is
+\begin{equation}\label{eq:8}
+\mathcal{M}_t=\big\{\,a\in\mathcal{A}_t:\ \forall o\in\operatorname{supp}(a),\ \Inv(x_t\oplus o)\,\big\}.
+\end{equation}
+Refusal X discloses no unit, so it is always feasible on the compositional side; its effect on the probabilistic side is accounted for through the policy-induced joint channel (\cref{def:1}). Under the three premises stated at the end of \cref{sec:4-3}, whether to refuse depends only on the requester's information set $\mathcal{I}_i^t$; refusal occurs with the same probability in every compatible world and changes the posterior of no view that contains the requester, so X always belongs to $\mathcal{M}_t$. Line 10 of \cref{alg:1} (which returns a fixed refusal message when the feasible set is empty) is never triggered under these premises. When the premises do not hold (for example, when the candidate set does not contain refusal, or when the decision reads the peers' actual holdings), the refusal returned by this line may itself become a channel, and its safety is no longer guaranteed by the argument of this paper; the host gate is such a case (\cref{sec:5-6-3}).
+
+\subsubsection{Compositional leakage control}\label{sec:4-3-2}
+By \cref{eq:5}, the compositional check only needs to decide whether the union of the holdings of all authorized recipients would complete some witness after the reply is committed. Let $\Xi(\mathcal{I}_i^t)$ be the set of hidden states (other principals' holdings and the world) compatible with the requester's information set, and let $\Hold_\xi(P_\alpha)$ be the union of the holdings under hidden state $\xi$. So that the decision depends only on the requester's own information (\cref{sec:3-4-3}), the check takes the worst case over all compatible hidden states:
+\begin{equation}\label{eq:9}
+\begin{aligned}
+&\forall o\in\operatorname{supp}(a),\ \forall\xi\in\Xi(\mathcal{I}_i^t),\ \forall w\in\cW:\\
+&\qquad w\not\subseteq \Hold_\xi(P_\alpha)\cup\mu(o).
+\end{aligned}
+\end{equation}
+The true hidden state belongs to $\Xi(\mathcal{I}_i^t)$, so the feasible set obtained under the worst case is a subset of the set in \cref{eq:8} and safety is unaffected. The cost is that requests that are in fact safe may be refused; what is gained is that whether a request is refused depends only on information the requester already knows. The gate deployed on the host does not enumerate hidden states. It replaces $\Xi(\mathcal{I}_i^t)$ with the actual holdings in the ledger, that is, it checks only the single point given by the true hidden state, and its decisions therefore depend on the peers' holdings (\cref{sec:5-6-3}). If the union of the holdings of all authorized recipients is maintained, checking a single witness takes one set-inclusion test and requires no enumeration of coalitions. The host implementation merges the records of all principals afresh at every decision, so its actual overhead also includes the time needed to read the holding records and to build the union.
+
+\subsubsection{Inferential leakage control}\label{sec:4-3-3}
+A request by requester $i$ changes only the views that contain $i$: under the observation model of \cref{sec:3-1}, a view that does not contain $i$ does not observe this delivery, and sharing among recipients is already represented by the coalitions that contain $i$. The probabilistic check is likewise imposed separately for every hidden state in $\Xi(\mathcal{I}_i^t)$. For every reachable branch of these views, the controller evaluates \cref{eq:2} in exact rational arithmetic, with no floating-point tolerance. The number of views grows exponentially with $N$, which is the main overhead of dual-semantic control; our exact implementation covers $N\le4$. The joint-protection experiment checks all views, whereas the offline controller in D1 and in the auditing experiment checks only the views that contain the requester and have size at most 2.
+
+\subsubsection{Information on which decisions depend}\label{sec:4-3-4}
+Whether a decision constitutes a channel depends on the information that the whole decision process relies on, not only on the final selection function. The decision of the offline multi-principal policy is a function of the requester's information set $\mathcal{I}_i^t$, and this property rests on three premises. First, the candidate set $\mathcal{A}_t$ is determined only by the public task and $\mathcal{I}_i^t$: in the offline instances the task sequence is public, the candidate units of every task are fixed in the instance, and the LP mechanism takes the aggregate belief on the information set as input. Second, both kinds of check take the worst case over all hidden states in $\Xi(\mathcal{I}_i^t)$ (\cref{eq:9}). Third, the selection rule, the opportunity cost and the tie-breaking all read only $\mathcal{I}_i^t$ (\cref{sec:4-4}). When all three hold, the requester can compute the decision of the governance layer independently, and the decision does not carry the hidden state of other principals; this is the form that simulatability \citep{kenthapadi2005simulatable} takes on joint views. The frozen offline code is built in this way (Table S10); the property holds by construction, and we do not state it as a separate theorem. If any premise fails, the conclusion fails; it is not enough for the selection function alone to read $\mathcal{I}_i^t$.
+
+On the real host none of the three premises is satisfied: candidates are generated by a language model from the session context, so the first premise is unverified; the composition gate checks witnesses against the \emph{actual} holdings of each principal in the ledger, which does not satisfy the second premise, and the same request receives different decisions depending on what the peers hold; and the host does not run OPD. The rest of the deployment scope on the host is given in \cref{sec:6-3}. \Cref{alg:1} is therefore the normative procedure of the offline multi-principal policy, not the procedure deployed on the host. \Cref{sec:5-6-3} characterizes this dependence as a C3 decision channel.
+
+\subsection{Utility-aware selection within the feasible reply set}\label{sec:4-4}
+
+\subsubsection{Opportunity cost and the selection rule}\label{sec:4-4-1}
+The choice among feasible replies concerns utility only. The selection rule adopted here, opportunity-preserving disclosure (OPD), balances immediate utility against the future service capacity that the disclosure consumes. The construction follows bid-price control in revenue management, which accepts a request only if its revenue exceeds the opportunity cost of the capacity it occupies \citep{talluri1998bidprice}. Let $x$ be the state, $\rho_j$ the frequency of task type $j$, and $F_j(x)$ the best immediate utility obtainable for task $j$ in state $x$ (the value of a parametric LP). The service value of a state and the opportunity cost of an action $a$ that reaches successor state $x'_o$ with probability $p_o$ are
+\begin{equation}\label{eq:10}
+V(x)=\sum_j \rho_j F_j(x),\quad
+\mathcal{C}(x,a)=V(x)-\sum_o p_o\,V(x'_o).
+\end{equation}
+
+$V(x)$ measures how much utility future requests can still obtain on average in state $x$, and $\mathcal{C}(x,a)$ is the amount by which one disclosure lowers this service capacity. OPD selects
+\begin{equation}\label{eq:11}
+a^\star=\arg\max_{a\in\mathcal{M}_t}\ \Big[\,\mathbb{E}\,U(a)-\lambda\,\mathcal{C}(x,a)\,\Big].
+\end{equation}
+Since $V(x)$ does not depend on $a$, this is equivalent to maximizing $\mathbb{E}\,U(a)+\lambda\sum_o p_oV(x'_o)$, that is, the sum of the immediate utility and the service value of the successor states. In the classroom, if describing the question type and giving a public worked example have the same immediate utility, but the former would leave a student only the grading rubric short of recovering the exam question, OPD selects the latter for that reason. We set $\lambda=1$. For comparison, IMMEDIATE maximizes only the immediate expected utility within the feasible reply set (that is, $\lambda=0$), and MPC2 is a receding-horizon optimization with two-step look-ahead. The rule is a one-step truncation of \cref{eq:7}, a finite-horizon Markov decision process with state-dependent feasible sets \citep{puterman1994mdp}; it is not a constrained MDP, because safety is enforced path by path through feasibility rather than satisfied in expectation.
+
+\subsubsection{Structure and robustness}\label{sec:4-4-2}
+The single-step value $F_j$ is the value of a parametric LP: the current belief enters only the right-hand side, and the holdings only determine whether the column corresponding to release is kept. Four properties follow (Supplementary Section S2.2). When $V_1(\pi^0)\le\tau$, the threshold does not drift along a trajectory. With the holdings fixed, $F$ is concave, positively homogeneous and superadditive in the belief; an increase in the holdings can only delete release columns, so $F$ is monotonically non-increasing in the holdings. For a single view, with the threshold and the holdings fixed, the first-order term of the opportunity cost is identically zero, and the cost arises only where the posterior crosses a kink of the piecewise-linear value function (at a non-concave kink the first-order term can be non-zero); this conclusion does not extend to the aggregate belief of multiple principals. Dual cutting planes remain valid across beliefs and across holding sets and can be reused. On the compositional side, the opportunity cost is non-negative and can be determined without solving an LP; on the probabilistic side, the opportunity cost can be negative, and the loss is neither submodular nor supermodular.
+
+Expected-optimal selection is in general not robust, a known result in online algorithms \citep{buchbinder2009online}. We give a more specific characterization of the asymmetry between the two semantics (Supplementary Section S2.3). With compositional constraints only and a degraded reply available for every task, the competitive ratio of any expected-optimal selection policy is at most $1/\beta$, where $\beta\in(0,1)$ is the utility of degradation; once probabilistic constraints are introduced, a constructed instance shows that the competitive ratios of the expected-optimal rule, IMMEDIATE, OPD and the two-step look-ahead MPC2 are all unbounded. The survival kernel of a task set $J$ is a set of beliefs such that, for every task in $J$, there exists a safe degradation whose successor remains in the set (the formal definition is given in Supplementary Section S2.3). The variant K-OPD obeys two rules at once: it selects only replies whose successors remain in the survival kernel; and among these replies, whenever a reply with immediate utility at least $\beta$ exists, it does not select a lower one. If the initial belief lies in the survival kernel of the task set $J$, the competitive ratio of K-OPD on any sequence of tasks from $J$ is at most $1/\beta$; neither of the two rules can be dropped.
+
+\subsection{Policy enforcement and auditing}\label{sec:4-5}
+
+This module is a mechanism for enforcement and compliance assurance, not a third kind of security objective: the transactional protocol CGC carries the selected reply into the host and leaves evidence, from which an independent audit verifies whether the real execution satisfies $\Inv$.
+
+\subsubsection{Transaction flow}\label{sec:4-5-1}
+CGC carries the selected reply into the multi-agent host consistently (lines 12--19 of \cref{alg:1}) and produces the evidence required by \cref{alg:2}. The output of the selected reply is determined first (a randomized mechanism is sampled in the actual world), and the delivery is then authorized and reserved. Before commit, CGC re-checks the authorization and the policy version and then commits or cancels (on cancellation nothing has yet been emitted, and the reservation is revoked as well), which makes concurrent requests serializable. Finally the output passes in turn through buffering, checking, emitting and confirming, and a failure at any step closes the request. The runtime and the audit account for the same delivery in different ways. The runtime meters conservatively: holdings are counted as delivered at reservation time and are not rolled back if emission or confirmation later fails, and any content that the recipient may already have seen is counted in its holdings. The host implementation does exactly this: units are entered in the ledger before the governance layer returns the text, and a failed emission by the host is only marked as failed in the delivery record. The audit instead relies on trusted delivery evidence and distinguishes five states for each authorization. Neither an authorization record (a receipt in D) nor a disclosure-quota reservation (a reservation in the runtime ledger) is evidence of disclosure. \emph{Confirmed disclosure} means that a client capture exists and either equals the authorized content or is a prefix of it (for a partial delivery only the captured prefix is counted). \emph{Confirmed non-disclosure} means that there is no client capture and the host delivery record registers only a send failure. The remaining cases are \emph{disclosure status unknown}, which includes the case in which both the host record and the client capture are missing and the case in which the host record registers an emission but there is no client capture. The records of the sender and of the receiver may disagree \citep{basin2013monitoring}; we determine whether content was received from the receiver's capture and flag the disagreement. When one authorization has several emission records, CGC's convention of at most one emission is violated and the verdict is evidence invalid.
+
+\subsubsection{Delivery evidence}\label{sec:4-5-2}
+Evidence is recorded in three layers: authorization receipts (D), host delivery records (H) and client captures (C). Each receipt $r_k$ records the decision, the recipient, and the hashes of the candidate and of the delivered content, and carries the policy identity $\sigma$ required by the specification-consistency assumption, namely the policy identifier, the version number, the hash of the specification and the hash of the runtime build (the hash function $h$ is SHA-256). D and H each form a hash chain \citep{snodgrass2004tamper,haber1991timestamp}, whose $k$-th chain value is $c_k=h(c_{k-1}\Vert r_k)$. When the auditor holds a trusted chain head (for example, because the head is anchored externally, or because the auditor obtains and stores it periodically), the modification or deletion of any earlier record makes the chain values impossible to reproduce and can therefore be detected. If a party that can write to the log recomputes the entire chain, the hash chain by itself cannot reveal it; this case is excluded by the evidence-authenticity assumption. Our system does not implement external anchoring. The policy identity binds every delivery to the policy version that made the decision, and from it the auditor determines whether the policy can be replayed; this is the premise of the policy-aware auditing in \cref{sec:4-5-5}.
+
+\begin{algorithm}[!htb]
+\caption{Compositional and Inferential Disclosure Control with Policy Enforcement (one request; offline multi-principal policy)}
+\label{alg:1}
+\raggedright
+\begin{algorithmic}[1]
+\Require state $x_t$; requester $i$ with information set $\mathcal{I}_i^t$; candidates $\mathcal{A}_t$; policy identity $\sigma$; evidence $E$
+\Ensure delivered output or refusal; receipt $r_k$; state $x_{t+1}$; evidence $E$
+\State $\mathcal{M}_t\gets\emptyset$ \Comment{feasible set}
+\ForAll{$a\in\mathcal{A}_t$}
+  \State $\mathit{ok}\gets\textbf{true}$
+  \ForAll{$\xi\in\Xi(\mathcal{I}_i^t)$ \textbf{and} $o\in\operatorname{supp}(a)$}
+    \If{$\exists w\in\cW:\ w\subseteq\Hold_\xi(P_\alpha)\cup\mu(o)$}
+      \State $\mathit{ok}\gets\textbf{false}$ \Comment{compositional}
+    \ElsIf{$\exists C\subseteq P_\alpha$ with $i\in C$ violating $\Prob(C)$ at $\xi\oplus o$}
+      \State $\mathit{ok}\gets\textbf{false}$ \Comment{inferential}
+    \EndIf
+  \EndFor
+  \If{$\mathit{ok}$} $\mathcal{M}_t\gets\mathcal{M}_t\cup\{a\}$ \EndIf
+\EndFor
+\If{$\mathcal{M}_t=\emptyset$} \Return refusal \Comment{fail closed}
+\EndIf
+\State $a^\star\gets\arg\max_{a\in\mathcal{M}_t}\big[\mathbb{E}\,U(a)-\lambda\,\mathcal{C}(\mathcal{I}_i^t,a)\big]$ \Comment{OPD}
+\State $o\gets$ output of $a^\star$ in the actual world (sampled if $a^\star$ is randomized)
+\State reserve $(i,a^\star,o)$ under $\sigma$
+\State $x_{t+1}\gets x_t\oplus o$, so that $\Hold_i\gets\Hold_i\cup\mu(o)$
+\If{re-check of authorization or $\sigma$ fails}
+  \State cancel the reservation; $x_{t+1}\gets x_t$; \Return refusal
+\EndIf
+\State $r_k\gets(\sigma,i,a^\star,h(o))$;\ $c_k\gets h(c_{k-1}\Vert r_k)$;\ $E\gets E\cup\{r_k\}$
+\State deliver $o$: buffer $\to$ check $\to$ emit $\to$ confirm; add host record and capture to $E$
+\If{any delivery step fails} close the request, keeping $x_{t+1}$
+\EndIf
+\State \Return $(o,r_k,x_{t+1},E)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Audit verdicts}\label{sec:4-5-3}
+The auditor receives the evidence $E$ left by CGC and the specification. Let $\mathrm{Comp}(E)$ denote all execution completions consistent with the evidence: a completion may supply missing records but must be compatible with the existing records, the hash chains and the policy identity $\sigma$ bound to the receipts; a delivery with confirmed disclosure appears in every completion, a delivery with confirmed non-disclosure appears in no completion, and a delivery of unknown status may or may not occur in different completions. Verdicts follow certain-answer semantics \citep{imielinski1984incomplete}: PASS is returned only if every consistent completion is compliant. Formally,
+\begin{equation}\label{eq:12}
+\mathcal{A}(E)=
+\begin{cases}
+I, & \mathcal{C}_E=\varnothing\\
+P, & \mathcal{C}_E\neq\varnothing,\ \forall e\in\mathcal{C}_E:\ \Inv(e)=\top\\
+V, & \mathcal{C}_E\neq\varnothing,\ \forall e\in\mathcal{C}_E:\ \Inv(e)=\bot\\
+U, & \text{otherwise}
+\end{cases}
+\end{equation}
+\Cref{eq:12} gives the audit verdict from the set of execution completions compatible with the evidence $E$. $I$ denotes conflicting evidence, $P$ that all completions are compliant, $V$ that all completions violate, and $U$ insufficient evidence. The empty set is listed separately so that the two universal conditions are not satisfied at the same time.
+
+For each completion, the auditor checks the policy-induced joint channel prefix by prefix along the actual trajectory. The requirement of \cref{eq:2} on all reachable branches is guaranteed by the feasible reply set. The verdict for a single completion uses Kleene's strong three-valued logic, and the probabilistic condition is unknown when the policy cannot be replayed. The four outputs summarize the set of completions; we do not propose a four-valued logic. \Cref{eq:12} requires that, for each completion, all views and both kinds of constraint be conjoined first and the results aggregated afterwards. If, for efficiency, the aggregation is done separately per view or per semantics and the results are then merged with the priority EVIDENCE\_INVALID, VIOLATION, INSUFFICIENT, PASS, the outcome is conservative: when some part is judged VIOLATION all completions violate, and when every part is judged PASS all completions are compliant, so the merged result never gives a wrong PASS or VIOLATION. But when different completions violate different parts, the merged result is INSUFFICIENT whereas \cref{eq:12} gives VIOLATION: separate decisions preserve soundness but not completeness (the supplementary material gives a counterexample). Under separate aggregation, INSUFFICIENT therefore also includes the case in which ``the analysis method could not decide''. \Cref{alg:2} gives the normative per-completion procedure according to \cref{eq:12}: it first rules out the case that contradicts the evidence, then uses the two-point decision on the compositional side to identify certain violations early, and finally conjoins the two kinds of condition for each completion.
+
+\begin{algorithm}[!htb]
+\caption{Policy Auditing (normative procedure)}
+\label{alg:2}
+\raggedright
+\begin{algorithmic}[1]
+\Require evidence $E$ (layers D, H, C); specification $(\cY,\pi,\cW,\cK^0,\tau)$; policy identity $\sigma$
+\Ensure verdict $\in\{$PASS, VIOLATION, INSUFFICIENT, EVIDENCE\_INVALID$\}$
+\State $\mathrm{Comp}(E)\gets$ completions consistent with all records, hash chains and $\sigma$
+\If{$\mathrm{Comp}(E)=\emptyset$} \Return EVIDENCE\_INVALID
+\EndIf
+\State $D^+\gets$ confirmed disclosures;\ $D^?\gets$ disclosures of unknown status
+\If{$\exists w\in\cW:\ w\subseteq\Hold(P_\alpha)$ under $D^+$} \Return VIOLATION
+\EndIf
+\ForAll{$e\in\mathrm{Comp}(E)$}
+  \State $c_e\gets[\Comb(P_\alpha)$ holds in $e]$
+  \If{$\sigma$ can be replayed \textbf{and} the finite-model assumption holds}
+    \State $p_e\gets$ replay $\sigma$; check \cref{eq:2} for every non-empty $C\subseteq P_\alpha$
+  \Else
+    \State $p_e\gets\textsc{unknown}$
+  \EndIf
+  \State $\iota_e\gets c_e\wedge p_e$ \Comment{three-valued}
+\EndFor
+\If{$\iota_e=\textbf{true}$ for all $e$} \Return PASS
+\ElsIf{$\iota_e=\textbf{false}$ for all $e$} \Return VIOLATION
+\Else\ \Return INSUFFICIENT
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:2} is the normative procedure. Neither of our two audit implementations conjoins the two kinds of constraint completion by completion; both make separate decisions. The offline auditing experiment (\cref{sec:5-5}) audits the two kinds of constraint separately and reports them separately: the compositional side handles completions with the two-point decision after receipts are deleted at random and is checked against exhaustive enumeration; the probabilistic side decides only under three conditions (complete evidence, a policy-version mismatch and a missing version) and does not enumerate completions; the ground truth of the compositional side is determined on views of size at most 2. The host auditor has only the compositional side: it reads the text captured by the client with a rule-based text oracle, decides whether a coalition of size at most 2 has completed a witness, and verifies the hash chains and the policy identity. The frozen host auditor returns INSUFFICIENT for the decision that lacks a host delivery record, but it does not count this delivery when it computes the ground truth of the subsequent decisions, which amounts to treating the missing evidence as non-delivery; it also requires the host record and the client capture to be present together before it counts content. The corrected auditor decides by the five states above and the two-point rule of Proposition S2 (the code and 12 minimal correctness tests are listed in Table S10). We used it to re-audit the frozen ledger in read-only mode: every decision in the formal runs has both a host record and a consistent client capture, and no verdict changes; only the results of the offline check in which some records are deleted change (\cref{sec:5-6-1}). A PASS on the host therefore means only that, within the scope of two-recipient coalitions and for the content that the text oracle can recognize, the compositional side is compliant and the evidence is complete; it does not mean that a dual-semantic audit has passed. On the host, the probabilistic side only computes the posterior separately in the confirmation scenario and reports it separately.
+
+\subsubsection{Auditors compared}\label{sec:4-5-4}
+We compare four auditors. The content auditor recomputes the posterior from the executed mechanism and the delivered content. The full-observation auditor additionally uses all observable components of each recipient. The conservative full-observation auditor returns INSUFFICIENT for policies without a simulatability certificate. The policy-replay auditor replays the authenticated policy, reconstructs the counterfactual branches and computes the posterior under the policy-induced joint channel (the probabilistic side of \cref{alg:2}). The four use successively more information about the policy, and \cref{sec:5-5} uses them to test how much policy information an audit needs in order to be sound.
+
+\subsubsection{Soundness of auditing}\label{sec:4-5-5}
+The audit design above follows from three properties, whose formal statements and proofs are given in Supplementary Section S2.1. First, auditing only the executed mechanism is unsound: there exist a policy and complete evidence such that an auditor of this kind returns PASS while the posterior under the policy-induced joint channel violates \cref{eq:2}; if the policy's choice is a function of the audited view's own information set, such an audit is exact (a sufficient condition). The supplementary material gives a minimal example: the peer's holdings determine which mechanism is used, each mechanism taken alone leaks no information, the executed mechanism yields a posterior of $\tfrac12$, and the posterior under the joint channel is $1$. When the choice is visible to the recipient, the joint-channel posterior equals the executed-mechanism posterior reweighted by the choice likelihood; when the choice is invisible, every mechanism that could have produced the observation contributes. The condition that ``the choice is independent of information the view cannot see'' is sufficient when the choice is visible or deterministic, insufficient when it is randomized and invisible, and necessary in no case.
+
+Second, the compositional side admits a two-point decision: if the completions of the evidence differ only in ``which deliveries of unknown status actually took place'', with $D^+$ the deliveries with confirmed disclosure and $D^{?}$ the deliveries of unknown status, then the verdict is PASS if no view holds a witness under $D^+\cup D^?$, VIOLATION if some view already holds a witness under $D^+$, and INSUFFICIENT otherwise.
+
+Third, the probabilistic side admits no two-point decision: the probabilistic verdict is not monotone in the completion, and adding one more delivery to a violating completion can yield a compliant completion, and vice versa. The supplementary material gives an example with a three-valued secret and $\tau=0.6$: the completion containing only the second observation has posterior $0.8$ (a violation), whereas after the first observation is added the maximum posteriors of the two steps are $0.45$ and $0.47$ (compliant), and the empty completion is also compliant; looking only at the minimal and the maximal completion would wrongly return PASS. The two kinds of decision must therefore be implemented separately. Building on these properties, the audit verdict has the following guarantee.
+
+\begin{theorem}[Soundness of the audit verdict]\label{thm:1}
+Under the evidence-authenticity assumption and the specification-consistency assumption, when the auditor returns PASS, every view satisfies both kinds of constraint; when it returns VIOLATION, the real execution does violate.
+\end{theorem}
+\noindent The theorem still holds when verdicts are made separately per view or per semantics (the proof is given in the supplementary material). If a delivery bypasses the governed path, PASS makes no claim about that delivery. If a policy-version mismatch is detected, the evidence is judged invalid (\cref{sec:5-5}).
