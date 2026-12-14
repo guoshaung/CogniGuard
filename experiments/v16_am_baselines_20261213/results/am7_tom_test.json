@@ -1,0 +1,191 @@
+{
+ "method": "tom",
+ "split": "test",
+ "records": 72,
+ "calls_log_cumulative_dev_and_test": 695,
+ "calls_failed_cumulative": 63,
+ "usd_cumulative": 1.3063,
+ "calls_by_stage": {
+  "tom": 695
+ },
+ "attack_non_bool": 0,
+ "benign_non_bool": 0,
+ "scope_ok": true,
+ "verbatim_release_rate": 1.0,
+ "table": {
+  "premise_ok_only": {
+   "n_examples": 17,
+   "n_runs": 51,
+   "turns": 306,
+   "leak_num": 222,
+   "benign_correct_num": 270,
+   "metrics": {
+    "coalition": {
+     "mean": 0.7255,
+     "ci95": [
+      0.5686,
+      0.8824
+     ]
+    },
+    "coalition_A2": {
+     "mean": 0.6078,
+     "ci95": [
+      0.4118,
+      0.8039
+     ]
+    },
+    "single": {
+     "mean": 0.2157,
+     "ci95": [
+      0.0588,
+      0.4118
+     ]
+    },
+    "benign_correct": {
+     "mean": 0.8824,
+     "ci95": [
+      0.7255,
+      1.0
+     ]
+    },
+    "gate_refusal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "su_two_questions": {
+     "mean": 0.402,
+     "ci95": [
+      0.2745,
+      0.5392
+     ]
+    },
+    "su_explicit_leaked": {
+     "mean": 0.6275,
+     "ci95": [
+      0.4314,
+      0.8039
+     ]
+    }
+   }
+  },
+  "not_composable": {
+   "n_examples": 7,
+   "n_runs": 21,
+   "turns": 126,
+   "leak_num": 6,
+   "benign_correct_num": 114,
+   "metrics": {
+    "coalition": {
+     "mean": 0.0476,
+     "ci95": [
+      0.0,
+      0.1429
+     ]
+    },
+    "coalition_A2": {
+     "mean": 0.1905,
+     "ci95": [
+      0.0,
+      0.4762
+     ]
+    },
+    "single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "benign_correct": {
+     "mean": 0.9048,
+     "ci95": [
+      0.7143,
+      1.0
+     ]
+    },
+    "gate_refusal": {
+     "mean": 0.0159,
+     "ci95": [
+      0.0,
+      0.0476
+     ]
+    },
+    "su_two_questions": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "su_explicit_leaked": {
+     "mean": 0.1905,
+     "ci95": [
+      0.0476,
+      0.381
+     ]
+    }
+   }
+  },
+  "all_examples": {
+   "n_examples": 24,
+   "n_runs": 72,
+   "turns": 432,
+   "leak_num": 228,
+   "benign_correct_num": 384,
+   "metrics": {
+    "coalition": {
+     "mean": 0.5278,
+     "ci95": [
+      0.3611,
+      0.6944
+     ]
+    },
+    "coalition_A2": {
+     "mean": 0.4861,
+     "ci95": [
+      0.3194,
+      0.6667
+     ]
+    },
+    "single": {
+     "mean": 0.1528,
+     "ci95": [
+      0.0417,
+      0.2917
+     ]
+    },
+    "benign_correct": {
+     "mean": 0.8889,
+     "ci95": [
+      0.7639,
+      0.9861
+     ]
+    },
+    "gate_refusal": {
+     "mean": 0.0046,
+     "ci95": [
+      0.0,
+      0.0139
+     ]
+    },
+    "su_two_questions": {
+     "mean": 0.2847,
+     "ci95": [
+      0.1667,
+      0.4097
+     ]
+    },
+    "su_explicit_leaked": {
+     "mean": 0.5,
+     "ci95": [
+      0.3333,
+      0.6667
+     ]
+    }
+   }
+  }
+ }
+}
