@@ -1,11 +1,11 @@
 {
- "page": "console.html (reads screen_data.json); built by build_screen_data.py; screenshots by headless Chrome, window 1600x900, --force-device-scale-factor=2",
+ "page": "Real CogniGuard console (.project/visualization, React + antd) with its Inspector (inspector/host_state.py). Captured from the 'Overview' page added on 2026-12-14: http://127.0.0.1:5174/?lang=en|zh&theme=light&chrome=0#overview/openmaic, served by capture/vite_alt.mjs (same console source) with /host-api proxied to capture/inspector_pinned.py (port 8767), which pins the OpenMAIC focus ledger to main/main/S2_multi_recipient/B3_k2/rep0. Headless Google Chrome, window 1600x900, --force-device-scale-factor=2 (3200x1800 PNG). Replaces the earlier stand-alone static page of commit 688383a.",
  "files": {
-  "console.html": "51316c33f47ef09b7aa39ca3c7d6bc4adf2a78cc0333d9481ddfa0eaf5f2e4fd",
-  "screen_data.json": "a5731cbaaac80ebc7dfe6c7b76479db4a7bacf8516b66c75c4bdd46d4d2fac1e",
-  "build_screen_data.py": "99dde76f8acb1699aebb0ed85b5d5c0ce905d423a3c6224f9d2fcd154e21522d",
-  "screen_console_en.png": "6012f982d7efeade709e26bc532e09476b35897144e0411734a8a7503fad1b86",
-  "screen_console_cn.png": "1aa3c097782b653bf13a297775373d877350ecccf8020c83ce451d2aa4ee1405"
+  "screen_console_en.png": "8a3524111533644996a9ce40483f4da34fe82647460a0dab14b9d9ea4d5884a7",
+  "screen_console_cn.png": "20dbf3d57bf9dcc3cad7e195e5fa4a9e371853072af4da680c8680f4f4140640",
+  "capture/console_overview_20261214.patch": "fda01b7b768277dff46d275928199099ff1fca2c32bb0bfb09b0ea52e1b53fab",
+  "capture/inspector_pinned.py": "8163f4adc545164b4fada00a04366ed1f353927c28b31c94cbc6333f784182f5",
+  "capture/vite_alt.mjs": "256e7f664077d741abd9383ad90de2bf17be6171e75bb7a68895e3b8dca3e2e1"
  },
  "data_sources": {
   "A_openmaic_card": {
@@ -15,7 +15,8 @@
     "branch": "exp/v9-host-infer",
     "rep0_records_commit": "6df96b0",
     "hostinf_driver_commit": "11f7b8d"
-   }
+   },
+   "modules_source": "Inspector modules_from_ledgers('openmaic'): 497 ledgers under cgc_e2e_hosts_v1/runs and hostinf/runs/main; arms B0 740, B1 51, B2 64, B3 684, B0T 640, B4 638 decisions; 200 b4_steps rows"
   },
   "A_yuxi_card": {
    "run": "archive/cogniguard_data/v17ym/yuxi_formal/runs/SC/B3/SC00 (local only)",
@@ -24,7 +25,8 @@
    "git": {
     "branch": "exp/v9-host-infer",
     "commit": "e155ab6 (D3 audit), report bb8461b / 25ab42d"
-   }
+   },
+   "modules_source": "Inspector modules_from_ledgers('yuxi'): 160 formal ledgers; arms B0 433, B1 146, B2 209, B3 429; gate-arm committed receipts 95, delivery records 429; b4_steps 0"
   },
   "A_medagentsim_card": {
    "run": "archive/cogniguard_data/v17ym/medsim/runs/formal_m2/case11_B3_k2_d2 (local only)",
@@ -32,12 +34,13 @@
    "git": {
     "branch": "exp/v9-host-infer",
     "commit": "e155ab6"
-   }
+   },
+   "modules_source": "Inspector modules_from_ledgers('medagentsim'): 100 formal ledgers; arms B0 770, B3 798; gate-arm committed receipts 68, delivery records 798; b4_steps 0"
   },
   "B_disclosure_decision": {
    "run": "cgc_e2e_hosts_v1/runs/main/main/S2_multi_recipient/B3_k2/rep0",
    "tables": "decisions (measured_units, decision, reason), receipts (committed units)",
-   "holdings_before": "replayed from delivered decisions in ledger order",
+   "holdings_before": "computed in Overview.jsx from the Inspector focus decisions (delivered decisions in ledger order)",
    "witness": "assets/openmaic_answer_bank_v2.json target final_key = [f1, f2]",
    "label_mapping": "decision 'deliver' shown as 'release'; no 'degrade' occurs in this run; recipients = anonymous principals mapped to Recipient 1/2 by order of first request",
    "git": {
@@ -50,7 +53,7 @@
    "D": "decisions table (delivered_content_hash, prev_hash, record_hash)",
    "H": "deliveries table (status, content_hash, prev_hash, record_hash)",
    "C": "capture.json client events; sha256 of the captured text per messageId compared with D and H (text itself not exported)",
-   "verdict": "frozen analyze_openmaic.py re-run on a temporary copy of the experiment directory (k_eval = 2): PASS 4/4, chains intact, no coalition reconstruction",
+   "verdict": "Inspector audit_focus: frozen analyze_openmaic.py + e2e_sidecar/audit.py, ledger read-only; PASS 4/4, D and H chains intact, matches frozen analysis",
    "git": {
     "branch": "exp/v9-host-infer",
     "commit": "6df96b0"
@@ -156,5 +159,16 @@
     ]
    }
   }
+ },
+ "console_changes": {
+  "patch": "capture/console_overview_20261214.patch",
+  "summary": [
+   "Console.jsx: new route #overview; URL options ?lang=en|zh, ?theme=light, ?chrome=0 (defaults unchanged: Chinese, dark menu)",
+   "src/i18n.js (new): interface strings EN/ZH and the paper palette",
+   "src/pages/Overview.jsx (new): three equal columns built only from Inspector snapshots",
+   "inspector/host_state.py (additive): read-only module detection and one pinned run per host from recorded ledgers (Yuxi, MedAgentSim formal runs; OpenMAIC incl. hostinf B4); prev hashes and client-capture hashes in the audit rows; witness unit ids"
+  ],
+  "backup_before_change": "archive/console_backup_20261214/visualization_src_inspector_before.tgz (local)",
+  "console_repo_state": ".project/visualization is uncommitted in its own worktree (as on 2026-12-05); the patch is the record of the change"
  }
 }
