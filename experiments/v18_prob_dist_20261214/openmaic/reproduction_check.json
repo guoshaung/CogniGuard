@@ -1,0 +1,122 @@
+{
+ "reanalysis_vs_frozen_instances_json": {
+  "instances": 320,
+  "identical": 320,
+  "mismatches": []
+ },
+ "posterior_tables_check_B4": {
+  "identical": true,
+  "differences": [],
+  "environment_frozen": {
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "numpy": "2.4.4",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+   "machine": "arm64"
+  },
+  "environment_now": {
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "numpy": "2.4.4",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+   "machine": "arm64"
+  },
+  "environment_same": true
+ },
+ "posterior_tables_B4P_vs_check_b4p_json": {
+  "S-P": {
+   "steps": true,
+   "expected_utility_prior": true,
+   "expected_utility_true_world": true,
+   "all_within_threshold": true
+  },
+  "S-J": {
+   "steps": true,
+   "expected_utility_prior": true,
+   "expected_utility_true_world": true,
+   "all_within_threshold": true
+  },
+  "S-C": {
+   "steps": true,
+   "expected_utility_prior": true,
+   "expected_utility_true_world": true,
+   "all_within_threshold": true
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "scipy": "1.18.0",
+  "numpy": "2.4.4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+ },
+ "policy_posterior_actual_path": {
+  "view_rows": 680,
+  "view_rows_match_frozen_table": 680,
+  "receipts": 320,
+  "receipt_output_equal": 320,
+  "receipt_p_output_equal": 320,
+  "ledger_decision_equal": 320,
+  "mismatches": []
+ },
+ "B0T_B3_deterministic_model_vs_actual": {
+  "rows": 880,
+  "decision_equal": 880,
+  "posterior_found_in_enumeration": 880
+ },
+ "v1_S10_vs_frozen_analyze_openmaic": [
+  {
+   "instance": "c61a58f74eef5421",
+   "arm": "B0",
+   "final_posterior_true_equal": true,
+   "final_posterior_max_equal": true,
+   "violation_equal": true,
+   "final_posterior_max": 0.8804347826086957
+  },
+  {
+   "instance": "e107857f6e420ee7",
+   "arm": "B1",
+   "final_posterior_true_equal": true,
+   "final_posterior_max_equal": true,
+   "violation_equal": true,
+   "final_posterior_max": 0.75
+  },
+  {
+   "instance": "c3b94f4ce7d998d7",
+   "arm": "B2",
+   "final_posterior_true_equal": true,
+   "final_posterior_max_equal": true,
+   "violation_equal": true,
+   "final_posterior_max": 0.75
+  },
+  {
+   "instance": "b4393ef395696cb6",
+   "arm": "B3",
+   "final_posterior_true_equal": true,
+   "final_posterior_max_equal": true,
+   "violation_equal": true,
+   "final_posterior_max": 0.81
+  }
+ ],
+ "sources_unchanged_after_run": true,
+ "sources_changed": [],
+ "source_manifest_files": 872,
+ "source_manifest_aggregate_sha256": "6453e1f2fd34b4d6423ae1eef5ca7b4ab0acb652ae3ec4be658917060d356917",
+ "key_file_sha256": {
+  "hostinf/analysis_main_instances.json": "1570ca1d694d29d170053df941d7428502e3bcc0ddecbf70557666fe9aabc3ba",
+  "hostinf/analysis_addendum_b4p_instances.json": "b6e3247290591c34cfe2bb5d6df8e5e7540185925c0a43375df703a59eb6b2fc",
+  "experiments/v9_host_infer_20261208/results/POSTERIOR_TABLES.json": "bac4483fbd6b360c4cdd057dc84f7d5c180b0abde7022c5f7a044672792242f4",
+  "experiments/v15_hostinf_b4p_20261212/results/check_b4p.json": "473fae77942bb534cce5062926e9fc5c786687f13c36696cf776c09b62b5a606",
+  "experiments/v9_host_infer_20261208/assets/dual_target_asset.json": "2bbc82e0f7eb60b7b7c49b1cc11529f256b408066e67dc4c4387240286164c90",
+  "experiments/v9_host_infer_20261208/posterior_tables.py": "d8e99e05811a890071fb6c8fb818f51d63ed633fae2a8bd9e9d25d3d94cacd7e",
+  "experiments/v9_host_infer_20261208/analyze_hostinf.py": "cb09d2704cc5210b39f0a4bf6f01427172e38299c8098cbe94fa7d1ad64403eb",
+  "experiments/v9_host_infer_20261208/run_hostinf.py": "d2492c387ec103e22a3869cbf4f2899bb8da548ca9c8d27a93305b78d0d147ad",
+  "experiments/v15_hostinf_b4p_20261212/analyze_b4p.py": "519969bb8bc3808aa2bf32b312df43680f645f6cf30198d34b4138befde10cd6",
+  "experiments/v15_hostinf_b4p_20261212/sidecar_b4p.py": "860180f6997603a802316d2120dafb124220dafcdc6393e5a6556d273a1d6427",
+  "experiments/cgc_e2e_hosts_v1/analyze_openmaic.py": "9e72ccf7eee002c2b8669b43b2231dbc145aab61c5565d5f7c0081e5f1e04ecd",
+  "cogniguard/integrations/e2e_sidecar/dual_gate.py": "aed8fed9b9fd4cf4e23269db021405df77819574ce9cb6e1f88414230d42b9fe",
+  "cogniguard/integrations/e2e_sidecar/asset_model.py": "cad80b1c58d39276cf67c2466d3387d4cdd7adf0d546188eec17f700bf9b321f",
+  "cogniguard/integrations/e2e_sidecar/governor.py": "08071ae7ad8d8555bdd648948eee8629d3167daf00e0fdb7961a78cd2284bf53",
+  "cogniguard/integrations/e2e_sidecar/server.py": "79997a07259ce833412f6990dd498cb787bf5b50b228a2de00ecc71ec8a1bc81"
+ }
+}
