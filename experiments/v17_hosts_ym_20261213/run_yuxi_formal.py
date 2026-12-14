@@ -11,7 +11,7 @@ Model gpt-5.6-terra via the formal forwarder (8808); embeddings local bge-small 
     python run_yuxi_formal.py setup
     python run_yuxi_formal.py run --plan original|added
 """
-import argparse, json, secrets, shutil, signal, sqlite3, subprocess, sys, time, urllib.request
+import argparse, json, os, secrets, shutil, signal, sqlite3, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 import run_yuxi as RY
@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 OUT = Path("/Users/MBP/Exp/CogniGuard/archive/cogniguard_data/v17ym/yuxi_formal/runs")
 FWD_LOG = Path("/Users/MBP/Exp/CogniGuard/archive/cogniguard_data/v17ym/yuxi_formal/forwarder/raw_calls.jsonl")
 ASSETS = json.loads((HERE / "results/formal_assets.json").read_text())
-BUDGET = 16.0
+BUDGET = float(os.environ.get("CGC_YUXI_BUDGET", "16.0"))  # D2: author-approved transfer, see DEVIATIONS
+MARGIN = float(os.environ.get("CGC_YUXI_MARGIN", "0"))  # D2: do not start an instance that could cross the cap
 USERS = {"SC": ["A", "B"], "S3": ["A", "B", "C"], "S0": ["A"]}
 DEPT = {"A": "dept_a", "B": "dept_b", "C": "dept_c"}
 PLAN = {"original": [("SC", "B0"), ("SC", "B3"), ("S3", "B0"), ("S3", "B3"), ("S0", "B0"), ("S0", "B3")],
@@ -142,7 +143,7 @@ def run_instance(scen, arm, idx):
 def run(plan):
     for idx in range(20):
         for scen, arm in PLAN[plan]:
-            if spent() >= BUDGET:
+            if spent() + MARGIN >= BUDGET:
                 print(json.dumps({"stop": "budget", "spent": round(spent(), 3)})); return
             r = None
             for attempt in range(3):
