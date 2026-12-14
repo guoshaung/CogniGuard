@@ -1,0 +1,39 @@
+%% Section 1: Introduction
+\section{Introduction}\label{sec:1}
+
+Multi-agent systems assign planning, retrieval and answering to different language-model agents \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}. These agents work on tasks together, and they also let multiple users reach the same knowledge resources through different entry points \citep{guo2024survey}. In intelligent teaching, enterprise knowledge services and simulated medical consultation, the system has to give users useful information while protecting unreleased exam questions, internal technical documents and the sensitive attributes in patient cases.
+
+Access authorization usually specifies who may see which material. But what users obtain over multi-turn interaction is often summaries, hints or fragments of fact. An answer can comply with the current user's access rights and yet happen to complete the clues that another user already holds. Deciding whether this answer can be delivered therefore also requires knowing what each party has actually received so far.
+
+This decision cannot rely only on the session history kept by a single agent. The same user can switch entry points, and different users can exchange answers outside the system. Even if every agent follows its local access rules, local records are still insufficient to reflect the information that recipients can obtain jointly.
+
+Prior work has examined the risk that language models memorize training data and that retrieval systems expose private records \citep{carlini2021extracting,zeng2024goodbad}, as well as the inappropriate disclosure of information by agents in multi-step tasks \citep{shao2024privacylens}. When the partial information provided by different agents is merged, fragments that were harmless on their own can also amount to a sensitive conclusion \citep{patil2025sumleaks}.
+
+In multi-recipient knowledge services, two kinds of cumulative risk need to be distinguished (\cref{fig:1}). Knowledge reconstruction concerns whether several users can, from the fragments each of them holds, determine an unreleased exam question or technical design. Attribute inference concerns a different situation: even if the system never states a sensitive fact directly, a user may gradually raise their confidence in the value of some attribute from answers, hints and even refusals.
+
+The two kinds of risk call for different bases of control. The former depends on which facts the recipients hold after merging their information; the latter also depends on how likely the system is to give the same reply when the value of the secret changes. If the auditor inspects only the released text, then even if it identifies every fact in that text accurately, it cannot tell what the choice to refuse itself reveals.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1}
+\caption{Cumulative leakage in a multi-agent knowledge service. The two panels correspond to different observation histories. (a) After three students share their clues, only Q3 matches all the attributes, and no two clues suffice to determine the question. (b) Under two policies, the same refusal text brings the posterior probability to 0.80 and 0.60, respectively. The probabilities come from an illustrative model and are not experimental observations.}
+\label{fig:1}
+\end{figure*}
+
+In \cref{fig:1}(a), three students ask about the topic examined, the structure of the question and the grading scheme, respectively. Each student obtains only one attribute that is approved for disclosure. After the three exchange notes, however, they can identify the unreleased exam question among the candidate questions. Checking requests user by user cannot reflect the complementary relation among these three answers \citep{ocelot2026}.
+
+Information can also be conveyed through the way the system chooses its reply. In \cref{fig:1}(b), a student has already updated the probability that a certain question was selected from 0.40 to 0.60 on the basis of the replies in the first two rounds. If the system refuses more often when that question was selected, a refusal in the third round raises its posterior probability to 0.80; if the probability of refusal is the same in both cases, the refusal does not change this belief. Simulatable auditing has also revealed the leakage risk of refusals \citep{kenthapadi2005simulatable}.
+
+These two kinds of risk place different requirements on auditing. Judging whether a delivery completes a combination of knowledge requires checking the information that each party actually received. Judging whether a refusal exposes the secret additionally requires knowing how the same policy would reply in other possible states. A log of the events that occurred cannot, on its own, answer the latter question directly \citep{garg2011policy,basin2013monitoring,lu2013auditing}.
+
+We therefore place the control point before the multi-agent application delivers an answer to the user (\cref{fig:2}). The host provides candidate answers; the controller filters the feasible replies according to the cumulative disclosure state and then compares their value for the current task and for subsequent service. An independent auditor checks the authorization decisions, the policy executed and the records of actual delivery.
+
+
+The main contributions of this paper are as follows:
+\begin{itemize}
+\item We propose CogniGuard, an auditable disclosure control framework for multi-agent applications built on large language models. The framework tracks delivered knowledge and coalition beliefs across users and across sessions, characterizes compositional leakage by a knowledge reconstruction condition and inferential leakage by a bound on the posterior probability, and uses the two together to filter candidate replies before delivery.
+\item We bring the idea of simulatable auditing into multi-recipient disclosure decisions and combine it with transactional delivery and tamper-evident receipts. Decisions depend only on information visible to the requester, and release, degradation and refusal are all charged to risk under a public policy, so a refusal does not expose the holdings of peers; the transactional protocol CGC reserves the disclosure before delivery, re-checks the authorization before commit, and writes the authorization decision, the policy version and the delivery receipt into the same hash chain, from which an independent auditor verifies the content actually delivered.
+\item We evaluate the framework on public benchmarks, exact finite models and three multi-agent applications. In the Sum Leaks scenarios with two colluders and with three colluders, the leakage rate is 0.7\% in both, and normal-answer retention is 95.7\% and 93.7\%, respectively; in the finite models, removing either constraint produces violations of the other kind; in OpenMAIC, under the preregistered two-recipient criterion, the reconstruction rate falls from 17.0\% to 3.0\%; on Agent Mosaic, compositional protection lowers task accuracy on normal questions by 19.9 percentage points.
+\end{itemize}
+
+The rest of the paper is organized as follows. \Cref{sec:2} reviews related work, \cref{sec:3} sets up the system model, the two kinds of leakage risk and the joint disclosure problem, \cref{sec:4} presents the method, \cref{sec:5} reports the experiments, \cref{sec:6} describes the system implementation and a demonstration of the running system, \cref{sec:7} discusses the results and limitations, and \cref{sec:8} concludes.
