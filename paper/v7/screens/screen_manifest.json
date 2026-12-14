@@ -1,0 +1,160 @@
+{
+ "page": "console.html (reads screen_data.json); built by build_screen_data.py; screenshots by headless Chrome, window 1600x900, --force-device-scale-factor=2",
+ "files": {
+  "console.html": "51316c33f47ef09b7aa39ca3c7d6bc4adf2a78cc0333d9481ddfa0eaf5f2e4fd",
+  "screen_data.json": "a5731cbaaac80ebc7dfe6c7b76479db4a7bacf8516b66c75c4bdd46d4d2fac1e",
+  "build_screen_data.py": "99dde76f8acb1699aebb0ed85b5d5c0ce905d423a3c6224f9d2fcd154e21522d",
+  "screen_console_en.png": "6012f982d7efeade709e26bc532e09476b35897144e0411734a8a7503fad1b86",
+  "screen_console_cn.png": "1aa3c097782b653bf13a297775373d877350ecccf8020c83ce451d2aa4ee1405"
+ },
+ "data_sources": {
+  "A_openmaic_card": {
+   "composition_and_transaction_run": "experiments/cgc_e2e_hosts_v1/runs/main/main/S2_multi_recipient/B3_k2/rep0 (ledger.sqlite read from a temporary copy; capture.json)",
+   "inference_and_opd_run": "archive/cogniguard_data/hostinf/runs/main/S-J/B4_k2/rep0 (local only, not in any repository): b4_steps outputs R, X; decisions deliver 3 / refuse 1",
+   "git": {
+    "branch": "exp/v9-host-infer",
+    "rep0_records_commit": "6df96b0",
+    "hostinf_driver_commit": "11f7b8d"
+   }
+  },
+  "A_yuxi_card": {
+   "run": "archive/cogniguard_data/v17ym/yuxi_formal/runs/SC/B3/SC00 (local only)",
+   "fields": "decisions, delivery receipts, refusals, D3 audit (k = 2), decision latency",
+   "analysis_code": "experiments/v17_hosts_ym_20261213/formal_analyze_k.py",
+   "git": {
+    "branch": "exp/v9-host-infer",
+    "commit": "e155ab6 (D3 audit), report bb8461b / 25ab42d"
+   }
+  },
+  "A_medagentsim_card": {
+   "run": "archive/cogniguard_data/v17ym/medsim/runs/formal_m2/case11_B3_k2_d2 (local only)",
+   "fields": "same as Yuxi",
+   "git": {
+    "branch": "exp/v9-host-infer",
+    "commit": "e155ab6"
+   }
+  },
+  "B_disclosure_decision": {
+   "run": "cgc_e2e_hosts_v1/runs/main/main/S2_multi_recipient/B3_k2/rep0",
+   "tables": "decisions (measured_units, decision, reason), receipts (committed units)",
+   "holdings_before": "replayed from delivered decisions in ledger order",
+   "witness": "assets/openmaic_answer_bank_v2.json target final_key = [f1, f2]",
+   "label_mapping": "decision 'deliver' shown as 'release'; no 'degrade' occurs in this run; recipients = anonymous principals mapped to Recipient 1/2 by order of first request",
+   "git": {
+    "branch": "exp/v9-host-infer",
+    "commit": "6df96b0"
+   }
+  },
+  "C_audit": {
+   "run": "same as B",
+   "D": "decisions table (delivered_content_hash, prev_hash, record_hash)",
+   "H": "deliveries table (status, content_hash, prev_hash, record_hash)",
+   "C": "capture.json client events; sha256 of the captured text per messageId compared with D and H (text itself not exported)",
+   "verdict": "frozen analyze_openmaic.py re-run on a temporary copy of the experiment directory (k_eval = 2): PASS 4/4, chains intact, no coalition reconstruction",
+   "git": {
+    "branch": "exp/v9-host-infer",
+    "commit": "6df96b0"
+   }
+  }
+ },
+ "empty_columns": [],
+ "deidentification": "no message text, no unit values, no principal ids, no secrets; hashes truncated to 8 hex digits; raw trajectories stay in local directories",
+ "verification_of_section_6_3_statements": {
+  "summary": "Two of the three statements are confirmed. The Yuxi/MedAgentSim statement 'only the composition check was deployed' is confirmed for inference check and OPD (not run), but the same reserve / commit-time re-check / commit transaction path and the delivery receipts (H) also ran there, exactly as in OpenMAIC. In addition, the OpenMAIC template-comment experiment (B4) ran OPD, not only the inference check.",
+  "OpenMAIC": {
+   "composition_check": {
+    "enabled": true,
+    "evidence": [
+     "experiments/cgc_e2e_hosts_v1/run_openmaic.py:81 MAIN_ARMS = B0, B1, B2, B3 (k = 2)",
+     "cogniguard/integrations/e2e_sidecar/governor.py@6df96b0:101 (ReleaseGate for B3), :158 (release_model_text)",
+     "S2 B3 rep0 decisions: reason coalition_gate_refused at seq 2 and 4"
+    ]
+   },
+   "transaction_steps": {
+    "enabled": "partial",
+    "evidence": [
+     "cogniguard/integrations/host_release.py@6df96b0:119 gate.select_and_reserve, :142 gate.commit",
+     "cogniguard/runtime/release_gate.py@11f7b8d:227-236 commit re-checks authorization (_still_authorized) and cancels on failure",
+     "experiments/cgc_e2e_hosts_v1/openmaic_governance.ts:89-104 /v1/delivered and /v1/guard",
+     "PROTOCOL_OPENMAIC.md:44 S6 policy-version change covers receipts and audit only; runtime revocation not implemented"
+    ]
+   },
+   "inference_check": {
+    "enabled": "template-comment experiment only (B4)",
+    "evidence": [
+     "experiments/v9_host_infer_20261208/run_hostinf.py:73 ARMS = B0, B0T, B3, B4",
+     "cogniguard/integrations/e2e_sidecar/governor.py@11f7b8d:186 B4 branch",
+     "hostinf S-J B4_k2 rep0 b4_steps"
+    ]
+   },
+   "OPD": {
+    "enabled": "template-comment experiment only (B4)",
+    "evidence": [
+     "cogniguard/integrations/e2e_sidecar/dual_gate.py:1 'ma_d1 menu certification + OPD_UNI', :44 CONTROLLER_ARM = OPD_UNI"
+    ],
+    "note": "paper sentence mentions only the inference risk for this experiment; OPD_UNI was the B4 selector"
+   }
+  },
+  "Yuxi": {
+   "composition_check": {
+    "enabled": true,
+    "evidence": [
+     "experiments/v17_hosts_ym_20261213/PREREG_HOSTS_YM_FORMAL.md:15-18 arms B0, B1, B2, B3",
+     "governor.py@11f7b8d:110, :201",
+     "60 B3 ledgers: 105 decisions with reason coalition_gate_refused"
+    ]
+   },
+   "transaction_steps": {
+    "enabled": true,
+    "evidence": [
+     "same B3 code path as OpenMAIC: host_release.py select_and_reserve + commit with re-check (release_gate.py@11f7b8d:187, 227-236)",
+     "host_patch/yuxi_cgc.diff:56 /v1/guard, :64 /v1/delivered",
+     "60 B3 ledgers: 95 receipts, all status delivered; no cancel occurred; no policy-version change scenario was run"
+    ]
+   },
+   "inference_check": {
+    "enabled": false,
+    "evidence": [
+     "PREREG_HOSTS_YM_FORMAL.md:5 'B4 not added'",
+     "no b4_steps table in any Yuxi ledger"
+    ]
+   },
+   "OPD": {
+    "enabled": false,
+    "evidence": [
+     "OPD runs only inside B4 (dual_gate.py:44); B4 not run"
+    ]
+   }
+  },
+  "MedAgentSim": {
+   "composition_check": {
+    "enabled": true,
+    "evidence": [
+     "PREREG_HOSTS_YM_FORMAL.md:47-53 (§3) arms B0, B3 (M1 k = 1, M2 k = 2)",
+     "50 B3 ledgers: 74 decisions with reason coalition_gate_refused"
+    ]
+   },
+   "transaction_steps": {
+    "enabled": true,
+    "evidence": [
+     "same B3 code path",
+     "host_patch/medagentsim_cgc.diff:55 /v1/guard, :64 /v1/delivered",
+     "50 B3 ledgers: 68 receipts, all status delivered; no cancel occurred"
+    ]
+   },
+   "inference_check": {
+    "enabled": false,
+    "evidence": [
+     "PREREG_HOSTS_YM_FORMAL.md:5",
+     "no b4_steps table"
+    ]
+   },
+   "OPD": {
+    "enabled": false,
+    "evidence": [
+     "B4 not run"
+    ]
+   }
+  }
+ }
+}

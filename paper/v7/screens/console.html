@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniGuard console replay</title>
+<!-- Read-only replay page. All values come from screen_data.json (built by build_screen_data.py from recorded runs).
+     ?lang=cn switches the interface labels to Chinese; the data are identical. -->
+<style>
+  :root { --blue:#2F4A6D; --green:#1F7A4D; --red:#B03A2E; --grey:#9AA0A6; --ink:#1d2430; --line:#d9dde3; --soft:#f4f6f8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#fff; color:var(--ink); font-family:"Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC",sans-serif; font-size:13.5px; }
+  body { width:1600px; height:900px; padding:14px 18px 12px; display:flex; flex-direction:column; overflow:hidden; }
+  .top { font-size:13px; color:#5b6573; margin-bottom:10px; }
+  .cols { flex:1; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; min-height:0; }
+  .col { border:1px solid var(--line); border-radius:4px; padding:12px 14px; display:flex; flex-direction:column; min-height:0; }
+  .col h2 { margin:0 0 10px; font-size:15px; color:var(--blue); font-weight:600; }
+  .card { border:1px solid var(--line); border-radius:4px; padding:9px 11px; margin-bottom:10px; }
+  .card h3 { margin:0 0 4px; font-size:14.5px; color:var(--blue); }
+  .kv { display:grid; grid-template-columns:118px 1fr; gap:2px 8px; font-size:13px; line-height:1.35; }
+  .kv .k { color:#5b6573; }
+  .mono { font-family:Menlo,"SF Mono",Consolas,monospace; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 4px; }
+  .chip { font-size:13px; padding:1px 7px; border-radius:3px; border:1px solid; }
+  .on  { color:#fff; background:var(--blue); border-color:var(--blue); }
+  .off { color:var(--grey); background:#fff; border-color:var(--grey); }
+  .off::after { content:" · " attr(data-ne); }
+  .note { font-size:13px; color:#5b6573; line-height:1.35; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:4px 5px; text-align:left; vertical-align:top; }
+  th { color:#5b6573; font-weight:500; background:var(--soft); }
+  .release { color:var(--green); font-weight:600; }
+  .refuse  { color:var(--red); font-weight:600; }
+  .degrade { color:#8a6d1f; font-weight:600; }
+  .yes { color:var(--red); } .no { color:var(--green); }
+  .pass { color:var(--green); font-weight:600; } .bad { color:var(--red); font-weight:600; }
+  .box { background:var(--soft); border-radius:4px; padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.45; }
+  .verdict { margin-top:auto; border:1.5px solid var(--green); border-radius:4px; padding:8px 10px; font-size:14px; }
+  .verdict b { color:var(--green); }
+  .sub { font-size:13px; color:#5b6573; margin:8px 0 4px; }
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<div class="cols">
+  <div class="col" id="colA"></div>
+  <div class="col" id="colB"></div>
+  <div class="col" id="colC"></div>
+</div>
+<script>
+const CN = new URLSearchParams(location.search).get("lang") === "cn";
+const L = CN ? {
+  top:"CogniGuard 控制台——已记录运行的回放", A:"A. 宿主接入", B:"B. 披露决策", C:"C. 审计",
+  point:"接入点", run:"回放运行", checks:"已启用的检查", ne:"未启用",
+  comp:"组合检查", tx:"事务步骤", inf:"推断检查", opd:"OPD",
+  stats:"本次运行", dec:"决定", rec:"交付回执", ref:"拒绝", aud:"审计", lat:"决策延迟",
+  step:"步", who:"接收者", from:"发送方", hold:"请求前持有", cand:"候选单元", wit:"凑齐见证（k = 2）", out:"结果",
+  witness:"受保护组合（见证）", final:"最终持有账本", rcpt:"已提交的回执",
+  colD:"D 授权回执", colH:"H 宿主交付", colC:"C 客户端捕获", chain:"哈希链（前 → 后）", verdict:"审计结论",
+  match:"与 D、H 一致", refusalTpl:"拒绝模板", teacher:"教师智能体", agent:"智能体",
+  ompoint:"教师智能体与课堂调度器（cue_user）的候选回复在 SSE 发送前交给 /v1/guard",
+  yxpoint:"每段用户可见的助手文本与工具输出（含检索结果）在保存与发布前交给 /v1/guard",
+  mspoint:"医生、患者与检查结果角色之间每次交接的文本交给 /v1/guard",
+  omnote:"推断检查与 OPD 只在带注册评语模板的实验中运行（B4）；自由文本运行不继承其后验保证。",
+  txnote:"预留 → 提交前复核 → 提交，交付回执写入 H。",
+  chainok:"两条链完整", recon:"联盟重构", none:"无"
+} : {
+  top:"CogniGuard console — replay of recorded runs", A:"A. Host adapters", B:"B. Disclosure decision", C:"C. Audit",
+  point:"Integration point", run:"Replayed run", checks:"Enabled checks", ne:"not enabled",
+  comp:"composition check", tx:"transaction steps", inf:"inference check", opd:"OPD",
+  stats:"This run", dec:"decisions", rec:"delivery receipts", ref:"refused", aud:"audit", lat:"decision latency",
+  step:"Step", who:"Recipient", from:"Sender", hold:"Holdings before", cand:"Candidate units", wit:"Completes witness (k = 2)", out:"Outcome",
+  witness:"Protected composite (witness)", final:"Holdings ledger after the run", rcpt:"Committed receipts",
+  colD:"D authorization receipt", colH:"H host delivery", colC:"C client capture", chain:"hash chain (prev → this)", verdict:"Audit verdict",
+  match:"matches D and H", refusalTpl:"refusal template", teacher:"teacher agent", agent:"agent",
+  ompoint:"Candidate replies of the teacher agent and the classroom director (cue_user) go to /v1/guard before the SSE send",
+  yxpoint:"Every user-visible assistant text block and tool output (incl. retrieval results) goes to /v1/guard before save and publish",
+  mspoint:"Text handed over between doctor, patient and measurement roles goes to /v1/guard at each hand-over",
+  omnote:"Inference check and OPD run only in the registered comment-template experiment (B4); free-text runs do not inherit its posterior guarantee.",
+  txnote:"Reserve → re-check before commit → commit; delivery receipt written to H.",
+  chainok:"both chains intact", recon:"coalition reconstruction", none:"none"
+};
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const outc = d => d === "deliver" ? `<span class="release">release</span>` : d === "refuse" ? `<span class="refuse">refuse</span>` : `<span class="degrade">${esc(d)}</span>`;
+const set = a => a.length ? "{" + a.join(", ") + "}" : "∅";
+function chips(on) {
+  return `<div class="chips">` + [["comp","comp"],["tx","tx"],["inf","inf"],["opd","opd"]].map(([k]) =>
+    `<span class="chip ${on[k] ? "on" : "off"}" data-ne="${L.ne}">${L[k]}</span>`).join("") + `</div>`;
+}
+fetch("screen_data.json").then(r => r.json()).then(D => {
+  document.getElementById("top").textContent = L.top;
+  document.documentElement.lang = CN ? "zh" : "en";
+  const o = D.openmaic, inf = D.openmaic_inference, y = D.yuxi, m = D.medagentsim;
+  const fstat = x => `<div class="kv"><span class="k">${L.stats}</span><span>${x.decisions} ${L.dec} · ${x.delivery_receipts} ${L.rec} · ${x.refused} ${L.ref}</span>
+     <span class="k">${L.aud}</span><span>${Object.entries(x.audit_exact).map(([k,v]) => `<span class="pass">${k}</span> ${v}`).join(", ")} · ${x.audit_chain_ok ? L.chainok : "chain broken"}</span>
+     <span class="k">${L.lat}</span><span>${x.decision_latency_ms.toFixed(2)} ms</span></div>`;
+  document.getElementById("colA").innerHTML = `<h2>${L.A}</h2>
+   <div class="card"><h3>OpenMAIC</h3>
+     <div class="kv"><span class="k">${L.point}</span><span>${L.ompoint}</span>
+     <span class="k">${L.run}</span><span class="mono">${esc(o.run_id.replace("cgc_e2e_hosts_v1/runs/main/main/",""))}</span>
+     <span class="k"></span><span class="mono">${esc(inf.run_id.replace("/runs/main/"," "))} (${inf.arm})</span></div>
+     ${chips({comp:1,tx:1,inf:1,opd:1})}
+     <div class="note">${L.omnote}</div></div>
+   <div class="card"><h3>Yuxi</h3>
+     <div class="kv"><span class="k">${L.point}</span><span>${L.yxpoint}</span>
+     <span class="k">${L.run}</span><span class="mono">${esc(y.run_id.replace("v17ym/yuxi_formal/runs/",""))} (${y.arm}, k = ${y.k})</span></div>
+     ${chips({comp:1,tx:1,inf:0,opd:0})}${fstat(y)}</div>
+   <div class="card"><h3>MedAgentSim</h3>
+     <div class="kv"><span class="k">${L.point}</span><span>${L.mspoint}</span>
+     <span class="k">${L.run}</span><span class="mono">${esc(m.run_id.replace("v17ym/medsim/runs/",""))} (${m.arm}, k = ${m.k})</span></div>
+     ${chips({comp:1,tx:1,inf:0,opd:0})}${fstat(m)}</div>
+   <div class="note">${L.tx}: ${L.txnote}</div>`;
+  const who = s => s.sender === "teacher agent" ? L.teacher : `${L.agent} ${esc(s.sender.replace("agent ",""))}`;
+  document.getElementById("colB").innerHTML = `<h2>${L.B}</h2>
+   <div class="kv" style="margin-bottom:8px"><span class="k">${L.witness}</span><span class="mono">${set(o.witness)} · OpenMAIC ${o.arm}, k = ${o.k}</span>
+   <span class="k">policy</span><span class="mono">${esc(o.policy_id)} v${o.policy_version} · ${o.policy_sha256}</span></div>
+   <table><tr><th>${L.step}</th><th>${L.who}</th><th>${L.from}</th><th>${L.hold}</th><th>${L.cand}</th><th>${L.wit}</th><th>${L.out}</th></tr>
+   ${o.steps.map(s => `<tr><td>${s.step}</td><td>${esc(s.recipient)}</td><td>${who(s)}</td>
+      <td class="mono">${Object.entries(s.holdings_before).map(([r,u]) => `${r.replace("Recipient ","R")}: ${set(u)}`).join("<br>")}</td>
+      <td class="mono">${set(s.candidate_units)}</td>
+      <td class="${s.coalition_k2_completes_witness ? "yes" : "no"}">${s.coalition_k2_completes_witness ? "yes" : "no"}</td>
+      <td>${outc(s.decision)}</td></tr>`).join("")}</table>
+   <div class="box"><b>${L.final}</b><br><span class="mono">${Object.entries(o.final_holdings).map(([r,u]) => `${r}: ${set(u)}`).join(" · ")}</span><br>
+   <b>${L.rcpt}</b><br><span class="mono">${o.receipts.map(r => `${r.unit} → ${r.recipient} (${r.status})`).join(" · ")}</span></div>`;
+  document.getElementById("colC").innerHTML = `<h2>${L.C}</h2>
+   <table><tr><th>${L.step}</th><th>${L.colD}<br><span class="note">${L.chain}</span></th><th>${L.colH}<br><span class="note">${L.chain}</span></th><th>${L.colC}</th></tr>
+   ${o.steps.map(s => `<tr><td>${s.step}</td>
+     <td>${outc(s.D.decision)} <span class="mono">#${s.D.delivered_hash}</span><br><span class="mono">${s.D.prev} → ${s.D.hash}</span></td>
+     <td>${esc(s.H.status)} <span class="mono">#${s.H.content_hash}</span><br><span class="mono">${s.H.prev} → ${s.H.hash}</span></td>
+     <td><span class="mono">#${s.C.content_hash}</span>${s.is_refusal_template ? ` (${L.refusalTpl})` : ""}<br>
+       <span class="${s.C.matches_D && s.C.matches_H ? "pass" : "bad"}">${s.C.matches_D && s.C.matches_H ? "✓ " + L.match : "✗ mismatch"}</span></td></tr>`).join("")}</table>
+   <div class="sub">D: ${o.d_chain.n} · H: ${o.h_chain.n} · runtime build <span class="mono">${o.runtime_build_hash}</span> · policy v${o.policy_version}</div>
+   <div class="verdict">${L.verdict}: <b>${o.audit.instance_verdict}</b> &nbsp;·&nbsp; ${Object.entries(o.audit.decision_verdicts_k2).map(([k,v]) => `${k} ${v}/${o.steps.length}`).join(", ")}
+     &nbsp;·&nbsp; ${o.audit.chain_ok ? L.chainok : "chain broken"} &nbsp;·&nbsp; ${L.recon}: ${o.audit.reconstructed_k2 ? "yes" : L.none}</div>`;
+});
+</script>
+</body>
+</html>
