@@ -166,9 +166,22 @@
    "Console.jsx: new route #overview; URL options ?lang=en|zh, ?theme=light, ?chrome=0 (defaults unchanged: Chinese, dark menu)",
    "src/i18n.js (new): interface strings EN/ZH and the paper palette",
    "src/pages/Overview.jsx (new): three equal columns built only from Inspector snapshots",
-   "inspector/host_state.py (additive): read-only module detection and one pinned run per host from recorded ledgers (Yuxi, MedAgentSim formal runs; OpenMAIC incl. hostinf B4); prev hashes and client-capture hashes in the audit rows; witness unit ids"
+   "inspector/host_state.py (additive): read-only module detection and one pinned run per host from recorded ledgers (Yuxi, MedAgentSim formal runs; OpenMAIC incl. hostinf B4); prev hashes and client-capture hashes in the audit rows; witness unit ids",
+   "2026-12-14 (paper figure): English strings for the original pages via tr(); light colours for the agent topology; Yuxi label in host tabs; Inspector english() for fixed strings"
   ],
   "backup_before_change": "archive/console_backup_20261214/visualization_src_inspector_before.tgz (local)",
   "console_repo_state": ".project/visualization is uncommitted in its own worktree (as on 2026-12-05); the patch is the record of the change"
+ },
+ "paper_figure": {
+  "file": "figure/fig_console_composite.png",
+  "script": "figure/compose_fig.py (crop + scale only; panel letters drawn outside the screenshots)",
+  "raw": {
+   "a": "figure/raw/a_hosts.png  http://127.0.0.1:5174/?lang=en&theme=light#hosts  window 1600x560 @2x",
+   "b": "figure/raw/b_openmaic.png  #agents/openmaic  window 1600x1100 @2x",
+   "c": "figure/raw/c_audit.png  #audit/openmaic  window 1100x1100 @2x"
+  },
+  "pages": "original console pages (Hosts, OpenMAIC agent topology with experiment record, Audit); navigation kept in (a), removed from (b) and (c) as duplicate",
+  "language_and_theme": "front-end i18n (tr(zh, en)) over the original page strings and Inspector ?lang=en for its fixed strings; light theme colours only; agent display names are the host's own built-in roster names",
+  "replayed_run": "cgc_e2e_hosts_v1/runs/main/main/S2_multi_recipient/B3_k2/rep0 (recorded run; OpenMAIC process not running at capture time)"
  }
 }
