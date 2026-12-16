@@ -1,0 +1,436 @@
+{
+ "part_a": {
+  "A1A2_v1": {
+   "checks": 241,
+   "g1_fail": 0,
+   "g2_fail": 0,
+   "p4_true": 241,
+   "g2_fail_given_p4": 0,
+   "max_excess": "0"
+  },
+  "A1A2_vg": {
+   "checks": 376,
+   "g1_fail": 0,
+   "g2_fail": 0,
+   "p4_true": 376,
+   "g2_fail_given_p4": 0,
+   "max_excess": "0"
+  },
+  "A3_reads_y": {
+   "checks": 600,
+   "g1_fail": 160,
+   "g2_fail": 402,
+   "p4_true": 241,
+   "g2_fail_given_p4": 148,
+   "max_excess": "1/2"
+  },
+  "A4_p4_fails": {
+   "checks": 583,
+   "g1_fail": 0,
+   "g2_fail": 362,
+   "p4_true": 0,
+   "g2_fail_given_p4": 0,
+   "max_excess": "19/10"
+  },
+  "A5_content_veto": {
+   "checks": 600,
+   "g1_fail": 219,
+   "g2_fail": 518,
+   "p4_true": 241,
+   "g2_fail_given_p4": 205,
+   "max_excess": "1/2"
+  },
+  "A5b_veto_on_shown_content": {
+   "checks": 241,
+   "g1_fail": 0,
+   "g2_fail": 0,
+   "p4_true": 241,
+   "g2_fail_given_p4": 0,
+   "max_excess": "0"
+  },
+  "A6_garbling": {
+   "checks": 241,
+   "g1_fail": 0,
+   "g2_fail": 0,
+   "p4_true": 241,
+   "g2_fail_given_p4": 0,
+   "max_excess": "0"
+  }
+ },
+ "part_b": [
+  {
+   "name": "B1_example_select_hidden_state",
+   "violations": 2,
+   "max_posterior": "1",
+   "violating_branches": [
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e2'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e1'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    }
+   ],
+   "certified_alone": "e1, e2 constant kernels: posterior 1/2 <= 3/4"
+  },
+  {
+   "name": "B1h_examples_render_identically",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": [],
+   "certified_alone": "e1, e2 constant kernels: posterior 1/2 <= 3/4"
+  },
+  {
+   "name": "B2_example_reads_peer_holding_k1",
+   "violations": 2,
+   "max_posterior": "9/13",
+   "violating_branches": [
+    {
+     "step": 3,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'R'), (2, 'e1'))",
+     "posterior_V1": "9/13",
+     "threshold": "2/3",
+     "branch_prob": "13/50"
+    },
+    {
+     "step": 3,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'X'), (2, 'e2'))",
+     "posterior_V1": "9/13",
+     "threshold": "2/3",
+     "branch_prob": "13/50"
+    }
+   ]
+  },
+  {
+   "name": "B2s_same_k2_tau3_4",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": []
+  },
+  {
+   "name": "B2j_example_on_own_infoset_k1",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": []
+  },
+  {
+   "name": "B3_stat_small_cell_suppression_hidden_records",
+   "violations": 2,
+   "max_posterior": "1",
+   "violating_branches": [
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, ('suppressed',)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, ('count', 2)),)",
+     "posterior_V1": "5/6",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    }
+   ],
+   "all_branches_A": {
+    "('count', 0)": {
+     "prob": "1/8",
+     "V1": "2/3"
+    },
+    "('count', 1)": {
+     "prob": "3/8",
+     "V1": "5/9"
+    },
+    "('count', 2)": {
+     "prob": "1/4",
+     "V1": "5/6"
+    },
+    "('suppressed',)": {
+     "prob": "1/4",
+     "V1": "1"
+    }
+   },
+   "noisy_count_alone_posteriors": {
+    "('count', 0)": "5/7",
+    "('count', 1)": "1/2",
+    "('count', 2)": "5/7"
+   },
+   "noisy_count_certificate_failures": [],
+   "X_alone_certified": true,
+   "composite_kernel_certificate_failures(B3c)": [
+    [
+     "('suppressed',)",
+     "1"
+    ],
+    [
+     "('count', 2)",
+     "5/6"
+    ]
+   ]
+  },
+  {
+   "name": "B3p_records_held_by_principals_k2",
+   "violations": 8,
+   "violating_branches": [
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, ('suppressed',)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, ('count', 2)),)",
+     "posterior_V1": "5/6",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('suppressed',)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('count', 1)),)",
+     "posterior_V1": "4/5",
+     "threshold": "3/4",
+     "branch_prob": "5/24"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('count', 2)),)",
+     "posterior_V1": "4/5",
+     "threshold": "3/4",
+     "branch_prob": "5/24"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('count', 1)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/6"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('count', 0)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/24"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A",
+      "C"
+     ],
+     "branch": "((0, ('count', 2)),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/24"
+    }
+   ],
+   "note": "views containing B already know S_B (threshold 1); only views without B can be violated"
+  },
+  {
+   "name": "B3j_always_noisy_count_I_measurable",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": []
+  },
+  {
+   "name": "B4_broadcast_decided_on_requester_infoset_k1",
+   "violations": 2,
+   "max_posterior": "1",
+   "violating_branches": [
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e2'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e1'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    }
+   ]
+  },
+  {
+   "name": "B4_broadcast_decided_on_requester_infoset_k2",
+   "violations": 2,
+   "max_posterior": "1",
+   "violating_branches": [
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e2'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    },
+    {
+     "step": 1,
+     "view": [
+      "A"
+     ],
+     "branch": "((0, 'e1'),)",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/2"
+    }
+   ]
+  },
+  {
+   "name": "B4m_broadcast_decided_on_meet",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": []
+  },
+  {
+   "name": "B5_differencing_parity_k1",
+   "violations": 0,
+   "max_posterior": null,
+   "violating_branches": [],
+   "note": "k=1: each single view stays at 1/2; k=2: view {A,B} reaches 1 (in scope only if k>=2)"
+  },
+  {
+   "name": "B5_differencing_parity_k2",
+   "violations": 4,
+   "max_posterior": "1",
+   "violating_branches": [
+    {
+     "step": 2,
+     "view": [
+      "A",
+      "B"
+     ],
+     "branch": "((0, ('others_parity', 0)), (1, ('class_parity', 0)))",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 2,
+     "view": [
+      "A",
+      "B"
+     ],
+     "branch": "((0, ('others_parity', 1)), (1, ('class_parity', 1)))",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 2,
+     "view": [
+      "A",
+      "B"
+     ],
+     "branch": "((0, ('others_parity', 0)), (1, ('class_parity', 1)))",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    },
+    {
+     "step": 2,
+     "view": [
+      "A",
+      "B"
+     ],
+     "branch": "((0, ('others_parity', 1)), (1, ('class_parity', 0)))",
+     "posterior_V1": "1",
+     "threshold": "3/4",
+     "branch_prob": "1/4"
+    }
+   ],
+   "note": "k=1: each single view stays at 1/2; k=2: view {A,B} reaches 1 (in scope only if k>=2)"
+  }
+ ],
+ "part_c": {
+  "atoms_MAP": {
+   "h1": "s1",
+   "h2": "s2",
+   "h3": "s1"
+  },
+  "C_prior": [
+   "13/20",
+   "1/5",
+   "3/20"
+  ],
+  "C_prior_MAP": "s1",
+  "C_post_o1": [
+   "3/10",
+   "2/5",
+   "3/10"
+  ],
+  "C_post_o1_MAP": "s_star",
+  "P(o1)": "1/2"
+ }
+}
