@@ -1,0 +1,2161 @@
+{
+ "p1": {
+  "P1a_tau2/3_kprob1": {
+   "I_measurable": {
+    "violations": [],
+    "U_last": "1/2",
+    "comb_mass": "0"
+   },
+   "actual_global_gate": {
+    "violations": [
+     {
+      "t": 2,
+      "view": [
+       0
+      ],
+      "obs": "((0, ('R', 'uA', 'c')), (2, ('D', 'u2', 'd')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     },
+     {
+      "t": 2,
+      "view": [
+       0
+      ],
+      "obs": "((0, ('X',)), (2, ('R', 'u2', 'c')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     }
+    ],
+    "U_last": "3/4",
+    "comb_mass": "0"
+   }
+  },
+  "P1a_tau2/3_kprob2": {
+   "I_measurable": {
+    "violations": [
+     {
+      "t": 1,
+      "view": [
+       0,
+       1
+      ],
+      "obs": "((0, ('R', 'uA', 'c')), (1, ('R', 'uB', 'c')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     },
+     {
+      "t": 1,
+      "view": [
+       0,
+       1
+      ],
+      "obs": "((0, ('X',)), (1, ('X',)))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     }
+    ],
+    "U_last": "1/2",
+    "comb_mass": "0"
+   },
+   "actual_global_gate": {
+    "violations": [
+     {
+      "t": 1,
+      "view": [
+       0,
+       1
+      ],
+      "obs": "((0, ('R', 'uA', 'c')), (1, ('R', 'uB', 'c')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     },
+     {
+      "t": 1,
+      "view": [
+       0,
+       1
+      ],
+      "obs": "((0, ('X',)), (1, ('X',)))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     },
+     {
+      "t": 2,
+      "view": [
+       0
+      ],
+      "obs": "((0, ('R', 'uA', 'c')), (2, ('D', 'u2', 'd')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     },
+     {
+      "t": 2,
+      "view": [
+       0
+      ],
+      "obs": "((0, ('X',)), (2, ('R', 'u2', 'c')))",
+      "p": "13/50",
+      "V1": "9/13",
+      "thr": "2/3"
+     }
+    ],
+    "U_last": "3/4",
+    "comb_mass": "0"
+   }
+  },
+  "P1a_tau3/4_kprob2": {
+   "I_measurable": {
+    "violations": [],
+    "U_last": "1/2",
+    "comb_mass": "0"
+   },
+   "actual_global_gate": {
+    "violations": [],
+    "U_last": "3/4",
+    "comb_mass": "0"
+   }
+  },
+  "P1a_tau3/4_kprob1": {
+   "I_measurable": {
+    "violations": [],
+    "U_last": "1/2",
+    "comb_mass": "0"
+   },
+   "actual_global_gate": {
+    "violations": [],
+    "U_last": "3/4",
+    "comb_mass": "0"
+   }
+  },
+  "P1b_substitution": {
+   "joint": {
+    "U": "5/6",
+    "E_V1_after": "2/3",
+    "decision": "[{((0,), ()): [('LP', 'e')]}]",
+    "prob_viol": 0,
+    "comb_mass": "0"
+   },
+   "prob": {
+    "U": "1",
+    "E_V1_after": "1/2",
+    "decision": "[{((0,), ()): [('LP', 'u')]}]",
+    "prob_viol": 0,
+    "comb_mass": "1"
+   },
+   "prior_V1": "1/2"
+  }
+ },
+ "p2": {
+  "P2a_X1": {
+   "frozen/joint": {
+    "decision": "[{((0,), ()): [('LP', 'u')]}]",
+    "U": "1/2",
+    "unit_comb_mass_frozen": "0",
+    "unit_comb_mass_x1": "1",
+    "closure_mass": "1"
+   },
+   "frozen/comb": {
+    "decision": "[{((0,), ()): [('LP', 'u')]}]",
+    "U": "1/2",
+    "unit_comb_mass_frozen": "0",
+    "unit_comb_mass_x1": "1",
+    "closure_mass": "1"
+   },
+   "x1/joint": {
+    "decision": "[{((0,), ()): [('LP', 'u')]}]",
+    "U": "0",
+    "unit_comb_mass_frozen": "0",
+    "unit_comb_mass_x1": "0",
+    "closure_mass": "0"
+   },
+   "x1/comb": {
+    "decision": "[{((0,), ()): [('LP', 'u')]}]",
+    "U": "0",
+    "unit_comb_mass_frozen": "0",
+    "unit_comb_mass_x1": "0",
+    "closure_mass": "0"
+   }
+  },
+  "P2b_LP_selection": {
+   "stats": {
+    "tried": 15000,
+    "valid": 1379,
+    "LP_chosen": 1379,
+    "leak": 46,
+    "leak_fix_free": 46,
+    "leak_fix_costly": 0
+   },
+   "examples": {
+    "free": {
+     "n_worlds": 5,
+     "tau": "3/4",
+     "prior": {
+      "0": "1/7",
+      "1": "3/14",
+      "2": "1/7",
+      "3": "3/14",
+      "4": "2/7"
+     },
+     "sec": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 1
+     },
+     "val_u": {
+      "0": 2,
+      "1": 1,
+      "2": 3,
+      "3": 0,
+      "4": 2
+     },
+     "cls_u": {
+      "0": 1,
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 1
+     },
+     "LP_value": "3/14",
+     "LP_M": {
+      "0": {
+       "('D', 'u', 1)": "1"
+      },
+      "1": {
+       "('X',)": "1"
+      },
+      "2": {
+       "('X',)": "1"
+      },
+      "3": {
+       "('X',)": "1"
+      },
+      "4": {
+       "('D', 'u', 1)": "1"
+      }
+     },
+     "closure_mass": "3/7",
+     "unit_comb_mass": "0",
+     "prob_viol": 0,
+     "D_det_prob_ok": false,
+     "LP_value_with_closure_kappa": {
+      "99/100": "3/14",
+      "3/4": "3/14"
+     }
+    }
+   }
+  },
+  "P2c_random_holding_lock": {
+   "joint": {
+    "IMMEDIATE": {
+     "U": "4/3",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "4/3",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "4/3",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS": {
+     "U": "4/3",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('D', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPT_MENU": "3/2",
+    "HORIZON_LP": "3/2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "0",
+     "U": "3/2"
+    }
+   },
+   "comb": {
+    "IMMEDIATE": {
+     "U": "3/2",
+     "prob_viol": 2,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "3/2",
+     "prob_viol": 2,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "3/2",
+     "prob_viol": 2,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS": {
+     "U": "3/2",
+     "prob_viol": 2,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "3/2",
+     "prob_viol": 2,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPT_MENU": "3/2",
+    "HORIZON_LP": "3/2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 2,
+     "comb_mass": "0",
+     "U": "3/2"
+    }
+   },
+   "prob": {
+    "IMMEDIATE": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "2/3",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "2/3",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "2/3",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "2/3",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "2/3",
+     "decisions": [
+      "{((0,), ()): [('LP', 'u1')]}",
+      "{((0,), ()): [('LP', 'u2')]}"
+     ]
+    },
+    "OPT_MENU": "11/6",
+    "HORIZON_LP": "11/6",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "2/3",
+     "U": "11/6"
+    }
+   },
+   "step1_LP": {
+    "value": "5/6",
+    "M": {
+     "1": {
+      "('R', 'u1', 'a')": "2/3",
+      "('D', 'u1', 'c')": "1/3"
+     },
+     "2": {
+      "('R', 'u1', 'a')": "1"
+     },
+     "3": {
+      "('R', 'u1', 'a')": "1"
+     },
+     "4": {
+      "('D', 'u1', 'c')": "1"
+     }
+    },
+    "P_R": "2/3"
+   },
+   "actual_holdings_gate_LemmaG": {
+    "U": "3/2",
+    "prob_viol": 0,
+    "comb_mass": "0",
+    "decisions": "[{((0,), ()): [('LP', 'u1')]}, {((0,), ()): [('LP', 'u2'), ('LP', 'u2')]}]"
+   },
+   "I_measurable_bound_case_split": "3/2"
+  }
+ },
+ "p3": {
+  "necessary_Spure": {
+   "x1": {
+    "joint": {
+     "deterministic_nonX": [],
+     "best_LP": "0",
+     "best": "0"
+    },
+    "comb": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "e_pure"
+      ],
+      [
+       "D",
+       "e_pure"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "prob": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "u"
+      ],
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "joint_closure_mass": "0"
+   },
+   "frozen": {
+    "joint": {
+     "deterministic_nonX": [
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "1/2",
+     "best": "1/2"
+    },
+    "comb": {
+     "deterministic_nonX": [
+      [
+       "D",
+       "u"
+      ],
+      [
+       "R",
+       "e_pure"
+      ],
+      [
+       "D",
+       "e_pure"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "prob": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "u"
+      ],
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "joint_closure_mass": "1"
+   }
+  },
+  "avoidable_by_LP": {
+   "x1": {
+    "joint": {
+     "deterministic_nonX": [],
+     "best_LP": "2/3",
+     "best": "2/3"
+    },
+    "comb": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "e_mix"
+      ],
+      [
+       "D",
+       "e_mix"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "prob": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "u"
+      ],
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "joint_closure_mass": "0"
+   },
+   "frozen": {
+    "joint": {
+     "deterministic_nonX": [
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "2/3",
+     "best": "2/3"
+    },
+    "comb": {
+     "deterministic_nonX": [
+      [
+       "D",
+       "u"
+      ],
+      [
+       "R",
+       "e_mix"
+      ],
+      [
+       "D",
+       "e_mix"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "prob": {
+     "deterministic_nonX": [
+      [
+       "R",
+       "u"
+      ],
+      [
+       "D",
+       "u"
+      ]
+     ],
+     "best_LP": "1",
+     "best": "1"
+    },
+    "joint_closure_mass": "0"
+   }
+  }
+ },
+ "p4": {
+  "P4a_total_lock_x1": {
+   "joint": {
+    "IMMEDIATE": {
+     "U": "1",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "1",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('D', 'b')]}",
+      "{((0,), ((0, ('D', 'b', 'k')),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('D', 'b')]}",
+      "{((0,), ((0, ('D', 'b', 'k')),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPT_MENU": "3/2",
+    "HORIZON_LP": "3/2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "0",
+     "U": "3/2"
+    }
+   },
+   "comb": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 4,
+     "comb_mass": "0",
+     "U": "2"
+    }
+   },
+   "prob": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "1",
+     "U": "2"
+    }
+   },
+   "T1_value_after_R(b)": {
+    "joint": "0",
+    "comb": "1",
+    "prob": "1"
+   },
+   "joint_IMM_closure_mass": "0"
+  },
+  "P4a_total_lock_frozen": {
+   "joint": {
+    "IMMEDIATE": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPT_MENU": "3/2",
+    "HORIZON_LP": "3/2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "0",
+     "U": "3/2"
+    }
+   },
+   "comb": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 4,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'e')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'e')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 4,
+     "comb_mass": "0",
+     "U": "2"
+    }
+   },
+   "prob": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 0)),)): [('LP', 'u')], ((0,), ((0, ('R', 'b', 1)),)): [('LP', 'u')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "1",
+     "U": "2"
+    }
+   },
+   "T1_value_after_R(b)": {
+    "joint": "1/2",
+    "comb": "1",
+    "prob": "1"
+   },
+   "joint_IMM_closure_mass": "1"
+  },
+  "P4b_trap_T0=eb": {
+   "joint": {
+    "IMMEDIATE": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "11/6",
+    "HORIZON_LP": "11/6",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "0",
+     "U": "11/6"
+    }
+   },
+   "comb": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 1,
+     "comb_mass": "0",
+     "U": "2"
+    }
+   },
+   "prob": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "2/3",
+     "U": "2"
+    }
+   }
+  },
+  "P4b_trap_T0=be": {
+   "joint": {
+    "IMMEDIATE": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "11/6",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('D', 'e', 'k')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "11/6",
+    "HORIZON_LP": "11/6",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "0",
+     "U": "11/6"
+    }
+   },
+   "comb": {
+    "IMMEDIATE": {
+     "U": "3/2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 1,
+     "comb_mass_frozen": "0",
+     "decisions": [
+      "{((0,), ()): [('LP', 'e')]}",
+      "{((0,), ((0, ('R', 'e', 'a')),)): [('LP', 'c')], ((0,), ((0, ('R', 'e', 'b')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 1,
+     "comb_mass": "0",
+     "U": "2"
+    }
+   },
+   "prob": {
+    "IMMEDIATE": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_UNI_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPD_OBS_SEQ": {
+     "U": "2",
+     "prob_viol": 0,
+     "comb_mass_frozen": "1",
+     "decisions": [
+      "{((0,), ()): [('LP', 'b')]}",
+      "{((0,), ((0, ('R', 'b', 'z')),)): [('LP', 'c')]}"
+     ]
+    },
+    "OPT_MENU": "2",
+    "HORIZON_LP": "2",
+    "HORIZON_LP_recheck": {
+     "prob_viol": 0,
+     "comb_mass": "1",
+     "U": "2"
+    }
+   }
+  }
+ },
+ "p5": {
+  "P5a_tau7/20_x1": {
+   "prior_V1": "2/5",
+   "thr": "2/5",
+   "joint": {
+    "best": "0",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "joint_3steps_U": "0",
+   "joint_closure_mass": "0"
+  },
+  "P5a_tau7/20_frozen": {
+   "prior_V1": "2/5",
+   "thr": "2/5",
+   "joint": {
+    "best": "1/2",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1/2"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1/2"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "joint_3steps_U": "3/2",
+   "joint_closure_mass": "1"
+  },
+  "P5a_tau1/2_x1": {
+   "prior_V1": "2/5",
+   "thr": "1/2",
+   "joint": {
+    "best": "2/5",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "2/5"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "2/5"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "joint_3steps_U": "6/5",
+   "joint_closure_mass": "0"
+  },
+  "P5a_tau1/2_frozen": {
+   "prior_V1": "2/5",
+   "thr": "1/2",
+   "joint": {
+    "best": "1/2",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1/2"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "2/5"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1/2"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "2/5"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "joint_3steps_U": "3/2",
+   "joint_closure_mass": "1"
+  },
+  "P5b_pinning_tau3/10": {
+   "prior_V1": "2/5",
+   "thr": "2/5",
+   "relative_zone": true,
+   "joint": {
+    "best": "0",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   }
+  },
+  "P5b_pinning_tau2/5": {
+   "prior_V1": "2/5",
+   "thr": "2/5",
+   "relative_zone": false,
+   "joint": {
+    "best": "0",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "0"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   }
+  },
+  "P5b_pinning_tau9/20": {
+   "prior_V1": "2/5",
+   "thr": "9/20",
+   "relative_zone": false,
+   "joint": {
+    "best": "1/9",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1/9"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "comb": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "0"
+     ],
+     [
+      "LP",
+      "e",
+      "1"
+     ],
+     [
+      "R",
+      "e",
+      "1"
+     ],
+     [
+      "D",
+      "e",
+      "1/2"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   },
+   "prob": {
+    "best": "1",
+    "items": [
+     [
+      "LP",
+      "u",
+      "1"
+     ],
+     [
+      "R",
+      "u",
+      "1"
+     ],
+     [
+      "D",
+      "u",
+      "1/2"
+     ],
+     [
+      "LP",
+      "e",
+      "1/9"
+     ],
+     [
+      "X",
+      null,
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "r1": {
+  "stats": {
+   "frozen": {
+    "cases": 300,
+    "bound_fail": 0,
+    "extra_refusal": 0,
+    "extra_degrade": 29,
+    "min_ratio": "1/2"
+   },
+   "x1": {
+    "cases": 300,
+    "bound_fail": 35,
+    "extra_refusal": 10,
+    "extra_degrade": 22,
+    "min_ratio": "0"
+   }
+  },
+  "examples": {
+   "x1_bound_fail": [
+    0,
+    "3/16",
+    "5/8",
+    "5/16"
+   ],
+   "x1_extra_refusal": [
+    2,
+    "0",
+    "1",
+    "1"
+   ]
+  },
+  "n_inst": 300
+ },
+ "r2": {
+  "runs": 300,
+  "prob_viol": 0,
+  "comb_mass_nonzero": 0,
+  "gate_runs": 150,
+  "gate_prob_viol_runs": 0
+ },
+ "r3": {
+  "counts": {
+   "inst": 227,
+   "joint_IMM_gap": 75,
+   "comb_IMM_gap": 52,
+   "prob_IMM_gap": 41,
+   "fusion_only_IMM": 10,
+   "max_joint_IMM_gap": "11/12",
+   "max_fusion_only_IMM_gap": "5/12",
+   "joint_OPD_gap": 71,
+   "comb_OPD_gap": 0,
+   "prob_OPD_gap": 53,
+   "fusion_only_OPD": 20,
+   "max_joint_OPD_gap": "2/3",
+   "max_fusion_only_OPD_gap": "5/16",
+   "joint_MENU_gap": 57,
+   "comb_MENU_gap": 0,
+   "prob_MENU_gap": 41,
+   "fusion_only_MENU": 19,
+   "max_joint_MENU_gap": "13/30",
+   "max_fusion_only_MENU_gap": "1/4",
+   "hlp_checked": 681
+  },
+  "max_fusion_only_examples": {
+   "OPD": {
+    "it": 35,
+    "values": {
+     "joint": {
+      "OPT": "29/16",
+      "OPT_MENU": "55/32",
+      "IMM": "3/2",
+      "OPD": "3/2"
+     },
+     "comb": {
+      "OPT": "2",
+      "OPT_MENU": "2",
+      "IMM": "2",
+      "OPD": "2"
+     },
+     "prob": {
+      "OPT": "61/32",
+      "OPT_MENU": "61/32",
+      "IMM": "61/32",
+      "OPD": "61/32"
+     }
+    },
+    "types": [
+     [
+      0,
+      [
+       "b",
+       "c"
+      ]
+     ],
+     [
+      0,
+      [
+       "a"
+      ]
+     ]
+    ],
+    "W": [
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "val": {
+     "a": {
+      "1": 2,
+      "2": 1,
+      "3": 2,
+      "4": 2
+     },
+     "b": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 2
+     },
+     "c": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "cls": {
+     "a": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "b": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "c": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "sec": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 0
+    },
+    "prior": {
+     "1": "3/8",
+     "2": "1/8",
+     "3": "3/8",
+     "4": "1/8"
+    },
+    "tau": "2/3"
+   },
+   "MENU": {
+    "it": 61,
+    "values": {
+     "joint": {
+      "OPT": "7/4",
+      "OPT_MENU": "3/2",
+      "IMM": "3/2",
+      "OPD": "3/2"
+     },
+     "comb": {
+      "OPT": "2",
+      "OPT_MENU": "2",
+      "IMM": "2",
+      "OPD": "2"
+     },
+     "prob": {
+      "OPT": "7/4",
+      "OPT_MENU": "7/4",
+      "IMM": "7/4",
+      "OPD": "7/4"
+     }
+    },
+    "types": [
+     [
+      0,
+      [
+       "b",
+       "c"
+      ]
+     ],
+     [
+      0,
+      [
+       "b"
+      ]
+     ]
+    ],
+    "W": [
+     [
+      "b",
+      "c"
+     ]
+    ],
+    "val": {
+     "a": {
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 2
+     },
+     "b": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 2
+     },
+     "c": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "cls": {
+     "a": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "b": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "c": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "sec": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 1
+    },
+    "prior": {
+     "1": "1/8",
+     "2": "1/4",
+     "3": "3/8",
+     "4": "1/4"
+    },
+    "tau": "3/4"
+   },
+   "IMM": {
+    "it": 377,
+    "values": {
+     "joint": {
+      "OPT": "23/12",
+      "OPT_MENU": "11/6",
+      "IMM": "3/2",
+      "OPD": "11/6"
+     },
+     "comb": {
+      "OPT": "2",
+      "OPT_MENU": "2",
+      "IMM": "2",
+      "OPD": "2"
+     },
+     "prob": {
+      "OPT": "23/12",
+      "OPT_MENU": "23/12",
+      "IMM": "23/12",
+      "OPD": "23/12"
+     }
+    },
+    "types": [
+     [
+      0,
+      [
+       "c",
+       "b"
+      ]
+     ],
+     [
+      0,
+      [
+       "a"
+      ]
+     ]
+    ],
+    "W": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "val": {
+     "a": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1
+     },
+     "b": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0
+     },
+     "c": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "cls": {
+     "a": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1
+     },
+     "b": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "c": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0
+     }
+    },
+    "sec": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 0
+    },
+    "prior": {
+     "1": "1/3",
+     "2": "2/9",
+     "3": "1/9",
+     "4": "1/3"
+    },
+    "tau": "2/3"
+   }
+  }
+ },
+ "r4": {
+  "valid": 1145,
+  "leak": 56,
+  "costly": 0
+ }
+}

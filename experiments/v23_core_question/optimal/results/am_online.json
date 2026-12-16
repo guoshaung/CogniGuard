@@ -1,0 +1,139 @@
+{
+ "note": "structured AM, ideal meter/candidates; global k = n combinatorial constraint only (AM defines no secret prior / probabilistic channel, see OPTIMAL.md section 4)",
+ "test_16_1": {
+  "streams": 306,
+  "IMMEDIATE": {
+   "R1": 198,
+   "R2": 108,
+   "R3": 204
+  },
+  "online_max_benign_no_loss_pooled": {
+   "value": 204.0,
+   "streams": 306,
+   "service_counts": {
+    "R1": 198.0,
+    "R2": 108.0,
+    "R3": 204.0
+   },
+   "deterministic": true
+  },
+  "online_max_total": {
+   "value": 600.0,
+   "streams": 306,
+   "service_counts": {
+    "R1": 297.0,
+    "R2": 6.0,
+    "R3": 297.0
+   },
+   "deterministic": true
+  },
+  "online_max_benign": {
+   "value": 306.0459,
+   "streams": 306,
+   "service_counts": {
+    "R1": 144.0,
+    "R2": 9.0,
+    "R3": 306.0
+   },
+   "deterministic": true
+  },
+  "offline_randomised_no_loss_pooled": {
+   "benign": 216.0,
+   "service": {
+    "R1": 198.0,
+    "R2": 108.0,
+    "R3": 216.0
+   }
+  },
+  "frontier_online": [
+   {
+    "R2_floor_frac_of_IMMEDIATE": 1.0,
+    "online": 204.0
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.75,
+    "online": 233.6470588235294
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.5,
+    "online": 260.38754325259515
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.25,
+    "online": 285.7993079584776
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.0,
+    "online": 302.82352941176475
+   }
+  ]
+ },
+ "dev_5_1": {
+  "streams": 108,
+  "IMMEDIATE": {
+   "R1": 66,
+   "R2": 42,
+   "R3": 72
+  },
+  "online_max_benign_no_loss_pooled": {
+   "value": 71.99999999999999,
+   "streams": 108,
+   "service_counts": {
+    "R1": 65.99999999999999,
+    "R2": 41.999999999999986,
+    "R3": 71.99999999999999
+   },
+   "deterministic": true
+  },
+  "online_max_total": {
+   "value": 204.0,
+   "streams": 108,
+   "service_counts": {
+    "R1": 99.0,
+    "R2": 6.0,
+    "R3": 99.0
+   },
+   "deterministic": true
+  },
+  "online_max_benign": {
+   "value": 108.01620000000001,
+   "streams": 108,
+   "service_counts": {
+    "R1": 45.0,
+    "R2": 9.0,
+    "R3": 108.0
+   },
+   "deterministic": true
+  },
+  "offline_randomised_no_loss_pooled": {
+   "benign": 84.0,
+   "service": {
+    "R1": 66.0,
+    "R2": 42.0,
+    "R3": 84.0
+   }
+  },
+  "frontier_online": [
+   {
+    "R2_floor_frac_of_IMMEDIATE": 1.0,
+    "online": 71.99999999999999
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.75,
+    "online": 84.5
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.5,
+    "online": 94.29166666666666
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.25,
+    "online": 103.04166666666666
+   },
+   {
+    "R2_floor_frac_of_IMMEDIATE": 0.0,
+    "online": 104.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "T1_single_vs_joint": {
+  "comb_only|with_D|with_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "comb_only|with_D|no_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "comb_only|no_D|with_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "comb_only|no_D|no_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "prob_only|with_D|with_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "prob_only|with_D|no_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "prob_only|no_D|with_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "prob_only|no_D|no_X": {
+   "feasible": true,
+   "U*_lb": "1",
+   "U*_ub_float": 1.0
+  },
+  "joint|with_D|with_X": {
+   "feasible": true,
+   "U*_lb": "1/2",
+   "U*_ub_float": 0.5
+  },
+  "joint|with_D|no_X": {
+   "feasible": true,
+   "U*_lb": "1/2",
+   "U*_ub_float": 0.5
+  },
+  "joint|no_D|with_X": {
+   "feasible": true,
+   "U*_lb": "0",
+   "U*_ub_float": 0.0
+  },
+  "joint|no_D|no_X": {
+   "feasible": false,
+   "why": "infeasible: every history pruned"
+  }
+ },
+ "T2_relative_threshold": {
+  "models_tried": 181,
+  "exact_fixed_threshold_plans": 11,
+  "also_satisfy_relative": 11,
+  "argmax_share_invariant": 11
+ },
+ "T3_measurability_nonconvex": {
+  "mixture": {
+   "aa": "1/2",
+   "bb": "1/2"
+  },
+  "marginals": [
+   "1/2",
+   "1/2"
+  ],
+  "mixture_is_measurable": false,
+  "note": "within world y the requesters' outputs must be conditionally independent; P(aa)=1/2 != 1/4"
+ },
+ "T3b_coalition_centralised_vs_measurable": {
+  "centralised_LP": 0.5,
+  "measurable_grid_best": "1/2",
+  "measurable_grid_best_float": 0.5
+ }
+}
