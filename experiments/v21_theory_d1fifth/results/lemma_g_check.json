@@ -1,0 +1,90 @@
+{
+ "part_a": {
+  "instances": 405,
+  "A1_checks": 6421,
+  "A1_fail": 0,
+  "A2_checks": 6178,
+  "A2_fail": 0,
+  "A3_checks": 7072,
+  "A3_viol": 544,
+  "A4_checks": 243,
+  "A4_viol": 54,
+  "max_A3_V1_minus_thr": "1/3"
+ },
+ "part_b": {
+  "G-c_external_state": [
+   {
+    "p": "1/4",
+    "tau": "3/4",
+    "V1_prior": "3/4",
+    "gate_V1_after_X": "1",
+    "gate_V1_after_R": "1",
+    "gate_violation": true,
+    "JS_V1": "3/4"
+   },
+   {
+    "p": "1/2",
+    "tau": "3/4",
+    "V1_prior": "1/2",
+    "gate_V1_after_X": "1",
+    "gate_V1_after_R": "1",
+    "gate_violation": true,
+    "JS_V1": "1/2"
+   },
+   {
+    "p": "3/4",
+    "tau": "3/4",
+    "V1_prior": "3/4",
+    "gate_V1_after_X": "1",
+    "gate_V1_after_R": "1",
+    "gate_violation": true,
+    "JS_V1": "3/4"
+   }
+  ],
+  "G-b_E1": [
+   {
+    "p": "1/4",
+    "tau": "3/4",
+    "V1_A_before": "3/4",
+    "V1_AB_before": "1",
+    "thr_A": "3/4",
+    "V1_A_after": "1",
+    "violation": true
+   },
+   {
+    "p": "1/2",
+    "tau": "2/3",
+    "V1_A_before": "1/2",
+    "V1_AB_before": "1",
+    "thr_A": "2/3",
+    "V1_A_after": "1",
+    "violation": true
+   },
+   {
+    "p": "1/2",
+    "tau": "3/4",
+    "V1_A_before": "1/2",
+    "V1_AB_before": "1",
+    "thr_A": "3/4",
+    "V1_A_after": "1",
+    "violation": true
+   },
+   {
+    "p": "3/4",
+    "tau": "3/4",
+    "V1_A_before": "3/4",
+    "V1_AB_before": "1",
+    "thr_A": "3/4",
+    "V1_A_after": "1",
+    "violation": true
+   }
+  ],
+  "G-a_E1b": {
+   "branch_prob": "7/50",
+   "posterior_S0": "27/35",
+   "thr": "3/4",
+   "violation": true,
+   "history_views_all_le_tau": true
+  }
+ }
+}
