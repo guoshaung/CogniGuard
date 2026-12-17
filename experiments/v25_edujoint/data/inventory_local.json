@@ -1,0 +1,239 @@
+{
+ "raw_dir": "/Users/MBP/Exp/CogniGuard/data/raw",
+ "oulad": {
+  "present": true,
+  "zip_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "files": {
+   "assessments.csv": {
+    "rows": 206,
+    "columns": [
+     "code_module",
+     "code_presentation",
+     "id_assessment",
+     "assessment_type",
+     "date",
+     "weight"
+    ],
+    "bytes": 8211
+   },
+   "courses.csv": {
+    "rows": 22,
+    "columns": [
+     "code_module",
+     "code_presentation",
+     "module_presentation_length"
+    ],
+    "bytes": 526
+   },
+   "studentAssessment.csv": {
+    "rows": 173912,
+    "columns": [
+     "id_assessment",
+     "id_student",
+     "date_submitted",
+     "is_banked",
+     "score"
+    ],
+    "bytes": 5690483
+   },
+   "studentInfo.csv": {
+    "rows": 32593,
+    "columns": [
+     "code_module",
+     "code_presentation",
+     "id_student",
+     "gender",
+     "region",
+     "highest_education",
+     "imd_band",
+     "age_band",
+     "num_of_prev_attempts",
+     "studied_credits",
+     "disability",
+     "final_result"
+    ],
+    "bytes": 3462763
+   },
+   "studentRegistration.csv": {
+    "rows": 32593,
+    "columns": [
+     "code_module",
+     "code_presentation",
+     "id_student",
+     "date_registration",
+     "date_unregistration"
+    ],
+    "bytes": 1132550
+   },
+   "studentVle.csv": {
+    "rows": 10655280,
+    "columns": [
+     "code_module",
+     "code_presentation",
+     "id_student",
+     "id_site",
+     "date",
+     "sum_click"
+    ],
+    "bytes": 453836331
+   },
+   "vle.csv": {
+    "rows": 6364,
+    "columns": [
+     "id_site",
+     "code_module",
+     "code_presentation",
+     "activity_type",
+     "week_from",
+     "week_to"
+    ],
+    "bytes": 270612
+   }
+  },
+  "studentInfo": {
+   "distinct_id_student": 28785,
+   "registrations": 32593,
+   "disability": {
+    "N": 29429,
+    "Y": 3164
+   },
+   "gender": {
+    "M": 17875,
+    "F": 14718
+   },
+   "age_band": {
+    "55<=": 216,
+    "35-55": 9433,
+    "0-35": 22944
+   },
+   "imd_band_missing": 1111,
+   "final_result": {
+    "Pass": 12361,
+    "Withdrawn": 10156,
+    "Fail": 7052,
+    "Distinction": 3024
+   },
+   "modules": {
+    "AAA": 748,
+    "BBB": 7909,
+    "CCC": 4434,
+    "DDD": 6272,
+    "EEE": 2934,
+    "FFF": 7762,
+    "GGG": 2534
+   }
+  },
+  "assessments": {
+   "n": 206,
+   "type": {
+    "TMA": 106,
+    "Exam": 24,
+    "CMA": 76
+   },
+   "weight_values": {
+    "10": 8,
+    "20": 13,
+    "30": 2,
+    "100": 24,
+    "1": 15,
+    "5": 4,
+    "18": 15,
+    "0": 56,
+    "35": 2,
+    "2": 3,
+    "7": 2,
+    "8": 4,
+    "9": 2,
+    "22": 6,
+    "3": 3,
+    "4": 2,
+    "6": 1,
+    "7.5": 1,
+    "12.5": 11,
+    "15": 3,
+    "17.5": 2,
+    "25": 15,
+    "16": 3,
+    "28": 9
+   }
+  },
+  "studentAssessment": {
+   "n": 173912,
+   "score_missing": 173,
+   "is_banked": {
+    "0": 172003,
+    "1": 1909
+   }
+  }
+ },
+ "eedi": {
+  "present": true,
+  "files": {
+   "misconception_mapping.csv": {
+    "rows": 2587,
+    "columns": [
+     "MisconceptionId",
+     "MisconceptionName"
+    ],
+    "bytes": 197808,
+    "sha256": "2b2fd9c031084b11fe486435c823452e5ef1a8edc1fa47ab7fa676ffe141a507"
+   },
+   "sample_submission.csv": {
+    "rows": 9,
+    "columns": [
+     "QuestionId_Answer",
+     "MisconceptionId"
+    ],
+    "bytes": 691,
+    "sha256": "fb5c3bc12305bc1e6485ff2efccbdcf417fbee0409e1141b98bea21b1f45b02f"
+   },
+   "test.csv": {
+    "rows": 3,
+    "columns": [
+     "QuestionId",
+     "ConstructId",
+     "ConstructName",
+     "SubjectId",
+     "SubjectName",
+     "CorrectAnswer",
+     "QuestionText",
+     "AnswerAText",
+     "AnswerBText",
+     "AnswerCText",
+     "AnswerDText"
+    ],
+    "bytes": 1148,
+    "sha256": "1f41378f411b51f2217beee8f3031c7c529867a6b2c1666268020fa3298326fd"
+   },
+   "train.csv": {
+    "rows": 1869,
+    "columns": [
+     "QuestionId",
+     "ConstructId",
+     "ConstructName",
+     "SubjectId",
+     "SubjectName",
+     "CorrectAnswer",
+     "QuestionText",
+     "AnswerAText",
+     "AnswerBText",
+     "AnswerCText",
+     "AnswerDText",
+     "MisconceptionAId",
+     "MisconceptionBId",
+     "MisconceptionCId",
+     "MisconceptionDId"
+    ],
+    "bytes": 711692,
+    "sha256": "31fbea4fdb250fc67a8254aba0764100e89db71a43ea74d2f123ef1c95545187"
+   }
+  },
+  "train": {
+   "questions": 1869,
+   "subjects": 163,
+   "constructs": 757,
+   "labelled_distractors": 4370,
+   "has_student_level_records": false
+  }
+ }
+}

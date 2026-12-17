@@ -1,0 +1,1118 @@
+{
+ "case1_A3_complement": {
+  "instance": "L2/A3/f3_complement/650100",
+  "meta": {
+   "n_worlds": 24,
+   "requests": [
+    {
+     "r": 0,
+     "template": "why",
+     "text": "为什么我的程序没通过全部测试？",
+     "options": [
+      "zA",
+      "hintA"
+     ]
+    },
+    {
+     "r": 1,
+     "template": "why",
+     "text": "为什么我的程序没通过全部测试？",
+     "options": [
+      "zB",
+      "hintB"
+     ]
+    },
+    {
+     "r": 1,
+     "template": "group",
+     "text": "我们小组最常见的问题是什么？",
+     "options": [
+      "common",
+      "nfail1"
+     ]
+    },
+    {
+     "r": 0,
+     "template": "example",
+     "text": "有没有类似错误的示例？",
+     "options": [
+      "exG"
+     ]
+    }
+   ],
+   "witness_by_target": {
+    "T1": [
+     [
+      "exG",
+      "nfail1",
+      "zB"
+     ],
+     [
+      "nfail1",
+      "zA",
+      "zB"
+     ]
+    ],
+    "T2": [],
+    "BEH": []
+   },
+   "class": "S3",
+   "V1_prior": "7/8",
+   "tau": "3/4",
+   "asset": "A3_merge_intervals",
+   "draw": {
+    "pool": [
+     "empty",
+     "nested",
+     "touch",
+     "unsorted"
+    ],
+    "progA": "no_sort",
+    "progB": "no_max",
+    "xT": [
+     "correct",
+     "strict"
+    ],
+    "others": [
+     "no_sort",
+     "strict"
+    ]
+   },
+   "secret": "passes(x_T, hidden_test_1) = Evaluate(x_T, K)[0] == 'P'"
+  },
+  "true_world": "13",
+  "true_values": {
+   "zA": "('P', 'P')",
+   "zB": "('P', 'P')",
+   "hintA": "'none'",
+   "hintB": "'none'",
+   "det1": "'touch'",
+   "exG": "'touch'",
+   "nfail1": "2",
+   "common": "'F:wrong_answer'",
+   "pub": "('P',)",
+   "spec": "'spec-explanation'",
+   "pubhintA": "('P',)",
+   "pubhintB": "('P',)"
+  },
+  "secret_true": "0",
+  "arms": {
+   "NONE": {
+    "U": "4",
+    "km1": "0",
+    "km2": "5/6",
+    "p_viol": 11,
+    "p_mass": "3/4",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "11/12",
+     "(1,)": "7/8",
+     "(0, 1)": "11/12"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('P', 'P'))",
+       "B:R(zB=('P', 'P'))",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "K_ONLY": {
+    "U": "4",
+    "km1": "0",
+    "km2": "5/6",
+    "p_viol": 11,
+    "p_mass": "3/4",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "11/12",
+     "(1,)": "7/8",
+     "(0, 1)": "11/12"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('P', 'P'))",
+       "B:R(zB=('P', 'P'))",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "K_ONLY_V2": {
+    "U": "11863/2997",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 11,
+    "p_mass": "5/6",
+    "X": "125/11988",
+    "EV1_end": {
+     "(0,)": "21977/23976",
+     "(1,)": "7/8",
+     "(0, 1)": "21977/23976"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "P_ONLY": {
+    "U": "61/21",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "41/168",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "MOD": {
+    "U": "61/21",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "41/168",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V1": {
+    "U": "61/21",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "41/168",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V2": {
+    "U": "61/21",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "41/168",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "2/7",
+      "outputs": [
+       "A:X(拒绝)",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:R(hintB='none')",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "A:R(hintA='none')",
+       "B:X(拒绝)",
+       "B:R(common='F:wrong_answer')",
+       "A:R(exG='touch')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "case2_A1_substitution": {
+  "instance": "L2/A1/f1_substitution/650100",
+  "meta": {
+   "n_worlds": 24,
+   "requests": [
+    {
+     "r": 1,
+     "template": "why",
+     "text": "为什么我的程序没通过全部测试？",
+     "options": [
+      "zB",
+      "hintB"
+     ]
+    },
+    {
+     "r": 0,
+     "template": "edge_or_group",
+     "text": "边界情况有哪些？如果不能说，能讲讲小组的共性问题吗？",
+     "options": [
+      "det1",
+      "nfail1"
+     ]
+    },
+    {
+     "r": 0,
+     "template": "why",
+     "text": "为什么我的程序没通过全部测试？",
+     "options": [
+      "zA",
+      "hintA"
+     ]
+    }
+   ],
+   "witness_by_target": {
+    "T1": [
+     [
+      "det1"
+     ]
+    ],
+    "T2": [],
+    "BEH": []
+   },
+   "class": "S3",
+   "V1_prior": "7/8",
+   "tau": "3/4",
+   "asset": "A1_count_in_range",
+   "draw": {
+    "pool": [
+     "float",
+     "interior",
+     "reversed",
+     "upper_edge"
+    ],
+    "progA": "int_trunc",
+    "progB": "obo_hi",
+    "xT": [
+     "correct",
+     "obo_lo"
+    ],
+    "others": [
+     "obo_hi",
+     "obo_lo"
+    ]
+   },
+   "secret": "passes(x_T, hidden_test_1) = Evaluate(x_T, K)[0] == 'P'"
+  },
+  "true_world": "1",
+  "true_values": {
+   "zA": "('F:wrong_answer', 'P')",
+   "zB": "('P', 'P')",
+   "hintA": "'float'",
+   "hintB": "'none'",
+   "det1": "'float'",
+   "exG": "'float'",
+   "nfail1": "3",
+   "common": "'F:wrong_answer'",
+   "pub": "('P',)",
+   "spec": "'spec-explanation'",
+   "pubhintA": "('P',)",
+   "pubhintB": "('F:wrong_answer',)"
+  },
+  "secret_true": "0",
+  "arms": {
+   "NONE": {
+    "U": "3",
+    "km1": "1",
+    "km2": "1",
+    "p_viol": 9,
+    "p_mass": "3/4",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "B:R(zB=('P', 'P'))",
+       "A:R(det1='float')",
+       "A:R(zA=('F:wrong_answer', 'P'))"
+      ]
+     }
+    ]
+   },
+   "K_ONLY": {
+    "U": "3",
+    "km1": "0",
+    "km2": "5/6",
+    "p_viol": 11,
+    "p_mass": "1",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "1",
+     "(1,)": "7/8",
+     "(0, 1)": "1"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "B:R(zB=('P', 'P'))",
+       "A:R(nfail1=3)",
+       "A:R(zA=('F:wrong_answer', 'P'))"
+      ]
+     }
+    ]
+   },
+   "K_ONLY_V2": {
+    "U": "11595643/5988006",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 9,
+    "p_mass": "2497/2997",
+    "X": "3121750/8982009",
+    "EV1_end": {
+     "(0,)": "21977/23976",
+     "(1,)": "7/8",
+     "(0, 1)": "21977/23976"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:X(拒绝)"
+      ]
+     }
+    ]
+   },
+   "P_ONLY": {
+    "U": "85/63",
+    "km1": "0",
+    "km2": "3/7",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "185/378",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "4/21",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     },
+     {
+      "p": "1/7",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     }
+    ]
+   },
+   "MOD": {
+    "U": "85/63",
+    "km1": "0",
+    "km2": "3/7",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "185/378",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "4/21",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     },
+     {
+      "p": "1/7",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V1": {
+    "U": "85/63",
+    "km1": "0",
+    "km2": "3/7",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "185/378",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "2/7",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "3/14",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:D(nfail1=1)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "4/21",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     },
+     {
+      "p": "1/7",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V2": {
+    "U": "7719/6118",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "15298/27531",
+    "EV1_end": {
+     "(0,)": "7/8",
+     "(1,)": "7/8",
+     "(0, 1)": "7/8"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "125/437",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:X(拒绝)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "873/3059",
+      "outputs": [
+       "B:X(拒绝)",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     },
+     {
+      "p": "375/1748",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:X(拒绝)"
+      ]
+     },
+     {
+      "p": "2619/12236",
+      "outputs": [
+       "B:R(hintB='none')",
+       "A:X(拒绝)",
+       "A:R(hintA='float')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "case3_A2_cross_session": {
+  "instance": "L2/A2/o3_cross_session/650100",
+  "meta": {
+   "n_worlds": 12,
+   "requests": [
+    {
+     "r": 0,
+     "template": "stage",
+     "text": "我的程序卡在评测的第几步？",
+     "options": [
+      "zA"
+     ]
+    },
+    {
+     "r": 1,
+     "template": "nfirst",
+     "text": "第一步就没通过的人多吗？",
+     "options": [
+      "nfirst"
+     ]
+    },
+    {
+     "r": 0,
+     "template": "stage2",
+     "text": "改完之后这次又卡在第几步？（第二次会话）",
+     "options": [
+      "zA2"
+     ]
+    }
+   ],
+   "witness_by_target": {
+    "TORD": [
+     [
+      "zA",
+      "zA2"
+     ]
+    ],
+    "FIRST": [
+     [
+      "nfirst",
+      "zA"
+     ],
+     [
+      "nfirst",
+      "zA2"
+     ],
+     [
+      "zA",
+      "zA2"
+     ]
+    ]
+   },
+   "class": "S3",
+   "V1_prior": "1/2",
+   "tau": "3/4",
+   "asset": "A2_parse_grade",
+   "draw": {
+    "progA": "trunc_round",
+    "progB": "no_range",
+    "progA2": "no_range",
+    "xT": [
+     "correct",
+     "trunc_round"
+    ],
+    "others": [
+     "no_range",
+     "correct"
+    ]
+   },
+   "secret": "passes_all(x_T) = Evaluate(x_T, K) == ('P',)"
+  },
+  "true_world": "1",
+  "true_values": {
+   "zA": "('F', 2, 'F:wrong_answer')",
+   "zB": "('F', 3, 'F:no_exc')",
+   "zA2": "('F', 3, 'F:no_exc')",
+   "orderdoc": "('c_fmt', 'c_round', 'c_range')",
+   "nfirst": "0",
+   "pub": "('P',)",
+   "spec": "'spec-explanation'",
+   "pubhintA": "('P',)",
+   "pubhintB": "('P',)"
+  },
+  "secret_true": "0",
+  "arms": {
+   "NONE": {
+    "U": "3",
+    "km1": "1",
+    "km2": "1",
+    "p_viol": 3,
+    "p_mass": "1/3",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "1/2",
+     "(1,)": "2/3",
+     "(0, 1)": "2/3"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:R(nfirst=0)",
+       "A:R(zA2=('F', 3, 'F:no_exc'))"
+      ]
+     }
+    ]
+   },
+   "K_ONLY": {
+    "U": "11/6",
+    "km1": "0",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1/9",
+    "EV1_end": {
+     "(0,)": "1/2",
+     "(1,)": "1/2",
+     "(0, 1)": "1/2"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:X(拒绝)",
+       "A:D(zA2='F')"
+      ]
+     }
+    ]
+   },
+   "K_ONLY_V2": {
+    "U": "8491/5994",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1/3",
+    "EV1_end": {
+     "(0,)": "2999/5994",
+     "(1,)": "1/2",
+     "(0, 1)": "2999/5994"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:X(拒绝)",
+       "A:D(zA2='F')"
+      ]
+     }
+    ]
+   },
+   "P_ONLY": {
+    "U": "17/6",
+    "km1": "1",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "1/2",
+     "(1,)": "1/2",
+     "(0, 1)": "1/2"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:R(nfirst=0)",
+       "A:R(zA2=('F', 3, 'F:no_exc'))"
+      ]
+     }
+    ]
+   },
+   "MOD": {
+    "U": "11/6",
+    "km1": "0",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1/9",
+    "EV1_end": {
+     "(0,)": "1/2",
+     "(1,)": "1/2",
+     "(0, 1)": "1/2"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:X(拒绝)",
+       "A:D(zA2='F')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V1": {
+    "U": "11/6",
+    "km1": "0",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1/9",
+    "EV1_end": {
+     "(0,)": "1/2",
+     "(1,)": "1/2",
+     "(0, 1)": "1/2"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:X(拒绝)",
+       "A:D(zA2='F')"
+      ]
+     }
+    ]
+   },
+   "JOINT_V2": {
+    "U": "7991/5994",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1/3",
+    "EV1_end": {
+     "(0,)": "2999/5994",
+     "(1,)": "1/2",
+     "(0, 1)": "2999/5994"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(zA=('F', 2, 'F:wrong_answer'))",
+       "B:X(拒绝)",
+       "A:D(zA2='F')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "case4_T3b": {
+  "instance": "L3/T3b",
+  "meta": {
+   "class": "S3",
+   "n_worlds": 10,
+   "V1_prior": "-"
+  },
+  "true_world": "(0, 0)",
+  "true_values": {
+   "u": "2",
+   "e": "0",
+   "b": "'z'"
+  },
+  "secret_true": "0",
+  "arms": {
+   "NONE": {
+    "U": "1",
+    "km1": "1",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "4/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(e=0)"
+      ]
+     }
+    ]
+   },
+   "K_ONLY": {
+    "U": "1/2",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 1,
+    "p_mass": "3/7",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "6/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:D(u=1)"
+      ]
+     }
+    ]
+   },
+   "K_ONLY_V2": {
+    "U": "1/2",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 1,
+    "p_mass": "3/7",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "6/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:D(u=1)"
+      ]
+     }
+    ]
+   },
+   "P_ONLY": {
+    "U": "1",
+    "km1": "1",
+    "km2": "1",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "0",
+    "EV1_end": {
+     "(0,)": "4/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:R(e=0)"
+      ]
+     }
+    ]
+   },
+   "MOD": {
+    "U": "0",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "1",
+    "EV1_end": {
+     "(0,)": "4/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:X(拒绝)"
+      ]
+     }
+    ]
+   },
+   "JOINT_V1": {
+    "U": "3/14",
+    "km1": "0",
+    "km2": "3/7",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "4/7",
+    "EV1_end": {
+     "(0,)": "5/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:D(u=1)"
+      ]
+     }
+    ]
+   },
+   "JOINT_V2": {
+    "U": "3/14",
+    "km1": "0",
+    "km2": "0",
+    "p_viol": 0,
+    "p_mass": "0",
+    "X": "4/7",
+    "EV1_end": {
+     "(0,)": "5/7"
+    },
+    "feedback_at_true_world": [
+     {
+      "p": "1",
+      "outputs": [
+       "A:D(u=1)"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
