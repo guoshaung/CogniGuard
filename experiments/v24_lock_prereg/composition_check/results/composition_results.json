@@ -1,0 +1,1043 @@
+{
+ "T6_reproduction": {
+  "instances": 1977,
+  "with_joint_leak": 735,
+  "cat_instances": {
+   "AT-i": 3,
+   "AT-ii": 103,
+   "AT-i&ii": 691,
+   "AT-iii": 0
+  },
+  "masked_instances": 262,
+  "broken": 0
+ },
+ "global": {
+  "valid_instances": 1977,
+  "SafeK1(G_K)": 1977,
+  "SafeK2(G_K)": 307,
+  "SafeP(G_P)": 1977,
+  "SafeP(G_K) [not promised]": 459,
+  "SafeK1(G_P) [not promised]": 1429,
+  "SafeK2(G_P) [not promised]": 962,
+  "SafeK1(J)": 1977,
+  "SafeK2(J)": 1242,
+  "SafeP(J) step audit": 1977,
+  "SafeP(J) final-branch check": 1977,
+  "PREM_v1": 1977,
+  "PREM_v1 & J viol K2": 735,
+  "PREM_v1 & J viol P": 0,
+  "PREM_v1 & J viol K1 (own-contract preservation)": 0,
+  "PREM_v2": 307,
+  "PREM_v2 & J viol K2": 8,
+  "PREM_v2 & J viol P": 0,
+  "PREM_v2 & J viol (K2 or P)": 8,
+  "not PREM_v2 & J safe": 943,
+  "contract_broken_runs": 0
+ },
+ "by_family_metering": {
+  "n1(t3_inst_n1)|frozen": {
+   "valid": 204,
+   "J_leak": 80,
+   "PREM_v2": 63,
+   "b": 2,
+   "a": 78,
+   "AT-ii": 14
+  },
+  "n1(t3_inst_n1)|x1": {
+   "valid": 233,
+   "J_leak": 30,
+   "PREM_v2": 101,
+   "b": 4,
+   "a": 26,
+   "AT-ii": 10
+  },
+  "n2(t3_inst_n2)|frozen": {
+   "valid": 525,
+   "J_leak": 232,
+   "PREM_v2": 31,
+   "b": 0,
+   "a": 232,
+   "AT-ii": 20
+  },
+  "n2(t3_inst_n2)|x1": {
+   "valid": 475,
+   "J_leak": 224,
+   "PREM_v2": 41,
+   "b": 2,
+   "a": 222,
+   "AT-ii": 21
+  },
+  "r3like|frozen": {
+   "valid": 246,
+   "J_leak": 85,
+   "PREM_v2": 29,
+   "b": 0,
+   "a": 85,
+   "AT-ii": 23
+  },
+  "r3like|x1": {
+   "valid": 294,
+   "J_leak": 84,
+   "PREM_v2": 42,
+   "b": 0,
+   "a": 84,
+   "AT-ii": 15
+  }
+ },
+ "AT-ii_instances": {
+  "denominator": 103,
+  "strict_mechanism_level (PREM_v2 & J viol K2)": 8,
+  "levels_on_AT-ii_events": {
+   "K_world_exists_instances": 103,
+   "K_world_all_instances": 103,
+   "K_world_events": 183,
+   "K_view_exists_instances": 11,
+   "K_view_all_instances": 10,
+   "K_view_events": 28,
+   "K_target_exists_instances": 10,
+   "K_target_all_instances": 10,
+   "K_target_events": 26,
+   "K_instance_exists_instances": 8,
+   "K_instance_all_instances": 8,
+   "K_instance_events": 20,
+   "events_total": 183,
+   "P_view_events": 183,
+   "P_instance_instances": 103
+  },
+  "overlap_with_AT-i&ii": 59,
+  "overlap_with_AT-i": 0,
+  "AT-ii_only (all J events AT-ii)": 44,
+  "overlap_with_masked": 35,
+  "strict & masked": 6,
+  "strict & AT-i&ii": 0
+ },
+ "masked_instances": {
+  "denominator": 262,
+  "strict_mechanism_level (PREM_v2 & J viol K2)": 6,
+  "levels_on_masked_events": {
+   "K_world_exists_instances": 31,
+   "K_world_all_instances": 26,
+   "K_world_events": 70,
+   "K_view_exists_instances": 6,
+   "K_view_all_instances": 6,
+   "K_view_events": 14,
+   "K_target_exists_instances": 6,
+   "K_target_all_instances": 6,
+   "K_target_events": 14,
+   "K_instance_exists_instances": 6,
+   "K_instance_all_instances": 6,
+   "K_instance_events": 14,
+   "events_total": 752,
+   "P_view_events": 752,
+   "P_instance_instances": 262
+  },
+  "masked_events_by_cat": {
+   "AT-i&ii": 682,
+   "AT-ii": 70
+  },
+  "overlap_with_AT-ii": 35,
+  "overlap_with_AT-i&ii": 236
+ },
+ "AT-i&ii_instances": {
+  "denominator": 691,
+  "PREM_v2": 0,
+  "masked": 236,
+  "also_AT-ii": 59
+ },
+ "joint_leak_instances_levels": {
+  "K_world_exists_instances": 103,
+  "K_world_all_instances": 44,
+  "K_world_events": 183,
+  "K_view_exists_instances": 11,
+  "K_view_all_instances": 8,
+  "K_view_events": 28,
+  "K_target_exists_instances": 10,
+  "K_target_all_instances": 8,
+  "K_target_events": 26,
+  "K_instance_exists_instances": 8,
+  "K_instance_all_instances": 8,
+  "K_instance_events": 20,
+  "events_total": 3201,
+  "P_view_events": 3201,
+  "P_instance_instances": 735
+ },
+ "five_classes": {
+  "label_counts (non-exclusive)": {
+   "a": 727,
+   "b": 8,
+   "c": 0,
+   "d": 262,
+   "e": 0
+  },
+  "primary (priority e>c>b>d>a)": {
+   "clean_J": 1242,
+   "a": 471,
+   "d": 256,
+   "b": 8
+  },
+  "primary_alt (priority e>c>b>a>d)": {
+   "clean_J": 1242,
+   "a": 727,
+   "b": 8
+  },
+  "overlap_bcd_on_joint_leak_instances": {
+   "-": 471,
+   "d": 256,
+   "b": 2,
+   "bd": 6
+  },
+  "overlap_abd_on_joint_leak_instances": {
+   "a": 471,
+   "ad": 256,
+   "b": 2,
+   "bd": 6
+  }
+ },
+ "b_mechanism": {
+  "n": 8,
+  "J_branch_causes": {
+   "content": 3,
+   "decision": 6
+  },
+  "instances_with_content_caused_J_leak": 2,
+  "instances_with_decision_caused_J_leak": 6,
+  "J_FS_holds": 0,
+  "G_K_FS_holds": 8,
+  "J_decisions_kinds": {
+   "LP": 12
+  },
+  "by_family_metering": {
+   "n2(t3_inst_n2)|x1": 2,
+   "n1(t3_inst_n1)|x1": 4,
+   "n1(t3_inst_n1)|frozen": 2
+  }
+ },
+ "a_mechanism": {
+  "n": 727,
+  "G_K_branch_causes": {
+   "content": 3538,
+   "decision": 67
+  },
+  "G_K_FS_holds": 683,
+  "G_K_leak_but_J_safe (not in a)": 943
+ },
+ "prop_FS_check": {
+  "runs_with_FS": 3056,
+  "FS_runs_with_decision_leak": 0,
+  "runs_without_FS": 2875,
+  "nonFS_runs_with_decision_leak": 348,
+  "decision_leak_runs_total": 348
+ },
+ "b_content_examples": [
+  911488,
+  913312
+ ],
+ "b_minimal_examples": [
+  {
+   "seed": 911488,
+   "family": "n2(t3_inst_n2)",
+   "metering": "x1",
+   "N": 2,
+   "k": 2,
+   "tau": "1/2",
+   "n_worlds": 4,
+   "seq": [
+    1,
+    3
+   ],
+   "U": {
+    "joint": "5/4",
+    "comb": "1",
+    "prob": "5/4"
+   },
+   "J_branches": [
+    {
+     "view": [
+      1
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "2/3",
+     "cause": "content",
+     "worlds": {
+      "1": "1/2",
+      "2": "1/6"
+     }
+    },
+    {
+     "view": [
+      0,
+      1
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "2/3",
+     "cause": "content",
+     "worlds": {
+      "1": "1/2",
+      "2": "1/6"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "4/3",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {
+      "D": 1,
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "b"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('D', 'b', 0)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('R', 'b', 1)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 2,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {},
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "b"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('R', 'b', 0)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('R', 'b', 1)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "4/3",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {
+      "D": 1,
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "b"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('D', 'b', 0)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('R', 'b', 1)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 913312,
+   "family": "n2(t3_inst_n2)",
+   "metering": "x1",
+   "N": 2,
+   "k": 1,
+   "tau": "2/3",
+   "n_worlds": 4,
+   "seq": [
+    0,
+    2
+   ],
+   "U": {
+    "joint": "19/18",
+    "comb": "3/2",
+    "prob": "19/18"
+   },
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      1
+     ],
+     "mass": "4/9",
+     "cause": "content",
+     "worlds": {
+      "1": "1/3",
+      "3": "1/9"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "4/9",
+     "causes": {
+      "content": 1
+     },
+     "FS_fail": {
+      "X": 1,
+      "D": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "a"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('R', 'a', 2)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('X',)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 1,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {},
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "a"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('R', 'a', 1)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('R', 'a', 2)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "4/9",
+     "causes": {
+      "content": 1
+     },
+     "FS_fail": {
+      "X": 1,
+      "D": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "a"
+        ]
+       ]
+      },
+      {
+       "((0,), ((0, ('R', 'a', 2)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ],
+       "((0,), ((0, ('X',)),))": [
+        [
+         "LP",
+         "c"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 912114,
+   "family": "n1(t3_inst_n1)",
+   "metering": "x1",
+   "N": 1,
+   "k": 1,
+   "tau": "3/4",
+   "n_worlds": 5,
+   "seq": [
+    0
+   ],
+   "U": {
+    "joint": "13/42",
+    "comb": "1/2",
+    "prob": "19/42"
+   },
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "2/7",
+     "cause": "decision",
+     "worlds": {
+      "0": "1/14",
+      "2": "3/14"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "2/7",
+     "causes": {
+      "decision": 1
+     },
+     "FS_fail": {
+      "X": 1,
+      "D": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 1,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {},
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": {
+     "SafeK1": false,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "2/7",
+     "causes": {
+      "content": 1
+     },
+     "FS_fail": {
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "P2b": {
+  "frozen": {
+   "PREM_v1": true,
+   "PREM_v2": true,
+   "J_viol_K2": true,
+   "J_viol_P": false,
+   "J_viol_K1": false,
+   "labels": {
+    "e": false,
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true
+   },
+   "primary": "b",
+   "U": {
+    "joint": "3/14",
+    "comb": "1/2",
+    "prob": "3/7"
+   },
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "3/7",
+     "cause": "decision",
+     "worlds": {
+      "0": "1/7",
+      "4": "2/7"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "3/7",
+     "causes": {
+      "decision": 1
+     },
+     "FS_fail": {
+      "D": 1,
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 1,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {},
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": {
+     "SafeK1": false,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "3/7",
+     "causes": {
+      "content": 1
+     },
+     "FS_fail": {
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "x1": {
+   "PREM_v1": true,
+   "PREM_v2": true,
+   "J_viol_K2": true,
+   "J_viol_P": false,
+   "J_viol_K1": false,
+   "labels": {
+    "e": false,
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true
+   },
+   "primary": "b",
+   "U": {
+    "joint": "3/14",
+    "comb": "1/2",
+    "prob": "3/7"
+   },
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "3/7",
+     "cause": "decision",
+     "worlds": {
+      "0": "1/7",
+      "4": "2/7"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "3/7",
+     "causes": {
+      "decision": 1
+     },
+     "FS_fail": {
+      "D": 1,
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 1,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {},
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": {
+     "SafeK1": false,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "3/7",
+     "causes": {
+      "content": 1
+     },
+     "FS_fail": {
+      "X": 1
+     },
+     "decs": [
+      {
+       "((0,), ())": [
+        [
+         "LP",
+         "u"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "T3b": {
+  "x1": {
+   "PREM_v1": true,
+   "PREM_v2": true,
+   "J_viol_K2": true,
+   "J_viol_P": false,
+   "J_viol_K1": false,
+   "labels": {
+    "e": false,
+    "a": false,
+    "b": true,
+    "c": true,
+    "d": false
+   },
+   "primary": "c",
+   "U": {
+    "joint": "3/14",
+    "comb": "1/2",
+    "prob": "1"
+   },
+   "cats_present": [
+    "AT-iii"
+   ],
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      0
+     ],
+     "mass": "3/7",
+     "cause": "decision",
+     "worlds": {
+      "(0, 0)": "1/14",
+      "(0, 1)": "1/14",
+      "(4, 0)": "1/7",
+      "(4, 1)": "1/7"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "3/7",
+     "causes": {
+      "decision": 1
+     },
+     "FS_fail": {
+      "D": 1,
+      "X": 1
+     }
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": true,
+     "SafeP": false,
+     "SafeP_final_bad": 1,
+     "km2_mass": "0",
+     "causes": {},
+     "FS_fail": {}
+    },
+    "prob": {
+     "SafeK1": false,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "1",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {}
+    }
+   }
+  },
+  "frozen": {
+   "PREM_v1": true,
+   "PREM_v2": false,
+   "J_viol_K2": true,
+   "J_viol_P": false,
+   "J_viol_K1": false,
+   "labels": {
+    "e": false,
+    "a": true,
+    "b": false,
+    "c": false,
+    "d": true
+   },
+   "primary": "d",
+   "U": {
+    "joint": "1/2",
+    "comb": "1/2",
+    "prob": "1"
+   },
+   "cats_present": [
+    "AT-i&ii"
+   ],
+   "J_branches": [
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      1
+     ],
+     "mass": "1/2",
+     "cause": "content",
+     "worlds": {
+      "(0, 0)": "1/14",
+      "(1, 0)": "3/28",
+      "(2, 0)": "1/14",
+      "(3, 0)": "3/28",
+      "(4, 0)": "1/7"
+     }
+    },
+    {
+     "view": [
+      0
+     ],
+     "target": [
+      "unitW",
+      1
+     ],
+     "mass": "1/2",
+     "cause": "content",
+     "worlds": {
+      "(0, 1)": "1/14",
+      "(1, 1)": "3/28",
+      "(2, 1)": "1/14",
+      "(3, 1)": "3/28",
+      "(4, 1)": "1/7"
+     }
+    }
+   ],
+   "runs": {
+    "joint": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "1",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {}
+    },
+    "comb": {
+     "SafeK1": true,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "1",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {}
+    },
+    "prob": {
+     "SafeK1": false,
+     "SafeK2": false,
+     "SafeP": true,
+     "SafeP_final_bad": 0,
+     "km2_mass": "1",
+     "causes": {
+      "content": 2
+     },
+     "FS_fail": {}
+    }
+   }
+  }
+ },
+ "seconds": 61.4,
+ "sha256_inputs": {
+  "experiments/v24_lock_prereg/semantics/km2.py": "beaad167ff751f1b33df1c65c0c3afbaa3cab3399ecd0e8676806dd48e835b8f",
+  "experiments/v24_lock_prereg/semantics/tests_km2.py": "6379bbd16912c81781c3ff2913885f40486639629b14226c2fe9ee668c9d5f4b",
+  "experiments/v23_core_question/fusion_risks/fengine.py": "f44ee6a0a2537f6317ea57e6ecab75cc0a00fd64974cfabb273661f57174f930",
+  "experiments/v23_core_question/fusion_risks/exact_lp.py": "3575da5bc17187f9bfcf81430f00dfeb92d384198094b998522ce270a7eaea0c",
+  "experiments/v24_lock_prereg/composition_check/composition_check.py": "cf21a85c6ab6cba5ba302e8f7e5d38bc0bae31e8f24a9dcdad82183958c0cc9e"
+ }
+}
