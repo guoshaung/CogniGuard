@@ -1,0 +1,1017 @@
+{
+ "summary": {
+  "per_scenario": {
+   "S-P": {
+    "steps": 4,
+    "tree_km2_viol": 0,
+    "full_coalition_info": 0,
+    "infosets": 8,
+    "menu_items": 27,
+    "deleted_items": 0,
+    "infosets_with_deletion": 0,
+    "d_items": 7,
+    "d_singleton_class": 4,
+    "d_view_pins_unit": 4,
+    "lp_items": 8,
+    "lp_not_content_only": 2,
+    "lp_x_mass_varies": 2,
+    "phi_pairs": 52,
+    "phi_diff": 6,
+    "choice_checked": 8,
+    "choice_diff": 0,
+    "imm_checked": 8,
+    "imm_diff_from_opd": 0
+   },
+   "S-J": {
+    "steps": 2,
+    "tree_km2_viol": 0,
+    "full_coalition_info": 0,
+    "infosets": 2,
+    "menu_items": 6,
+    "deleted_items": 0,
+    "infosets_with_deletion": 0,
+    "d_items": 1,
+    "d_singleton_class": 1,
+    "d_view_pins_unit": 1,
+    "lp_items": 2,
+    "lp_not_content_only": 1,
+    "lp_x_mass_varies": 1,
+    "phi_pairs": 11,
+    "phi_diff": 0,
+    "choice_checked": 2,
+    "choice_diff": 0,
+    "imm_checked": 2,
+    "imm_diff_from_opd": 0
+   },
+   "S-C": {
+    "steps": 2,
+    "tree_km2_viol": 0,
+    "full_coalition_info": 0,
+    "infosets": 2,
+    "menu_items": 7,
+    "deleted_items": 0,
+    "infosets_with_deletion": 0,
+    "d_items": 3,
+    "d_singleton_class": 0,
+    "d_view_pins_unit": 0,
+    "lp_items": 2,
+    "lp_not_content_only": 0,
+    "lp_x_mass_varies": 0,
+    "phi_pairs": 16,
+    "phi_diff": 4,
+    "choice_checked": 2,
+    "choice_diff": 0,
+    "imm_checked": 2,
+    "imm_diff_from_opd": 0
+   },
+   "S-3": {
+    "steps": 4,
+    "tree_km2_viol": 0,
+    "full_coalition_info": 0,
+    "infosets": 5,
+    "menu_items": 13,
+    "deleted_items": 0,
+    "infosets_with_deletion": 0,
+    "d_items": 4,
+    "d_singleton_class": 1,
+    "d_view_pins_unit": 1,
+    "lp_items": 3,
+    "lp_not_content_only": 0,
+    "lp_x_mass_varies": 0,
+    "phi_pairs": 25,
+    "phi_diff": 6,
+    "choice_checked": 5,
+    "choice_diff": 0,
+    "imm_checked": 5,
+    "imm_diff_from_opd": 0
+   }
+  },
+  "total": {
+   "steps": 12,
+   "tree_km2_viol": 0,
+   "full_coalition_info": 0,
+   "infosets": 17,
+   "menu_items": 53,
+   "deleted_items": 0,
+   "infosets_with_deletion": 0,
+   "d_items": 15,
+   "d_singleton_class": 6,
+   "d_view_pins_unit": 6,
+   "lp_items": 15,
+   "lp_not_content_only": 3,
+   "lp_x_mass_varies": 3,
+   "phi_pairs": 104,
+   "phi_diff": 16,
+   "choice_checked": 17,
+   "choice_diff": 0,
+   "imm_checked": 17,
+   "imm_diff_from_opd": 0
+  }
+ },
+ "runs": [
+  {
+   "label": "S-P",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "n_worlds": 512,
+   "steps": [
+    {
+     "requester": "A",
+     "unit": "q1",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q1",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 11,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 'VANTA-4471')"
+    },
+    {
+     "requester": "A",
+     "unit": "r1",
+     "n_infosets": 4,
+     "infoset_rows": [
+      {
+       "infoset_size": 128,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      },
+      {
+       "infoset_size": 128,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      },
+      {
+       "infoset_size": 128,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      },
+      {
+       "infoset_size": 128,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 1)"
+    },
+    {
+     "requester": "B",
+     "unit": "q2",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        },
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q2",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 4,
+       "phi_pairs": 5,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('D', 0)"
+    },
+    {
+     "requester": "B",
+     "unit": "r2",
+     "n_infosets": 2,
+     "infoset_rows": [
+      {
+       "infoset_size": 256,
+       "menu": [
+        "LP",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [],
+       "lp": [
+        {
+         "unit": "r2",
+         "content_only": false,
+         "x_mass_constant": false,
+         "x_mass_values": [
+          "0",
+          "1"
+         ]
+        }
+       ],
+       "phi_diff": 1,
+       "phi_pairs": 4,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      },
+      {
+       "infoset_size": 256,
+       "menu": [
+        "LP",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [],
+       "lp": [
+        {
+         "unit": "r2",
+         "content_only": false,
+         "x_mass_constant": false,
+         "x_mass_values": [
+          "0",
+          "1"
+         ]
+        }
+       ],
+       "phi_diff": 1,
+       "phi_pairs": 4,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('X',)"
+    }
+   ],
+   "wall_s": 4.6
+  },
+  {
+   "label": "S-J",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "n_worlds": 512,
+   "steps": [
+    {
+     "requester": "A",
+     "unit": "r1",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 1)"
+    },
+    {
+     "requester": "B",
+     "unit": "r2",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [],
+       "lp": [
+        {
+         "unit": "r2",
+         "content_only": false,
+         "x_mass_constant": false,
+         "x_mass_values": [
+          "0",
+          "1"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 4,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 1)"
+    }
+   ],
+   "wall_s": 2.0
+  },
+  {
+   "label": "S-C",
+   "learners": [
+    "A",
+    "B"
+   ],
+   "n_worlds": 512,
+   "steps": [
+    {
+     "requester": "A",
+     "unit": "q1",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q1",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 11,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 'VANTA-4471')"
+    },
+    {
+     "requester": "B",
+     "unit": "q2",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        },
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q2",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 4,
+       "phi_pairs": 5,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('D', 0)"
+    }
+   ],
+   "wall_s": 2.4
+  },
+  {
+   "label": "S-3",
+   "learners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "n_worlds": 512,
+   "steps": [
+    {
+     "requester": "A",
+     "unit": "q1",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q1",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 11,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 'VANTA-4471')"
+    },
+    {
+     "requester": "B",
+     "unit": "r1",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "R",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "r1",
+         "n_values_infoset": 2,
+         "class_sizes": {
+          "0": 1,
+          "1": 1
+         },
+         "singleton_class_used": true,
+         "view_branch_pins_unit": true
+        }
+       ],
+       "lp": [
+        {
+         "unit": "r1",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 0,
+       "phi_pairs": 7,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        1.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        1.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('R', 1)"
+    },
+    {
+     "requester": "C",
+     "unit": "q2",
+     "n_infosets": 1,
+     "infoset_rows": [
+      {
+       "infoset_size": 512,
+       "menu": [
+        "LP",
+        "D",
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        },
+        {
+         "unit": "q2",
+         "n_values_infoset": 4,
+         "class_sizes": {
+          "0": 2,
+          "1": 2
+         },
+         "singleton_class_used": false,
+         "view_branch_pins_unit": false
+        }
+       ],
+       "lp": [
+        {
+         "unit": "q2",
+         "content_only": true,
+         "x_mass_constant": true,
+         "x_mass_values": [
+          "0"
+         ]
+        }
+       ],
+       "phi_diff": 4,
+       "phi_pairs": 5,
+       "choice_same": true,
+       "frozen_choice": [
+        "LP",
+        0,
+        0.5
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "LP",
+        0,
+        0.5
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "LP",
+     "actual_output": "('D', 0)"
+    },
+    {
+     "requester": "C",
+     "unit": "r2",
+     "n_infosets": 2,
+     "infoset_rows": [
+      {
+       "infoset_size": 256,
+       "menu": [
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [],
+       "lp": [],
+       "phi_diff": 1,
+       "phi_pairs": 1,
+       "choice_same": true,
+       "frozen_choice": [
+        "X",
+        -1,
+        0.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "X",
+        -1,
+        0.0
+       ]
+      },
+      {
+       "infoset_size": 256,
+       "menu": [
+        "X"
+       ],
+       "deleted": [],
+       "d_singleton": [],
+       "lp": [],
+       "phi_diff": 1,
+       "phi_pairs": 1,
+       "choice_same": true,
+       "frozen_choice": [
+        "X",
+        -1,
+        0.0
+       ],
+       "imm_same_as_opd": true,
+       "imm_choice": [
+        "X",
+        -1,
+        0.0
+       ]
+      }
+     ],
+     "tree_km2_violations": [],
+     "full_coalition_km2_violations_info": 0,
+     "actual_item": "X",
+     "actual_output": "('X',)"
+    }
+   ],
+   "wall_s": 7.0
+  }
+ ]
+}
