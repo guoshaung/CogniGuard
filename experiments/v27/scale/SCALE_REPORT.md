@@ -1,3 +1,5 @@
+VALIDATED: yes
+
 # SCALE_REPORT：浮点 LP 求解 + 精确有理数复核（v27 加速版）
 
 **VALIDATED: yes**。四条标准都满足：
