@@ -128,8 +128,10 @@ def main():
                            "contract_fail": sum(r["contract_fail"] for r in rs.values()),
                            "invariant_breaks": sum(r["invariant_breaks"] for r in rs.values()),
                            "cert_fail": sum(r["cert_fail"] for r in rs.values()),
-                           "J1_pass": (km2 == 0 if not m.startswith("P|") else True)
-                           and (pv == 0 if not m.startswith("K2|") else True),
+                           # J1/J1' 只约束新版 J2/K2/P 组；J1|* 是 KM-v1 控制器在 KM-v2 下的审计（M4/J4 口径），不适用
+                           "J1_pass": "n/a (KM-v1 controller)" if m.startswith("J1|") else
+                           ((km2 == 0 if not m.startswith("P|") else True)
+                            and (pv == 0 if not m.startswith("K2|") else True)),
                            "cpu_h": round(sum(r["cpu_s"] for r in rs.values()) / 3600, 3)})
             mean, lo, hi = boot(seed_avg({k: float(F(r["U_x_mean"])) for k, r in rs.items()}), args.boot, rng)
             util.append({"family": fam, "method": m, "n_units": len(rs), "n_seeds": len({s for s, _ in rs}),
