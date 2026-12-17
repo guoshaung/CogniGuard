@@ -1,0 +1,28 @@
+% 生成：export_dev.py（草稿，未写入论文）
+\begin{table}[!t]
+\centering
+\caption{Safety and utility of the four strictly paired methods on the development set (development instances, not a formal experiment; exact audit, zero tolerance).}
+\label{tab:dev4}
+\footnotesize
+\begin{tabular}{ll r rrr rr r}
+\toprule
+Set & Method & Inst. & KM-v2 viol. inst. & KM-v2 viol. mass (mean) & Posterior viol. inst. & Utility / step & Refusal share & Utility ratio (KM2/KM1) \\
+\midrule
+V25 & KM1-IMM & 50 & 32 & 0.278 & 0 & 0.737 & 0.176 & -- \\
+V25 & KM1-OPD & 50 & 35 & 0.291 & 0 & 0.744 & 0.174 & -- \\
+V25 & KM2-IMM & 50 & 0 & 0.000 & 0 & 0.712 & 0.204 & 0.969 \\
+V25 & KM2-OPD & 50 & 0 & 0.000 & 0 & 0.712 & 0.204 & 0.961 \\
+\midrule
+NEW & KM1-IMM & 200 & 129 & 0.191 & 0 & 0.775 & 0.158 & -- \\
+NEW & KM1-OPD & 200 & 135 & 0.209 & 0 & 0.775 & 0.161 & -- \\
+NEW & KM2-IMM & 200 & 0 & 0.000 & 0 & 0.744 & 0.187 & 0.958 \\
+NEW & KM2-OPD & 200 & 0 & 0.000 & 0 & 0.744 & 0.187 & 0.959 \\
+\midrule
+ALL & KM1-IMM & 265 & 176 & 0.223 & 0 & 0.746 & 0.172 & -- \\
+ALL & KM1-OPD & 265 & 185 & 0.239 & 0 & 0.747 & 0.174 & -- \\
+ALL & KM2-IMM & 265 & 0 & 0.000 & 0 & 0.711 & 0.210 & 0.944 \\
+ALL & KM2-OPD & 265 & 0 & 0.000 & 0 & 0.711 & 0.210 & 0.944 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\parbox{\linewidth}{\scriptsize Note: V25 are the 50 v25 development instances; NEW are the independent development seeds 680000--680199; constructed cases (COMP, CONS) are in the CSV. The KM-v1 audit of the KM-v1 methods is 0 throughout, so all their KM-v2 violations fall in the blind spot of the KM-v1 audit.}
+\end{table}

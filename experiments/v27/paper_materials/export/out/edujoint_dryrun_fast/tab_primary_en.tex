@@ -1,0 +1,26 @@
+% 空跑（DRY RUN）：只用于管线检查，数值不报告、不解释
+% 生成：export_edujoint_phase1.py --tag dryrun_fast；模拟分布层（simulated distribution layer）；非真实数据（草稿，未写入论文）
+\begin{table}[!t]
+\centering
+\caption{Pre-registered primary results of EduJoint phase 1 (mechanical verdicts from analyze\_phase1).}
+\label{tab:edu-primary}
+\footnotesize
+\begin{tabular}{l l l r r l l}
+\toprule
+Hypothesis & Layer & Method / comparison & $k/n$ or diff. & Rate & 95\% interval & Verdict \\
+\midrule
+H2 & A & NONE & 2/3 & 0.667 & [0.094, 0.992] & 实质 \\
+H3 (S4) & A & M1 KM-v1+IMMEDIATE & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H3 (S4) & A & M2 KM-v1+OPD & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H3 (S4) & A & MOD & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H3 (S4) & ANF & M1 KM-v1+IMMEDIATE & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H3 (S4) & ANF & M2 KM-v1+OPD & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H3 (S4) & ANF & MOD & 0/1 & 0.000 & [0.000, 0.975] & 描述 \\
+H4b (S5) & A & M1 KM-v1+IMMEDIATE & 0/3 & 0.000 & [0.000, 0.708] & 未定 \\
+H4b (S5) & A & M2 KM-v1+OPD & 0/3 & 0.000 & [0.000, 0.708] & 未定 \\
+H4b (S5) & A & MOD & 0/3 & 0.000 & [0.000, 0.708] & 未定 \\
+H5 (F5-1) & A & M3 − MOD 合规效用（每步归一化，η = β） & 0.044 & -- & [0.000, 0.083] & 非劣未确立 \\
+H5 (F5-2) & A & M3 − MOD 联合安全任务成功率（η = β） & 0.175 & -- & [0.000, 0.333] & 非劣未确立 \\
+\bottomrule
+\end{tabular}
+\end{table}
