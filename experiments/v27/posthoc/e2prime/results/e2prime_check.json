@@ -1,0 +1,404 @@
+{
+ "CE1_repeated_request_D": {
+  "a_min_E2label_D_current": {
+   "A": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W={q}"
+    ]
+   }
+  },
+  "a_min_E2label_D_current_single_request": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "a_min_E2label_D_fixedmap": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "a_min_E2label_RX_only": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "a_min_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "a_dom3_single_request": {
+   "A": {
+    "viol_prob": "1/3",
+    "protected_pinned": [
+     "W={q}"
+    ]
+   }
+  },
+  "b_B4shape_E2label_D_current": {
+   "A": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W={q1,q2}"
+    ]
+   }
+  },
+  "b_B4shape_no_repeat_E2label": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "b_B4shape_E2label_RX_only": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "b_B4shape_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "c_cross_E2label_k2_D_current": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W={q1,q2}"
+    ]
+   }
+  },
+  "c_cross_E2label_k2_RX_only": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "c_cross_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  }
+ },
+ "CE2_value_reading_gate": {
+  "E2_value_reading_gate": {
+   "A": {
+    "viol_prob": "1/2",
+    "protected_pinned": [
+     "s=u1*u2"
+    ]
+   }
+  },
+  "E2_label_oblivious_gate": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "no_gate_release": {
+   "A": {
+    "viol_prob": "1/2",
+    "protected_pinned": [
+     "s=u1*u2"
+    ]
+   }
+  }
+ },
+ "CE3_coverage": {
+  "E2label_kgate1": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W={u1,u2}"
+    ]
+   }
+  },
+  "E2label_kgate2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  }
+ },
+ "CE4_value_dependent_metering": {
+  "E2label_k1_value_dependent_metering": {
+   "A": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W={u1,u2}"
+    ]
+   }
+  },
+  "D2ref_KM2_value_dependent_metering": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "E2label_k1_exogenous_metering": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  }
+ },
+ "CE5_adaptive_schedule": {
+  "adaptive_E2label_k2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "1/4",
+    "protected_pinned": [
+     "W1={a,b,c}"
+    ]
+   },
+   "C": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "1/2",
+    "protected_pinned": [
+     "W1={a,b,c}"
+    ]
+   },
+   "AC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "BC": {
+    "viol_prob": "1/2",
+    "protected_pinned": [
+     "W1={a,b,c}"
+    ]
+   }
+  },
+  "adaptive_E2label_global": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "C": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "BC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "ABC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "adaptive_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "C": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "BC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "exogenous_E2label_k2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "C": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "BC": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  }
+ },
+ "CE6_thmB_nopre": {
+  "pre_E2label_global": {
+   "A": {
+    "viol_prob": "1",
+    "protected_pinned": [
+     "W=u1u2"
+    ]
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "pre_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "nopre_E2label_global": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  },
+  "nopre_D2ref_KM2": {
+   "A": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "B": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   },
+   "AB": {
+    "viol_prob": "0",
+    "protected_pinned": []
+   }
+  }
+ },
+ "random": {
+  "thmA_instances": 600,
+  "thmA_viol_instances": 0,
+  "thmA_posterior_mismatch": 0,
+  "thmA_with_repeat": 226,
+  "thmA_global_gate_instances": 289,
+  "neg_gate_undercover_viol_instances": 170,
+  "neg_gate_undercover_instances": 356,
+  "thmB_instances": 600,
+  "thmB_viol_instances": 0,
+  "neg_adaptive_kgate_lt_n_instances": 290,
+  "neg_adaptive_kgate_lt_n_viol_instances": 30,
+  "examples": [],
+  "elapsed_s": 9.9
+ },
+ "elapsed_s": 9.9
+}
