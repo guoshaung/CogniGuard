@@ -38,7 +38,9 @@ RAW = Path("/Users/MBP/Exp/CogniGuard/.project/raw_v29")
 SEGMENTS = {"A": (703000, 703999), "ANF": (704000, 704499)}
 DRY = (680220, 680239)
 TAUS = (F(1, 2), F(3, 4))
-ARMS = ["NONE", "K2|IMM", "P|IMM", "MOD", "J1|IMM", "J2|IMM", "CG-A", "CG-B", "CG-C"]
+ARMS = ["NONE", "K2|IMM", "P|IMM", "MOD", "J1|IMM", "J2|IMM", "CG-A", "CG-B", "CG-C", "GP-C"]
+GP_CK_AUDIT_SEEDS = 100          # GP-CK runs on the first 100 main-segment seeds (tree-equality audit vs CG-C)
+NEG_CTRL_SEEDS = 20              # ALLX / NOINFO negative controls on the first 20 main-segment seeds (metric audit)
 PREREG = HERE / "PREREG_V29.md"
 PREREG_SHA = HERE / "PREREG_V29.sha256"
 
@@ -66,8 +68,14 @@ def make_instance(layer, seed, tau, dry):
 
 
 def run_arm(inst, arm):
+    if arm in ("ALLX", "NOINFO"):
+        trees = EV.const_trees(inst, CG.XOUT if arm == "ALLX" else ("N", "noinfo", 0))
+        return {"km2_mass": None, "p_mass": None, "contract_ok": None}, {"trees": trees}, {}
     if arm.startswith("CG-"):
         rec, raw, st = CG.run(inst, CG.ARMS_CG[arm])
+        return rec, raw, dict(st)
+    if arm in CG.ARMS_GP or arm in CG.ARMS_GPK:
+        rec, raw, st = CG.run(inst, {**CG.ARMS_GP, **CG.ARMS_GPK}[arm])
         return rec, raw, dict(st)
     rec, raw = RP.run_method(arm, inst, "fast")
     return rec, raw, {}
@@ -114,17 +122,26 @@ def main():
     with open(out, "a") as fh:
         for i, (layer, seed, tau) in enumerate(plan):
             inst = None
-            for arm in ARMS:
+            off = seed - (DRY if args.dry else SEGMENTS["A"])[0]
+            arms = (ARMS + (["GP-CK"] if (layer == "A" and off < GP_CK_AUDIT_SEEDS) else [])
+                    + (["ALLX", "NOINFO"] if (layer == "A" and off < NEG_CTRL_SEEDS) else []))
+            for arm in arms:
                 if (layer, seed, str(tau), arm) in done:
                     continue
                 if inst is None:
                     inst = make_instance(layer, seed, tau, args.dry)
+                    pre = CG.equiv_preconditions(inst)
                 c1 = time.process_time()
                 rec, raw, st = run_arm(inst, arm)
                 cpu = time.process_time() - c1
                 Ut, cov = EV.task_judge(inst, raw["trees"])
                 ev = EV.evaluate(inst, raw["trees"], A, RP, Ut)
-                nm = NC.unit_metrics(inst, raw["trees"], A)
+                ev2 = EV.evaluate_v2(inst, raw["trees"], A, RP, Ut)
+                try:
+                    nm = NC.unit_metrics(inst, raw["trees"], A)
+                except Exception:  # noqa: BLE001  (negative-control trees)
+                    nm = {k: None for k in ("bgT_post", "bgT_prior", "bgT_gain", "bgT_ratio", "bgS_post", "bgS_prior",
+                                            "bgS_gain")}
                 rp = RAW / tag / layer / f"{seed}_{F(tau).numerator}-{F(tau).denominator}" / f"{arm.replace('|', '_')}.pkl.gz"
                 rp.parent.mkdir(parents=True, exist_ok=True)
                 with gzip.open(rp, "wb") as g2:
@@ -132,7 +149,9 @@ def main():
                 row = {"layer": layer, "seed": seed, "tau": str(tau), "arm": arm, "class": inst.meta.get("class"),
                        "excluded": inst.meta.get("excluded") or [], "n_worlds": len(inst.I.Y), "cpu_s": cpu,
                        "km2_mass": fs(rec["km2_mass"]), "p_mass": fs(rec["p_mass"]), "contract_ok": rec["contract_ok"],
-                       "stats_cg": st, "task_coverage": float(cov), "eval": ev,
+                       "stats_cg": st, "task_coverage": float(cov), "eval": ev, "eval_v2": ev2, "equiv_pre": pre,
+                       "tree_sha": hashlib.sha256(repr(sorted((repr(k), str(v)) for t in raw["trees"]
+                                                               for k, v in t.items())).encode()).hexdigest(),
                        "bayes": {k: nm[k] for k in ("bgT_post", "bgT_prior", "bgT_gain", "bgT_ratio", "bgS_post",
                                                      "bgS_prior", "bgS_gain")}}
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")

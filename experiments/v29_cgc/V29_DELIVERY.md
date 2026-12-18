@@ -34,3 +34,20 @@
 3. GP-CK 只做审计。
 4. 是否加入 J-exec（生成器扩展，成本增加 3–10 倍）。
 5. 在 DS 回归结束前是否允许以 1 个低优先级进程开始。
+
+## 第 2 轮（冻结前针对性核查，2026-12-18）
+
+| 交付物 | 文件 |
+|---|---|
+| 72% 风险口径核查 | `RISK_METRIC_AUDIT.md`；`cgc/eval_v29.py` 的 `evaluate_v2` / `const_trees`；`dev/dev_v29b.py` → `dev/results/dev_v29b*`；`tests/test_metrics.py`（5 / 5） |
+| 通用概率基线分层等价证明 | `EQUIV_PROOF.md`；`cgc_algo.equiv_preconditions`（P1–P3、P5） |
+| 结构化结论限定 | `STRUCT_VALIDATION.md` §0（重写，数字不变） |
+| 可执行任务补充验证设计（不运行） | `EXEC_TASK_DESIGN.md` |
+| 预注册第 2 版（未冻结） | `PREREG_V29_DRAFT.md` |
+| 运行器更新 | `run_v29.py`：第十组 GP-C、GP-CK 审计（前 100 个种子）、负对照 ALLX / NOINFO（前 20 个种子）、修订评价、执行树哈希、等价前提记录 |
+
+结论：
+- 原"≥"口径的定义有缺陷：p₀ ≥ θ 或 p₀ = 0 时，没有信息也会计为风险。但 EduJoint 开发实例上不出现这种情形：负对照为 0，九个臂的原口径与修订后的"新增风险"逐臂相同。CG-C 的 72% 是真实的边界饱和。
+- H4 主要反映"违规换成饱和"，建议降为次要描述。
+- GP-CK 与 CG-C 有完整执行树等价证明。GP-C 只有可行域与当前步最优值等价，已纳入正式组。
+- 最终代码上测试 96 / 96 与 5 / 5 通过；dry run 通过。

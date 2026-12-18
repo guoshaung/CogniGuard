@@ -1,0 +1,35 @@
+[
+ {
+  "test": "p0=0: legacy rule fires with q = 0 (cap(0) = 0), revised domain excludes p0 = 0",
+  "ok": true,
+  "info": {
+   "cap(0)": "0"
+  }
+ },
+ {
+  "test": "skewed p0=0.9 / ALLX: revised taxonomy reports no new risk",
+  "ok": true,
+  "info": null
+ },
+ {
+  "test": "skewed p0=0.9 / ALLX: legacy '>=' criterion fires without information (documented defect)",
+  "ok": true,
+  "info": {
+   "old_ge": 1.0,
+   "legacy_ge": 1.0
+  }
+ },
+ {
+  "test": "skewed p0=0.9 / NOINFO: revised taxonomy reports no new risk",
+  "ok": true,
+  "info": null
+ },
+ {
+  "test": "skewed p0=0.9 / NOINFO: legacy '>=' criterion fires without information (documented defect)",
+  "ok": true,
+  "info": {
+   "old_ge": 1.0,
+   "legacy_ge": 1.0
+  }
+ }
+]

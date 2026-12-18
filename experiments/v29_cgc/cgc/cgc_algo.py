@@ -254,3 +254,46 @@ ARMS_GP = {"GP-A": Policy("A", F(3, 4), None, False), "GP-B": Policy("B", None, 
            "GP-C": Policy("C", F(3, 4), F(3), False)}
 ARMS_GPK = {"GP-AK": Policy("A", F(3, 4), None, False, True), "GP-BK": Policy("B", None, F(3), False, True),
             "GP-CK": Policy("C", F(3, 4), F(3), False, True)}
+
+
+def equiv_preconditions(inst):
+    """per-instance check of the conditions of EQUIV_PROOF (GP-CK ≡ CG-C):
+    (P1) every KM-v2 witness is a single asset-value atom ('tgt', T, v) registered as a world event;
+    (P2) every Horn rule is valid in the world model (body true in y ⇒ head true in y), so closure adds nothing;
+    (P3) the compiled family of each witness contains exactly the value set Y_v (LP rows coincide)."""
+    M = inst.M
+    p1 = all(len(ws) == 1 and isinstance(next(iter(ws)), tuple) and next(iter(ws))[0] == "tgt" for _, ws in M.wits)
+    p2 = True
+    for body, head in (M.rules or []):
+        if head not in M.atoms or any(b not in M.atoms for b in body):
+            p2 = False
+            break
+        both = frozenset.intersection(*[frozenset(M.atoms[b]) for b in body]) if body else frozenset(inst.I.Y)
+        if not both <= frozenset(M.atoms[head]):
+            p2 = False
+            break
+    ctx = A.Ctx(inst)
+    p3 = True
+    for wi, (_, ws) in enumerate(M.wits):
+        a = next(iter(ws))
+        Yv = frozenset(M.atoms.get(a, ()))
+        fam = [YA for _, YA in ctx.comp[wi]]
+        if Yv not in fam or any(not YA <= Yv for YA in fam):
+            p3 = False
+            break
+    # (P5) no asset value has kappa < p0 < 1 in any comb-view initial cell (else the frozen kappa row can bind)
+    I = inst.I
+    p5 = True
+    for c in I.views_comb:
+        cells = defaultdict(dict)
+        for y in I.Y:
+            if I.prior[y] > 0:
+                cells[init_key(I, c, y)][y] = I.prior[y]
+        for wy in cells.values():
+            z = sum(wy.values())
+            for _, _, Yv in value_sets(inst):
+                q = sum(w for y, w in wy.items() if y in Yv) / z
+                if RP.KAPPA_MAIN < q < 1:
+                    p5 = False
+    return {"P1_value_atom_witnesses": p1, "P2_rules_valid": p2, "P3_compiled_family": p3, "P5_p0_le_kappa": p5,
+            "n_witnesses": len(M.wits), "n_rules": len(M.rules or [])}
