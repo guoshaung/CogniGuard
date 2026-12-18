@@ -1,0 +1,719 @@
+{
+ "results": [
+  {
+   "test": "T1a frozen J2 (κ=0.999) exceeds κ via deterministic release",
+   "ok": true,
+   "info": {
+    "max_q": "2499/2500"
+   }
+  },
+  {
+   "test": "T1b CG-A respects its cap on the bypass instance",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "stats": {
+     "cert_cap_reject": 1
+    }
+   }
+  },
+  {
+   "test": "T1b CG-B respects its cap on the bypass instance",
+   "ok": true,
+   "info": {
+    "max_excess": "-1253/5000",
+    "stats": {
+     "cap_ge_1_skipped": 10
+    }
+   }
+  },
+  {
+   "test": "T1b CG-C respects its cap on the bypass instance",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "stats": {
+     "cert_cap_reject": 1
+    }
+   }
+  },
+  {
+   "test": "T1b CG-A0.999 respects its cap on the bypass instance",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "stats": {
+     "cert_cap_reject": 1
+    }
+   }
+  },
+  {
+   "test": "T2 multipath CG-A: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "0"
+   }
+  },
+  {
+   "test": "T2 multipath CG-B: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "-361/1220"
+   }
+  },
+  {
+   "test": "T2 multipath CG-C: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "0"
+   }
+  },
+  {
+   "test": "T2 skewed CG-A: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "0"
+   }
+  },
+  {
+   "test": "T2 skewed CG-B: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "-34/665"
+   }
+  },
+  {
+   "test": "T2 skewed CG-C: cap holds on merged value sets",
+   "ok": true,
+   "info": {
+    "max_excess": "0"
+   }
+  },
+  {
+   "test": "T3 final channel with fallback rho=0 certified on executed channel (R rejected)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T3 final channel with fallback rho=1/10 certified on executed channel (R rejected)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T3 final channel with fallback rho=9/10 certified on executed channel (R rejected)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T3 constant refusal always certified (Lemma 3)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T4 frozen functions restored after using()",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1/18",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680069) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1/18",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680069) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "4/9",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680076) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "4/9",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680076) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "257/630",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "13/21",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "13/21",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680082) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "257/630",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "13/21",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "13/21",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680082) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1/9",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "29/36",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "29/36",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680000) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1/3",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "29/36",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "29/36",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680000) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/6",
+    "eq_cap": "0",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680001) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "4/21",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680001) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "2/3",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1997/2997",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('NEW', 680002) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "2/3",
+    "rejects": 1
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 1
+   }
+  },
+  {
+   "test": "T5 ('NEW', 680002) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 3
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 3
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 3
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 5
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "0",
+    "eq_cap": "1",
+    "rejects": 5
+   }
+  },
+  {
+   "test": "T5 ('V25', ('CTRL', 650200)) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-A KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-B KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 0
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) CG-C KM-v2 zero",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) GP-A cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 2
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) GP-B cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 2
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) GP-C cap audit",
+   "ok": true,
+   "info": {
+    "max_excess": "-1/4",
+    "eq_cap": "0",
+    "rejects": 2
+   }
+  },
+  {
+   "test": "T5 ('V25', ('L2', ('w_horn', 650102))) frozen J2 identical before/after CG runs",
+   "ok": true,
+   "info": null
+  },
+  {
+   "info": "GP==CG trees",
+   "counts": {
+    "A": "6/8",
+    "B": "1/8",
+    "C": "2/8"
+   }
+  }
+ ],
+ "cpu_s": 99.743751
+}
