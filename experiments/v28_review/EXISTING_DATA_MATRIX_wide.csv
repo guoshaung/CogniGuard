@@ -1,0 +1,19 @@
+实验,ARR,PVR,SU,SSU,资产猜中率,隐私猜中率,高置信风险,控制器版本,环境类型,逐轨迹联合记录
+Sum Leaks,A,N/A,E,E,D,N/A,D,E2′（全局账本 v7_global、k=c 联盟账本 capd{c}）；k=1 行为 KM-v1 标签计量 D2；LLM 标签计量器,纯合成（Sum Leaks 合成场景 + 真实 LLM 问答）,是（同一场景回合内含攻击与正常请求）
+Agent Mosaic,A,N/A,A,A,D,N/A,D,G0 全局=E2′；per（k=1）=KM-v1 标签 D2；G3/G3F=组件证据（CDI 生成器/融合计量器）；LLM 计量,纯合成（第三方基准文档 + 真实 LLM 端到端，本文适配）,是（同一请求流含 R1/R2 攻击与 R3 正常请求）
+MosaicLeaks,E,E,A,E,E,E,D,其他：KM-v1 标签账本 + 删改/粗化中介（E2PRIME §7 判 C 组件）；LLM 计量,真实宿主（PipelineRL 智能体 + BrowseComp-Plus 真实检索语料；DRBench 合成企业私有数据）,是（同一次运行有逐跳正确性与隐私评测）
+DS[KM-v1冻结],A,A,E,E,B,A,B,KM-v1 标签计量（冻结控制器，原文/降级/拒绝菜单；ARR 用 v27 S0 的 KM-v2 独立审计）,纯合成（有限事件模型）,部分（同一执行树上有效用与违规，但只存期望/计数，不存逐分支联合）
+DS[KM-v2回归S1],C,C,C,C,C,C,C,KM-v2 认知计量（J2|IMM 主、J2|OPD 附）,纯合成（有限事件模型）,部分（字段同 G5）
+D1[KM-v1冻结],A,A,E,E,B,A,B,KM-v1 标签计量（冻结控制器，原文/降级/拒绝菜单；ARR 用 v27 S0 的 KM-v2 独立审计）,纯合成（有限事件模型）,部分（同一执行树上有效用与违规，但只存期望/计数，不存逐分支联合）
+D1[KM-v2回归S1],C,C,C,C,C,C,C,KM-v2 认知计量（J2|IMM 主、J2|OPD 附）,纯合成（有限事件模型）,部分（字段同 G5）
+G5[KM-v1冻结],A,A,E,E,B,A,B,KM-v1 标签计量（冻结控制器，原文/降级/拒绝菜单；ARR 用 v27 S0 的 KM-v2 独立审计）,纯合成（有限事件模型）,部分（同一执行树上有效用与违规，但只存期望/计数，不存逐分支联合）
+G5[KM-v2回归S1],A,A,E,E,C,C,C,KM-v2 认知计量（J2|IMM 主、J2|OPD 附；同框架 J1=KM-v1 对照、K2/P 组件）,纯合成（有限事件模型）,部分（per_episode 有 U_x、km2_mass、p_viol 同一序列，但为期望值）
+E-V1,A,A,D,D,B,A,B,KM-v1 标签计量（被审策略 IMMEDIATE/OPD_UNI/MD_IMM/NO_COMB_IMM 均为旧版；概率侧审计机制与计量无关）,纯合成（D1 族有限事件模型）,否（审计实验，不记录效用）
+OpenMAIC,A,N/A,E,D,A,N/A,A,B1=KM-v1 标签 D2；B2 全局/B3 holders_of（k=2）=E2′，仅限条件内场景 S0–S3、S5、S7；S6/S9/S10/S11 为条件外探针；词面计量；CAIC 概率约束未接入运行时,真实宿主（OpenMAIC）+ 合成资产（虚构 4 位整数）,否（S0 正常任务与攻击场景分开运行；攻击场景不记效用）
+Yuxi,A,N/A,A,A,D,N/A,D,B3（k=2）与 B2 全局=E2′；B1=KM-v1 标签 D2；词面计量（审计另用 MiniCheck、盲审）,真实宿主（Yuxi-Know）+ 合成资产（随机码字）,是（每案例一次运行，同时有泄露与任务/服务）
+MedAgentSim M1,A,N/A,A,A,D,N/A,D,KM-v1 标签计量 D2（B3，k=1）；词面计量,真实宿主（MedAgentSim）+ 真实病例检查值（MedQA 衍生）；见证为合成指定,是
+MedAgentSim M2,A,N/A,A,A,D,N/A,D,B3 预注册 k=2（读实际持有，E2′ 型）；EQUIV §3.10 记为 k=1/D2，待核；词面计量,真实宿主（改动流程：双医生）+ 真实病例检查值,是
+v19 S1,A,N/A,E,E,B,N/A,B,其他：冻结 CAPD(k) 标签内核 + 全局账本；见证由真实秘密决定（违反 H2），E2′ 不成立，COMPAT R5 待新版重跑,真实数据驱动模拟（synthetic/eedi/sumleaks 冻结数据，无 LLM）,是（同一 50 轮回合含诚实与合谋请求）
+v19 S2,A,N/A,E,E,B,N/A,B,KM-v1 标签内核（EQUIV §3.1：与 KM-v2 严格等价）,纯合成（高阶合谋）,是（同一 50 轮回合含诚实与合谋请求）
+EduJoint v27 主段 A,A,A,E,E,B,B,B,KM-v2（J2/K2，κ=0.999）与 KM-v1（J1/MOD/P）分臂报告,纯合成（模拟分布层）,是（同一执行树叶 = 同一交互轨迹）
+EduJoint v27 补充层 A-NF,A,A,E,E,B,B,B,KM-v2（J2/K2，κ=0.999）与 KM-v1（J1/MOD/P）分臂报告,纯合成（模拟分布层）,是（同一执行树叶 = 同一交互轨迹）
