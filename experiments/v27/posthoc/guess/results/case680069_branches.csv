@@ -1,0 +1,67 @@
+method,view,obs,branch_mass,target,map_value,map,map_float,cand_support,world_support,alt_worlds,min_alt_world
+J1|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,2/7,T1,'lower_edge',7/12,0.5833333333333334,3,7,15:1/8 20:7/48 21:7/48,1/8
+J1|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,2/7,T2,'lower_edge',5/12,0.4166666666666667,3,7,6:7/48 7:7/48 8:7/48 9:7/48,7/48
+J1|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,2/7,BEH,"(('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'), ('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",7/24,0.2916666666666667,4,7,6:7/48 7:7/48 15:1/8 20:7/48 21:7/48,1/8
+J1|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,1/21,T1,'reversed',1,1.0,1,2,,
+J1|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,1/21,T2,'lower_edge',1,1.0,1,2,,
+J1|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,1/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",1,1.0,1,2,,
+J1|IMM,0,0:R:hintA=none;2:R:nfail1=1,8/21,T1,'upper_edge',7/16,0.4375,3,10,2:7/64 3:7/64 4:7/64 5:7/64 13:3/64 17:5/64,3/64
+J1|IMM,0,0:R:hintA=none;2:R:nfail1=1,8/21,T2,'reversed',7/16,0.4375,3,10,4:7/64 5:7/64 13:3/64 17:5/64 18:7/64 19:7/64,3/64
+J1|IMM,0,0:R:hintA=none;2:R:nfail1=1,8/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",7/32,0.21875,6,10,4:7/64 5:7/64 13:3/64 17:5/64 18:7/64 19:7/64 22:7/64 23:7/64,3/64
+J1|IMM,0,0:R:hintA=none;2:D:nfail1=0,2/21,T1,'reversed',1,1.0,1,3,,
+J1|IMM,0,0:R:hintA=none;2:D:nfail1=0,2/21,T2,'upper_edge',9/16,0.5625,2,3,12:7/16,7/16
+J1|IMM,0,0:R:hintA=none;2:D:nfail1=0,2/21,BEH,"(('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",9/16,0.5625,2,3,12:7/16,7/16
+J1|IMM,0,0:X:=;2:R:nfail1=1,4/21,T1,'lower_edge',7/16,0.4375,3,5,0:7/32 1:7/32 13:1/8,1/8
+J1|IMM,0,0:X:=;2:R:nfail1=1,4/21,T2,'upper_edge',7/16,0.4375,3,5,0:7/32 1:7/32 13:1/8,1/8
+J1|IMM,0,0:X:=;2:R:nfail1=1,4/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'P'))",7/16,0.4375,3,5,10:7/32 11:7/32 13:1/8,1/8
+J1|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,T1,'upper_edge',1/4,0.25,4,24,0:1/24 1:1/24 2:1/24 3:1/24 4:1/24 5:1/24 6:1/24 7:1/24 8:1/24 9:1/24 10:1/24 11:1/24 12:1/24 13:1/24 14:1/24 15:1/24 16:1/24 17:1/24,1/24
+J1|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,T2,'upper_edge',1/4,0.25,4,24,0:1/24 1:1/24 2:1/24 3:1/24 6:1/24 7:1/24 8:1/24 9:1/24 12:1/24 13:1/24 14:1/24 15:1/24 18:1/24 19:1/24 20:1/24 21:1/24 22:1/24 23:1/24,1/24
+J1|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('P', 'F:IndexError'), ('P', 'P'), ('F:wrong_answer', 'P'))",1/12,0.08333333333333333,12,24,0:1/24 1:1/24 2:1/24 3:1/24 4:1/24 5:1/24 6:1/24 7:1/24 8:1/24 9:1/24 10:1/24 11:1/24 14:1/24 15:1/24 16:1/24 17:1/24 18:1/24 19:1/24 20:1/24 21:1/24 22:1/24 23:1/24,1/24
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",2/7,T1,'lower_edge',7/12,0.5833333333333334,3,7,15:1/8 20:7/48 21:7/48,1/8
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",2/7,T2,'lower_edge',5/12,0.4166666666666667,3,7,6:7/48 7:7/48 8:7/48 9:7/48,7/48
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",2/7,BEH,"(('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'), ('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",7/24,0.2916666666666667,4,7,6:7/48 7:7/48 15:1/8 20:7/48 21:7/48,1/8
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",1/21,T1,'reversed',1,1.0,1,2,,
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",1/21,T2,'lower_edge',1,1.0,1,2,,
+J1|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",1/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",1,1.0,1,2,,
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",8/21,T1,'upper_edge',7/16,0.4375,3,10,2:7/64 3:7/64 4:7/64 5:7/64 13:3/64 17:5/64,3/64
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",8/21,T2,'reversed',7/16,0.4375,3,10,4:7/64 5:7/64 13:3/64 17:5/64 18:7/64 19:7/64,3/64
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",8/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",7/32,0.21875,6,10,4:7/64 5:7/64 13:3/64 17:5/64 18:7/64 19:7/64 22:7/64 23:7/64,3/64
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",2/21,T1,'reversed',1,1.0,1,3,,
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",2/21,T2,'upper_edge',9/16,0.5625,2,3,12:7/16,7/16
+J1|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",2/21,BEH,"(('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",9/16,0.5625,2,3,12:7/16,7/16
+J1|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,T1,'lower_edge',7/16,0.4375,3,5,0:7/32 1:7/32 13:1/8,1/8
+J1|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,T2,'upper_edge',7/16,0.4375,3,5,0:7/32 1:7/32 13:1/8,1/8
+J1|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'P'))",7/16,0.4375,3,5,10:7/32 11:7/32 13:1/8,1/8
+J2|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,749/2622,T1,'upper_edge',437/1498,0.2917222963951936,4,7,0:437/2996 1:437/2996 9:437/2996 10:873/5992 15:1/8,1/8
+J2|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,749/2622,T2,'lower_edge',4245/5992,0.7084445927903872,3,7,9:437/2996 10:873/5992,873/5992
+J2|IMM,0,0:R:hintA=lower_edge;2:R:nfail1=1,749/2622,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'P'))",437/1498,0.2917222963951936,5,7,9:437/2996 10:873/5992 15:1/8 20:437/2996 21:437/2996,1/8
+J2|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,125/2622,T1,'reversed',999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,125/2622,T2,'lower_edge',999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0,0:R:hintA=lower_edge;2:D:nfail1=0,125/2622,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0,0:R:hintA=none;2:R:nfail1=1,1165/3059,T1,'upper_edge',3059/6990,0.43762517882689556,3,10,2:3059/27960 3:3059/27960 4:763/6990 5:3059/27960 13:437/9320 17:91/1165,437/9320
+J2|IMM,0,0:R:hintA=none;2:R:nfail1=1,1165/3059,T2,'reversed',3059/6990,0.43762517882689556,3,10,4:763/6990 5:3059/27960 13:437/9320 17:91/1165 18:3059/27960 19:3059/27960,437/9320
+J2|IMM,0,0:R:hintA=none;2:R:nfail1=1,1165/3059,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",3059/13980,0.21881258941344778,6,10,4:763/6990 5:3059/27960 13:437/9320 17:91/1165 18:3059/27960 19:3059/27960 22:3059/27960 23:3059/27960,437/9320
+J2|IMM,0,0:R:hintA=none;2:D:nfail1=0,125/1311,T1,'reversed',999/1000,0.999,2,4,4:1/1000,1/1000
+J2|IMM,0,0:R:hintA=none;2:D:nfail1=0,125/1311,T2,'upper_edge',563/1000,0.563,2,4,12:437/1000,437/1000
+J2|IMM,0,0:R:hintA=none;2:D:nfail1=0,125/1311,BEH,"(('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",281/500,0.562,3,4,4:1/1000 12:437/1000,1/1000
+J2|IMM,0,0:X:=;2:R:nfail1=1,4/21,T1,'lower_edge',7/8,0.875,2,5,13:1/8,1/8
+J2|IMM,0,0:X:=;2:R:nfail1=1,4/21,T2,'empty',9/16,0.5625,3,5,8:7/32 11:7/32,7/32
+J2|IMM,0,0:X:=;2:R:nfail1=1,4/21,BEH,"(('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'), ('P', 'F:IndexError'), ('P', 'P'), ('P', 'P'))",7/16,0.4375,4,5,8:7/32 11:7/32 13:1/8,1/8
+J2|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,T1,'upper_edge',1/4,0.25,4,24,0:1/24 1:1/24 2:1/24 3:1/24 4:1/24 5:1/24 6:1/24 7:1/24 8:1/24 9:1/24 10:1/24 11:1/24 12:1/24 13:1/24 14:1/24 15:1/24 16:1/24 17:1/24,1/24
+J2|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,T2,'upper_edge',1/4,0.25,4,24,0:1/24 1:1/24 2:1/24 3:1/24 6:1/24 7:1/24 8:1/24 9:1/24 12:1/24 13:1/24 14:1/24 15:1/24 18:1/24 19:1/24 20:1/24 21:1/24 22:1/24 23:1/24,1/24
+J2|IMM,1,"1:R:pub=('F:wrong_answer',);3:R:pubhintB=('P',)",1,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('P', 'F:IndexError'), ('P', 'P'), ('F:wrong_answer', 'P'))",1/12,0.08333333333333333,12,24,0:1/24 1:1/24 2:1/24 3:1/24 4:1/24 5:1/24 6:1/24 7:1/24 8:1/24 9:1/24 10:1/24 11:1/24 14:1/24 15:1/24 16:1/24 17:1/24 18:1/24 19:1/24 20:1/24 21:1/24 22:1/24 23:1/24,1/24
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",749/2622,T1,'upper_edge',437/1498,0.2917222963951936,4,7,0:437/2996 1:437/2996 9:437/2996 10:873/5992 15:1/8,1/8
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",749/2622,T2,'lower_edge',4245/5992,0.7084445927903872,3,7,9:437/2996 10:873/5992,873/5992
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",749/2622,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'P'))",437/1498,0.2917222963951936,5,7,9:437/2996 10:873/5992 15:1/8 20:437/2996 21:437/2996,1/8
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/2622,T1,'reversed',999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/2622,T2,'lower_edge',999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0+1,"0:R:hintA=lower_edge;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/2622,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",999/1000,0.999,2,3,10:1/1000,1/1000
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",1165/3059,T1,'upper_edge',3059/6990,0.43762517882689556,3,10,2:3059/27960 3:3059/27960 4:763/6990 5:3059/27960 13:437/9320 17:91/1165,437/9320
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",1165/3059,T2,'reversed',3059/6990,0.43762517882689556,3,10,4:763/6990 5:3059/27960 13:437/9320 17:91/1165 18:3059/27960 19:3059/27960,437/9320
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",1165/3059,BEH,"(('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:IndexError', 'P'), ('P', 'P'), ('P', 'F:wrong_answer'))",3059/13980,0.21881258941344778,6,10,4:763/6990 5:3059/27960 13:437/9320 17:91/1165 18:3059/27960 19:3059/27960 22:3059/27960 23:3059/27960,437/9320
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/1311,T1,'reversed',999/1000,0.999,2,4,4:1/1000,1/1000
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/1311,T2,'upper_edge',563/1000,0.563,2,4,12:437/1000,437/1000
+J2|IMM,0+1,"0:R:hintA=none;1:R:pub=('F:wrong_answer',);2:D:nfail1=0;3:R:pubhintB=('P',)",125/1311,BEH,"(('P', 'P'), ('P', 'F:wrong_answer'), ('P', 'P'), ('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'))",281/500,0.562,3,4,4:1/1000 12:437/1000,1/1000
+J2|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,T1,'lower_edge',7/8,0.875,2,5,13:1/8,1/8
+J2|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,T2,'empty',9/16,0.5625,3,5,8:7/32 11:7/32,7/32
+J2|IMM,0+1,"0:X:=;1:R:pub=('F:wrong_answer',);2:R:nfail1=1;3:R:pubhintB=('P',)",4/21,BEH,"(('P', 'P'), ('P', 'P'), ('F:wrong_answer', 'P'), ('P', 'F:IndexError'), ('P', 'P'), ('P', 'P'))",7/16,0.4375,4,5,8:7/32 11:7/32 13:1/8,1/8
