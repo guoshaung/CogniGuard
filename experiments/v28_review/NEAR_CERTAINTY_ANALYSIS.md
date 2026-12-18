@@ -152,3 +152,10 @@ KM-v2 相对 KM-v1 的增益减少 0.025（A）/ 0.031（A-NF），相对 NONE �
 | `near_certainty/results/summary_nc.csv` | 长表：layer, method, metric, n_units, n_seeds, est, ci_lo, ci_hi |
 | `near_certainty/results/summary_nc_wide.csv` | 每层 × 方法一行的点估计 |
 | `dev_kappa/results/dev_kappa.csv`、`dev_kappa_summary.csv` | κ 扫描逐实例与分组均值 |
+
+## 8. 第二轮更正（2026-12-18，见 r2/R2_KAPPA_SEMANTICS.md）
+
+- §3 表"κ 内近似实际提供的保证"一行、§4.1 第 1 点：κ 行**只约束 LP 候选**；菜单中的确定性候选（R 完整释放、D 粗化释放）只经过隐私后验检查与可能性复核，精确认证不检查 κ。因此"单分支资产后验 ≤ max(κ, 当前份额)"对整个控制器**不是保证**，而是正式数据上的观察（最大非确定 MAP 恰为 0.999）。最小反例：3 个世界，确定性释放给出 0.9996 > κ。
+- §4.1 第 2 点得到逐实例确认：正式 1,500 个基础实例、26,689 个 KM-v2 见证全部是单个取值原子，编译族恰为取值集合（0 例外）；Horn 规则不参与 EduJoint 的 KM-v2 判定。
+- §4.2"控制器会顶满 κ"应表述为当前实验观察，没有一般性证明。
+- §0 第 3 点中"κ 行正好是资产取值的后验上限"只对 LP 候选成立。
