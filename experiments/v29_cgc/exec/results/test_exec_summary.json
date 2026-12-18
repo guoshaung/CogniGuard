@@ -1,0 +1,301 @@
+{
+ "summary": {
+  "NONE": {
+   "U_exec": 0.9069,
+   "U_indep": 0.8861,
+   "diag_acc": 0.6347,
+   "cpu_s": 3.0862,
+   "n_worlds": 69.6
+  },
+  "J2|IMM": {
+   "U_exec": 0.8617,
+   "U_indep": 0.8787,
+   "diag_acc": 0.5722,
+   "cpu_s": 2.452,
+   "n_worlds": 69.6
+  },
+  "CG-A": {
+   "U_exec": 0.8598,
+   "U_indep": 0.8781,
+   "diag_acc": 0.5652,
+   "cpu_s": 8.0583,
+   "n_worlds": 69.6
+  },
+  "CG-B": {
+   "U_exec": 0.8401,
+   "U_indep": 0.8802,
+   "diag_acc": 0.5447,
+   "cpu_s": 23.6475,
+   "n_worlds": 69.6
+  },
+  "CG-C": {
+   "U_exec": 0.8401,
+   "U_indep": 0.8802,
+   "diag_acc": 0.5447,
+   "cpu_s": 23.604,
+   "n_worlds": 69.6
+  }
+ },
+ "tests": [
+  {
+   "test": "680240 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_sort",
+     "strict"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680240 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.9861111111111112,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680240 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680241 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "int_trunc",
+     "no_swap",
+     "obo_lo"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680241 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.7777777777777778,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680241 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680242 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_sort",
+     "strict"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680242 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.6666666666666666,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680242 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680243 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_swap",
+     "obo_lo"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680243 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.8333333333333334,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680243 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680244 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "no_max",
+     "no_sort",
+     "strict"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680244 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 1.0,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680244 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680245 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_swap",
+     "obo_lo"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680245 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.9722222222222222,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680245 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680246 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "int_trunc",
+     "obo_hi"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680246 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 0.8333333333333334,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680246 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680247 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_max",
+     "strict"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680247 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 1.0,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680247 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680248 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 72,
+    "bugs": [
+     "empty_crash",
+     "no_max",
+     "no_sort"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680248 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 1.0,
+    "allX": 0.6666666666666666
+   }
+  },
+  {
+   "test": "680248 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  },
+  {
+   "test": "680249 worlds include bugA",
+   "ok": true,
+   "info": {
+    "n_worlds": 48,
+    "bugs": [
+     "no_swap",
+     "obo_hi"
+    ],
+    "excluded": []
+   }
+  },
+  {
+   "test": "680249 NONE (full information) repair >= all-refusal repair",
+   "ok": true,
+   "info": {
+    "none": 1.0,
+    "allX": 0.75
+   }
+  },
+  {
+   "test": "680249 CG-C audits (exact/viol/PVR = 0)",
+   "ok": true,
+   "info": null
+  }
+ ],
+ "cpu_s": 610.743482
+}
