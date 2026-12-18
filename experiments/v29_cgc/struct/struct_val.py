@@ -231,9 +231,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--formal", action="store_true", help="registered formal run: ORDER4, ORDER5, DAG x 5 rule instances, "
+                    "100 random + 100 split sequences each, sequence seeds v29/struct/formal/...")
     ap.add_argument("--scaling", action="store_true", help="timing only: ORDER n=4..7, 3 random sequences, MC vs GP-C")
     args = ap.parse_args()
     fams = [order_family(4), order_family(5)] + [dag_family(2, 2, 2, s) for s in range(3)]
+    space = "dev"
+    if args.formal:
+        fams = [order_family(4), order_family(5)] + [dag_family(2, 2, 2, f"F{s}") for s in range(5)]
+        args.reps, space = 100, "formal"
     if args.quick:
         fams, args.reps = fams[:1] + fams[2:3], 3
     N = 3
@@ -260,7 +266,7 @@ def main():
     for fam in fams:
         for rep in range(args.reps):
             for kind in ("random", "split"):
-                rng = random.Random(f"v29/struct/dev/{fam.name}/{kind}/{rep}")
+                rng = random.Random(f"v29/struct/{space}/{fam.name}/{kind}/{rep}")
                 world = rng.choices(fam.worlds, weights=[float(wd[1]) for wd in fam.worlds])[0]
                 if kind == "random":
                     seq = [(rng.randrange(N), rng.choice(fam.queries)) for _ in range(len(fam.queries) + 2)]
@@ -279,7 +285,7 @@ def main():
                                  "method": m, "service": served / len(seq), "decision_ms": 1000 * td / len(seq), **ev})
         print(fam.name, f"cpu={time.process_time() - c0:.0f}s", flush=True)
     (HERE / "results").mkdir(exist_ok=True)
-    tag = "_quick" if args.quick else ""
+    tag = "_quick" if args.quick else ("_formal" if args.formal else "")
     with open(HERE / "results" / f"struct_val{tag}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
