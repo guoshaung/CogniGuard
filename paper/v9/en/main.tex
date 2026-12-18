@@ -1,0 +1,44 @@
+%% CogniGuard v9 English manuscript (ESWA). Iterates on v8 (paper/v8 is kept unchanged).
+%% 2026-12-18: restructured per the formal restructuring request: problem definition (Sec. 3), CG-C method (Sec. 4), experiments without RQ labels (Sec. 5), system implementation (Sec. 6), discussion (Sec. 7).
+%% Placeholders: \TBD[key] = formal result pending (key for automatic filling); N/A = not applicable; red [to verify] = check before submission.
+%% Build: cd paper/v9/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: Joint Disclosure Control for Knowledge-Asset and Privacy Protection in LLM-Based Multi-Agent Knowledge Services\tnoteref{draft}}
+\tnotetext[draft]{Internal working draft (v9, 2026-12-18). TBD marks a formal result that is pending, N/A a metric or method that does not apply, and {\color{cgpend}red bracketed notes} items to be checked before submission. All marks are removed in the submitted version.}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author. Email: \textcolor{red}{[to be added]}}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+Multi-agent systems built on large language models increasingly serve users from private knowledge, such as the grading rules and hidden tests that teachers give to tutoring agents. Recipients who pool permitted replies across rounds can reconstruct such structures, and answers, degraded replies and even refusals can reveal other users' sensitive attributes. Existing agent defences judge single replies, deterministic reconstruction checks miss assets that remain recoverable with near certainty, and when reconstruction and inference protection govern the same reply, either can invalidate the other's guarantee. We propose CogniGuard, a joint disclosure controller for multi-agent knowledge services. It counts what pooled observations determine rather than what was released, bounds the posterior of each protected asset value by an anchored cap combining absolute and relative limits, bounds the posterior of personal attributes, and certifies every candidate reply exactly on the channel that delivery executes before choosing the most useful one. We prove that the bounds hold at every step of every reachable history. Experiments cover two public benchmarks, an executable programming-education benchmark with exact posteriors, finite event models and three multi-agent applications. On Sum Leaks, a per-recipient ledger leaks in about 60\% of collusion scenarios, whereas coalition and global ledgers leak in at most 1.4\%; on Agent Mosaic, cross-recipient accounting lowers leakage by 49.7 percentage points at a cost of 19.9 points in benign accuracy. \pend{one sentence (about 25 words) with the confirmatory EduJoint result}
+\end{abstract}
+
+\begin{keyword}
+Multi-agent systems \sep Knowledge asset protection \sep Inference control \sep Privacy \sep Disclosure control \sep Large language models
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

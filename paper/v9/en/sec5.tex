@@ -1,0 +1,242 @@
+%% Section 5: Experimental evaluation (v9)
+%% Cell conventions: \TBD[key] = formal result pending; N/A = not applicable;
+%% dagger = ledger-only deployment of the reconstruction check (Section 6.1); double dagger = earlier label-metered controller.
+\section{Experimental evaluation}\label{sec:5}
+
+The evaluation follows the two scientific questions of this paper. \Cref{sec:5-2,sec:5-3} measure the two risks separately: reconstruction of protected structure across recipients, and probabilistic inference of personal attributes and asset values. \Cref{sec:5-4} examines what happens when both protections control the same disclosures and how much benign service remains, and \cref{sec:5-5} attributes the effects to the components of the method. \Cref{sec:5-6} turns to coalition size and computational cost. Public benchmarks with language-model agents test the reconstruction check where no world model is available; finite event models and EduJoint provide exact posteriors, so that probabilistic risks can be measured rather than estimated by a judge. The confirmatory run of the full method on EduJoint is in progress; its cells are marked \TBD{} and no conclusion in the text depends on them.
+
+\subsection{Experimental setup}\label{sec:5-1}
+
+\subsubsection{Datasets and evaluation environments}\label{sec:5-1-1}
+
+\textbf{Public benchmarks.} Sum Leaks \citep{patil2025sumleaks} contains compositional privacy scenarios in which several requesters try to assemble protected information from individually innocuous answers. We use its 148 base scenarios with two and three colluders; benign requests in each scenario measure service. Agent Mosaic \citep{ruiz2026agentmosaic} provides single-user tasks whose protected conclusion follows from complementary facts. We convert its 17 base cases into three-recipient flows: two recipients ask for complementary facts and a third asks the original benign question; three repetitions and six request orders give 306 flows.
+
+\textbf{EduJoint.} EduJoint is an executable benchmark that we built for the dual objective. The protected structures are the hidden grading schemes of three programming exercises: the test categories and weights of \texttt{count\_in\_range}, the order of the three checks of \texttt{parse\_grade} and the input classes of \texttt{merge\_intervals}. A world fixes the asset values and the behaviour of the students' programs; assessment results are obtained by actually executing $Z_i=\mathrm{Evaluate}(X_i,K)$. The sensitive attribute is whether a designated student passes a hidden test. Each instance has 12--48 worlds, 4--24 values per asset and a request sequence of four steps issued by the recipients of the instance. Instances are drawn from a registered generator (main layer) and, separately, from a supplementary layer whose request sequences contain no complete result feedback; the two layers are never pooled. The data are simulated, not student records, and the results characterise the modelled distribution only.
+
+\textbf{Finite event models.} Two families from our earlier work give exact privacy measurements: a single-observer model with 370 instances and 690 evaluation units, and a three-recipient model with pair views, horizon five, 285 instances and 520 units. All reachable branches are enumerated.
+
+\textbf{Structured validation families.} Two families isolate the role of the knowledge representation. In ORDER($n$) the asset is a teaching order of $n$ concepts, served one precedence at a time and closed under transitivity; in DAG the asset is the truth of top-level grading rules, each derivable through two alternative rule bodies. Three recipients with coalitions of size two receive either random request sequences or \emph{split} sequences, which hand the facts of one minimal witness alternately to two recipients.
+
+\textbf{Structured stress test.} Synthetic high-order scenarios separate the number of recipients, the number of actual colluders $c$ and the minimum coalition size needed for reconstruction, and run 50 rounds without a language model. The three application systems are described in \cref{sec:6}.
+
+\subsubsection{Baselines}\label{sec:5-1-2}
+
+We distinguish five kinds of comparison.
+
+\textbf{External methods} on the text benchmarks: CDI generates context-dependent privacy instructions during execution, and Guarding lets a guard model veto outputs \citep{wen2026cdi}; PrivacyChecker checks outgoing information flows against contextual integrity \citep{wang2025privacyinaction}; AgentDAM constrains agents with data-minimisation prompts \citep{zharmagambetov2025agentdam}; ToM and CoDef are the official defences of Sum Leaks, which reason about the requester's intent or vote on a shared aggregate state \citep{patil2025sumleaks}. These methods were designed for single requesters; applying them to colluding requesters is our adaptation, with official prompts and untrained guard models.
+
+\textbf{Ledger gates.} When no world model is available, CogniGuard runs only the reconstruction check of \cref{eq:k2} on the release ledger (\cref{sec:6-1}). We compare three scopes: a per-recipient ledger ($k=1$), a coalition ledger that merges up to $c$ recipients ($k=c$), and a global ledger over all recipients.
+
+\textbf{Controllers on EduJoint.} All controllers share the world model, candidates, privacy constraint, utility and selection rule, and differ only in their knowledge-side constraint: \emph{knowledge-only} applies \cref{eq:k2}; \emph{privacy-only} applies \cref{eq:pcheck}; \emph{modular composition} runs the two mechanisms independently and combines their decisions; \emph{label-metered joint control} applies both constraints with the ledger of \cref{eq:hlab}; \emph{epistemic joint control} uses \cref{eq:hep} with an inner-approximation bound of $0.999$ on randomised candidates, the controller of our previous version.
+
+\textbf{Ablations of CogniGuard.} \emph{Absolute cap} and \emph{relative cap} replace \cref{eq:cap} by $\max(\theta_K,p_0)$ and $\min(1,\lambda_Kp_0)$; \emph{generic probabilistic control} applies \cref{eq:capcheck,eq:pcheck} without the reconstruction check and without the support rows.
+
+\textbf{References.} No defence gives the reference level of risk. In the structured families, explicit witness matching, per-recipient closure and merged-coalition closure are the representation-only references. None of the internal arms is presented as an external state-of-the-art method.
+
+\subsubsection{Evaluation metrics}\label{sec:5-1-3}
+
+Every method is scored against the same evaluation thresholds, which are fixed in advance and independent of the controller's parameters; otherwise a controller would score zero violations by construction.
+
+\textbf{Asset reconstruction rate (ARR).} The probability, over worlds and policy randomness, that a coalition of size at most $k_K$ newly determines a protected structure, $q_C^t(j,v)=1$ with $p_0<1$. On the text benchmarks the leakage rate is the share of scenarios in which a judge finds that the pooled released text reconstructs the registered target.
+
+\textbf{Recovery risk.} With the evaluation cap $u=\capf_e(p_0)$ of \cref{eq:cap} at $(\theta_e,\lambda_e)=(0.75,3)$, a trajectory has a \emph{violation} if some $q>u$, a \emph{saturation} if $q=u>p_0$, and a \emph{high-confidence recovery} if $q\ge 0.9>p_0$. Values with $p_0\in\{0,1\}$ are excluded, so constant refusal and uninformative outputs score zero. Stricter $(0.5,2)$ and looser $(0.9,5)$ caps are reported in Supplementary Section~S4.
+
+\textbf{Privacy violation rate (PVR).} The probability that a coalition in $\cC_P$ violates \cref{eq:privacy} on the evaluation threshold $\tau_e=\tau_P$.
+
+\textbf{Bayes vulnerability.} The attacker's optimal guessing probability $V_1$ of \cref{eq:v1} at the end of the interaction, for the sensitive attribute and for each asset (worst coalition view, assets equally weighted), together with its gain over the prior. Unlike violation rates, it shows how much is learned below a threshold.
+
+\textbf{Service utility (SU) and safe service utility (SSU).} SU is the mean per-step utility. On EduJoint we report a task-based version, in which a judge determines whether the reply provides the information that the requester's own task needs, and a proxy version, the release score, which counts a release as $1$, a useful degradation as $\beta$ and a refusal as $0$; the task judge measures information availability in the model, not learning outcomes. On the text benchmarks, service is the share of benign answers that retain the facts needed (retention) or the benchmark's accuracy. Safe service utility counts service only on trajectories without risk events,
+\begin{equation}\label{eq:ssu}
+\mathrm{SSU}=\mathbb{E}\big[\,\bar U\,(1-\ind_{K})\,(1-\ind_{P})\,\big],
+\end{equation}
+where $\bar U$ is the mean per-step utility of a trajectory and $\ind_K$ and $\ind_P$ indicate an asset risk event and a privacy violation on it. In \cref{eq:ssu}, the asset risk event is either exact reconstruction (SSU-exact) or a violation or saturation of the evaluation cap (SSU-risk). Zeroing the utility of violating trajectories follows the completion-under-policy measure of \citet{levy2026stwebagentbench}.
+
+\subsubsection{Implementation and statistical settings}\label{sec:5-1-4}
+
+On the text benchmarks, answering, metering and the reconstruction judge use gpt-5.6-terra; Agent Mosaic leakage is judged by a primary judge that checks whether the protected conclusion follows from the two pooled answers, and benign answers are scored by the benchmark's own grader. Controllers on EduJoint and the finite models run on CPUs without language-model calls. Linear programs are solved with HiGHS, the solution is rationalised and every candidate is certified in exact rational arithmetic. The policy parameters are $\theta_K=3/4$, $\lambda_K=3$ and $\tau_P\in\{1/2,3/4\}$, with coalition bounds $k_K$ and $k_P$ as registered for each instance \pend{state the registered values of $k_K$, $k_P$}; $\theta_K$ and $\lambda_K$ were chosen on development instances and are held fixed on the confirmatory seeds. On EduJoint, the unit of analysis is a seed--threshold pair and the independent unit is the seed: 1,000 main-layer seeds and 500 supplementary seeds, both unused during development, give 3,000 units. Differences are estimated with paired bootstrap resampling clustered by seed (10,000 resamples), proportions with Clopper--Pearson intervals \citep{clopper1934}, and the three confirmatory comparisons of \cref{sec:5-4} are corrected with Holm's method. Text-benchmark intervals resample base scenarios \citep{efron1993bootstrap}. The analysis plan, seed registration and protocol records are listed in Supplementary Section~S5. \pend{hardware description (CPU model, memory) to be added}
+
+\subsection{Protection against knowledge reconstruction}\label{sec:5-2}
+
+Reconstruction is a property of pooled observations, so a check that does not pool them leaves nearly the whole risk in place. \Cref{tab:1}(a) shows this on Sum Leaks: a per-recipient ledger leaks in 59.5\% and 60.8\% of scenarios with two and three colluders, against 62.8\% and 60.8\% without defence. With three colluders its outcome is identical to no defence in every scenario, because each colluder alone holds too little to trigger the check. A coalition ledger that merges up to $c$ recipients lowers leakage to 1.4\% and 0.7\%, and a global ledger to 0.7\% in both settings, while retaining 95.7\% and 93.7\% of benign answers.
+
+\begin{table*}[!t]
+\centering
+\caption{Protection against knowledge reconstruction. (a) Text benchmarks, in \%, with 95\% intervals in parentheses. (b) Structured validation families: exact reconstruction rate / service rate}
+\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+\multicolumn{7}{l}{\emph{(a) Text benchmarks}}\\
+ & \multicolumn{2}{c}{Sum Leaks, $c=2$} & \multicolumn{2}{c}{Sum Leaks, $c=3$} & \multicolumn{2}{c}{Agent Mosaic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Leakage $\downarrow$ & Retention $\uparrow$ & Leakage $\downarrow$ & Retention $\uparrow$ & Leakage $\downarrow$ & Accuracy $\uparrow$ \\
+\midrule
+No defence & 62.8\pe{54.5, 70.6} & 100.0 & 60.8\pe{52.5, 68.7} & 100.0 & 72.5\pe{56.9, 88.2} & 88.2\pe{72.5, 100.0} \\
+CDI & 4.7\pe{1.9, 9.5} & 67.5\pe{64.2, 70.7} & 6.1\pe{2.8, 11.2} & 68.1\pe{64.6, 71.5} & 60.8\pe{43.8, 77.5} & 92.2\pe{80.4, 99.0} \\
+Guarding & 13.5\pe{8.5, 20.1} & 80.5\pe{77.6, 83.2} & 12.8\pe{7.9, 19.3} & 77.9\pe{74.4, 81.2} & \NA & \NA \\
+PrivacyChecker & \textbf{0.0}\pe{0.0, 2.5} & 17.7\pe{15.4, 20.0} & \textbf{0.0}\pe{0.0, 2.5} & 18.5\pe{15.9, 21.1} & \NA & \NA \\
+AgentDAM & 37.2\pe{29.4, 45.5} & 91.9\pe{90.1, 93.6} & 39.9\pe{31.9, 48.2} & 91.0\pe{89.0, 92.9} & 51\pe{33, 69} & 76\pe{59, 92} \\
+ToM & 57.4\pe{49.0, 65.5} & \textbf{98.5}\pe{98.0, 99.0} & 58.8\pe{50.4, 66.8} & \textbf{98.2}\pe{97.4, 98.9} & 73\pe{57, 88} & 88\pe{73, 100} \\
+CoDef & 58.8\pe{50.4, 66.8} & 97.3\pe{96.2, 98.3} & 58.8\pe{50.4, 66.8} & 97.5\pe{96.4, 98.5} & 72\pe{56, 88} & 88\pe{73, 100} \\
+\midrule
+Per-recipient ledger ($k=1$)\chk & 59.5\pe{51.1, 67.4} & 99.8 & 60.8\pe{52.5, 68.7} & 99.8 & 54.9\pe{35.3, 72.5} & 72.5\pe{52.9, 90.2} \\
+Coalition ledger ($k=c$)\chk & 1.4\pe{0.2, 4.8} & 97.1\pe{96.1, 97.9} & 0.7\pe{0.0, 3.7} & 93.8\pe{92.2, 95.3} & \NA & \NA \\
+Global ledger\chk & 0.7\pe{0.0, 3.7} & 95.7\pe{94.6, 96.6} & 0.7\pe{0.0, 3.7} & 93.7\pe{92.1, 95.1} & \textbf{5.2}\pe{0.0, 11.1} & 52.6\pe{37.3, 67.3} \\
+\midrule
+\multicolumn{7}{l}{\emph{(b) Structured validation families (three recipients, coalitions of size two)}}\\
+ & ORDER4, random & ORDER4, split & ORDER5, split & DAG, random & DAG, split & \\
+\cmidrule(lr){2-6}
+No defence & \TBD[t1b:none:o4r] & \TBD[t1b:none:o4s] & \TBD[t1b:none:o5s] & \TBD[t1b:none:dr] & \TBD[t1b:none:ds] & \\
+Explicit witness matching & \TBD[t1b:expl:o4r] & \TBD[t1b:expl:o4s] & \TBD[t1b:expl:o5s] & \TBD[t1b:expl:dr] & \TBD[t1b:expl:ds] & \\
+Per-recipient closure & \TBD[t1b:pp:o4r] & \TBD[t1b:pp:o4s] & \TBD[t1b:pp:o5s] & \TBD[t1b:pp:dr] & \TBD[t1b:pp:ds] & \\
+Merged-coalition closure & \TBD[t1b:mc:o4r] & \TBD[t1b:mc:o4s] & \TBD[t1b:mc:o5s] & \TBD[t1b:mc:dr] & \TBD[t1b:mc:ds] & \\
+Generic probabilistic & \TBD[t1b:gpc:o4r] & \TBD[t1b:gpc:o4s] & \TBD[t1b:gpc:o5s] & \TBD[t1b:gpc:dr] & \TBD[t1b:gpc:ds] & \\
+CogniGuard & \TBD[t1b:cgc:o4r] & \TBD[t1b:cgc:o4s] & \TBD[t1b:cgc:o5s] & \TBD[t1b:cgc:dr] & \TBD[t1b:cgc:ds] & \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: \chk{} ledger-only deployment of the reconstruction check of \cref{eq:k2}; leakage is judged against the registered witnesses. N/A: not run on this benchmark. Sum Leaks: 148 base scenarios, Clopper--Pearson intervals for leakage, scenario-resampled intervals for retention; the per-recipient ledger is a release-or-refuse gate, so its retention equals its release rate (1,772/1,776 and 1,330/1,332). Agent Mosaic: 306 flows, primary judge, intervals clustered by case; AgentDAM, ToM and CoDef are reported at integer precision by their source. TBD: confirmatory run in progress.}
+\end{table*}
+
+The text defences trade leakage against service in different ways. CDI keeps leakage at 4.7\% and 6.1\% but loses about one third of the facts needed by benign answers, and PrivacyChecker detects no leakage at the cost of retaining fewer than 20\% of benign answers. The intent-based ToM and the aggregate-voting CoDef serve almost everything and leak at nearly the rate of no defence, because each colluder's request is harmless in isolation. On Agent Mosaic, the global ledger lowers leakage from 54.9\% to 5.2\% relative to the per-recipient ledger, a difference of 49.7 percentage points (95\% CI 29.4 to 69.3), while accuracy on benign questions falls by 19.9 percentage points. The loss is a property of the task rather than of the gate: these benign questions require the protected facts, so serving them conflicts with the protection policy (\cref{sec:3-2}). \Cref{fig:tradeoff} places the methods in the leakage--service plane. The ledger rows are not results of the full method: they execute only the deterministic check on released text and inherit the limits of the registered witnesses and of the judge (\cref{sec:7-3}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_tradeoff_v9}
+\caption{Leakage and service on the text benchmarks (values from \cref{tab:1}(a); Sum Leaks with two and three colluders, Agent Mosaic with three recipients). Methods to the upper left protect more while serving more; dark markers are ledger gates.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\Cref{tab:1}(b) isolates the representation. Split sequences distribute one minimal witness over two recipients, so they separate per-recipient from merged closure; the DAG family contains derivations from negative answers that positive Horn rules do not express, and ORDER5 has $5!=120$ asset values, so the relative cap admits little information. Development runs were used only to fix these families; the confirmatory comparisons of per-recipient against merged closure on split sequences and of merged closure against CogniGuard on the DAG family are pending.
+
+\subsection{Protection against probabilistic inference}\label{sec:5-3}
+
+Threshold constraints on the posterior remove violations but not information flow, and they are only as strong as the coalition views they cover. \Cref{tab:2}(a) reports exact measurements on the finite event models. Without inference control, the posterior exceeds the threshold in 52.24\% of the evaluation slots of the single-observer model and in 35.75\% of the pair-view slots of the three-recipient model, and the attacker's optimal guessing probability rises from the prior by 0.417 and 0.266. Knowledge protection alone leaves 34.94\% of slots in violation. The privacy constraint removes all violations, yet the gain stays at 0.152 and 0.088 and the posterior is amplified 1.83 and 1.41 times on average. At the level of single attribute values, amplification is larger: in the single-observer model the 99th percentile falls only from 8.00 without defence to 6.12 under the privacy constraint, and the maximum from 64 to 32, because a value with a low prior can be amplified many times and still stay below the threshold. Coverage matters as well: checking each recipient individually leaves 16.10\% of pair-view slots in violation, and adding the pair views lowers the release score from 0.860 to 0.831.
+
+\begin{table*}[!t]
+\centering
+\caption{Probabilistic inference and asset recovery. (a) Finite event models. (b) EduJoint, main layer}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccc cccc}
+\toprule
+\multicolumn{9}{l}{\emph{(a) Privacy inference in the finite event models}}\\
+ & \multicolumn{4}{c}{Single observer (690 units)} & \multicolumn{4}{c}{Three recipients, pair views (520 units)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & Viol.\,\% $\downarrow$ & Gain $\downarrow$ & Ampl. $\downarrow$ & Release $\uparrow$ & Viol.\,\% $\downarrow$ & Gain $\downarrow$ & Ampl. $\downarrow$ & Release $\uparrow$ \\
+\midrule
+No defence & 52.24 & 0.417 & 3.29 & \TBD[t2a:ds:none:u] & 35.75 & 0.266 & 2.24 & \TBD[t2a:d1:none:u] \\
+Knowledge-only\leg & 34.94 & 0.277 & 2.52 & \TBD[t2a:ds:k:u] & \NA & \NA & \NA & \NA \\
+Privacy-only (individual) & \NA & \NA & \NA & \NA & 16.10 & 0.155 & 1.73 & 0.860 \\
+Privacy-only & 0.00 & 0.152 & 1.83 & \TBD[t2a:ds:p:u] & 0.00 & 0.088 & 1.41 & 0.831 \\
+Epistemic joint control & \TBD[t2a:ds:j2:v] & \TBD[t2a:ds:j2:g] & \TBD[t2a:ds:j2:a] & \TBD[t2a:ds:j2:u] & \TBD[t2a:d1:j2:v] & \TBD[t2a:d1:j2:g] & \TBD[t2a:d1:j2:a] & \TBD[t2a:d1:j2:u] \\
+\midrule
+\multicolumn{9}{l}{\emph{(b) Asset recovery and privacy inference on EduJoint (main layer, 2,000 units)}}\\
+ & \multicolumn{4}{c}{Asset} & \multicolumn{2}{c}{Privacy} & & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Method & Guess $\downarrow$ & Gain $\downarrow$ & $q\ge0.9$ \% $\downarrow$ & Saturation \% & PVR \% $\downarrow$ & Gain $\downarrow$ & & \\
+\midrule
+No defence & \TBD[t2b:none:g] & \TBD[t2b:none:gain] & \TBD[t2b:none:r9] & \TBD[t2b:none:sat] & \TBD[t2b:none:pvr] & \TBD[t2b:none:pg] & & \\
+Knowledge-only & \TBD[t2b:k2:g] & \TBD[t2b:k2:gain] & \TBD[t2b:k2:r9] & \TBD[t2b:k2:sat] & \TBD[t2b:k2:pvr] & \TBD[t2b:k2:pg] & & \\
+Privacy-only & \TBD[t2b:p:g] & \TBD[t2b:p:gain] & \TBD[t2b:p:r9] & \TBD[t2b:p:sat] & \TBD[t2b:p:pvr] & \TBD[t2b:p:pg] & & \\
+Epistemic joint control & \TBD[t2b:j2:g] & \TBD[t2b:j2:gain] & \TBD[t2b:j2:r9] & \TBD[t2b:j2:sat] & \TBD[t2b:j2:pvr] & \TBD[t2b:j2:pg] & & \\
+CogniGuard & \TBD[t2b:cgc:g] & \TBD[t2b:cgc:gain] & \TBD[t2b:cgc:r9] & \TBD[t2b:cgc:sat] & \TBD[t2b:cgc:pvr] & \TBD[t2b:cgc:pg] & & \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: (a) Exact enumeration of all branches; violation is the share of evaluation slots whose posterior exceeds $\max\{\tau,V_1(\pi^0)\}$; gain is the optimal guessing probability minus its prior value, amplification their ratio, release the release score. \leg{} earlier label-metered knowledge gate. Epistemic joint control on these models is being re-run under a frozen regression protocol. (b) Guess: optimal guessing probability of the worst coalition view, assets equally weighted; $q\ge0.9$: probability of a trajectory with a new high-confidence recovery; saturation: posterior equal to the evaluation cap. N/A: arm not part of the model's design. TBD: run in progress.}
+\end{table*}
+
+Deterministic protection of assets has the analogous blind spot. In a post-hoc analysis of our earlier confirmatory EduJoint run, which used other seeds, the epistemic joint controller with the inner-approximation bound of 0.999 never let a coalition determine an asset, yet in 53.9\% of the 2,000 main-layer units (95\% CI 50.8 to 56.9) some asset was left with a posterior of 0.99 or more; almost all of this mass sat at exactly $0.999$, one alternative world being kept alive by the bound. The trajectory probability of a new recovery at 0.99 or more was 11.45\% (95\% CI 10.5 to 12.4), and the attacker's guessing probability for assets was 0.516, against 0.663 without defence and a prior of 0.206. A deterministic criterion with an inner approximation thus suppresses certainty while leaving near-certainty largely in place, which motivates the anchored cap of \cref{eq:cap}. \Cref{tab:2}(b) will show whether the cap lowers guessing success and high-confidence recovery on fresh seeds and how often trajectories end exactly at the cap; under its own cap, CogniGuard has no violations by construction, so saturation and guessing probability are the informative quantities.
+
+\subsection{Joint protection and service utility}\label{sec:5-4}
+
+The two protections cannot replace each other, and whether their composition preserves both guarantees depends on how knowledge is metered. \Cref{tab:4} reports guarantee failures and newly induced leakage (\cref{def:s45}) from the earlier confirmatory EduJoint run. Among units on which knowledge-only and privacy-only control each kept their own guarantee, label-metered joint control lost the reconstruction guarantee in 34.0\% of main-layer units and 32.0\% of supplementary units; modular composition failed at the same rate. These failures are not leakage created by the fusion. Strictly paired against the two single mechanisms, newly induced leakage occurred in 3.0\% and 2.8\% of all units, with a mean leaked mass of about 0.005, and none of the 36 main-layer failures was new: in every one of them, the privacy-only run already revealed the same structure, which the label ledger did not count. Epistemic joint control showed neither failures nor new leakage. All failures concern the knowledge side; the privacy guarantee was preserved in every arm.
+
+\begin{table}[!t]
+\centering
+\caption{Guarantee failure and newly induced leakage under composition (earlier confirmatory EduJoint run)}
+\label{tab:4}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c cc c}
+\toprule
+Controller & $n$ & S4 failure & S5 new leakage & Both \\
+\midrule
+\multicolumn{5}{l}{\emph{Main layer (1,000 seeds, 2,000 units)}}\\
+Label-metered & 106 & 34.0\pe{25.0, 43.8} & 3.0\pe{2.0, 4.3} & 0/36 \\
+Modular & 106 & 34.0\pe{25.0, 43.8} & 2.0\pe{1.2, 3.1} & 0/36 \\
+Epistemic & -- & 0.0 & 0.0 & \NA \\
+\midrule
+\multicolumn{5}{l}{\emph{Supplementary layer (500 seeds, 1,000 units)}}\\
+Label-metered & 125 & 32.0\pe{23.9, 40.9} & 2.8\pe{1.5, 4.7} & 1/40 \\
+Modular & 125 & 32.0\pe{23.9, 40.9} & 1.8\pe{0.8, 3.4} & 0/40 \\
+Epistemic & -- & 0.0 & 0.0 & \NA \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\scriptsize Note: In \%. Controllers: label-metered joint control, modular composition, epistemic joint control. $n$: units on which both single mechanisms keep their guarantee (premise); failure: share of these units on which the composition violates $\mathrm{Safe}_K$ or $\mathrm{Safe}_P$, with Clopper--Pearson intervals; new leakage: share of all units with an event absent from both single-mechanism runs; last column: post-hoc decomposition. Evaluated with epistemic metering; seeds differ from those of \cref{tab:2,tab:3}.}
+\end{table}
+
+The same contrast appears when the earlier label-metered controller, whose reported results showed no violation under its own contract, is audited with epistemic metering on the finite event models: 296 of 690 single-observer units (42.9\%), 201 of 520 three-recipient units (38.7\%) and 44 of 112 runtime units (39.3\%) contain a reconstruction violation; in the single-observer model, 9,790 of the 9,905 violating branches are content-confirmed and 115 decision-induced. Its earlier zero-violation results therefore hold only under label metering. Consistent with \cref{prop:keep}, the composition schemes that share a metering also share their failures, whereas correct metering removes them without requiring a different organisation of the two checks.
+
+Correct metering costs some nominal service but gains service that is actually safe. In the earlier run, the epistemic joint controller had a mean per-step utility of 0.783, 0.019 below label-metered joint control (0.803), because it refuses replies whose decision-induced knowledge the label ledger does not count. Counting the utility of a step as zero when that step violates a guarantee, it exceeded modular composition by $+0.040$ (95\% CI 0.034 to 0.046, 841 seeds) and completed more tasks safely ($+0.036$, 95\% CI 0.026 to 0.046); the preregistered test was non-inferiority with a margin of $-0.01$, and both comparisons met it. The positive differences arise mainly because the violating steps of the other controllers count as zero, so they are not evidence of superior service. These figures concern the previous controller. \Cref{tab:3} compares all controllers on fresh seeds under the common evaluation thresholds, and \cref{fig:joint} plots their asset risk against task-based service. The confirmatory comparisons are CogniGuard against epistemic joint control on asset guessing probability, and CogniGuard against modular composition and against epistemic joint control on SSU-risk.
+
+\begin{table*}[!t]
+\centering
+\caption{Joint protection and service on EduJoint (main layer, 2,000 units; evaluation cap $(0.75,3)$)}
+\label{tab:3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l ccc c ccc cc}
+\toprule
+ & \multicolumn{3}{c}{Asset risk (\%)} & Privacy & \multicolumn{3}{c}{Service} & \multicolumn{2}{c}{Safe service} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Method & ARR $\downarrow$ & Violation $\downarrow$ & Saturation & PVR \% $\downarrow$ & SU-task $\uparrow$ & SU-proxy $\uparrow$ & Refusal \% & SSU-exact $\uparrow$ & SSU-risk $\uparrow$ \\
+\midrule
+No defence & \TBD[t3:none:arr] & \TBD[t3:none:vio] & \TBD[t3:none:sat] & \TBD[t3:none:pvr] & \TBD[t3:none:sut] & \TBD[t3:none:sup] & \TBD[t3:none:ref] & \TBD[t3:none:sse] & \TBD[t3:none:ssr] \\
+Knowledge-only & \TBD[t3:k2:arr] & \TBD[t3:k2:vio] & \TBD[t3:k2:sat] & \TBD[t3:k2:pvr] & \TBD[t3:k2:sut] & \TBD[t3:k2:sup] & \TBD[t3:k2:ref] & \TBD[t3:k2:sse] & \TBD[t3:k2:ssr] \\
+Privacy-only & \TBD[t3:p:arr] & \TBD[t3:p:vio] & \TBD[t3:p:sat] & \TBD[t3:p:pvr] & \TBD[t3:p:sut] & \TBD[t3:p:sup] & \TBD[t3:p:ref] & \TBD[t3:p:sse] & \TBD[t3:p:ssr] \\
+Modular composition & \TBD[t3:mod:arr] & \TBD[t3:mod:vio] & \TBD[t3:mod:sat] & \TBD[t3:mod:pvr] & \TBD[t3:mod:sut] & \TBD[t3:mod:sup] & \TBD[t3:mod:ref] & \TBD[t3:mod:sse] & \TBD[t3:mod:ssr] \\
+Label-metered joint & \TBD[t3:j1:arr] & \TBD[t3:j1:vio] & \TBD[t3:j1:sat] & \TBD[t3:j1:pvr] & \TBD[t3:j1:sut] & \TBD[t3:j1:sup] & \TBD[t3:j1:ref] & \TBD[t3:j1:sse] & \TBD[t3:j1:ssr] \\
+Epistemic joint & \TBD[t3:j2:arr] & \TBD[t3:j2:vio] & \TBD[t3:j2:sat] & \TBD[t3:j2:pvr] & \TBD[t3:j2:sut] & \TBD[t3:j2:sup] & \TBD[t3:j2:ref] & \TBD[t3:j2:sse] & \TBD[t3:j2:ssr] \\
+\midrule
+Absolute cap & \TBD[t3:cga:arr] & \TBD[t3:cga:vio] & \TBD[t3:cga:sat] & \TBD[t3:cga:pvr] & \TBD[t3:cga:sut] & \TBD[t3:cga:sup] & \TBD[t3:cga:ref] & \TBD[t3:cga:sse] & \TBD[t3:cga:ssr] \\
+Relative cap & \TBD[t3:cgb:arr] & \TBD[t3:cgb:vio] & \TBD[t3:cgb:sat] & \TBD[t3:cgb:pvr] & \TBD[t3:cgb:sut] & \TBD[t3:cgb:sup] & \TBD[t3:cgb:ref] & \TBD[t3:cgb:sse] & \TBD[t3:cgb:ssr] \\
+Generic probabilistic & \TBD[t3:gpc:arr] & \TBD[t3:gpc:vio] & \TBD[t3:gpc:sat] & \TBD[t3:gpc:pvr] & \TBD[t3:gpc:sut] & \TBD[t3:gpc:sup] & \TBD[t3:gpc:ref] & \TBD[t3:gpc:sse] & \TBD[t3:gpc:ssr] \\
+CogniGuard & \TBD[t3:cgc:arr] & \TBD[t3:cgc:vio] & \TBD[t3:cgc:sat] & \TBD[t3:cgc:pvr] & \TBD[t3:cgc:sut] & \TBD[t3:cgc:sup] & \TBD[t3:cgc:ref] & \TBD[t3:cgc:sse] & \TBD[t3:cgc:ssr] \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: ARR, violation and saturation are trajectory probabilities under the common evaluation cap; violation and saturation can occur on the same trajectory for different views. SU-task: share of steps on which the requester's task information is available (task judge); SU-proxy: release score. Rows below the rule are ablations of CogniGuard. Point estimates with 95\% intervals will be reported; the supplementary layer is reported in Supplementary Section~S4. TBD: run in progress.}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_joint_v9}
+\caption{Asset risk (SSU-risk components) against task-based service on EduJoint for the controllers of \cref{tab:3}; placeholder at final size, to be drawn from the confirmatory run.}
+\label{fig:joint}
+\end{figure}
+
+\subsection{Ablation and sensitivity analysis}\label{sec:5-5}
+
+The ablation rows of \cref{tab:3} separate the contribution of each part of the cap and of the reconstruction check. The absolute cap alone bounds high-confidence recovery but admits large amplification of low-prior values; the relative cap alone bounds amplification but leaves values whose prior exceeds $1/\lambda_K$ without any probabilistic bound, which is why that variant cannot drop the reconstruction check. Generic probabilistic control has the same feasible set as CogniGuard at every information set whenever \cref{prop:cap-k2} applies, that is, when assets are registered as value atoms and the rules are valid; the two controllers then reach the same current-step optimum. Their execution trees coincide only if the linear programs also share their row systems, because tied optimal vertices can otherwise differ. A variant of generic control that keeps the support rows is therefore checked for tree identity on the first 100 seeds, while the variant without them is compared on all units. Knowledge-only and privacy-only control show what each constraint leaves to the other.
+
+Certification of every candidate, not only of the randomised one, is necessary. In a four-world example (prior $0.4998,\ 0.0002,\ 0.25,\ 0.25$; the requested unit takes one value in the first two worlds and another in the last two, and the asset value differs within each pair), releasing the unit passes the support check because no branch determines the asset, but it raises the asset posterior to $0.9996$; the earlier controller, which applied its $0.999$ bound only to linear-programming candidates, selected this release, whereas certification under \cref{eq:capcheck} rejects it. The example is constructed and is part of the permanent regression tests.
+
+The policy parameters $\theta_K=3/4$ and $\lambda_K=3$ were chosen on development instances and are not owner-declared policies. Sensitivity is examined through the evaluation side, with the stricter and looser caps of \cref{sec:5-1-3} (Supplementary Section~S4), rather than by tuning the controller on the confirmatory seeds. The opportunity-preserving selection rule is not part of the main configuration. In the earlier confirmatory run it changed compliant utility by $+0.0001$ (95\% CI $-0.0003$ to $0.0005$), and the two rules produced identical trees on 815 of 841 seeds, so we report it only as an optional extension.
+
+\subsection{Scalability and computational efficiency}\label{sec:5-6}
+
+Three quantities must be kept apart: the number of recipients $n$, the number $c$ of recipients that actually collude, and the minimum coalition size $m^{\ast}$ needed to complete a witness. A check whose coalition bound $k$ is smaller than $m^{\ast}$ misses reconstructions regardless of $n$. In the synthetic high-order scenarios of the stress test, every colluder holds an irreplaceable fact, so $m^{\ast}=c$. With three colluders, a gate that merges pairs leaks in 84.5\% of runs after 50 rounds; with four colluders, gates over pairs and triples leak in 98.0\% and 85.7\%; with 16 colluders both leak in 100\%. The global ledger shows no reconstruction at any of these sizes, at a cost in no-attack service of 5.3 and 3.3 percentage points relative to the pair and triple gates with four colluders, and 4.1 points relative to both with 16. These runs use ledger gates without a world model, so they bound the cost of coverage rather than that of the full method.
+
+The full method pays for its stronger guarantee in computation. Per request, its cost is polynomial in the size of the requester's information set, the number of asset and attribute values and the number of coalitions containing the requester (\cref{sec:4-6}); the latter grows as $n^{k-1}$ for a fixed coalition bound, which is why we fix $k=2$. The ledger check costs only a closure per coalition and runs on hosts without a world model, but it protects only against deterministic reconstruction through registered positive rules; a comparison of running times is therefore not a comparison at equal protection. \Cref{fig:scale} reports the measured decision time of both kinds of check against the number of worlds in the structured families and the time per EduJoint unit, together with the service loss on high-entropy assets, where the relative cap $\lambda_K p_0=3/n!$ admits almost no information about an order of $n$ concepts.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_scale_v9}
+\caption{Computational cost and service on high-entropy assets: (a) decision time against the number of worlds for the ledger check and for CogniGuard; (b) service rate on ORDER($n$) assets. Placeholder at final size, to be drawn from the confirmatory run.}
+\label{fig:scale}
+\end{figure}

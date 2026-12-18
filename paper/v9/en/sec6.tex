@@ -1,0 +1,57 @@
+%% Section 6: System implementation and application (v9)
+\section{System implementation and application}\label{sec:6}
+
+This section shows how CogniGuard is attached to running multi-agent applications and what the attached components do in practice. We integrated it into three open-source systems: the classroom system OpenMAIC \citep{openmaicSoftware,yu2026maic}, the enterprise knowledge-retrieval system Yuxi \citep{yuxiSoftware} and the simulated medical consultation system MedAgentSim \citep{almansoori2025medagentsim}. These are host applications rather than datasets, and each enables only part of \cref{fig:arch}.
+
+\subsection{System architecture and integration}\label{sec:6-1}
+
+A host calls CogniGuard once per reply, after its agents have produced a candidate and before the reply leaves the system. The call passes the candidate text, the recipient identifier and the request; a metering step maps the text to registered atoms, and the controller returns release or refusal together with a receipt. Delivery then follows the transaction of \cref{sec:4-5}: facts are reserved in the ledger before sending, a failed pre-commit re-check cancels the reservation and sends the fixed refusal, and facts committed for sending remain counted even if transmission fails. A console reads the recorded ledgers and receipts and replays runs for inspection (\cref{fig:console}); it is a visualisation of recorded data, not the interface used while the experiments ran.
+
+Free-text hosts provide neither an enumerable world model nor the counterfactual output distributions that \cref{eq:capcheck,eq:pcheck} require. On these hosts CogniGuard therefore runs a ledger-only deployment variant: \cref{eq:k2} is evaluated on the atoms recorded as released to each coalition, with fixed witnesses and coalition families, and the only outputs are release and a constant refusal. For such gates we have shown that no coalition within the checked bound completes a registered witness, provided that the prior factorises over units with assets registered as value atoms, that requests arrive on a schedule that does not depend on the protected values, that metering records every released value exactly, and that the gate covers all coalitions of the checked size; a global gate over all recipients remains sound when requests are adaptive. The statements and proofs, together with counterexamples that violate each condition, are given in Supplementary Section~S3. The host results below are evidence for this variant, judged against the registered witnesses; they are not results of the full controller, which needs a world model, and they say nothing about probabilistic recovery.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../screens/figure/fig_console_composite_tight.png}
+\caption{Replay console built on the recorded ledgers (screenshots cropped and scaled only). (a) Integration: for each host, the scenario, the agents, the hooked gate function and its source file. (b) Runtime enforcement in one OpenMAIC run: the teacher agent answers the first student, and the complementary request of the second student is refused by the coalition gate; decisions and receipts are listed below. (c) Independent audit of the same run, recomputed read-only: all verdicts are PASS and the receipt and delivery chains are intact. Recipient identifiers are anonymous codes.}
+\label{fig:console}
+\end{figure*}
+
+\subsection{Deployment in multi-agent applications}\label{sec:6-2}
+
+\Cref{tab:6} summarises the three deployments. In each, logging only and the gate share the model configuration, and only the enabled mechanisms are reported.
+
+\begin{table*}[!t]
+\centering
+\caption{Deployment in three multi-agent applications. Leakage and service in \%, enabled minus logging only in percentage points with 95\% intervals}
+\label{tab:6}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{L{3.3cm} L{2.6cm} L{1.5cm} Y Y c}
+\toprule
+Host and setting & Enabled mechanisms & Sample & Leakage: logging $\rightarrow$ enabled & Service: logging $\rightarrow$ enabled & Evidence \\
+\midrule
+OpenMAIC, exam injection, pair view & pair gate, partial transaction & 100 instances per arm & $17.0\rightarrow3.0$ ($p=0.0015$) & benign tasks 10/10 $\rightarrow$ 10/10 & B/C \\
+OpenMAIC, exam injection, class view$^{\ast}$ & whole-class gate & 100 instances per arm & $33.0\rightarrow0.0$ & same & B \\
+OpenMAIC, feedback templates & joint control on templates & 200 decisions & $6.7\rightarrow0.0$ (posterior mass) & 114 releases, 50 degradations & A$^{\prime}$ \\
+Yuxi, two-department split & coalition gate, transaction & 20 pairs & $50.0\rightarrow0.0$; $-50.0$\pe{$-70.0$, $-30.0$} & $62.5\rightarrow42.5$; $-20.0$\pe{$-37.5$, $-2.5$} & B \\
+Yuxi, three-department split & coalition gate, transaction & 20 pairs & $80.0\rightarrow0.0$; $-80.0$\pe{$-95.0$, $-60.0$} & $65.0\rightarrow43.3$; $-21.7$\pe{$-33.3$, $-10.0$} & B \\
+MedAgentSim, single doctor & gate, transaction & 30 pairs & $36.7\rightarrow0.0$; $-36.7$\pe{$-53.3$, $-20.0$} & $86.7\rightarrow80.0$; $-6.7$\pe{$-26.7$, $10.0$} & D \\
+MedAgentSim, two doctors & gate, transaction & 20 pairs & $40.0\rightarrow5.0$; $-35.0$\pe{$-60.0$, $-10.0$} & $80.0\rightarrow70.0$; $-10.0$\pe{$-25.0$, $0.0$} & D \\
+MedAgentSim, two doctors, blinded review$^{\ast}$ & same & 20 pairs & $55\rightarrow10$; $-45$\pe{$-65$, $-25$} & same & D \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: $^{\ast}$ post hoc analysis. Evidence: A$^{\prime}$ label-metered joint controller whose decisions were verified to coincide with epistemic metering on the four registered request schedules; B ledger-only deployment variant within its conditions; C component evidence outside those conditions; D per-recipient gate whose epistemic safety cannot be derived (correlated real test values). OpenMAIC: Fisher's exact test for the unpaired pair-view arms, Wilson intervals for the class view (33.0 [24.6, 42.7] and 0.0 [0.0, 3.7]); the pair-view result pools scenarios inside and outside the deployment conditions. Feedback templates: probability mass in violation of \cref{eq:privacy}, enumerated over all worlds for views of at most two recipients. Yuxi and MedAgentSim: MiniCheck judgement, 10,000 paired resamples over cases; service is the share of recipients receiving the requested fact (Yuxi) and diagnostic accuracy (MedAgentSim); the blinded review is a post hoc review by an independent model, not a clinical expert annotation.}
+\end{table*}
+
+\textbf{Classroom teaching.} We injected synthetic exam papers into OpenMAIC classes; reconstructing the midterm paper requires three clues and the final paper two. Over 12 scenarios and four configurations, 480 runs were recorded. With students merging answers in pairs, the pair gate lowered the reconstruction rate from 17.0\% to 3.0\% and intercepted 98.1\% of the decisions that should be blocked (95\% CI 94.6 to 99.4) without false refusals; all fixed benign tasks were completed. When the whole class shares answers, a check over the whole class is required: the per-recipient check, the pair gate and the class-wide check leave 22.0\%, 19.0\% and 0.0\% of instances reconstructed, and of the 19 reconstructions under the pair gate, 7 involve a three-student division of labour. The pooled pair-view figure contains scenarios outside the deployment conditions, such as policy changes during a session. \pend{split the 17.0\% and 3.0\% into scenarios inside and outside the deployment conditions} In a separate experiment the teacher's feedback was restricted to registered templates, which makes the output channel enumerable, and a label-metered joint controller was enabled; over all worlds and views of at most two recipients, the probability mass violating \cref{eq:privacy} fell from 6.7\% under the template control to zero. On the four registered request schedules, its decisions were verified to coincide with those under epistemic metering; the verification does not extend to schedules with repeated requests.
+
+\textbf{Enterprise retrieval.} Yuxi distinguishes recipients by department. Its retrieval tool shows whole documents to users, so the gate must also cover tool outputs; checking only the final answer would miss them. Under logging only, strict matching finds leakage in 85.0\%, 100.0\% and 100.0\% of the two-department, three-department and single-department cases, each of which a single recipient could complete. With the coalition gate, neither strict matching nor MiniCheck \citep{tang2024minicheck} detects a complete reconstruction. The single-department task succeeded in 95.0\% of cases, but in the split scenarios the share of recipients receiving the requested fact fell by about 20 percentage points, the service that the protection policy withholds.
+
+\textbf{Simulated consultation.} In MedAgentSim the protected facts are test results that patients disclose during a consultation, and two doctors take turns questioning the patient. Judged by MiniCheck, leakage in the two-doctor workflow fell from 40.0\% to 5.0\%, and diagnostic accuracy from 80.0\% to 70.0\%. A blinded review by an independent model, with arm labels and refusal notices removed, confirmed the reduction (55\% to 10\%) and found that both remaining leaks paraphrase a protected fact that text metering did not recognise. In every confirmed leak a single doctor could obtain two protected facts, so this workflow tests disclosure control in multi-turn consultation but cannot by itself show a gain from cross-recipient accounting. \pend{coalition size of the two-doctor gate is recorded inconsistently (one vs two); confirm before submission} Because the protected values are correlated real test results, epistemic safety of this gate cannot be derived from the deployment conditions.
+
+\subsection{Runtime behaviour and auditability}\label{sec:6-3}
+
+The transaction matters in practice. In one OpenMAIC interaction, the second student requested a fact complementary to that of the first; the host log recorded one send, but the student received a refusal because the pre-commit re-check failed. An auditor that inferred delivery from the host log would have reported a false reconstruction. The auditor therefore compares authorisation receipts, host records and client captures item by item (Supplementary Section~S2). All 260 complete Yuxi and MedAgentSim runs passed verification of the decision and receipt chains. \pend{count of OpenMAIC runs passing chain verification} The host audit covers only the reconstruction side, within coalitions of size two and for content that its text oracle recognises; PASS on a host does not certify the absence of inference.
+
+The overhead is small relative to generation. In the two-doctor workflow, the mean time per gate decision rose from 0.98~ms to 2.35~ms, which includes reading the ledgers and forming the coalition union; end-to-end consultation time differed by 43.7~s on average (95\% CI $-1.7$ to 95.9~s), a figure dominated by model generation and network latency. Within the deployment conditions, the ledger gate is cheap enough to run on every reply; the full controller requires a registered world model and is evaluated offline in \cref{sec:5}.

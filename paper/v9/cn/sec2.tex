@@ -1,0 +1,14 @@
+%% 第 2 节 相关工作（v9）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体系统中的信息披露}\label{sec:2-1}
+
+语言模型会泄露训练数据 \citep{carlini2021extracting}，检索增强系统会泄露其语料内容 \citep{zeng2024goodbad}，提示词抽取能够恢复受保护的系统提示 \citep{zhang2024extraction}，智能体在多步任务中也会违背情境规范披露信息 \citep{shao2024privacylens}。多智能体应用又引入了可能合谋的接收者：多项综述与风险清单都将合谋和跨主体信息流列为智能体系统的主要风险 \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}。Sum Leaks \citep{patil2025sumleaks} 与 Agent Mosaic \citep{ruiz2026agentmosaic} 表明，单独看来无害的请求可以拼合出受保护的结论；依据回答内容或请求者表面意图逐条评判的防御，会放过其中的大部分组合。现有面向智能体的防御都作用于单条回答或单个智能体：CDI 在执行过程中生成情境化的隐私指令 \citep{wen2026cdi}，PrivacyChecker 依据情境完整性检查外发信息流 \citep{wang2025privacyinaction}，AgentDAM 实施数据最小化 \citep{zharmagambetov2025agentdam}，AirGapAgent 与防火墙方法限制或抽象智能体可见的数据 \citep{bagdasarian2024airgap,abdelnabi2026firewalls}，CaMeL 借助能力标签约束数据流 \citep{debenedetti2025camel}。OCELOT 在运行时依据经过验证的证据和哈希链账本对放行进行仲裁 \citep{ocelot2026}。仅靠输出过滤的作用有限：当用户能够逆转变换时，语义审查不可能既有用又完备 \citep{glukhov2023censorship}。这些方法判断的是某条回复能否接受，既不考虑多名接收者在多次回复之后共同知道什么，也不考虑拒绝透露了什么。
+
+\subsection{知识重构与推断控制}\label{sec:2-2}
+
+早在语言模型出现之前，数据库安全领域就已研究推断问题。推断控制阻断从许可查询中推出受保护数据的逻辑通道或统计通道 \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}。受控查询评估（CQE）在策略已知的前提下决定回答、拒绝还是说谎，使用户始终无法推出秘密，并指出拒绝本身也可能携带信息 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}。可模拟审计在统计数据库中给出了同样的结论：可靠的审计器只能依据攻击者已经知道的信息作出决策 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}；攻击者知晓匿名化算法 \citep{wong2007minimality} 或观察差分隐私系统的侧信道 \citep{haeberlen2011differential} 时，也会出现类似效应。已有工作通过检查已发布视图的并集 \citep{deutsch2005privacy} 或设置固定的逐记录查询配额 \citep{woodruff2004private} 来处理合谋。本文的重构判定建立在这些思想之上：先合并联盟的持有再推导结论，这对应认知逻辑中的分布式知识 \citep{fagin1995reasoning}；结论通过 Horn 闭包推导 \citep{dowling1984horn}；知识按观察所确定的内容而非已放行的内容计量。最小见证与 Horn 推理都是成熟的工具；本文的增量在于将其用于组合策略的执行观察信道，并分析安全保证在组合后何时得以保持。教育问答领域已研究过答案向对抗性学生泄露的问题 \citep{zhao2026tutor}，但尚未涉及跨学生重构评分结构。
+
+\subsection{隐私感知的披露与服务效用}\label{sec:2-3}
+
+概率隐私判据限制观察者信念的变化幅度。贝叶斯脆弱性衡量最优单次猜测的成功概率 \citep{smith2009foundations}，逐点最大泄露限制单个输出所泄露的信息量 \citep{saeidian2023pml}，后验与先验之比则是差分隐私和 Pufferfish 语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}。$\rho_1$-to-$\rho_2$ 泄露判据结合了后验信念的绝对上限与相对上限 \citep{evfimievski2003limiting}，基于知识的策略则对查询回答施加信念阈值 \citep{mardziel2013dynamic}。本文将这些形式同时用于资产与个人属性；本文的贡献不在判据本身，而在于将其锚定于联盟的初始背景知识、应用于结构化资产，并在组合控制器的每个候选上进行精确认证。在效用方面，数据最小化研究表明，非放行即扣留的二元决策无法完成需要部分敏感信息的任务，而抽象化可以保留效用 \citep{abdelnabi2026firewalls}；网页智能体基准只在策略得到遵守时才计入任务完成 \citep{levy2026stwebagentbench}，本文的安全服务效用沿用这一约定。审计研究提供了不完整日志上的三值判定 \citep{garg2011policy,basin2013monitoring,lu2013auditing}、对已执行查询的版本化重建 \citep{agrawal2004auditing,motwani2008auditing} 以及防篡改的哈希链 \citep{snodgrass2004tamper,haber1991timestamp}，本文的交付层复用了这些技术。与上述工作相比，CogniGuard 处理的是重构保护与推断保护共同约束发给多名接收者的同一批回复的情形，并将保护效果与其保留的服务一并评价。

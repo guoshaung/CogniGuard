@@ -1,0 +1,255 @@
+%% Framework figure, v8 (new file; the v7 source figsrc/fig_arch/fig_arch.tex is kept unchanged).
+%% TikZ, coordinates in pt, y axis pointing down.  Build: pdflatex fig_arch_v8.tex
+%% Conventions: one blue family; warm accent only for "blocked / violation"; grey = neutral.
+%%   solid border = module or component; tint without border = explanatory grouping;
+%%   people = circles, agents = rounded boxes, data / state = plain rectangles and grids;
+%%   solid arrow = request processing, dashed arrow = record / state write-back, dotted arrow = offline audit;
+%%   bold is used only for module and component names.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cgdark}{HTML}{1F3A5F}
+\definecolor{cgmid}{HTML}{4F7CB0}
+\definecolor{cgsoft}{HTML}{A9C1DD}
+\definecolor{cglight}{HTML}{DCE6F2}
+\definecolor{cggroup}{HTML}{E7EEF7}
+\definecolor{cgbg}{HTML}{F5F8FC}
+\definecolor{cgshadow}{HTML}{D3DCE8}
+\definecolor{cgtext}{HTML}{1E1E1E}
+\definecolor{cggrey}{HTML}{6B7280}
+\definecolor{cgwarm}{HTML}{C8553D}
+\newcommand{\mt}[1]{{\sffamily\bfseries\fontsize{8}{9.2}\selectfont\color{white}#1}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\fontsize{7}{8}\selectfont\color{cgdark}#1}}
+\newcommand{\bd}[1]{{\sffamily\fontsize{6.6}{7.6}\selectfont\color{cgtext}#1}}
+\newcommand{\gr}[1]{{\sffamily\fontsize{6.6}{7.6}\selectfont\color{cggrey}#1}}
+\newcommand{\wm}[1]{{\sffamily\fontsize{6.6}{7.6}\selectfont\color{cgwarm}#1}}
+\DeclareMathSizes{6.6}{6.6}{5}{4.2}
+\DeclareMathSizes{7}{7}{5.2}{4.5}
+\DeclareMathSizes{8}{8}{6}{5}
+\tikzset{
+  comp/.style={rounded corners=3pt,draw=cgdark,line width=0.5pt,fill=white},
+  grp/.style={rounded corners=3pt,draw=none,fill=cggroup},
+  chip/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=cglight},
+  chipw/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=white},
+  chipn/.style={rounded corners=1.5pt,draw=cggrey,line width=0.4pt,fill=white},
+  dat/.style={draw=cgdark,line width=0.4pt,fill=cglight},
+  flow/.style={draw=cgdark,line width=0.6pt,-{Stealth[length=4pt,width=3.4pt]}},
+  rec/.style={draw=cgdark,line width=0.6pt,dash pattern=on 2.4pt off 1.6pt,-{Stealth[length=4pt,width=3.4pt]}},
+  aud/.style={draw=cgdark,line width=0.6pt,dash pattern=on 0.7pt off 1.3pt,-{Stealth[open,fill=white,length=4.2pt,width=3.6pt]}},
+  thin/.style={draw=cgdark,line width=0.4pt},
+  ico/.style={draw=cgdark,line width=0.55pt,line cap=round,line join=round},
+  tl/.style={anchor=base west,inner sep=0pt},
+  tc/.style={anchor=base,inner sep=0pt},
+  tr/.style={anchor=base east,inner sep=0pt},
+}
+%% component box with a soft shadow: (x1,y1)-(x2,y2)
+\newcommand{\cbox}[4]{\fill[cgshadow,rounded corners=3pt] (#1+1.1,#2+1.3) rectangle (#3+1.1,#4+1.3);
+  \draw[comp] (#1,#2) rectangle (#3,#4);}
+%% module panel: (x1,x2) with header band and two-line title
+\newcommand{\panel}[4]{%
+  \begin{scope}\clip[rounded corners=5pt] (#1,4) rectangle (#2,235);
+    \fill[cgbg] (#1,4) rectangle (#2,235); \fill[cgdark] (#1,4) rectangle (#2,26.5);\end{scope}
+  \draw[rounded corners=5pt,draw=cgdark,line width=0.8pt] (#1,4) rectangle (#2,235);
+  \node[tc] at ({(#1+#2)/2},13) {\mt{#3}}; \node[tc] at ({(#1+#2)/2},22.2) {\mt{#4}};}
+%% step tag: filled circle with a white number
+\newcommand{\stp}[3]{\fill[cgdark] (#1,#2) circle (4.6); \node[inner sep=0pt] at (#1,#2)
+  {{\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont\color{white}#3}};}
+%% person (circle head and shoulders), centred
+\newcommand{\gPerson}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico,fill=white] (-5.2,5.4) .. controls (-5.2,-1.2) and (5.2,-1.2) .. (5.2,5.4)--cycle;
+  \draw[ico,fill=white] (0,-3.6) circle (3);\end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\useasboundingbox (0,0) rectangle (522,263.5);
+
+%% ================= module panels =================
+\panel{4}{126}{Multi-agent}{application}
+\panel{138}{390}{Cognition-aware}{disclosure control}
+\panel{408}{518}{Transactional}{delivery and audit}
+
+%% ================= Module 1 =================
+%% (1) registration card
+\cbox{10}{32}{120}{77}
+\stp{18.5}{41}{1}
+\node[tl] at (26,43.5) {\hd{Registration $\Sigma$}};
+\foreach \yy in {51.2,60.2,69.2}{\fill[cgmid] (15,\yy) rectangle (17.6,\yy+2.6);}
+\node[tl] at (21,54.5) {\bd{atoms $u=p(a_1,\dots,a_r)$}};
+\node[tl] at (21,63.5) {\bd{rules $\mathcal{R}$, witnesses $\mathcal{W}$}};
+\node[tl] at (21,72.5) {\bd{attribute $S$, threshold $\tau$}};
+
+%% recipients (explanatory grouping)
+\fill[grp] (9,85) rectangle (37,230);
+\gPerson{23}{104} \node[tc] at (23,119) {\bd{$p_1$}};
+\gPerson{23}{138} \node[tc] at (23,153) {\bd{$p_2$}};
+\foreach \yy in {164,169,174}{\fill[cgdark] (23,\yy) circle (0.75);}
+\gPerson{23}{190} \node[tc] at (23,205) {\bd{$p_N$}};
+
+%% agents (explanatory grouping)
+\fill[grp] (54,85) rectangle (121,131);
+\draw[rounded corners=2.5pt,draw=cgdark,line width=0.5pt,fill=white] (58,90) rectangle (74,104);
+\draw[rounded corners=2.5pt,draw=cgdark,line width=0.5pt,fill=white] (78,90) rectangle (94,104);
+\draw[rounded corners=2.5pt,draw=cgdark,line width=0.5pt,fill=white] (102,90) rectangle (118,104);
+\node[tc] at (66,99.4) {\bd{$A_1$}}; \node[tc] at (86,99.4) {\bd{$A_2$}}; \node[tc] at (110,99.4) {\bd{$A_m$}};
+\foreach \xx in {96,98,100}{\fill[cgdark] (\xx,97) circle (0.6);}
+\node[tc] at (87.5,115) {\gr{teacher, grading,}};
+\node[tc] at (87.5,124) {\gr{tutoring, analytics}};
+
+%% candidate replies (data)
+\cbox{54}{146}{121}{226}
+\node[tl] at (59,157.5) {\hd{Candidates $\mathcal{A}_t$}};
+\foreach \yy/\lab/\txt/\sty in {163/R/release/dat,178/D/degrade/dat,193/X/refuse/dat,208/LP/randomise/dat}{
+  \draw[draw=cgsoft,line width=0.4pt,fill=cgbg] (58.5,\yy) rectangle (116.5,\yy+12);
+  \draw[\sty] (60.5,\yy+2) rectangle (73.5,\yy+10);
+  \node[tc] at (67,\yy+8.3) {\bd{\lab}};
+  \node[tl] at (77,\yy+8.3) {\bd{\txt}};}
+
+%% ================= Module 2 =================
+%% (2) observation state
+\cbox{146}{32}{382}{90}
+\stp{155}{41}{2}
+\node[tl] at (162.5,43.5) {\hd{Observation state $x_t$}};
+% per-recipient records
+\node[tr] at (166,58) {\bd{$o_1$}}; \node[tr] at (166,67.5) {\bd{$o_2$}}; \node[tr] at (166,84.5) {\bd{$o_N$}};
+\foreach \yy in {70.5,73.3,76.1}{\fill[cgdark] (162,\yy) circle (0.55);}
+\foreach \k/\f in {0/cglight,1/cgsoft,2/cglight,3/white,4/cglight}{\draw[thin,fill=\f] (170+\k*7.5,52) rectangle (176+\k*7.5,58);}
+\foreach \k/\f in {0/cgsoft,1/cglight,2/white}{\draw[thin,fill=\f] (170+\k*7.5,61.5) rectangle (176+\k*7.5,67.5);}
+\foreach \k/\f in {0/cglight,1/white,2/cglight,3/cgsoft}{\draw[thin,fill=\f] (170+\k*7.5,78.5) rectangle (176+\k*7.5,84.5);}
+% merge for a coalition
+\draw[thin,decorate,decoration={brace,amplitude=3pt,mirror}] (211,51.5)--(211,85);
+\draw[flow] (217,68.2)--(233,68.2);
+\node[tl] at (237,61) {\bd{$o_C^{\le t}=\bigcup_{i\in C}o_i^{\le t}$}};
+\foreach \k/\f in {0/cglight,1/cgsoft,2/cglight,3/cgsoft,4/white,5/cglight,6/white,7/cglight}{\draw[thin,fill=\f] (237+\k*7.5,65.2) rectangle (243+\k*7.5,71.2);}
+\node[tl] at (237,81.5) {\gr{merge first, then derive}};
+% beliefs
+\draw[cgsoft,line width=0.4pt] (334,50)--(334,86);
+\draw[thin] (341,82)--(377,82);
+\foreach \xx/\hh in {343.5/9,351.5/21,359.5/13,367.5/5}{\draw[thin,fill=cgsoft] (\xx,82) rectangle (\xx+5.5,82-\hh);}
+\node[tl] at (341,55.5) {\bd{beliefs $\pi_C^{t}$}};
+
+%% (3) reconstruction judgment
+\cbox{146}{102}{256}{176}
+\stp{155}{111}{3}
+\node[tl] at (162.5,113.5) {\hd{Reconstruction judgment}};
+\draw[chip] (152,121.5) rectangle (165,131); \node[tc] at (158.5,128.6) {\bd{R}};
+\draw[chip,fill=cgsoft] (152,133) rectangle (165,142.5); \node[tc] at (158.5,140.1) {\bd{D}};
+\draw[chipw] (152,144.5) rectangle (165,154); \node[tc] at (158.5,151.6) {\bd{X}};
+\draw[thin] (165,126.2)--(171,126.2)--(171,149.2)--(165,149.2); \draw[thin] (165,137.7)--(171,137.7);
+\draw[flow] (171,137.7)--(179,137.7);
+% support: worlds, filled = in the support
+\draw[rounded corners=2pt,draw=cgsoft,line width=0.4pt,fill=cgbg] (180.5,128) rectangle (205.5,147.5);
+\foreach \xx/\yy/\f in {186/133.3/cgdark,193/133.3/white,200/133.3/cgdark,186/142.2/white,193/142.2/cgdark,200/142.2/white}{\draw[thin,fill=\f] (\xx,\yy) circle (2);}
+\node[tc] at (193,157.5) {\bd{$\mathrm{supp}_\sigma(o)$}};
+\draw[flow] (206.5,137.7)--(214.5,137.7);
+% epistemic holdings over units
+\node[tc] at (233.5,129.5) {\bd{$u_1\ \cdots\ u_K$}};
+\draw[thin,fill=cgmid] (216,133.5) rectangle (224,141.5); \draw[thin,fill=white] (225.5,133.5) rectangle (233.5,141.5);
+\foreach \xx in {236.3,238.5,240.7}{\fill[cgdark] (\xx,137.5) circle (0.55);}
+\draw[thin,fill=cgmid] (243.5,133.5) rectangle (251.5,141.5);
+\node[tc] at (233.5,157.5) {\bd{$\mathcal{H}^{\mathrm{ep}}_\sigma(C)$}};
+\draw[cgsoft,line width=0.4pt] (152,162)--(250,162);
+\node[tc] at (201,171) {\bd{witness test: $W\not\subseteq\mathcal{H}^{\mathrm{ep}}_\sigma(C)$}};
+
+%% (4) inference control
+\cbox{272}{102}{382}{176}
+\stp{281}{111}{4}
+\node[tl] at (288.5,113.5) {\hd{Inference control}};
+% executed channel as a generalised matrix
+\foreach \xx/\yy/\f in {280/123/cgmid,288.5/123/cglight,305/123/cgsoft,280/131.5/cglight,288.5/131.5/cgsoft,305/131.5/cgmid,280/146.5/cgsoft,288.5/146.5/cgmid,305/146.5/cglight}{\draw[thin,fill=\f] (\xx,\yy) rectangle (\xx+7,\yy+7);}
+\foreach \yy in {126.5,135,150}{\foreach \xx in {298,300.2,302.4}{\fill[cgdark] (\xx,\yy) circle (0.5);}}
+\foreach \xx in {283.5,292,308.5}{\foreach \yy in {140.6,142.6,144.6}{\fill[cgdark] (\xx,\yy) circle (0.5);}}
+\node[tc] at (296,160.5) {\bd{$P_\sigma(o\mid y)$}};
+\draw[flow] (316,138.5)--(326,138.5);
+% posterior bars with the threshold line
+\draw[thin] (331,153.5)--(367,153.5);
+\foreach \xx/\hh in {334/11/,343.5/20,353/15}{\draw[thin,fill=cgsoft] (\xx,153.5) rectangle (\xx+6.5,153.5-\hh);}
+\draw[cgdark,line width=0.5pt,dash pattern=on 1.6pt off 1.2pt] (329,128.5)--(369,128.5);
+\node[tl] at (371,130.6) {\bd{$\tau$}};
+\node[tc] at (349,160.5) {\bd{$V_1(\pi_C)$}};
+\draw[cgsoft,line width=0.4pt] (278,164)--(376,164);
+\node[tc] at (327,172.3) {\bd{$V_1(\pi_C^{t+1})\le\max\{\tau,\ V_1(\pi_C^{t})\}$}};
+
+%% (5) safe policy synthesis
+\cbox{146}{188}{300}{230}
+\stp{155}{197}{5}
+\node[tl] at (162.5,199.5) {\hd{Policy synthesis and certification}};
+\draw[rounded corners=1.5pt,draw=cgwarm,line width=0.5pt,fill=white] (153,208.5) rectangle (169,220);
+\node[tc] at (161,216.6) {\wm{R}}; \draw[cgwarm,line width=0.6pt] (154.5,218.5)--(167.5,210);
+\draw[chip] (173,208.5) rectangle (189,220); \node[tc] at (181,216.6) {\bd{D}};
+\draw[chip] (193,208.5) rectangle (209,220); \node[tc] at (201,216.6) {\bd{X}};
+\draw[chip] (213,208.5) rectangle (231,220); \node[tc] at (222,216.6) {\bd{LP}};
+\node[tl] at (236.5,212.3) {\gr{certified on}};
+\node[tl] at (236.5,220.3) {\gr{final channel $\hat M$}};
+
+%% (6) selection (immediate by default; OPD optional)
+\cbox{322}{188}{382}{230}
+\stp{331}{197}{6}
+\node[tl] at (338.5,199.5) {\hd{Selection}};
+\node[tl] at (328,213.3) {\bd{$\mathbb{E}\,U$}}; \draw[thin,fill=cgmid] (350,207.6) rectangle (377,213.6);
+\node[tl] at (328,224) {\gr{$+\,\varphi$}}; \draw[cggrey,line width=0.4pt,dash pattern=on 1.4pt off 1pt,fill=white] (350,218.3) rectangle (363,224.3); \node[tl] at (365,223.6) {\gr{opt.}};
+
+%% ================= Module 3 =================
+\fill[grp] (411.5,30) rectangle (514.5,151.5);
+% verdicts
+\foreach \yy/\txt in {33/PASS,44.5/VIOLATION,56/INSUFFICIENT,67.5/EVIDENCE\_INVALID}{
+  \draw[chipw] (424,\yy) rectangle (502,\yy+9.5);
+  \node[tc] at (466,\yy+7.2) {\bd{\txt}};}
+\fill[cgdark] (430,37.75) circle (1.7); \fill[cgwarm] (430,49.25) circle (1.7);
+\draw[cggrey,line width=0.5pt,fill=white] (430,60.75) circle (1.7); \draw[cggrey,line width=0.5pt,fill=white] (430,72.25) circle (1.7);
+% auditor (actor: rounded box)
+\fill[cgshadow,rounded corners=5pt] (415.1,88.3) rectangle (513.1,108.3);
+\draw[rounded corners=5pt,draw=cgdark,line width=0.5pt,fill=white] (414,87) rectangle (512,107);
+\draw[ico] (423.5,95.5) circle (3.6); \draw[ico,line width=0.9pt] (426.3,98.3)--(429.6,101.6);
+\node[tl] at (434,95.2) {\hd{Independent auditor}};
+\node[tl] at (434,103.2) {\bd{replays policy $\sigma$}};
+% evidence (data)
+\cbox{414}{117}{512}{147}
+\node[tl] at (419,128) {\hd{Evidence $E=(\mathrm{D},\mathrm{H},\mathrm{C})$}};
+\node[tl] at (419,141) {\bd{D}}; \foreach \k in {0,1,2}{\draw[dat] (426+\k*7.5,135) rectangle (431+\k*7.5,141);}
+\draw[thin] (431,138)--(433.5,138); \draw[thin] (438.5,138)--(441,138);
+\node[tl] at (452,141) {\bd{H}}; \foreach \k in {0,1,2}{\draw[dat] (459+\k*7.5,135) rectangle (464+\k*7.5,141);}
+\draw[thin] (464,138)--(466.5,138); \draw[thin] (471.5,138)--(474,138);
+\node[tl] at (485,141) {\bd{C}}; \foreach \k in {0,1}{\draw[dat,fill=white] (492+\k*7.5,135) rectangle (497+\k*7.5,141);}
+% (7) delivery transaction
+\cbox{414}{158}{512}{230}
+\stp{423}{167}{7}
+\node[tl] at (430.5,169.5) {\hd{Delivery transaction}};
+\draw[chipn] (419,180) rectangle (451,192); \node[tc] at (435,188.3) {\gr{cancel}};
+\draw[chip] (463,180) rectangle (497,192); \node[tc] at (480,188.3) {\bd{commit}};
+\draw[chip] (419,203) rectangle (451,215); \node[tc] at (435,211.3) {\bd{reserve}};
+\draw[chip] (463,203) rectangle (497,215); \node[tc] at (480,211.3) {\bd{re-check}};
+
+%% ================= arrows (drawn last, after all fills) =================
+% request processing (solid)
+\draw[flow] (37,97)--(54,97); \node[tc] at (45.5,93.5) {\bd{$q_t$}};
+\draw[flow] (87.5,131)--(87.5,146);
+\draw[flow] (120,54)--(146,54);
+\draw[flow] (201,90)--(201,102); \draw[flow] (327,90)--(327,102);
+\draw[flow] (201,176)--(201,188); \draw[flow] (286,176)--(286,188);
+\draw[flow] (121,209)--(146,209);
+\draw[flow] (300,209)--(322,209); \node[tc] at (311,205) {\bd{$\mathcal{M}_t$}};
+\draw[flow] (382,209)--(419,209); \node[tc] at (399,205) {\bd{$a^\star$}};
+\node[tl] at (420,225.3) {\gr{cancel if re-check fails}};
+\draw[flow] (451,209)--(463,209);
+\draw[flow] (480,203)--(480,192);
+\draw[flow] (480,197.5)--(435,197.5)--(435,192);
+\draw[flow] (497,186)--(505.5,186)--(505.5,245.5)--(23,245.5)--(23,230.5);
+\node[fill=white,inner xsep=4pt,inner ysep=1pt,anchor=base] at (270,247.9) {\bd{output $o$ to the requesting recipient $p_i$}};
+% record / state write-back (dashed)
+\draw[rec] (472,180)--(472,175.2)--(402,175.2)--(402,61)--(382,61);
+\node[tc,rotate=90] at (397.3,122) {\gr{write-back $x_{t+1}$}};
+\draw[rec] (463,158)--(463,147);
+% offline audit (dotted)
+\draw[aud] (463,117)--(463,107);
+\draw[aud] (463,87)--(463,77);
+
+%% ================= legend =================
+\draw[flow] (62,257)--(80,257); \node[tl] at (84,259.3) {\gr{request processing}};
+\draw[rec] (160,257)--(178,257); \node[tl] at (182,259.3) {\gr{record / state write-back}};
+\draw[aud] (275,257)--(293,257); \node[tl] at (297,259.3) {\gr{offline audit}};
+\fill[cgwarm] (351,257) circle (2); \node[tl] at (356.5,259.3) {\gr{blocked / violation}};
+\fill[cggroup] (430,253.2) rectangle (441,260.8); \node[tl] at (445,259.3) {\gr{grouping (not a module)}};
+\end{tikzpicture}
+\end{document}

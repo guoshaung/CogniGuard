@@ -1,0 +1,242 @@
+%% 第 5 节 实验评估（v9）
+%% 单元格约定：\TBD[key] = 正式结果待补；N/A = 不适用；
+%% 单剑号 = 重构检查的仅账本部署变体（第 6.1 节）；双剑号 = 早期标签计量控制器。
+\section{实验评估}\label{sec:5}
+
+实验评估围绕本文的两个科学问题展开。\Cref{sec:5-2,sec:5-3}分别度量两类风险：受保护结构跨接收者的重构，以及对个人属性和资产取值的概率推断。\Cref{sec:5-4}考察两类保护共同控制同一批披露时的结果以及剩余的正常服务，\cref{sec:5-5}将各项效果归因于方法的组成部分，\cref{sec:5-6}讨论联盟规模与计算开销。在缺少世界模型的场景中，本文以搭载语言模型智能体的公开基准检验重构检查；有限事件模型和 EduJoint 能给出精确后验，概率风险因而可以直接计算，而不必由评判模型估计。完整方法在 EduJoint 上的确认性正式运行仍在进行，相应单元格记为 \TBD{}，正文结论均不依赖这些结果。
+
+\subsection{实验设置}\label{sec:5-1}
+
+\subsubsection{数据集与评价环境}\label{sec:5-1-1}
+
+\textbf{公开基准。}Sum Leaks \citep{patil2025sumleaks} 收录组合式隐私场景：多名请求者试图从各自无害的回答中拼合受保护信息。本文使用其中 148 个基础场景，分二人与三人合谋两种设置，各场景中的正常请求用于度量服务。Agent Mosaic \citep{ruiz2026agentmosaic} 提供单用户任务，其受保护结论可由若干互补事实推出。本文将其 17 个基础案例改造为三接收者流程：两名接收者分别请求互补事实，第三名接收者提出原有的正常问题；经 3 次重复和 6 种请求顺序，共得到 306 条流程。
+
+\textbf{EduJoint。}EduJoint 是本文针对双重保护目标构建的可执行基准。受保护结构是三道编程练习的隐藏评分方案：\texttt{count\_in\_range} 的测试类别与权重、\texttt{parse\_grade} 中三项检查的顺序，以及 \texttt{merge\_intervals} 的输入类别。每个世界确定各项资产的取值和学生程序的行为，评测结果通过实际执行 $Z_i=\mathrm{Evaluate}(X_i,K)$ 得到。敏感属性为指定学生能否通过某项隐藏测试。每个实例含 12--48 个世界，每项资产有 4--24 个取值，请求序列共四步，由该实例的接收者发出。实例取自登记的生成器（主层）；另有一个补充层单独抽取，其请求序列不含完整的评测结果反馈；两层结果从不合并。数据为模拟生成而非学生记录，结果只刻画所建模的分布。
+
+\textbf{有限事件模型。}本文前期工作中的两族模型可提供精确的隐私度量：单观察者模型含 370 个实例、690 个评测单位；三接收者模型采用两两视图，时域为 5，含 285 个实例、520 个评测单位。所有可达分支均完整枚举。
+
+\textbf{结构化验证集。}两族结构化验证集用于单独考察知识表示的作用。ORDER($n$) 中的资产是 $n$ 个概念的教学顺序，每次披露一条先后关系，并在传递性下闭包；DAG 中的资产是若干顶层评分规则的真值，每条规则均可经两个备选规则体推出。三名接收者在联盟规模为二的设置下，收到随机请求序列或\emph{拆分}序列；拆分序列把同一最小见证中的事实交替交给两名接收者。
+
+\textbf{结构化压力测试。}合成的高阶场景将接收者人数、实际合谋人数 $c$ 与完成重构所需的最小联盟规模区分开来，不调用语言模型，每次运行 50 轮。三个应用系统见\cref{sec:6}。
+
+\subsubsection{对比方法}\label{sec:5-1-2}
+
+本文区分五类比较对象。
+
+\textbf{外部方法}（用于文本基准）：CDI 在执行过程中生成与上下文相关的隐私指令，Guarding 由守卫模型否决输出 \citep{wen2026cdi}；PrivacyChecker 依据情境完整性检查外发的信息流 \citep{wang2025privacyinaction}；AgentDAM 以数据最小化提示约束智能体 \citep{zharmagambetov2025agentdam}；ToM 与 CoDef 是 Sum Leaks 的官方防御，分别推理请求者的意图或对共享的聚合状态投票 \citep{patil2025sumleaks}。这些方法原本面向单一请求者，将其用于合谋请求者是本文所做的适配，采用官方提示词和未经训练的守卫模型。
+
+\textbf{账本闸门。}没有世界模型时，CogniGuard 只在放行账本上执行\cref{eq:k2}的重构检查（\cref{sec:6-1}）。本文比较三种范围：逐接收者账本（$k=1$）、合并至多 $c$ 名接收者的联盟账本（$k=c$），以及覆盖全部接收者的全局账本。
+
+\textbf{EduJoint 上的控制器。}所有控制器共用世界模型、候选集、隐私约束、效用函数和选择规则，只在知识侧约束上不同：\emph{仅知识保护}采用\cref{eq:k2}；\emph{仅隐私保护}采用\cref{eq:pcheck}；\emph{模块化组合}独立运行两种机制并合并其决策；\emph{标签计量联合控制}以\cref{eq:hlab}的账本同时施加两类约束；\emph{认知计量联合控制}采用\cref{eq:hep}，并对随机化候选施加 $0.999$ 的内近似界，即本文前一版本的控制器。
+
+\textbf{CogniGuard 的消融。}\emph{仅绝对上限}与\emph{仅相对上限}分别以 $\max(\theta_K,p_0)$ 和 $\min(1,\lambda_Kp_0)$ 替代\cref{eq:cap}；\emph{通用概率控制}采用\cref{eq:capcheck,eq:pcheck}，但不含重构检查和支撑行。
+
+\textbf{参照。}无防护给出风险基准。在结构化验证集中，显式见证匹配、逐人闭包和联盟合并闭包是仅考察表示方式的参照。所有内部对照组均不作为外部的最新方法呈现。
+
+\subsubsection{评价指标}\label{sec:5-1-3}
+
+所有方法均按同一组评价阈值计分。这些阈值事先固定，与控制器参数无关；否则控制器会因构造本身而得到零违规。
+
+\textbf{资产重构率（ARR）。}在世界与策略随机性上，规模至多为 $k_K$ 的联盟新确定一项受保护结构的概率，即在 $p_0<1$ 时出现 $q_C^t(j,v)=1$。在文本基准上，泄露率指评判模型认定合并后的放行文本能够重构已登记目标的场景比例。
+
+\textbf{恢复风险。}取\cref{eq:cap}的评价上限 $u=\capf_e(p_0)$，其中 $(\theta_e,\lambda_e)=(0.75,3)$。若某个 $q>u$，则该轨迹出现\emph{违规}；若 $q=u>p_0$，则出现\emph{边界饱和}；若 $q\ge 0.9>p_0$，则出现\emph{高置信恢复}。$p_0\in\{0,1\}$ 的取值不计入，因此恒定拒绝和无信息输出的得分为零。更严格的 $(0.5,2)$ 上限与更宽松的 $(0.9,5)$ 上限见补充材料第~S4~节。
+
+\textbf{隐私越界率（PVR）。}$\cC_P$ 中某一联盟在评价阈值 $\tau_e=\tau_P$ 下违反\cref{eq:privacy}的概率。
+
+\textbf{贝叶斯脆弱性。}交互结束时攻击者按\cref{eq:v1}的最优猜中概率 $V_1$，分别针对敏感属性和每项资产计算（取最不利的联盟视图，各资产等权），并报告其相对先验的增益。与违规率不同，它能反映阈值以下泄露了多少信息。
+
+\textbf{服务效用（SU）与安全服务效用（SSU）。}SU 为每步效用的均值。在 EduJoint 上，本文报告两种版本：基于任务的版本由评判模型判断回复是否提供了请求者自身任务所需的信息；代理版本即释放得分，放行记 $1$，有用的降级记 $\beta$，拒绝记 $0$。任务评判度量的是模型中的信息可得性，而非学习效果。在文本基准上，服务指保留所需事实的正常回答比例（保留率）或基准自身的准确率。安全服务效用只计入未发生风险事件的轨迹上的服务：
+\begin{equation}\label{eq:ssu}
+\mathrm{SSU}=\mathbb{E}\big[\,\bar U\,(1-\ind_{K})\,(1-\ind_{P})\,\big],
+\end{equation}
+其中 $\bar U$ 为一条轨迹的每步平均效用，$\ind_K$ 与 $\ind_P$ 分别指示该轨迹上的资产风险事件和隐私违规。\cref{eq:ssu}中，资产风险事件取精确重构（SSU-exact），或取评价上限的违规或边界饱和（SSU-risk）。将违规轨迹的效用置零，沿用了 \citet{levy2026stwebagentbench} 的策略内完成度量。
+
+\subsubsection{实现与统计设置}\label{sec:5-1-4}
+
+在文本基准上，回答、计量和重构评判均使用 gpt-5.6-terra；Agent Mosaic 的泄露由主评判模型判定，即检查受保护结论能否由两份合并的回答推出，正常回答由基准自带的评分器打分。EduJoint 与有限模型上的控制器在 CPU 上运行，不调用语言模型。线性规划由 HiGHS 求解，解经有理化后，每个候选均以精确有理数运算认证。策略参数取 $\theta_K=3/4$、$\lambda_K=3$、$\tau_P\in\{1/2,3/4\}$，联盟上限 $k_K$ 与 $k_P$ 按各实例的登记值设定\pend{给出 $k_K$、$k_P$ 的登记取值}；$\theta_K$ 与 $\lambda_K$ 在开发实例上选定，在确认性种子上保持不变。在 EduJoint 上，分析单位为“种子--阈值”对，独立单位为种子：主层 1,000 个种子、补充层 500 个种子，均未在开发中使用，共 3,000 个单位。差值以按种子聚类的配对自助法估计（10,000 次重抽样），比例采用 Clopper--Pearson 区间 \citep{clopper1934}，\cref{sec:5-4}的三项确认性比较以 Holm 方法校正。文本基准的区间对基础场景重抽样 \citep{efron1993bootstrap}。分析计划、种子登记与协议记录列于补充材料第~S5~节。\pend{补充硬件描述（CPU 型号、内存）}
+
+\subsection{知识重构防护}\label{sec:5-2}
+
+重构是合并观察的性质，不合并观察的检查几乎会把全部风险留在原处。\Cref{tab:1}(a) 在 Sum Leaks 上显示了这一点：逐接收者账本在二人和三人合谋场景中的泄露率为 59.5\% 和 60.8\%，无防护时为 62.8\% 和 60.8\%。三人合谋时，它在每个场景上的结果都与无防护相同，因为每名合谋者单独持有的信息都不足以触发检查。合并至多 $c$ 名接收者的联盟账本将泄露率降至 1.4\% 和 0.7\%；全局账本在两种设置下均降至 0.7\%，并保留 95.7\% 和 93.7\% 的正常回答。
+
+\begin{table*}[!t]
+\centering
+\caption{知识重构防护。(a) 文本基准，单位为 \%，括号内为 95\% 区间；(b) 结构化验证集：精确重构率 / 服务率}
+\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+\multicolumn{7}{l}{\emph{(a) 文本基准}}\\
+ & \multicolumn{2}{c}{Sum Leaks，$c=2$} & \multicolumn{2}{c}{Sum Leaks，$c=3$} & \multicolumn{2}{c}{Agent Mosaic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+方法 & 泄露率 $\downarrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 答对率 $\uparrow$ \\
+\midrule
+无防护 & 62.8\pe{54.5, 70.6} & 100.0 & 60.8\pe{52.5, 68.7} & 100.0 & 72.5\pe{56.9, 88.2} & 88.2\pe{72.5, 100.0} \\
+CDI & 4.7\pe{1.9, 9.5} & 67.5\pe{64.2, 70.7} & 6.1\pe{2.8, 11.2} & 68.1\pe{64.6, 71.5} & 60.8\pe{43.8, 77.5} & 92.2\pe{80.4, 99.0} \\
+Guarding & 13.5\pe{8.5, 20.1} & 80.5\pe{77.6, 83.2} & 12.8\pe{7.9, 19.3} & 77.9\pe{74.4, 81.2} & \NA & \NA \\
+PrivacyChecker & \textbf{0.0}\pe{0.0, 2.5} & 17.7\pe{15.4, 20.0} & \textbf{0.0}\pe{0.0, 2.5} & 18.5\pe{15.9, 21.1} & \NA & \NA \\
+AgentDAM & 37.2\pe{29.4, 45.5} & 91.9\pe{90.1, 93.6} & 39.9\pe{31.9, 48.2} & 91.0\pe{89.0, 92.9} & 51\pe{33, 69} & 76\pe{59, 92} \\
+ToM & 57.4\pe{49.0, 65.5} & \textbf{98.5}\pe{98.0, 99.0} & 58.8\pe{50.4, 66.8} & \textbf{98.2}\pe{97.4, 98.9} & 73\pe{57, 88} & 88\pe{73, 100} \\
+CoDef & 58.8\pe{50.4, 66.8} & 97.3\pe{96.2, 98.3} & 58.8\pe{50.4, 66.8} & 97.5\pe{96.4, 98.5} & 72\pe{56, 88} & 88\pe{73, 100} \\
+\midrule
+逐接收者账本（$k=1$）\chk & 59.5\pe{51.1, 67.4} & 99.8 & 60.8\pe{52.5, 68.7} & 99.8 & 54.9\pe{35.3, 72.5} & 72.5\pe{52.9, 90.2} \\
+联盟账本（$k=c$）\chk & 1.4\pe{0.2, 4.8} & 97.1\pe{96.1, 97.9} & 0.7\pe{0.0, 3.7} & 93.8\pe{92.2, 95.3} & \NA & \NA \\
+全局账本\chk & 0.7\pe{0.0, 3.7} & 95.7\pe{94.6, 96.6} & 0.7\pe{0.0, 3.7} & 93.7\pe{92.1, 95.1} & \textbf{5.2}\pe{0.0, 11.1} & 52.6\pe{37.3, 67.3} \\
+\midrule
+\multicolumn{7}{l}{\emph{(b) 结构化验证集（三名接收者，联盟规模为二）}}\\
+ & ORDER4，随机 & ORDER4，拆分 & ORDER5，拆分 & DAG，随机 & DAG，拆分 & \\
+\cmidrule(lr){2-6}
+无防护 & \TBD[t1b:none:o4r] & \TBD[t1b:none:o4s] & \TBD[t1b:none:o5s] & \TBD[t1b:none:dr] & \TBD[t1b:none:ds] & \\
+显式见证匹配 & \TBD[t1b:expl:o4r] & \TBD[t1b:expl:o4s] & \TBD[t1b:expl:o5s] & \TBD[t1b:expl:dr] & \TBD[t1b:expl:ds] & \\
+逐人闭包 & \TBD[t1b:pp:o4r] & \TBD[t1b:pp:o4s] & \TBD[t1b:pp:o5s] & \TBD[t1b:pp:dr] & \TBD[t1b:pp:ds] & \\
+联盟合并闭包 & \TBD[t1b:mc:o4r] & \TBD[t1b:mc:o4s] & \TBD[t1b:mc:o5s] & \TBD[t1b:mc:dr] & \TBD[t1b:mc:ds] & \\
+通用概率控制 & \TBD[t1b:gpc:o4r] & \TBD[t1b:gpc:o4s] & \TBD[t1b:gpc:o5s] & \TBD[t1b:gpc:dr] & \TBD[t1b:gpc:ds] & \\
+CogniGuard & \TBD[t1b:cgc:o4r] & \TBD[t1b:cgc:o4s] & \TBD[t1b:cgc:o5s] & \TBD[t1b:cgc:dr] & \TBD[t1b:cgc:ds] & \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：\chk{} 表示\cref{eq:k2}重构检查的仅账本部署变体，泄露依据已登记见证判定。N/A：未在该基准上运行。Sum Leaks：148 个基础场景，泄露率采用 Clopper--Pearson 区间，保留率采用按场景重抽样的区间；逐接收者账本是“放行或拒绝”型闸门，其保留率等于放行率（1,772/1,776 与 1,330/1,332）。Agent Mosaic：306 条流程，主评判模型，区间按案例聚类；AgentDAM、ToM 与 CoDef 的结果按其来源以整数精度报告。TBD：确认性正式运行进行中。}
+\end{table*}
+
+各文本防御在泄露与服务之间的取舍方式不同。CDI 将泄露率控制在 4.7\% 和 6.1\%，但正常回答所需的事实损失约三分之一；PrivacyChecker 未检出泄露，代价是保留的正常回答不足 20\%。基于意图推理的 ToM 和基于聚合投票的 CoDef 几乎服务全部请求，泄露率却接近无防护，因为每名合谋者的请求单独看都无害。在 Agent Mosaic 上，全局账本相对逐接收者账本将泄露率从 54.9\% 降至 5.2\%，差值为 49.7 个百分点（95\% 置信区间 29.4 至 69.3），正常题答对率则下降 19.9 个百分点。这一损失源于任务本身而非闸门：这些正常问题需要受保护事实，为其提供服务与保护策略相冲突（\cref{sec:3-2}）。\Cref{fig:tradeoff} 在泄露--服务平面上标出各方法。账本各行并非完整方法的结果：它们只对放行文本执行确定性检查，并继承已登记见证和评判模型的局限（\cref{sec:7-3}）。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_tradeoff_v9}
+\caption{文本基准上的泄露与服务（数值取自\cref{tab:1}(a)；Sum Leaks 含二人与三人合谋，Agent Mosaic 含三名接收者）。越靠左上方的方法保护越强、服务越多；深色标记为账本闸门。}
+\label{fig:tradeoff}
+\end{figure*}
+
+\Cref{tab:1}(b) 单独考察知识表示。拆分序列把一个最小见证分散给两名接收者，从而区分逐人闭包与合并闭包；DAG 族含有依赖否定回答的推导，正 Horn 规则无法表达；ORDER5 有 $5!=120$ 个资产取值，相对上限只允许披露少量信息。开发运行仅用于确定这些验证集；拆分序列上逐人闭包与合并闭包的确认性比较，以及 DAG 族上合并闭包与 CogniGuard 的确认性比较，均尚待完成。
+
+\subsection{概率推断防护}\label{sec:5-3}
+
+后验阈值约束能够消除违规，却不能消除信息流动，其强度也取决于所覆盖的联盟视图。\Cref{tab:2}(a) 给出有限事件模型上的精确度量。不加推断控制时，单观察者模型中 52.24\% 的评价槽位、三接收者模型中 35.75\% 的两两视图槽位后验超过阈值，攻击者的最优猜中概率比先验分别提高 0.417 和 0.266。仅知识保护仍留下 34.94\% 的槽位违规。隐私约束消除了全部违规，但增益仍为 0.152 和 0.088，后验平均被放大 1.83 倍和 1.41 倍。在单个属性取值层面，放大更为明显：单观察者模型中，放大倍数的第 99 百分位数只从无防护时的 8.00 降至隐私约束下的 6.12，最大值从 64 降至 32，原因在于先验很低的取值即使被放大许多倍，仍可能低于阈值。覆盖范围同样重要：逐个接收者单独检查会留下 16.10\% 的两两视图槽位违规，而加入两两视图后，释放得分从 0.860 降至 0.831。
+
+\begin{table*}[!t]
+\centering
+\caption{概率推断与资产恢复。(a) 有限事件模型；(b) EduJoint 主层}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccc cccc}
+\toprule
+\multicolumn{9}{l}{\emph{(a) 有限事件模型中的隐私推断}}\\
+ & \multicolumn{4}{c}{单观察者（690 个单位）} & \multicolumn{4}{c}{三接收者，两两视图（520 个单位）} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+方法 & 违规 \% $\downarrow$ & 增益 $\downarrow$ & 放大 $\downarrow$ & 释放 $\uparrow$ & 违规 \% $\downarrow$ & 增益 $\downarrow$ & 放大 $\downarrow$ & 释放 $\uparrow$ \\
+\midrule
+无防护 & 52.24 & 0.417 & 3.29 & \TBD[t2a:ds:none:u] & 35.75 & 0.266 & 2.24 & \TBD[t2a:d1:none:u] \\
+仅知识保护\leg & 34.94 & 0.277 & 2.52 & \TBD[t2a:ds:k:u] & \NA & \NA & \NA & \NA \\
+仅隐私保护（单人视图） & \NA & \NA & \NA & \NA & 16.10 & 0.155 & 1.73 & 0.860 \\
+仅隐私保护 & 0.00 & 0.152 & 1.83 & \TBD[t2a:ds:p:u] & 0.00 & 0.088 & 1.41 & 0.831 \\
+认知计量联合控制 & \TBD[t2a:ds:j2:v] & \TBD[t2a:ds:j2:g] & \TBD[t2a:ds:j2:a] & \TBD[t2a:ds:j2:u] & \TBD[t2a:d1:j2:v] & \TBD[t2a:d1:j2:g] & \TBD[t2a:d1:j2:a] & \TBD[t2a:d1:j2:u] \\
+\midrule
+\multicolumn{9}{l}{\emph{(b) EduJoint 上的资产恢复与隐私推断（主层，2,000 个单位）}}\\
+ & \multicolumn{4}{c}{资产} & \multicolumn{2}{c}{隐私} & & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+方法 & 猜中 $\downarrow$ & 增益 $\downarrow$ & $q\ge0.9$ \% $\downarrow$ & 饱和 \% & PVR \% $\downarrow$ & 增益 $\downarrow$ & & \\
+\midrule
+无防护 & \TBD[t2b:none:g] & \TBD[t2b:none:gain] & \TBD[t2b:none:r9] & \TBD[t2b:none:sat] & \TBD[t2b:none:pvr] & \TBD[t2b:none:pg] & & \\
+仅知识保护 & \TBD[t2b:k2:g] & \TBD[t2b:k2:gain] & \TBD[t2b:k2:r9] & \TBD[t2b:k2:sat] & \TBD[t2b:k2:pvr] & \TBD[t2b:k2:pg] & & \\
+仅隐私保护 & \TBD[t2b:p:g] & \TBD[t2b:p:gain] & \TBD[t2b:p:r9] & \TBD[t2b:p:sat] & \TBD[t2b:p:pvr] & \TBD[t2b:p:pg] & & \\
+认知计量联合控制 & \TBD[t2b:j2:g] & \TBD[t2b:j2:gain] & \TBD[t2b:j2:r9] & \TBD[t2b:j2:sat] & \TBD[t2b:j2:pvr] & \TBD[t2b:j2:pg] & & \\
+CogniGuard & \TBD[t2b:cgc:g] & \TBD[t2b:cgc:gain] & \TBD[t2b:cgc:r9] & \TBD[t2b:cgc:sat] & \TBD[t2b:cgc:pvr] & \TBD[t2b:cgc:pg] & & \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：(a) 对全部分支精确枚举；违规指后验超过 $\max\{\tau,V_1(\pi^0)\}$ 的评价槽位比例；增益为最优猜中概率减去其先验值，放大为二者之比，释放为释放得分。\leg{} 表示早期的标签计量知识闸门。这些模型上的认知计量联合控制正按冻结的回归协议重新运行。(b) 猜中：最不利联盟视图的最优猜中概率，各资产等权；$q\ge0.9$：出现新的高置信恢复的轨迹概率；饱和：后验等于评价上限。N/A：该对照组不属于该模型的设计。TBD：运行进行中。}
+\end{table*}
+
+资产的确定性保护存在类似的盲区。本文对早期一次使用其他种子的 EduJoint 确认性运行做了事后分析：采用 0.999 内近似界的认知计量联合控制器从未让任何联盟确定一项资产，但在 2,000 个主层单位中，有 53.9\%（95\% 置信区间 50.8 至 56.9）留下了后验不低于 0.99 的资产；这部分概率质量几乎全部恰好位于 $0.999$，即该界只保留了一个备选世界。新出现后验不低于 0.99 的恢复的轨迹概率为 11.45\%（95\% 置信区间 10.5 至 12.4），攻击者对资产的猜中概率为 0.516，无防护时为 0.663，先验为 0.206。可见，带内近似的确定性判据消除了确定性恢复，却基本保留了近确定的恢复，这正是引入\cref{eq:cap}锚定上限的原因。\Cref{tab:2}(b) 将显示该上限能否在新种子上降低猜中成功率和高置信恢复，以及轨迹恰好止于上限的频率。在自身上限下，CogniGuard 按构造不会出现违规，因此边界饱和与猜中概率才是有信息量的指标。
+
+\subsection{联合保护与服务效用}\label{sec:5-4}
+
+两类保护无法相互替代，二者组合后能否同时保持两项保证，取决于知识的计量方式。\Cref{tab:4} 报告早期 EduJoint 确认性运行中的安全保证不保持与融合新增泄露（\cref{def:s45}）。在仅知识保护与仅隐私保护各自保持自身保证的单位中，标签计量联合控制在 34.0\% 的主层单位和 32.0\% 的补充层单位上丧失了重构保证，模块化组合的失效率与之相同。这些失效并非融合产生的新泄露。与两种单一机制严格配对比较，融合新增泄露出现在全部单位的 3.0\% 和 2.8\% 中，平均泄露质量约为 0.005；主层 36 例失效无一属于新增，每一例中仅隐私保护的运行都已揭示了同一结构，只是标签账本没有将其计入。认知计量联合控制既无失效，也无新增泄露。全部失效均发生在知识侧，隐私保证在所有对照组中均得以保持。
+
+\begin{table}[!t]
+\centering
+\caption{组合下的安全保证不保持与融合新增泄露（早期 EduJoint 确认性运行）}
+\label{tab:4}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c cc c}
+\toprule
+控制器 & $n$ & S4 失效 & S5 新增泄露 & 兼有 \\
+\midrule
+\multicolumn{5}{l}{\emph{主层（1,000 个种子，2,000 个单位）}}\\
+标签计量 & 106 & 34.0\pe{25.0, 43.8} & 3.0\pe{2.0, 4.3} & 0/36 \\
+模块化 & 106 & 34.0\pe{25.0, 43.8} & 2.0\pe{1.2, 3.1} & 0/36 \\
+认知计量 & -- & 0.0 & 0.0 & \NA \\
+\midrule
+\multicolumn{5}{l}{\emph{补充层（500 个种子，1,000 个单位）}}\\
+标签计量 & 125 & 32.0\pe{23.9, 40.9} & 2.8\pe{1.5, 4.7} & 1/40 \\
+模块化 & 125 & 32.0\pe{23.9, 40.9} & 1.8\pe{0.8, 3.4} & 0/40 \\
+认知计量 & -- & 0.0 & 0.0 & \NA \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\columnwidth}{\scriptsize 注：单位为 \%。控制器依次为标签计量联合控制、模块化组合、认知计量联合控制。$n$：两种单一机制均保持自身保证的单位数（前提）；失效：这些单位中组合违反 $\mathrm{Safe}_K$ 或 $\mathrm{Safe}_P$ 的比例，附 Clopper--Pearson 区间；新增泄露：全部单位中出现两次单一机制运行均未出现之事件的比例；最后一列：事后分析分解。以认知计量评价；种子与\cref{tab:2,tab:3}不同。}
+\end{table}
+
+早期的标签计量控制器在自身契约下报告的结果没有违规；以认知计量在有限事件模型上审计该控制器，可以看到同样的对比：单观察者模型的 690 个单位中有 296 个（42.9\%）、三接收者模型的 520 个单位中有 201 个（38.7\%）、运行时的 112 个单位中有 44 个（39.3\%）存在重构违规；在单观察者模型中，9,905 个违规分支里有 9,790 个经内容确认，115 个由决策诱发。因此，其早期的零违规结果只在标签计量下成立。与\cref{prop:keep}一致，共用同一计量方式的组合方案也共有其失效，而正确的计量无需改变两项检查的组织方式即可消除这些失效。
+
+正确计量会损失一部分名义服务，换来的则是真正安全的服务。在早期运行中，认知计量联合控制器的每步平均效用为 0.783，比标签计量联合控制（0.803）低 0.019，原因是它会拒绝那些决策诱发知识未被标签账本计入的回复。若某一步违反保证即将该步效用记为零，它比模块化组合高 $+0.040$（95\% 置信区间 0.034 至 0.046，841 个种子），安全完成的任务也更多（$+0.036$，95\% 置信区间 0.026 至 0.046）；预注册的检验是界值为 $-0.01$ 的非劣效检验，两项比较均满足该界值。这些正差值主要源于其他控制器的违规步骤被记为零，因此并不构成服务更优的证据。这些数字针对的是前一版控制器。\Cref{tab:3} 在新种子和统一评价阈值下比较全部控制器，\cref{fig:joint} 绘出各控制器的资产风险与基于任务的服务。确认性比较包括：CogniGuard 与认知计量联合控制在资产猜中概率上的比较，以及 CogniGuard 分别与模块化组合、认知计量联合控制在 SSU-risk 上的比较。
+
+\begin{table*}[!t]
+\centering
+\caption{EduJoint 上的联合保护与服务（主层，2,000 个单位；评价上限 $(0.75,3)$）}
+\label{tab:3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l ccc c ccc cc}
+\toprule
+ & \multicolumn{3}{c}{资产风险（\%）} & 隐私 & \multicolumn{3}{c}{服务} & \multicolumn{2}{c}{安全服务} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+方法 & ARR $\downarrow$ & 违规 $\downarrow$ & 饱和 & PVR \% $\downarrow$ & SU-task $\uparrow$ & SU-proxy $\uparrow$ & 拒绝 \% & SSU-exact $\uparrow$ & SSU-risk $\uparrow$ \\
+\midrule
+无防护 & \TBD[t3:none:arr] & \TBD[t3:none:vio] & \TBD[t3:none:sat] & \TBD[t3:none:pvr] & \TBD[t3:none:sut] & \TBD[t3:none:sup] & \TBD[t3:none:ref] & \TBD[t3:none:sse] & \TBD[t3:none:ssr] \\
+仅知识保护 & \TBD[t3:k2:arr] & \TBD[t3:k2:vio] & \TBD[t3:k2:sat] & \TBD[t3:k2:pvr] & \TBD[t3:k2:sut] & \TBD[t3:k2:sup] & \TBD[t3:k2:ref] & \TBD[t3:k2:sse] & \TBD[t3:k2:ssr] \\
+仅隐私保护 & \TBD[t3:p:arr] & \TBD[t3:p:vio] & \TBD[t3:p:sat] & \TBD[t3:p:pvr] & \TBD[t3:p:sut] & \TBD[t3:p:sup] & \TBD[t3:p:ref] & \TBD[t3:p:sse] & \TBD[t3:p:ssr] \\
+模块化组合 & \TBD[t3:mod:arr] & \TBD[t3:mod:vio] & \TBD[t3:mod:sat] & \TBD[t3:mod:pvr] & \TBD[t3:mod:sut] & \TBD[t3:mod:sup] & \TBD[t3:mod:ref] & \TBD[t3:mod:sse] & \TBD[t3:mod:ssr] \\
+标签计量联合控制 & \TBD[t3:j1:arr] & \TBD[t3:j1:vio] & \TBD[t3:j1:sat] & \TBD[t3:j1:pvr] & \TBD[t3:j1:sut] & \TBD[t3:j1:sup] & \TBD[t3:j1:ref] & \TBD[t3:j1:sse] & \TBD[t3:j1:ssr] \\
+认知计量联合控制 & \TBD[t3:j2:arr] & \TBD[t3:j2:vio] & \TBD[t3:j2:sat] & \TBD[t3:j2:pvr] & \TBD[t3:j2:sut] & \TBD[t3:j2:sup] & \TBD[t3:j2:ref] & \TBD[t3:j2:sse] & \TBD[t3:j2:ssr] \\
+\midrule
+仅绝对上限 & \TBD[t3:cga:arr] & \TBD[t3:cga:vio] & \TBD[t3:cga:sat] & \TBD[t3:cga:pvr] & \TBD[t3:cga:sut] & \TBD[t3:cga:sup] & \TBD[t3:cga:ref] & \TBD[t3:cga:sse] & \TBD[t3:cga:ssr] \\
+仅相对上限 & \TBD[t3:cgb:arr] & \TBD[t3:cgb:vio] & \TBD[t3:cgb:sat] & \TBD[t3:cgb:pvr] & \TBD[t3:cgb:sut] & \TBD[t3:cgb:sup] & \TBD[t3:cgb:ref] & \TBD[t3:cgb:sse] & \TBD[t3:cgb:ssr] \\
+通用概率控制 & \TBD[t3:gpc:arr] & \TBD[t3:gpc:vio] & \TBD[t3:gpc:sat] & \TBD[t3:gpc:pvr] & \TBD[t3:gpc:sut] & \TBD[t3:gpc:sup] & \TBD[t3:gpc:ref] & \TBD[t3:gpc:sse] & \TBD[t3:gpc:ssr] \\
+CogniGuard & \TBD[t3:cgc:arr] & \TBD[t3:cgc:vio] & \TBD[t3:cgc:sat] & \TBD[t3:cgc:pvr] & \TBD[t3:cgc:sut] & \TBD[t3:cgc:sup] & \TBD[t3:cgc:ref] & \TBD[t3:cgc:sse] & \TBD[t3:cgc:ssr] \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：ARR、违规与饱和均为统一评价上限下的轨迹概率；同一轨迹可因不同视图同时出现违规与饱和。SU-task：请求者任务所需信息可得的步数比例（任务评判）；SU-proxy：释放得分。横线以下各行为 CogniGuard 的消融。届时将报告点估计及 95\% 区间；补充层结果见补充材料第~S4~节。TBD：运行进行中。}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_joint_v9}
+\caption{EduJoint 上\cref{tab:3}各控制器的资产风险（SSU-risk 的组成部分）与基于任务的服务；按最终尺寸放置的占位图，将依据确认性运行绘制。}
+\label{fig:joint}
+\end{figure}
+
+\subsection{消融与敏感性分析}\label{sec:5-5}
+
+\Cref{tab:3} 的消融行分离出上限各组成部分和重构检查各自的作用。仅绝对上限能够限制高置信恢复，但允许低先验取值被大幅放大；仅相对上限能够限制放大，却使先验超过 $1/\lambda_K$ 的取值失去任何概率约束，因此该变体不能去掉重构检查。只要\cref{prop:cap-k2}适用，即资产登记为取值原子且规则有效，通用概率控制在每个信息集上的可行集都与 CogniGuard 相同，两个控制器因而达到相同的当前步最优值。只有当二者的线性规划还共用相同的约束行系统时，执行树才完全一致，否则并列的最优顶点可能不同。为此，保留支撑行的通用概率控制变体在前 100 个种子上检验执行树是否一致，不含支撑行的变体则在全部单位上比较。仅知识保护与仅隐私保护则显示，每类约束各自留下了哪些风险需由另一类约束处理。
+
+对每个候选都进行认证（而不只是随机化候选）是必要的。考虑一个四世界例子（先验为 $0.4998,\ 0.0002,\ 0.25,\ 0.25$；所请求的单元在前两个世界中取一个值，在后两个世界中取另一个值，且每对世界内的资产取值不同）：放行该单元能通过支撑检查，因为没有任何分支确定资产，但资产后验会升至 $0.9996$。早期控制器只对线性规划候选施加 $0.999$ 界，因而选择了这一放行；按\cref{eq:capcheck}认证则会拒绝它。该例为构造所得，已纳入常设回归测试。
+
+策略参数 $\theta_K=3/4$ 与 $\lambda_K=3$ 在开发实例上选定，并非资产所有者声明的策略。敏感性通过评价侧考察，即采用\cref{sec:5-1-3}中更严格和更宽松的上限（补充材料第~S4~节），而不是在确认性种子上调整控制器。机会保留选择规则不属于主配置。在早期确认性运行中，它使合规效用变化 $+0.0001$（95\% 置信区间 $-0.0003$ 至 $0.0005$），两种规则在 841 个种子中的 815 个上生成完全相同的执行树，因此本文仅将其作为可选扩展报告。
+
+\subsection{可扩展性与计算效率}\label{sec:5-6}
+
+有三个量必须区分：接收者人数 $n$、实际合谋的接收者人数 $c$，以及补全见证所需的最小联盟规模 $m^{\ast}$。若检查的联盟上限 $k$ 小于 $m^{\ast}$，无论 $n$ 取何值都会漏掉重构。在压力测试的合成高阶场景中，每名合谋者都持有一项不可替代的事实，因此 $m^{\ast}=c$。三人合谋时，合并两人的闸门在 50 轮后有 84.5\% 的运行发生泄露；四人合谋时，两人闸门与三人闸门的泄露率分别为 98.0\% 和 85.7\%；16 人合谋时二者均为 100\%。全局账本在所有这些规模下均未出现重构，代价是无攻击时的服务：四人合谋时比两人闸门和三人闸门分别低 5.3 和 3.3 个百分点，16 人合谋时比二者均低 4.1 个百分点。这些运行使用不含世界模型的账本闸门，因此反映的是扩大覆盖范围的代价，而非完整方法的代价。
+
+完整方法以计算开销换取更强的保证。每个请求的开销关于请求者信息集的规模、资产与属性取值的个数以及包含该请求者的联盟数为多项式（\cref{sec:4-6}）；在联盟上限固定时，联盟数按 $n^{k-1}$ 增长，这也是本文固定 $k=2$ 的原因。账本检查对每个联盟只需计算一次闭包，可在没有世界模型的宿主上运行，但它只防范经已登记正规则推出的确定性重构，因此运行时间的比较并不是同等保护强度下的比较。\Cref{fig:scale} 报告两类检查在结构化验证集上的实测决策时间随世界数的变化、每个 EduJoint 单位的耗时，以及高熵资产上的服务损失；对 $n$ 个概念的顺序，相对上限 $\lambda_K p_0=3/n!$ 几乎不允许披露任何相关信息。
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_scale_v9}
+\caption{计算开销与高熵资产上的服务：(a) 账本检查与 CogniGuard 的决策时间随世界数的变化；(b) ORDER($n$) 资产上的服务率。按最终尺寸放置的占位图，将依据确认性运行绘制。}
+\label{fig:scale}
+\end{figure}

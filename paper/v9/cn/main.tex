@@ -1,0 +1,45 @@
+%% CogniGuard v8 中文稿（ESWA，内部工作稿）。在 v7c（2026-12-16 组会修订稿）基础上迭代，v7 目录保持不动。
+%% 2026-12-17：按"下一轮正式修订要求"重设主线（双重披露、保证保持、认知感知联合控制、EduJoint）；
+%%   重写摘要、引言、第 3–6 节；表 1–5 重排；新增图 1、图 2，框架图重画（figsrc/fig_arch_v8）。
+%% 内部标记：TBD = 计划中尚无结果；— = 不适用；† = 已有结果、与新版方法的兼容性待核验；红色【待核验】= 定稿前须确认。
+%% 编译：cd paper/v8/cn && xelatex main && bibtex main && xelatex main && xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文工作稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向大语言模型多智能体知识服务的知识资产与隐私联合披露控制\tnoteref{draft}}
+\tnotetext[draft]{内部工作稿（v9，2026-12-18）。TBD 表示正式结果待补，N/A 表示指标或方法不适用，{\color{cgpend}红色方括号注释}为投稿前须核查的事项。投稿版本将删除全部标记。}
+
+\author[ccnu]{郭爽}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。电子邮箱：\textcolor{red}{【待补】}}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+基于大语言模型的多智能体系统日益依托私有知识提供服务，例如教师交给辅导智能体的评分规则与隐藏测试。接收者跨轮次合并各自获准得到的回复，便可能重构此类知识结构；回答、降级回复乃至拒绝，还可能泄露其他用户的敏感属性。现有智能体防护只评判单条回复；确定性重构检查会漏掉仍可被近确定性恢复的资产；重构保护与推断保护作用于同一条回复时，任一方都可能使另一方的安全保证失效。本文提出面向多智能体知识服务的联合披露控制器 CogniGuard。它按联盟合并观察所确定的内容而非已放行内容计量知识，以结合绝对与相对上限的锚定上限约束每项受保护资产取值的后验概率，并约束个人属性的后验概率；每个候选回复先在交付实际执行的信道上精确认证，再从中选出效用最高者。本文证明上述约束在每条可达历史的每一步均成立。实验涵盖两个公开基准、可计算精确后验的可执行编程教学基准、有限事件模型和三个多智能体应用。在 Sum Leaks 上，逐接收者账本在约 60\% 的合谋场景中发生泄露，联盟账本与全局账本至多为 1.4\%；在 Agent Mosaic 上，跨接收者记账使泄露率降低 49.7 个百分点，正常任务准确率则下降 19.9 个百分点。\pend{补一句（约 40 字）EduJoint 验证性实验结果}
+\end{abstract}
+
+\begin{keyword}
+多智能体系统 \sep 知识资产保护 \sep 推断控制 \sep 隐私 \sep 披露控制 \sep 大语言模型
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

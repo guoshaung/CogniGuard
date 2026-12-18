@@ -1,0 +1,115 @@
+%% 第 3 节 问题定义与威胁模型（v9）
+\section{问题定义与威胁模型}\label{sec:3}
+
+本节定义\cref{sec:4}的控制方法所作用的对象。\cref{fig:scene,fig:risk}中的编程课程作为贯穿示例：教师登记一道练习的隐藏评分流水线，多名学生从评测智能体与辅导智能体处获得反馈。
+
+\subsection{多智能体知识服务}\label{sec:3-1}
+
+一项知识服务涉及一名资产所有者、利用所有者材料回答请求的智能体 $A_1,\dots,A_i,\dots,A_m$，以及接收者 $P=\{p_1,\dots,p_i,\dots,p_n\}$。交互按步 $t=1,\dots,H$ 进行。在第 $t$ 步，接收者 $r_t\in P$ 提交请求 $q_t$，智能体提出候选回复，部署在智能体与接收者之间的披露控制器决定将什么交付给 $r_t$。控制器所保护的量用一个带有登记先验的有限世界集合建模：
+\begin{equation}\label{eq:world}
+y\in\cY,\qquad \pi(y)>0 .
+\end{equation}
+\cref{eq:world}中，世界 $y$ 确定了与保护有关的全部隐藏量：所有者资产的取值、接收者的敏感属性以及由它们可推出的事实。接收者 $p_i$ 的初始知识为 $\kappa_i$，例如其本人的提交和公开的课程材料；初始知识把 $\cY$ 限制为与之相容的世界。
+
+每条回复属于有限输出集合 $\cO(q_t)$，其中包括放行某个授权单元、按登记粒度给出的降级回答，以及拒绝 $\mathrm{X}$。披露策略 $\sigma$ 把请求者的信息映射为 $\cO(q_t)$ 上的分布。依据 Kerckhoffs 原则 \citep{kerckhoffs1883}，策略是公开的，接收者可以模拟它。记 $o_i^{\le t}$ 为 $p_i$ 截至第 $t$ 步观察到的输出，$o_C^{\le t}=(o_i^{\le t})_{i\in C}$ 为联盟 $C\subseteq P$ 的联盟合并观察。由于 $\sigma$ 只依赖请求者本人的信息，联盟合并观察的概率为
+\begin{equation}\label{eq:channel}
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{T}_C^t}\sigma_s\big(o_s\mid I_{r_s}^s(y)\big),
+\end{equation}
+联盟在第 $t$ 步之后的信念由贝叶斯公式给出：
+\begin{equation}\label{eq:posterior}
+\pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y'}\pi(y'\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y')}.
+\end{equation}
+\cref{eq:channel}中，$\mathcal{T}_C^t=\{s\le t: r_s\in C\}$ 收集 $C$ 的成员作为请求者的各步，$I_{r}^s(y)=(\kappa_{r}(y),o_{r}^{<s})$ 是世界 $y$ 中请求者 $r$ 在第 $s$ 步所知的信息，$\sigma_s(o\mid\cdot)$ 是策略在该信息下输出 $o$ 的概率。\cref{eq:posterior}中，$\pi(\cdot\mid\kappa_C)$ 是以联盟合并的初始知识 $\kappa_C$ 为条件的先验。\Cref{eq:channel}是公开策略诱导的观察信道。下文所有安全条件都在该信道上求值，因此拒绝或降级回答所携带的信息，恰好就是其对隐藏世界的依赖所蕴含的信息。
+
+\subsection{知识资产与重构}\label{sec:3-2}
+
+知识以谓词原子表示：
+\begin{equation}\label{eq:atom}
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: u \text{ holds in } y\}.
+\end{equation}
+\cref{eq:atom}中，$p$ 是谓词，$a_1,\dots,a_r$ 是其参数，$\cY_u$ 是 $u$ 的真值集合。$\mathit{weight}(t_2,0.4)$、$\mathit{before}(c_1,c_2)$、$\mathit{requires}(c_3,c_1)$ 与 $\mathit{maps}(\text{class}_2,t_4)$ 等原子分别表达属性与参数、顺序、条件依赖和映射关系；这些例子用于说明表示能力，并不构成互斥的分类体系。推导关系用 Horn 规则 $b_1\wedge\dots\wedge b_l\rightarrow h$ 表达，例如 $\mathit{before}$ 的传递性。原子集合 $A$ 在规则集 $\cR$ 下的闭包
+\begin{equation}\label{eq:closure}
+\begin{aligned}
+\Cl(A)=\bigcap\big\{B\supseteq A:\ &b_1,\dots,b_l\in B\Rightarrow h\in B\\
+&\text{for every rule of}\ \cR\big\},
+\end{aligned}
+\end{equation}
+是包含 $A$ 的最小规则封闭集合，可在关于 $A$ 与 $\cR$ 规模的线性时间内求得 \citep{dowling1984horn}。
+
+所有者把每个受保护结构 $K_j$ 登记为世界的函数 $T_j:\cY\to V_j$，其取值集合为 $\cY_{j,v}=\{y:T_j(y)=v\}$，取值原子 $\mathit{tgt}(K_j,v)$ 恰在 $\cY_{j,v}$ 上成立。在贯穿示例中，$K_1$ 是练习 \texttt{parse\_grade} 的隐藏评分流水线执行三项检查（格式、范围、舍入）的顺序，因此 $|V_1|=3!=6$。$K_j$ 的最小重构见证为
+\begin{equation}\label{eq:witness}
+\cW_j=\min_{\subseteq}\big\{W\subseteq\cU:\ \exists v\in V_j,\ \mathit{tgt}(K_j,v)\in\Cl(W)\big\},
+\end{equation}
+其中 $\cU$ 是登记的原子集合，$\min_{\subseteq}$ 保留按包含关系极小的集合。登记过程区分四类信息：公开背景知识，它属于每个 $\kappa_i$；服务对某一请求获准交付的信息；所有者指定的受保护结构 $K_j$；个人敏感属性。回答的不同措辞可能对应同一个原子。本文假定由登记步骤把交付内容映射为原子，并不声称能够从任意自由文本中自动抽取知识结构。如果某项正常任务只有披露受保护结构才能完成，则该任务与保护策略存在冲突；此时控制器降级或拒绝，由此造成的服务损失如实报告，不加掩盖。
+
+联盟的持有有两种计量方式。标签计量统计已放行的原子，认知计量则统计观察所确定的每一个原子：
+\begin{align}
+\Hlab_\sigma(C,o)&=\kappa_C\cup\{u: u\ \text{released to some}\ p_i\in C\},\label{eq:hlab}\\
+\Hep_\sigma(C,o)&=\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\},\label{eq:hep}
+\end{align}
+其中 $\supp_\sigma(C,o)=\{y:\pi(y\mid\kappa_C)>0,\ P_\sigma(o\mid y)>0\}$。\cref{eq:hep}中，若一个原子在联盟合并观察 $o$ 之后仍然可能的每个世界中都为真，则该原子被持有；因此，只要降级回答和拒绝的出现依赖于世界，它们就会增加知识。每个已放行的原子在支撑集上都为真，故 $\Hlab_\sigma(C,o)\subseteq\Hep_\sigma(C,o)$。联盟在分支 $o$ 上重构 $K_j$，当且仅当
+\begin{equation}\label{eq:rec}
+\mathrm{Rec}_j(C,o)\iff \exists\,W\in\cW_j:\ W\subseteq\Cl\big(\Hold_\sigma(C,o)\big),
+\end{equation}
+其中 $\Hold$ 取\cref{eq:hlab}或\cref{eq:hep}。在贯穿示例中，学生 A 得到的反馈揭示 $\mathit{before}(\text{format},\text{range})$，学生 B 得到的反馈揭示 $\mathit{before}(\text{range},\text{rounding})$。两人各自都无法确定顺序，但合并后的集合在传递性下的闭包包含一个见证。因此，必须先合并联盟再求闭包；分别对每个成员的持有求闭包会漏掉这个见证。
+
+确定性重构并非唯一的风险。联盟 $C$ 赋予 $K_j$ 取值 $v$ 的后验概率及相应的先验为
+\begin{equation}\label{eq:q}
+q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_0(C,j,v)=\pi(\cY_{j,v}\mid\kappa_C).
+\end{equation}
+\cref{eq:q}中，$p_0$ 锚定于联盟初始的授权背景知识。当资产以取值原子登记时，$q_C^t(j,v)=1$ 与\cref{eq:rec}中的认知重构一致。然而，后验概率为 $0.999$ 时，结构在形式上仍未被重构，攻击者却几乎必然能够猜中。因此，仅靠确定性检查会低估披露风险。
+
+\subsection{隐私推断与可观察反馈}\label{sec:3-3}
+
+个人敏感属性是一个世界函数 $S:\cY\to\mathcal{S}$，例如学生 $p_k$ 是否通过隐藏测试 $t_1$。联盟的最优单次猜测成功的概率即贝叶斯脆弱性 \citep{smith2009foundations}：
+\begin{equation}\label{eq:v1}
+V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y: S(y)=s\}\big).
+\end{equation}
+单独看来均已授权的回答（例如某组通过测试的学生人数）会提高 $V_1$；只要在放行、降级与拒绝之间的选择依赖于 $S$，这种选择本身也会提高 $V_1$。隐私约束要求在每个可达分支上满足
+\begin{equation}\label{eq:privacy}
+V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H.
+\end{equation}
+\cref{eq:privacy}中，$\tau_P$ 是数据控制者设定的阈值，$V_1(\pi_C^0)$ 是任何回复之前的脆弱性；取最大值是为了避免约束要求接收者“遗忘”其初始已知的内容。该上限以登记先验为参照，并非与先验无关的保证。
+
+\subsection{联合披露约束}\label{sec:3-4}
+
+知识保护与隐私保护分别考虑联盟族 $\cC_K=\{C\subseteq P:|C|\le k_K\}$ 与 $\cC_P=\{C\subseteq P:|C|\le k_P\}$。所有者对资产恢复的容忍度用如下上限表示：
+\begin{equation}\label{eq:cap}
+\capf(p_0)=\min\big\{\max(\theta_K,\ p_0),\ \lambda_K\,p_0\big\}.
+\end{equation}
+\cref{eq:cap}中，绝对项 $\theta_K$ 限制高置信度恢复，相对项 $\lambda_K p_0$ 限制对先验的放大，锚定于 $p_0$ 则使上限不会沿交互轨迹漂移。此类绝对上限与相对上限沿用 $\rho_1$-to-$\rho_2$ 隐私泄露的表述 \citep{evfimievski2003limiting}；本文采用这一形式，而不将其作为本文的贡献。实验以 $\theta_K=3/4$、$\lambda_K=3$ 作为模拟的所有者策略。在贯穿示例中，每种顺序的 $p_0=1/6$，因此 $\capf(p_0)=1/2$：揭示一个先后关系后剩余三种顺序（后验为 $1/3$），可以提供服务；再揭示一个先后关系、剩余两种顺序时，后验恰好达到上限；而确定整个顺序的揭示违反上限。
+
+若在每个可达分支 $o$ 上、每一步均满足下列条件，则称策略 $\sigma$ 是\emph{双重安全}的：
+\begin{equation}\label{eq:safe}
+\begin{aligned}
+\mathrm{Safe}_K(\sigma):\ &\forall C\in\cC_K,\ \forall j:\\
+&\ \mathrm{Rec}_j(C,o)\Rightarrow\mathrm{Rec}_j(C,\kappa_C)\ \text{under}\ \Hep,\\
+&\ q_C^t(j,v)\le\capf\big(p_0(C,j,v)\big)\ \ \text{if}\ 0<p_0<1;\\
+\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy} holds}.
+\end{aligned}
+\end{equation}
+\cref{eq:safe}中，第一行禁止相对于初始知识出现新的确定性重构，第二行限制概率恢复，第三行限制敏感属性推断。三者都是关于\cref{eq:channel}所示信道的条件，而该信道正是控制器实际执行的信道。
+
+当知识机制 $G_K$ 与隐私机制 $G_P$ 共同控制一次披露时，会出现两个不同的问题，其中一个问题的答案并不能决定另一个问题的答案。
+
+\begin{definition}[安全保证不保持与融合新增泄露]\label{def:s45}
+设 $J$ 在某一实例上组合 $G_K$ 与 $G_P$，且在该实例上 $G_K$ 单独满足 $\mathrm{Safe}_K$，$G_P$ 单独满足 $\mathrm{Safe}_P$。若 $J$ 违反 $\mathrm{Safe}_K$ 或 $\mathrm{Safe}_P$，则称发生\emph{安全保证不保持}。若 $J$ 的某一泄露事件（联盟、目标、世界、分支）在相同选择规则下既不出现在 $G_K$ 的单独运行中，也不出现在 $G_P$ 的单独运行中，则称其为\emph{融合新增泄露}。
+\end{definition}
+
+安全保证不保持未必意味着融合新增泄露。在\cref{fig:risk}(b)的例子中，加入后验约束后，控制器依据隐藏世界在降级与拒绝之间作出选择，而某个降级输出只在该单元取某一个值时出现：该输出以 $3/7$ 的概率出现，一旦被观察到即确定该单元，而标签账本没有任何记录，因为该单元从未被放行。单独的隐私机制也会揭示同一单元，因此组合虽然丧失了重构保证，却没有产生两个组件都不会产生的泄露。反过来，组合也并非总会失效。
+
+\begin{proposition}[顺序控制与联合控制]\label{prop:keep}
+假设两项检查都在每个候选的最终执行信道上求值，候选集合与平局打破次序相同，且知识按\cref{eq:hep}计量。那么，先按 $\mathrm{Safe}_K$ 再按 $\mathrm{Safe}_P$ 筛选候选，与同时认证两项条件得到相同的可行集，从而得到相同的执行树。
+\end{proposition}
+
+证明是直接的，因为两种过程保留的都是两个可行集的交集。\Cref{prop:keep}指明了失效的来源：当一个机制按标签计量知识或检查中间信道，而另一个机制使实际执行的决策依赖于隐藏世界时，安全保证就会丢失。因此，本文不假定联合控制优于正确实现的顺序控制。
+
+\subsection{安全目标与服务效用}\label{sec:3-5}
+
+对请求者的正常任务而言，一条回复具有效用 $U(o)\in[0,1]$：完整回答为 $1$；仍能服务于任务的降级回答为 $\beta\in(0,1)$；拒绝或无信息量的降级为 $0$。控制问题为
+\begin{equation}\label{eq:objective}
+\max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma).
+\end{equation}
+\cref{eq:objective}中，期望对世界与策略的随机性求取。拒绝所有请求满足两项约束，但效用为零，因而不是可接受的保护方案；因此，本文将保护效果与其保留的服务一并评价（\cref{sec:5-1-3}）。一般而言，在整个交互时域上求解\cref{eq:objective}是不可行的；\cref{sec:4}的方法在每个信息集上优化效用，不声称全局最优。
+
+\textbf{威胁模型。}（i）接收者遵循服务接口，但怀有好奇心；其中至多 $k_K$（相应地 $k_P$）名接收者合并全部观察。（ii）他们知晓公开策略和登记模型，包括先验。（iii）他们观察不到交付给联盟之外的回复。（iv）控制器、智能体与登记过程是可信的；交付可能在运行时失败，这些失败属于执行信道的一部分。（v）请求序列事先给定。通过未登记规则或自由文本语义进行的推断、规模超过 $k_K$ 或 $k_P$ 的联盟、先验误设以及自适应选择的请求，均不在安全保证范围之内，相关讨论见\cref{sec:7-3}。
