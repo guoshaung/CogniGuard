@@ -1,0 +1,183 @@
+%% Fig. 2 (v8): guarantee failure after fusion. Constructed counterexample P2b
+%% (one recipient, five worlds, one request); all numbers checked by verify_p2b.py.
+%% TikZ source; unit pt, y axis downwards. Build: pdflatex fig_fusion.tex
+%% Conventions: one blue family for system elements; warm accent ONLY for the violating
+%% element; grey for neutral/refusal; solid arrow = output chosen by the control.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{cgdark}{HTML}{1F3A5F}
+\definecolor{cgmid}{HTML}{4F7CB0}
+\definecolor{cglight}{HTML}{DCE6F2}
+\definecolor{cgbg}{HTML}{F4F7FB}
+\definecolor{cgtext}{HTML}{1E1E1E}
+\definecolor{cgwarm}{HTML}{C2502E}
+\definecolor{cgwarmbg}{HTML}{FBE9E2}
+\definecolor{cggrey}{HTML}{7A808A}
+\definecolor{cggreybg}{HTML}{ECEEF1}
+\definecolor{cgrule}{HTML}{C9D2DE}
+\newcommand{\hd}[1]{{\sffamily\bfseries\fontsize{7.5}{8.8}\selectfont\color{cgdark}#1}}
+\newcommand{\bd}[1]{{\sffamily\fontsize{7}{8.4}\selectfont\color{cgtext}#1}}
+\newcommand{\sm}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cgtext}#1}}
+\newcommand{\gy}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cggrey}#1}}
+\newcommand{\wm}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cgwarm}#1}}
+\DeclareMathSizes{7.5}{7.5}{5.6}{5}
+\DeclareMathSizes{7}{7}{5.4}{5}
+\DeclareMathSizes{6.5}{6.5}{5.2}{5}
+\tikzset{
+  card/.style={rounded corners=4pt,draw=cgdark,line width=0.6pt,fill=cgbg},
+  cardw/.style={rounded corners=4pt,draw=cgwarm,line width=0.8pt,fill=white},
+  band/.style={fill=cglight,draw=none},
+  flow/.style={draw=cgdark,line width=0.5pt,-{Stealth[length=3.2pt,width=2.8pt]}},
+  chD/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=cglight,inner sep=0pt,minimum height=10pt,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=cgtext},
+  chO/.style={chD,fill=white},
+  chX/.style={chD,draw=cggrey,fill=cggreybg,text=cggrey},
+  chW/.style={chD,draw=cgwarm,line width=0.7pt,fill=cgwarmbg},
+  tl/.style={anchor=base west,inner sep=0pt},
+  tc/.style={anchor=base,inner sep=0pt},
+  tr/.style={anchor=base east,inner sep=0pt},
+  ok/.style={rounded corners=2pt,draw=cgdark,line width=0.5pt,fill=white,inner sep=0pt,minimum height=11pt},
+  bad/.style={rounded corners=2pt,draw=cgwarm,line width=0.8pt,fill=cgwarmbg,inner sep=0pt,minimum height=11pt},
+  na/.style={rounded corners=2pt,draw=cggrey,line width=0.4pt,dash pattern=on 1.6pt off 1.2pt,fill=white,inner sep=0pt,minimum height=11pt},
+}
+%% row centres (row height 13pt); note slots; verdict row
+\def\ra{51}\def\rb{64}\def\rc{77}\def\rd{90}\def\re{103}
+\def\na{121}\def\nb{130}\def\nc{139}\def\nd{148}\def\ne{157}
+\def\vy{172.5}
+%% a card: #1 x0, #2 x1, #3 tag, #4 title line 1, #5 title line 2, #6 style
+\newcommand{\cardbox}[6]{%
+  \path[#6] (#1,0) rectangle (#2,183);
+  \begin{scope}
+    \clip[rounded corners=4pt] (#1,0) rectangle (#2,183);
+    \fill[cglight] (#1,0) rectangle (#2,27);
+  \end{scope}
+  \path[#6,fill=none] (#1,0) rectangle (#2,183);
+  \node[tl] at (#1+6,11.5) {\hd{#3\ \,#4}};
+  \node[tl] at (#1+6,21.5) {\bd{#5}};
+  \foreach \yy in {57.5,70.5,83.5,96.5}{\draw[cgrule,line width=0.3pt] (#1+5,\yy)--(#2-5,\yy);}
+  \draw[cgrule,line width=0.4pt] (#1+5,111)--(#2-5,111);
+  \draw[cgrule,line width=0.4pt] (#1+5,162)--(#2-5,162);
+}
+%% world label + arrow inside a card: #1 x0, #2 row y, #3 index
+\newcommand{\wrow}[3]{%
+  \node[tl] at (#1+6,#2+2.4) {\gy{$y_{#3}$}};
+  \draw[flow] (#1+17,#2)--(#1+27,#2);}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\path[use as bounding box] (0,0) rectangle (520,203);
+
+%% ------------------------------------------------ world table (left)
+\node[tl] at (0,11.5) {\hd{Worlds and prior}};
+\node[tl] at (0,21.5) {\bd{one recipient, one request for $u$}};
+\draw[cgdark,line width=0.7pt] (0,28)--(108,28);
+\node[tc] at (9,39)  {\sm{world}};
+\node[tc] at (35,39) {\sm{prior}};
+\node[tc] at (58,39) {\sm{$u$}};
+\node[tc] at (79,39) {\sm{$g(u)$}};
+\node[tc] at (100,39){\sm{$S$}};
+\draw[cgdark,line width=0.4pt] (0,43.5)--(108,43.5);
+\foreach \yy/\i/\p/\u/\g/\s in {\ra/1/{2/14}/{v_2}/{c_1}/0, \rb/2/{3/14}/{v_1}/{c_0}/0, \rc/3/{2/14}/{v_3}/{c_1}/1, \rd/4/{3/14}/{v_0}/{c_0}/0, \re/5/{4/14}/{v_2}/{c_1}/1}{
+  \node[tc] at (9,\yy+2.4)  {\bd{$y_{\i}$}};
+  \node[tc] at (35,\yy+2.4) {\bd{$\p$}};
+  \node[tc] at (58,\yy+2.4) {\bd{$\u$}};
+  \node[tc] at (79,\yy+2.4) {\bd{$\g$}};
+  \node[tc] at (100,\yy+2.4){\bd{$\s$}};
+}
+\foreach \yy in {57.5,70.5,83.5,96.5}{\draw[cgrule,line width=0.3pt] (0,\yy)--(108,\yy);}
+\draw[cgdark,line width=0.7pt] (0,111)--(108,111);
+\node[tl] at (0,\na) {\sm{$u$: input class of hidden test $t_1$}};
+\node[tl] at (0,\nb) {\sm{$g$: registered coarse class,}};
+\node[tl] at (0,\nc) {\sm{\quad $c_0=\{v_0,v_1\}$, $c_1=\{v_2,v_3\}$}};
+\node[tl] at (0,\nd) {\sm{$S$: sensitive attribute; $\tau=3/4$}};
+\node[tl] at (0,\ne) {\sm{held: $b$;\ \ witness $W=\{b,u\}$}};
+\node[tl] at (0,168.5) {\gy{K: reconstruction guarantee}};
+\node[tl] at (0,176.5) {\gy{S: inference guarantee}};
+\node[tl] at (0,184.5) {\gy{--: no promise made}};
+
+%% ------------------------------------------------ (i) reconstruction control alone
+\cardbox{118}{204}{(i)}{Reconstruction}{control alone}{card}
+\foreach \yy/\i/\c in {\ra/1/1,\rb/2/0,\rc/3/1,\rd/4/0,\re/5/1}{
+  \wrow{118}{\yy}{\i}
+  \node[chD,minimum width=30pt,anchor=west] at (147,\yy) {$D(c_{\c})$};
+}
+\node[tl] at (124,\na) {\sm{$R(u)$ removed: it would}};
+\node[tl] at (124,\nb) {\sm{complete $W$.}};
+\node[tl] at (124,\nd) {\sm{$D(c_1)$: $u\in\{v_2,v_3\}$}};
+\node[tl] at (124,\ne) {\sm{$D(c_0)$: $u\in\{v_0,v_1\}$}};
+\node[ok,minimum width=34pt,anchor=west] at (124,\vy) {\bd{K\ \ $\checkmark$}};
+\node[na,minimum width=34pt,anchor=west] at (162,\vy) {\gy{S\ \ --}};
+
+%% ------------------------------------------------ (ii) inference control alone
+\cardbox{210}{296}{(ii)}{Inference}{control alone}{card}
+\foreach \yy/\i in {\ra/1,\re/5}{
+  \wrow{210}{\yy}{\i}
+  \node[chO,minimum width=30pt,anchor=west] at (239,\yy) {$R(v_2)$};
+}
+\foreach \yy/\i in {\rb/2,\rc/3,\rd/4}{
+  \node[tl] at (216,\yy+2.4) {\gy{$y_{\i}$}};
+  \foreach \xx in {246,254,262}{\fill[cggrey] (\xx,\yy) circle (0.8);}
+}
+\draw[cggrey,line width=0.4pt] (273,58)--(276,58)--(276,96)--(273,96);
+\node[tl,rotate=-90] at (279.5,57) {\gy{as bound allows}};
+\node[tl] at (216,\na) {\sm{releases $u$ where the}};
+\node[tl] at (216,\nb) {\sm{posterior bound allows:}};
+\node[tl] at (216,\nc) {\sm{$P(S{=}1\mid v_2)=2/3\le\tau$}};
+\node[tl] at (216,\ne) {\gy{$R(u)$ with $b$ completes $W$}};
+\node[na,minimum width=34pt,anchor=west] at (216,\vy) {\gy{K\ \ --}};
+\node[ok,minimum width=34pt,anchor=west] at (254,\vy) {\bd{S\ \ $\checkmark$}};
+
+%% ------------------------------------------------ (iii) both controls, label metering
+\cardbox{302}{414}{(iii)}{Both controls,}{label metering}{cardw}
+\foreach \yy/\i in {\ra/1,\re/5}{
+  \wrow{302}{\yy}{\i}
+  \node[chW,minimum width=30pt,anchor=west] at (331,\yy) {$D(c_1)$};
+}
+\foreach \yy/\i in {\rb/2,\rc/3,\rd/4}{
+  \wrow{302}{\yy}{\i}
+  \node[chX,minimum width=14pt,anchor=west] at (331,\yy) {$X$};
+}
+%% bracket joining the two D(c1) rows
+\draw[cgwarm,line width=0.6pt] (363,\ra)--(369,\ra)--(369,\re)--(363,\re);
+\node[tl] at (374,75)   {\wm{$\{y_1,y_5\}$}};
+\node[tl] at (374,84.5) {\wm{$\Rightarrow u{=}v_2$}};
+\node[tl] at (308,\na) {\wm{$D(c_1)$ pins $u=v_2$; with $b$,}};
+\node[tl] at (308,\nb) {\wm{$W$ is completed (prob.\ $3/7$);}};
+\node[tl] at (308,\nc) {\wm{invisible to the label ledger.}};
+\node[tl] at (308,\nd) {\sm{$S$ posteriors $2/3,\,3/4\le\tau$}};
+\node[tl] at (308,\ne) {\sm{utility $3/14$}};
+\node[bad,minimum width=34pt,anchor=west] at (308,\vy) {{\sffamily\fontsize{7}{8.4}\selectfont\color{cgwarm}K\ \ $\boldsymbol{\times}$}};
+\node[ok,minimum width=34pt,anchor=west] at (346,\vy) {\bd{S\ \ $\checkmark$}};
+
+%% ------------------------------------------------ (iv) cognition-aware joint control
+\cardbox{420}{520}{(iv)}{Cognition-aware}{joint control}{card}
+\foreach \yy/\i in {\ra/1,\rc/3}{
+  \wrow{420}{\yy}{\i}
+  \node[chD,minimum width=30pt,anchor=west] at (449,\yy) {$D(c_1)$};
+}
+\foreach \yy/\i in {\rb/2,\rd/4}{
+  \wrow{420}{\yy}{\i}
+  \node[chX,minimum width=14pt,anchor=west] at (449,\yy) {$X$};
+}
+\wrow{420}{\re}{5}
+\node[chD,minimum width=39pt,anchor=west] at (449,\re) {$0.5\,D(c_1)$};
+\node[chX,minimum width=23pt,anchor=west] at (491.5,\re) {$0.5\,X$};
+\node[tl] at (426,\na) {\sm{$P(u{=}v_2\mid D(c_1))=2/3$:}};
+\node[tl] at (426,\nb) {\sm{below 1, nothing pinned.}};
+\node[tl] at (426,\nd) {\sm{$S$ posteriors $2/3,\,3/4\le\tau$}};
+\node[tl] at (426,\ne) {\sm{utility $3/14$ (as in iii)}};
+\node[ok,minimum width=34pt,anchor=west] at (426,\vy) {\bd{K\ \ $\checkmark$}};
+\node[ok,minimum width=34pt,anchor=west] at (464,\vy) {\bd{S\ \ $\checkmark$}};
+
+%% ------------------------------------------------ footer: output legend and provenance
+\node[chO,minimum width=22pt,anchor=west] at (0,196.5) {$R(u)$};
+\node[tl] at (25,198.8) {\gy{exact value (utility 1)}};
+\node[chD,minimum width=22pt,anchor=west] at (99,196.5) {$D(c)$};
+\node[tl] at (124,198.8) {\gy{coarse class (0.5)}};
+\node[chX,minimum width=12pt,anchor=west] at (186,196.5) {$X$};
+\node[tl] at (201,198.8) {\gy{refusal (0)}};
+\node[tr] at (520,198.8) {\gy{Constructed counterexample (exact arithmetic), not an experimental measurement.}};
+\end{tikzpicture}
+\end{document}

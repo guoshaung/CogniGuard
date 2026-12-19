@@ -1,0 +1,49 @@
+%% Fig. 2 (v9): (a) multi-round, cross-recipient risks (illustrative arithmetic); (b) the constructed instance of fig_fusion (verified by ../fig_fusion/verify_p2b.py).
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{bdark}{HTML}{1F3B63}\definecolor{bmid}{HTML}{4F7CB3}\definecolor{bsoft}{HTML}{A9C1DF}
+\definecolor{blight}{HTML}{E8EFF8}\definecolor{prot}{HTML}{C0661E}\definecolor{protl}{HTML}{FBEBDD}\definecolor{gr}{HTML}{666666}
+\tikzset{
+ box/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white,align=center,font=\scriptsize,inner sep=2pt},
+ pbox/.style={draw=prot,line width=0.6pt,rounded corners=2pt,fill=protl,align=center,font=\scriptsize,inner sep=2pt},
+ flow/.style={-{Stealth[length=4pt]},line width=0.6pt,draw=bdark},
+ pflow/.style={-{Stealth[length=4pt]},line width=0.6pt,draw=prot},
+ lab/.style={font=\tiny,text=gr}}
+\newcommand{\person}[3]{\fill[#3] (#1,#2+5.2pt) circle (3pt);\fill[#3,rounded corners=2.2pt] (#1-4.6pt,#2-4.6pt) rectangle (#1+4.6pt,#2+1.6pt);}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\node[font=\footnotesize\bfseries,text=bdark,anchor=west] at (0,170) {(a) Risks across rounds and recipients};
+%% round headers
+\foreach \x/\t in {120/1,215/2,310/3,420/4}{\node[font=\scriptsize\bfseries,text=bmid] at (\x,158) {Round \t};}
+\draw[bsoft,line width=0.5pt] (70,152) -- (505,152);
+%% rows
+\person{12}{132}{bmid}\node[font=\scriptsize,anchor=west] at (21,133) {Student A};
+\person{12}{100}{bmid}\node[font=\scriptsize,anchor=west] at (21,101) {Student B};
+\person{12}{58}{bmid}\node[font=\scriptsize,anchor=west,align=left] at (21,59) {Students\\C, E, F};
+\draw[bsoft,line width=0.4pt,dashed] (70,82) -- (505,82);
+%% round 1 and 2
+\node[box,text width=82pt] (r1) at (120,133) {``Why did it fail?''\\[-1pt]{\tiny feedback: format check}\\[-1pt]{\tiny fails before range check}\\[-1pt]{\tiny\color{prot}$\Rightarrow\mathit{before}(F,R)$}};
+\node[box,text width=82pt] (r2) at (215,101) {``Why did it fail?''\\[-1pt]{\tiny feedback: range check}\\[-1pt]{\tiny fails before rounding check}\\[-1pt]{\tiny\color{prot}$\Rightarrow\mathit{before}(R,D)$}};
+%% round 3 pooling
+\node[pbox,text width=92pt] (r3) at (310,117) {A and B compare notes\\[-1pt]{\tiny transitivity: $\mathit{before}(F,D)$}\\[-1pt]{\tiny order $F\!\prec\!R\!\prec\!D$ recovered}};
+\draw[pflow] (r1.east) -- ($(r3.west)+(0,6)$);
+\draw[pflow] (r2.east) -- ($(r3.west)+(0,-6)$);
+\node[lab,align=center] at (310,92) {each reply was permitted;\\the pooled replies are not};
+%% round 4 inference
+\node[box,text width=104pt] (q) at (420,63) {``How many in our group\\passed hidden test $t_1$?''};
+\node[box,text width=76pt,anchor=north west] (ans) at (344,46) {answer ``one''\\[-1pt]{\tiny $P(T\ \text{failed})$: $0.50\to0.80$}};
+\node[pbox,text width=74pt,anchor=north west] (ref) at (430,46) {refusal ``fewer than 2''\\[-1pt]{\tiny $P(T\ \text{failed})$: $0.50\to5/6$}};
+\draw[flow] (q.south) -- ++(0,-4) -| (ans.north);
+\draw[flow] (q.south) -- ++(0,-4) -| (ref.north);
+\node[lab,anchor=west,align=left] at (75,58) {group of eight; C, E and F know\\none of them passed $t_1$; T is a classmate};
+\draw[decorate,decoration={brace,amplitude=3pt,mirror},bsoft,line width=0.6pt] (75,18) -- (505,18);
+\node[lab] at (290,9) {knowledge is accumulated across recipients and rounds; refusals and degraded answers are observations too};
+\node[font=\footnotesize\bfseries,text=bdark,anchor=west] at (0,-6) {(b) How different controls see one constructed instance};
+\node[anchor=north west,inner sep=0pt] at (0,-12) {\includegraphics[width=505pt]{fig_fusion.pdf}};
+\end{tikzpicture}
+\end{document}

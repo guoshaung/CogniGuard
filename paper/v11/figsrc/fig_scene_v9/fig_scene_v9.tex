@@ -1,0 +1,86 @@
+%% Fig. 1 (v9): application background and dual protection needs. Neutral vector icons only (no third-party artwork).
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{bdark}{HTML}{1F3B63}\definecolor{bmid}{HTML}{4F7CB3}\definecolor{bsoft}{HTML}{A9C1DF}
+\definecolor{blight}{HTML}{E8EFF8}\definecolor{prot}{HTML}{C0661E}\definecolor{protl}{HTML}{FBEBDD}\definecolor{gr}{HTML}{666666}
+\tikzset{
+ panel/.style={draw=bsoft,line width=0.6pt,rounded corners=3pt,fill=blight},
+ box/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white,align=center,font=\scriptsize,inner sep=2.5pt},
+ pbox/.style={draw=prot,line width=0.6pt,rounded corners=2pt,fill=protl,align=center,font=\scriptsize,inner sep=2.5pt},
+ node/.style={circle,draw=prot,fill=white,line width=0.6pt,minimum size=13pt,inner sep=0pt,font=\scriptsize},
+ tnode/.style={rectangle,rounded corners=1.5pt,draw=prot,fill=white,line width=0.6pt,minimum height=11pt,inner sep=1.5pt,font=\tiny},
+ flow/.style={-{Stealth[length=4pt]},line width=0.6pt,draw=bdark},
+ rel/.style={-{Stealth[length=3pt]},line width=0.55pt,draw=prot},
+ title/.style={font=\footnotesize\bfseries,text=bdark},
+ lab/.style={font=\tiny,text=gr}}
+\newcommand{\person}[3]{% x y colour
+ \fill[#3] (#1,#2+5.2pt) circle (3pt);
+ \fill[#3,rounded corners=2.2pt] (#1-4.6pt,#2-4.6pt) rectangle (#1+4.6pt,#2+1.6pt);}
+\newcommand{\lock}[3]{% x y colour
+ \draw[#3,line width=0.8pt] (#1-1.8pt,#2+1.2pt) -- (#1-1.8pt,#2+2.6pt) arc (180:0:1.8pt) -- (#1+1.8pt,#2+1.2pt);
+ \fill[#3,rounded corners=0.6pt] (#1-2.8pt,#2-2.2pt) rectangle (#1+2.8pt,#2+1.4pt);}
+\newcommand{\tick}[3]{\draw[#3,line width=0.9pt] (#1-2.4pt,#2) -- (#1-0.6pt,#2-1.8pt) -- (#1+2.6pt,#2+2.2pt);}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+%% ---------------- panels ----------------
+\draw[panel] (0,52) rectangle (150,200);
+\draw[panel] (160,52) rectangle (350,200);
+\draw[panel] (360,52) rectangle (505,200);
+\node[title,anchor=north west] at (6,198.5) {Asset owner};
+\node[title,anchor=north west] at (166,198.5) {Multi-agent knowledge service};
+\node[title,anchor=north west] at (366,198.5) {Recipients};
+%% ---------------- owner ----------------
+\person{20}{172}{bdark}
+\node[font=\scriptsize,anchor=west,align=left] at (30,172) {Teacher registers the\\ hidden grading pipeline};
+\draw[pbox,fill=white] (8,60) rectangle (142,155);
+\lock{18}{147}{prot}
+\node[font=\scriptsize\bfseries,text=prot,anchor=west] at (24,147) {Protected structure $K$};
+\node[node] (F) at (28,124) {F};
+\node[node] (R) at (75,124) {R};
+\node[node] (D) at (122,124) {D};
+\draw[rel] (F) -- node[above,lab,text=prot]{before} (R);
+\draw[rel] (R) -- node[above,lab,text=prot]{before} (D);
+\node[tnode] (t1) at (52,88) {$t_1$: $w{=}0.4$};
+\node[tnode] (t2) at (104,88) {$t_2$: $w{=}0.6$};
+\draw[rel,dashed] (R) -- node[left,lab,text=prot,pos=0.45]{checks} (t1);
+\draw[rel,dashed] (D) -- node[right,lab,text=prot,pos=0.45]{checks} (t2);
+\draw[rel] (F.south) to[out=-80,in=180] node[left,lab,text=prot,pos=0.35]{requires} (t1.west);
+\node[lab,align=center] at (75,68) {F: format, R: range, D: rounding};
+%% ---------------- agents ----------------
+\node[box,minimum width=52pt,minimum height=30pt] (A1) at (196,160) {Assessment\\agent $A_1$};
+\node[box,minimum width=52pt,minimum height=30pt] (A2) at (255,160) {Tutoring\\agent $A_i$};
+\node[box,minimum width=52pt,minimum height=30pt] (A3) at (314,160) {Analytics\\agent $A_m$};
+\node[font=\scriptsize] at (225.5,160) {$\cdots$};\node[font=\scriptsize] at (284.5,160) {$\cdots$};
+\node[font=\scriptsize,text=bdark] at (255,128) {$Z_i=\mathrm{Evaluate}(X_i,K)$\quad hints\quad class statistics};
+\node[box,minimum width=176pt,minimum height=20pt,fill=bdark,text=white,draw=bdark] (CG) at (255,98) {\textbf{Disclosure controller (CogniGuard)}};
+\node[lab,align=center] at (255,70) {decides what each reply may reveal,\\ given what recipients can pool};
+\draw[flow] (A1.south) -- (196,108.5); \draw[flow] (A2.south) -- (255,108.5); \draw[flow] (A3.south) -- (314,108.5);
+\draw[flow,prot] (142,124) -- node[above,lab,text=prot]{registered} (169.5,154);
+\draw[-{Stealth[length=3.5pt]},line width=0.5pt,draw=bmid,dashed] (372,179.5) -- (214,179.5) -- (214,175.5);
+\node[lab,text=bmid,fill=blight,inner sep=1pt] at (300,179.5) {submissions $X_i$ and requests};
+%% ---------------- recipients ----------------
+\foreach \y/\n in {168/1,128/i,88/n}{
+  \person{378}{\y}{bmid}
+  \node[font=\scriptsize,anchor=west] at (387,\y+1) {student $p_{\n}$};
+  \node[box,anchor=west,font=\tiny,minimum height=11pt] at (430,\y+1) {program $X_{\n}$};}
+\node[font=\scriptsize] at (378,148) {$\vdots$};\node[font=\scriptsize] at (378,108) {$\vdots$};
+\draw[flow] (343,98) -- (366,98) |- (369,168);
+\draw[flow] (366,128) -- (369,128);
+\draw[flow] (366,98) |- (369,88);
+\node[lab,anchor=north west] at (365,72) {replies, degradations, refusals};
+%% ---------------- entitlement strip ----------------
+\draw[draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white] (0,0) rectangle (250,44);
+\node[font=\scriptsize\bfseries,text=bdark,anchor=west] at (6,36) {Students are entitled to};
+\tick{12}{23}{bdark}\node[font=\scriptsize,anchor=west] at (18,23) {learning support and public worked examples};
+\tick{12}{10}{bdark}\node[font=\scriptsize,anchor=west] at (18,10) {feedback on their own program $Z_i$, statistics within policy};
+\draw[pbox] (255,0) rectangle (505,44);
+\node[font=\scriptsize\bfseries,text=prot,anchor=west] at (261,36) {No student or group of students may learn};
+\lock{267}{23}{prot}\node[font=\scriptsize,anchor=west] at (273,23) {the hidden grading structure $K$ (order, tests, weights)};
+\lock{267}{10}{prot}\node[font=\scriptsize,anchor=west] at (273,10) {another student's result, e.g.\ $\mathit{passes}(p_k,t_1)$};
+\end{tikzpicture}
+\end{document}
