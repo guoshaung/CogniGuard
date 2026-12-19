@@ -6,17 +6,17 @@ RX = 6  # corner radius of the content regions
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>')
 for cx, x0, x1, t in [(166, 14, 318, 'Multi-agent application'), (755, 346, 1164, 'CogniGuard'), (1347, 1210, 1488, 'Enforcement and audit')]:
     T(cx, 40, t, H0, INK, 'bold', 'middle'); line([(x0, 56), (x1, 56)], RULE, 2.6, cap='butt')
-for x in (332, 1198):
+for x in (1198,):
     line([(x, 72), (x, H-10)], SEP, 1.4, dash='5 6')
 
 # ===================================================================== LEFT: multi-agent application
 T(80, 92, 'Asset owner', H2, O_S, 'bold', 'middle'); T(240, 92, 'Data controller', H2, P_S, 'bold', 'middle')
 doc(24, 112, stroke=B_S, stack=True); doc(118, 112, stroke=O_S, lock=True); doc(228, 112, stroke=P_S, shield=True)
-T(40, 168, 'resources', XS, B_S, anchor='middle'); T(40, 186, 'servable', XS, MUTE, anchor='middle')
-T(130, 168, 'protected', XS, O_S, anchor='middle'); T(130, 186, 'assets $K_j$', XS, O_S, anchor='middle')
-T(244, 168, '$S$, $τ_P$, $\\up{𝒞}_P$', S, P_S, anchor='middle'); T(244, 186, 'policy', XS, MUTE, anchor='middle')
+T(40, 168, 'Shareable', XS, B_S, anchor='middle'); T(40, 186, 'resources', XS, B_S, anchor='middle')
+T(130, 168, 'Protected', XS, O_S, anchor='middle'); T(130, 186, 'assets $K_j$', XS, O_S, anchor='middle')
+T(244, 168, '$S$, $τ_P$, $\\up{𝒞}_P$', S, P_S, anchor='middle'); T(244, 186, 'Privacy policy', XS, P_S, anchor='middle')
 # agents
-for k, cx, lab in [(0, 54, '$A_1$'), (1, 126, '$A_i$'), (2, 198, '$A_m$')]:
+for k, cx, lab in [(0, 54, '$A_1$'), (2, 126, '$A_i$'), (4, 198, '$A_m$')]:
     sprite(k, cx, 210, 0.74); T(cx, 268, lab, M, INK, anchor='middle')
 for cx in (90, 162): T(cx, 236, '···', M, MUTE, anchor='middle')
 # CogniGuard gate
@@ -40,7 +40,7 @@ def bubble(x, y, w, txt, tail_x):
     T(x+w/2, y+19.5, txt, XS, INK, anchor='middle', italic=True)
 bubble(48, 386, 164, '“Can I get a hint?”', 66)
 bubble(52, 428, 176, '“Which check failed?”', 126)
-for k, cx, lab in [(3, 54, '$p_1$'), (4, 126, '$p_i$'), (5, 198, '$p_n$')]:
+for k, cx, lab in [(1, 54, '$p_1$'), (3, 126, '$p_i$'), (5, 198, '$p_n$')]:
     sprite(k, cx, 474, 0.74); T(cx, 534, lab, M, INK, anchor='middle')
 for cx in (90, 162): T(cx, 500, '···', M, MUTE, anchor='middle')
 line([(40, 546), (40, 554), (212, 554), (212, 546)], B_S, 1.7)
@@ -66,12 +66,12 @@ CX0, CX1 = 346, 1164
 # --------------------------------------------------------------- Joint disclosure control (top)
 JY0, JY1 = 70, 372
 rect(CX0, JY0, CX1-CX0, JY1-JY0, fill=T_BG, rx=RX)
-T(362, 100, 'Joint disclosure control', H1, T_S, 'bold'); T(1150, 100, 'CG-C, immediate selection', XS, T_S, anchor='end')
+T(362, 100, 'Joint disclosure control', H1, T_S, 'bold'); 
 T(362, 134, 'Candidate construction', H2, INK, 'bold')
-T(839, 134, 'Final-channel certification', H2, INK, 'bold', 'middle')
-T(1066, 134, 'Utility-aware selection', H2, INK, 'bold', 'middle')
-T(839, 155, 'exact, on $\\hat{x}=f∘((1-ρ)x+ρδ_X)$', S, MUTE, anchor='middle')
-T(1074, 155, 'max 𝔼[$U$] over $\\up{ℱ}_t$', S, MUTE, anchor='middle')
+T(828, 134, 'Final-channel certification', H2, INK, 'bold', 'middle')
+T(1140, 134, 'Utility-aware selection', H2, INK, 'bold', 'end')
+T(828, 155, 'exact, on $\\hat{x}=f∘((1-ρ)x+ρδ_X)$', S, MUTE, anchor='middle')
+T(1140, 155, 'max 𝔼[$U$] over $\\up{ℱ}_t$', S, MUTE, anchor='end')
 # (i) candidate construction: options -> release / degrade / refuse; LP over the linear rows -> randomised candidate
 doc(366, 172, w=24, h=30, stroke=E_S, lines=3); T(378, 222, 'draft', XS, MUTE, anchor='middle')
 line([(396, 187), (416, 187)], E_S, 1.8, arrow=True)
@@ -88,30 +88,32 @@ line([(PX+26, PY+6), (PX+92, PY+70)], P_S, 2.4, cap='butt')
 line([(PX+14, PY+54), (PX+30, PY+42)], T_S, 1.4)
 circle(PX+44, PY+30, 4.6, fill=T_S, stroke='white', sw=1.3)
 line([(PX+50, PY+30), (502, PY+30)], T_S, 1.8, arrow=True)
-cand('L', 514, PY+30, 0.95); T(530, PY+36, 'LP-generated $a^u_{LP}$', S, INK)
-line([(682, 174), (682, 290)], T_S, 1.6); line([(682, 232), (714, 232)], T_S, 1.8, arrow=True); T(698, 222, '$\\up{𝒜}_t$', M, T_S, anchor='middle')
+cand('L', 514, PY+30, 0.95); T(530, PY+36, 'LP policy $a^u_{LP}$', S, INK)
+line([(650, 174), (650, 290)], T_S, 1.6); line([(650, 232), (684, 232)], T_S, 1.8, arrow=True); T(666, 222, '$\\up{𝒜}_t$', M, T_S, anchor='middle')
 # (ii) final-channel certification: every candidate, three exact checks
-GX, GY, CW, RH = 716, 168, 70, 24
-for j, (h, c, l) in enumerate([('recon.', O_S, O_L), ('recovery', O_S, O_L), ('privacy', P_S, P_L)]):
-    rect(GX+36+j*CW, GY, CW-5, 21, fill=l, rx=3); T(GX+36+j*CW+(CW-5)/2, GY+15.5, h, 15, c, 'bold', 'middle')
-rows = [('R', [0, 0, 1]), ('D', [1, 1, 1]), ('X', [1, 1, 1]), ('L', [1, 1, 1])]
+GX, GY, RH = 688, 168, 24
+COLS = [(GX+36, 108, 'Reconstruction', O_S, O_L), (GX+148, 72, 'Recovery', O_S, O_L), (GX+224, 64, 'Privacy', P_S, P_L)]
+for x0, w, h, c, l in COLS:
+    rect(x0, GY, w-4, 21, fill=l, rx=3); T(x0+(w-4)/2, GY+15.5, h, 14.5, c, 'bold', 'middle')
+# the release candidate is the uncontrolled reply of both examples below; the LP policy matches the controlled channel
+rows = [('R', [0, 0, 0]), ('D', [1, 1, 1]), ('X', [1, 1, 1]), ('L', [1, 1, 1])]
 for i, (k, ok) in enumerate(rows):
     cy = GY+38+i*RH
-    if 0 in ok: rect(GX+2, cy-11, 34+3*CW-3, 22, fill=RED_L, rx=3, op=0.6)
+    if 0 in ok: rect(GX+2, cy-11, 284, 22, fill=RED_L, rx=3, op=0.6)
     cand(k, GX+18, cy, 0.64)
-    for j, v in enumerate(ok):
-        (check if v else cross)(GX+36+j*CW+(CW-5)/2, cy, T_S if v else RED, 1.0)
+    for (x0, w, *_), v in zip(COLS, ok):
+        (check if v else cross)(x0+(w-4)/2, cy, T_S if v else RED, 1.0)
 # (iii) utility-aware selection over F_t (bar lengths schematic; constant refusal has zero immediate utility)
-FX = GX+36+3*CW
+FX = GX+288
 line([(FX+2, 246), (FX+28, 246)], T_S, 1.8, arrow=True); T(FX+15, 236, '$\\up{ℱ}_t$', M, T_S, anchor='middle')
 for i, (k, u, sel) in enumerate([('L', 0.88, True), ('D', 0.6, False), ('X', 0.0, False)]):
     cy = 204+i*38
-    cand(k, 1008, cy, 0.85)
-    rect(1026, cy-7, 116, 14, fill='#d4ebe4', rx=2)
-    if u > 0: rect(1026, cy-7, 116*u, 14, fill=(T_S if sel else T_M), rx=2)
-    else: T(1032, cy+6, '0', XS, MUTE)
-T(1112, 191, '$a_t^{\\up{⋆}}$', M, T_S)
-line([(1130, 204), (1152, 204), (1152, 146), (1216, 146)], T_S, 1.8, arrow=True)
+    cand(k, 1016, cy, 0.85)
+    rect(1034, cy-7, 98, 14, fill='#d4ebe4', rx=2)
+    if u > 0: rect(1034, cy-7, 98*u, 14, fill=(T_S if sel else T_M), rx=2)
+    else: T(1040, cy+6, '0', XS, MUTE)
+T(1108, 191, '$a_t^{\\up{⋆}}$', M, T_S)
+line([(1134, 204), (1152, 204), (1152, 146), (1216, 146)], T_S, 1.8, arrow=True); T(1160, 170, 'sample $o_t$', XS, T_S)
 # --------------------------------------------------------------- knowledge asset (left) and personal privacy (right)
 MY0, MY1 = 384, 668
 OX1, PX0 = 806, 816
@@ -119,16 +121,20 @@ rect(CX0, MY0, OX1-CX0, MY1-MY0, fill=O_BG, rx=RX)
 rect(PX0, MY0, CX1-PX0, MY1-MY0, fill=P_BG, rx=RX)
 T(362, 414, 'Knowledge asset protection', H1, O_S, 'bold'); T(832, 414, 'Personal privacy protection', H1, P_S, 'bold')
 # linear rows into the LP (no crossings: the purple path runs below the certification grid)
-line([(398, MY0), (398, PY+66)], O_S, 1.8, arrow=True); T(392, MY0-8, 'rows', XS, O_S, anchor='end')
-line([(860, MY0), (860, 354), (452, 354), (452, PY+70)], P_S, 1.8, arrow=True); T(866, 366, 'rows', XS, P_S)
+BY0, BY1 = 340, 362
+rect(420, BY0, 270, BY1-BY0, fill=O_L, rx=4); rect(690, BY0, 270, BY1-BY0, fill=P_L, rx=4)
+T(555, BY0+16.5, 'Asset constraints', S, O_S, anchor='middle'); T(825, BY0+16.5, 'Privacy constraints', S, P_S, anchor='middle')
+line([(590, MY0), (590, BY1)], O_S, 1.8, arrow=True); line([(860, MY0), (860, BY1)], P_S, 1.8, arrow=True)
+line([(440, BY0), (440, PY+64)], T_S, 1.8, arrow=True); T(432, 334, 'linear rows', XS, T_S, anchor='end')
+line([(840, BY0), (840, GY+38+3*RH+12)], T_S, 1.8, arrow=True); T(846, 326, 'exact checks', XS, T_S)
 # ---- deterministic reconstruction
 T(362, 446, 'Deterministic reconstruction', 16, INK, 'bold')
 def prec(x, y, a, b):
     for k, ch in enumerate((a, b)):
         circle(x+k*48, y, 12, fill='white', stroke=O_S, sw=1.5); T(x+k*48, y+6, ch, S, O_S, 'bold', 'middle')
     line([(x+13, y), (x+35, y)], B_S, 2.2, arrow=True)
-sprite(4, 378, 458, 0.46); prec(410, 472, 'A', 'B'); T(484, 478, 'no witness', XS, MUTE)
-sprite(5, 378, 498, 0.46); prec(410, 512, 'B', 'C'); T(484, 518, 'no witness', XS, MUTE)
+sprite(3, 378, 458, 0.46); prec(410, 472, 'A', 'B'); T(484, 478, 'no witness', XS, MUTE)
+sprite(3, 378, 498, 0.46, swap={'#dc8939': '#7d90a3'}); prec(410, 512, 'B', 'C'); T(484, 518, 'no witness', XS, MUTE)
 T(366, 478, '', 1)
 line([(380, 534), (380, 552)], O_S, 1.8, arrow=True); T(392, 549, '$\\up{Cl}_ℛ(H_i∪H_l)$', S, O_S)
 ax, ay = 398, 604
@@ -273,7 +279,7 @@ line([(1272, 384), (1272, 404), (1424, 404), (1424, 402)], E_S, 1.6)
 line([(RXc, 404), (RXc, 422)], E_S, 1.8, arrow=True)
 circle(RXc, 430, 5, fill=E_S, stroke='none', sw=0); T(1358, 436, 'executed channel', S, INK)
 # state update: one path down the gutter into the state band
-line([(1342, 430), (1186, 430), (1186, 820), (1167, 820)], B_S, 1.8, dash='7 5', arrow=True)
+line([(1342, 430), (1186, 430), (1186, 806), (1124, 806)], B_S, 1.8, dash='7 5', arrow=True)
 add('<g transform="rotate(-90 1208 640)">'); T(1208, 640, 'update $\\up{𝒯}_t$, $H^t$', S, B_S, anchor='middle'); add('</g>')
 # evidence recording
 line([(RXc, 436), (RXc, 458)], E_S, 1.8, arrow=True)
@@ -289,7 +295,7 @@ for x, a, b in src:
     for k in range(3): line([(x-12, 575+k*7), (x+12-(8 if k == 2 else 0), 575+k*7)], E_S, 1.3)
     T(x, 616, a, XS, INK, anchor='middle'); T(x, 634, b, XS, INK, anchor='middle')
     line([(x, 642), (RXc+(x-RXc)*0.3, 680)], E_S, 1.8, dash='1.5 3.5', arrow=True)
-rect(1222, 688, 254, 132, fill=E_BG, rx=RX)
+rect(1222, 688, 254, 156, fill=E_BG, rx=RX)
 person(1256, 752, E_S, 1.15); circle(1274, 726, 8.5, fill='none', stroke=E_S, sw=2.3); line([(1280, 732), (1289, 741)], E_S, 2.8)
 T(1300, 718, 'Independent audit', M, INK, 'bold'); T(1300, 739, 'replays the policy', S, MUTE)
-T(1240, 772, 'PASS · ', XS, E_S); T(1292, 772, 'VIOLATION', XS, RED); T(1240, 792, 'INSUFFICIENT ·', XS, E_S); T(1240, 812, 'EVIDENCE_INVALID', XS, E_S)
+for i, (v, c) in enumerate([('PASS', E_S), ('VIOLATION', RED), ('INSUFFICIENT', E_S), ('EVIDENCE_INVALID', E_S)]): T(1240, 772+i*19, v, XS, c)

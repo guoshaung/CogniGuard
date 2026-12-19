@@ -9,7 +9,7 @@ Run:  python3 gen_framework.py   ->  cogniguard_framework.svg   (render with ren
 import json, os, re, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, H = 1500, 940
+W, H = 1500, 950
 SPRITES = json.load(open(os.path.join(HERE, 'concept_sprites.json')))  # 3 agents, 3 recipients (from the concept SVG)
 
 # ---------------------------------------------------------------- palette (semantic)
@@ -117,11 +117,11 @@ def path(d, fill='none', stroke='none', sw=1.2, dash=None):
     da = f' stroke-dasharray="{dash}"' if dash else ''
     add(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{da}/>')
 
-def sprite(k, cx, top, scale=0.78):
-    s = SPRITES[k]
+def sprite(k, cx, top, scale=0.78, swap=None):
+    s = SPRITES[k]; swap = swap or {}
     x0 = cx - s['w']*scale/2
     add(f'<g transform="translate({x0:.1f},{top}) scale({scale})">' + ''.join(
-        f'<rect x="{a}" y="{b}" width="{c}" height="{d}" fill="{e}"/>' for a, b, c, d, e in s['rects']) + '</g>')
+        f'<rect x="{a}" y="{b}" width="{c}" height="{d}" fill="{swap.get(e, e)}"/>' for a, b, c, d, e in s['rects']) + '</g>')
     return s['h']*scale
 
 # ---------------------------------------------------------------- icons (vector)
