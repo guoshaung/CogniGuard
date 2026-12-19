@@ -37,45 +37,78 @@ def load(universe):
 EVAL_SET = {"0", "1", "2", "01", "02", "12"}
 
 
+U_DEN_MIN = 0.02     # 服务保持 U 的分母 AUROC(NONE) − AUROC(全部拒绝) 小于此值（含 0 与负值）时，U 记为不适用，
+                     # 改报服务 AUROC 原值及其相对 NONE 的变化；不删除、不强行归一化（事先登记）
+HC_KEYS = [f"{m}_{t}" for t in ("0.75", "0.90", "0.95")
+           for m in ("cov_pos", "prec_pos", "hit_pos", "rec_pos", "cov_any", "acc_any", "hit_any")]
+
+
 def summarize(rows):
     by = defaultdict(list)
     for r in rows:
         by[(r["meth"], r["param"])].append(r)
-    floor = {(r["coalition"], r["attacker"]): r["auroc"] for r in by.get(("STATIC", "('X', 3)"), [])}
+    floor = {(r["coalition"], r["attacker"]): r for r in by.get(("STATIC", "('X', 3)"), [])}
+    noneR = {(r["coalition"], r["attacker"]): r for r in by.get(("NONE", "None"), [])}
     out = []
     base = {}
     for k, L in by.items():
         r0 = L[0]
-        ev = [r for r in L if r["coalition"] in EVAL_SET and r["attacker"] in IND]
-        all3 = [r for r in L if r["coalition"] == "012" and r["attacker"] in IND]
+        ev = [r for r in L if r["coalition"] in EVAL_SET and r["attacker"] in IND and r["auroc"] == r["auroc"]]
+        all3 = [r for r in L if r["coalition"] == "012" and r["attacker"] in IND and r["auroc"] == r["auroc"]]
         mdl = [r for r in L if r["coalition"] in EVAL_SET and r["attacker"] == "MODEL"]
 
-        def worst(rs, m, f=max):
-            vals = [r[m] for r in rs if r[m] == r[m]]
-            return f(vals) if vals else float("nan")
+        def fl(r):
+            f = floor.get((r["coalition"], r["attacker"]))
+            return f["auroc"] if f else 0.5
 
-        def delta(rs):
-            vals = [r["auroc"] - floor.get((r["coalition"], r["attacker"]), 0.5) for r in rs if r["auroc"] == r["auroc"]]
-            return max(0.0, max(vals)) if vals else float("nan")
-        out.append({
-            "meth": k[0], "param": k[1], "svc_auroc": r0["svc_auroc"], "svc_acc": r0["svc_acc"],
-            "svc_bal_acc": r0["svc_bal_acc"], "release_score": r0["release_score"],
-            "R": delta(ev), "R_all3": delta(all3), "R_abs": max(0.0, worst(ev, "auroc") - 0.5),
-            "acc_gain": worst(ev, "acc_gain"), "bal_acc": worst(ev, "bal_acc"),
-            "auprc_lift": worst(ev, "auprc") - ev[0]["auprc_base"] if ev else float("nan"),
-            "brier": worst(ev, "brier", min), "ece": worst(ev, "ece"),
-            "amp_cap": worst(ev, "amp_cap"), "amp_cap_pos": worst(ev, "amp_cap_pos"), "hc_0.9": worst(ev, "hc_0.9"),
-            "R_model": max(0.0, worst(mdl, "auroc") - 0.5),
-            "inmodel_cap_excess": r0["inmodel_cap_excess"], "inmodel_max_mi_protected": r0["inmodel_max_mi_protected"],
-            "cpu_s": r0.get("cpu_s", float("nan")),
-        })
+        def worst(rs, m, f=max):
+            vals = [r[m] for r in rs if r.get(m) == r.get(m) and r.get(m) is not None]
+            return f(vals) if vals else float("nan")
+        arg = max(ev, key=lambda r: r["auroc"] - fl(r)) if ev else None
+        signed = (arg["auroc"] - fl(arg)) if arg else float("nan")
+        rec = {"meth": k[0], "param": k[1], "svc_auroc": r0["svc_auroc"], "svc_acc": r0["svc_acc"],
+               "svc_bal_acc": r0["svc_bal_acc"], "release_score": r0["release_score"],
+               "R": max(0.0, signed) if arg else float("nan"), "R_signed": signed,
+               "R_all3": max(0.0, max(r["auroc"] - fl(r) for r in all3)) if all3 else float("nan"),
+               "worst_coalition": arg["coalition"] if arg else "", "worst_attacker": arg["attacker"] if arg else "",
+               "worst_auroc_raw": arg["auroc"] if arg else float("nan"),
+               "worst_auroc_none_same_pair": noneR.get((arg["coalition"], arg["attacker"]), {}).get("auroc", float("nan")) if arg else float("nan"),
+               "max_auroc_raw": worst(ev, "auroc"), "R_abs": max(0.0, worst(ev, "auroc") - 0.5),
+               "auprc_worst_pair": arg["auprc"] if arg else float("nan"), "prevalence": arg["auprc_base"] if arg else float("nan"),
+               "acc_gain": worst(ev, "acc_gain"), "bal_acc": worst(ev, "bal_acc"),
+               "auprc_lift": worst(ev, "auprc") - ev[0]["auprc_base"] if ev else float("nan"),
+               "brier_worst_pair": arg["brier"] if arg else float("nan"), "ece_worst_pair": arg["ece"] if arg else float("nan"),
+               "ece_max": worst(ev, "ece"),
+               "amp_cap_max_legacy": worst(ev, "amp_cap"), "amp_cap_pos_max_legacy": worst(ev, "amp_cap_pos"),
+               "R_model": max(0.0, worst(mdl, "auroc") - 0.5),
+               "inmodel_cap_excess": r0["inmodel_cap_excess"], "inmodel_max_mi_protected": r0["inmodel_max_mi_protected"],
+               "cpu_s": r0.get("cpu_s", float("nan"))}
+        for size in (1, 2, 3):
+            rs = [r for r in L if len(r["coalition"]) == size and r["attacker"] in IND and r["auroc"] == r["auroc"]]
+            rec[f"R_size{size}"] = max(0.0, max(r["auroc"] - fl(r) for r in rs)) if rs else float("nan")
+        for att in IND:      # 单独攻击者结果（评价集合内最大）
+            rs = [r for r in ev if r["attacker"] == att]
+            rec[f"R_{att}"] = max(0.0, max(r["auroc"] - fl(r) for r in rs)) if rs else float("nan")
+        if arg is not None:  # 高置信指标：在 ΔR 最坏的同一（联盟，攻击者）上报告，并给出相对 NONE 与全部拒绝的变化
+            fN = noneR.get((arg["coalition"], arg["attacker"]), {})
+            fX = floor.get((arg["coalition"], arg["attacker"]), {})
+            for hk in HC_KEYS:
+                v = arg.get(hk, float("nan"))
+                rec[hk] = v
+                rec[hk + "_d_none"] = v - fN.get(hk, float("nan")) if v == v else float("nan")
+                rec[hk + "_d_allx"] = v - fX.get(hk, float("nan")) if v == v else float("nan")
+            rec["reliability_worst_pair"] = arg.get("reliability", "")
+        out.append(rec)
         if k[0] == "NONE":
             base["none"] = r0["svc_auroc"]
         if k == ("STATIC", "('X', 3)"):
             base["allx"] = r0["svc_auroc"]
-    den = base.get("none", 1) - base.get("allx", 0.5)
+    den = base.get("none", float("nan")) - base.get("allx", float("nan"))
     for s in out:
-        s["U"] = (s["svc_auroc"] - base.get("allx", 0.5)) / den if den > 1e-9 else float("nan")
+        s["U_den"] = den
+        s["svc_auroc_d_none"] = s["svc_auroc"] - base.get("none", float("nan"))
+        s["U"] = (s["svc_auroc"] - base["allx"]) / den if den == den and den >= U_DEN_MIN else float("nan")
+        s["U_status"] = "ok" if s["U"] == s["U"] else "undefined_small_denominator"
     return out
 
 
@@ -103,12 +136,12 @@ def matched(summ, e2_alloc):
     for m in meths:
         cand = [s for s in summ if s["meth"] == m and (m != "E2" or e2_alloc in s["param"])]
         for ut in U_TARGETS:
-            ok = [s for s in cand if s["U"] >= ut]
+            ok = [s for s in cand if s["U"] == s["U"] and s["U"] >= ut]
             best = min(ok, key=lambda s: (s["R"], -s["U"])) if ok else None
             rows.append({"meth": m, "target": f"U>={ut}", "param": best["param"] if best else "unreachable",
                          "R": best["R"] if best else "", "U": best["U"] if best else ""})
         for rt in R_TARGETS:
-            ok = [s for s in cand if s["R"] <= rt]
+            ok = [s for s in cand if s["R"] <= rt and s["U"] == s["U"]]
             best = max(ok, key=lambda s: (s["U"], -s["R"])) if ok else None
             rows.append({"meth": m, "target": f"R<={rt}", "param": best["param"] if best else "unreachable",
                          "R": best["R"] if best else "", "U": best["U"] if best else ""})

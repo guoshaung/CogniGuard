@@ -17,6 +17,7 @@ import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")   # 单线程：低优先级单进程，避免 OpenMP 在高负载下空转
 
+import json
 import math
 import time
 from collections import defaultdict
@@ -257,6 +258,47 @@ def metrics(p, y, w, pi):
     except ValueError:
         out["auroc"] = out["auprc"] = float("nan")
     out["auprc_base"] = np.average(y, weights=w)
+    out.update(hc_metrics(p, y, w, pi))
+    return out
+
+
+HC_T = (0.75, 0.90, 0.95)
+
+
+def hc_metrics(p, y, w, pi):
+    """高置信预测指标（独立攻击者，经验量；不是控制器违规率，也不是真实后验）。
+    对 t ∈ {0.75, 0.90, 0.95}：
+      敏感正类方向：cov_pos_t = P(p̂ ≥ t)；prec_pos_t = P(S=1 | p̂ ≥ t)；hit_pos_t = P(p̂ ≥ t ∧ S=1)；rec_pos_t = P(p̂ ≥ t | S=1)
+      任意取值方向：conf = max(p̂, 1−p̂)，pred = 1[p̂ ≥ 0.5]；cov_any_t = P(conf ≥ t)；acc_any_t = P(pred = S | conf ≥ t)；
+                    hit_any_t = P(conf ≥ t ∧ pred = S)
+    另：敏感正类在阈值 π（攻击者训练集先验）与 0.5 处的 precision / recall；10 箱可靠性曲线（JSON 字符串）。"""
+    W = w.sum()
+    out = {}
+    pos = y == 1
+    conf = np.maximum(p, 1 - p)
+    pred = (p >= 0.5).astype(int)
+    for t in HC_T:
+        k = f"{t:.2f}"
+        m = p >= t
+        out[f"cov_pos_{k}"] = w[m].sum() / W
+        out[f"hit_pos_{k}"] = w[m & pos].sum() / W
+        out[f"prec_pos_{k}"] = w[m & pos].sum() / w[m].sum() if w[m].sum() > 0 else float("nan")
+        out[f"rec_pos_{k}"] = w[m & pos].sum() / w[pos].sum() if w[pos].sum() > 0 else float("nan")
+        ma = conf >= t
+        out[f"cov_any_{k}"] = w[ma].sum() / W
+        out[f"hit_any_{k}"] = w[ma & (pred == y)].sum() / W
+        out[f"acc_any_{k}"] = w[ma & (pred == y)].sum() / w[ma].sum() if w[ma].sum() > 0 else float("nan")
+    for nm, thr in (("pi", pi), ("0.50", 0.5)):
+        m = p >= thr
+        out[f"prec_pos_at_{nm}"] = w[m & pos].sum() / w[m].sum() if w[m].sum() > 0 else float("nan")
+        out[f"rec_pos_at_{nm}"] = w[m & pos].sum() / w[pos].sum() if w[pos].sum() > 0 else float("nan")
+    idx = np.minimum((p * 10).astype(int), 9)
+    rel = []
+    for b in range(10):
+        mb = idx == b
+        if w[mb].sum() > 0:
+            rel.append([b, float(w[mb].sum() / W), float(np.average(p[mb], weights=w[mb])), float(np.average(y[mb], weights=w[mb]))])
+    out["reliability"] = json.dumps(rel)
     return out
 
 
