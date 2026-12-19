@@ -68,13 +68,7 @@ P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\}.
 \end{equation}
 In \cref{eq:pcheck}, the bound is evaluated before the output, so the vulnerability can rise to $\tau_P$ but never above the larger of $\tau_P$ and its current value. Applied at every step, \cref{eq:pcheck} implies the trajectory condition of \cref{eq:privacy}.
 
-The deterministic and probabilistic checks overlap but do not coincide, and their relation determines what each contributes.
-
-\begin{proposition}[Recovery bound implies the reconstruction check]\label{prop:cap-k2}
-If every witness of every protected structure is a single value atom and every registered rule is valid in the world model, then any channel that satisfies \cref{eq:rcheck} also satisfies \cref{eq:k2}.
-\end{proposition}
-
-Under these conditions, a new reconstruction would make some value certain, which the cap excludes. \Cref{prop:cap-k2} explains when a generic probabilistic controller that applies only the recovery and privacy conditions behaves like CogniGuard; \cref{sec:5-5} confirms this empirically. The deterministic check remains part of the framework for reasons the probabilistic one cannot replace: it depends only on supports, so it stays valid when prior values are misspecified; it remains meaningful for assets described by witnesses rather than value functions; and it is the only check that a host without an enumerable world model can run on its release ledger.
+The deterministic and probabilistic checks overlap but do not coincide. By \cref{prop:cap-k2}, any channel that satisfies \cref{eq:rcheck} also satisfies \cref{eq:k2} when witnesses are value atoms and the rules are valid. This explains when a generic probabilistic controller that applies only the recovery and privacy conditions behaves like CogniGuard; \cref{sec:5-5} confirms this empirically. The deterministic check remains part of the framework for reasons the probabilistic one cannot replace: it depends only on supports, so it stays valid when prior values are misspecified; it remains meaningful for assets described by witnesses rather than value functions; and it is the only check that a host without an enumerable world model can run on its release ledger.
 
 \subsection{Disclosure policy optimization}\label{sec:4-4}
 
@@ -126,17 +120,7 @@ r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert
 \end{equation}
 where $\varsigma$ identifies the policy version and $h$ is SHA-256. In \cref{eq:receipt}, binding the policy version to each receipt lets an auditor detect a reply delivered under an outdated policy, and the chain exposes inserted or reordered records. An independent auditor compares receipts, host records and client captures and returns PASS, VIOLATION, INSUFFICIENT or EVIDENCE\_INVALID. Verifying the probabilistic constraints requires replaying the certified policy, because the same delivered text can be safe under one policy and unsafe under another; the procedure and its soundness conditions are given in Supplementary Section~S2.
 
-The safety of the framework rests on two statements, proved in Supplementary Section~S1.
-
-\begin{lemma}[Refusal is always certified]\label{lem:refuse}
-If $f$ maps the refusal to itself, the constant refusal $a_{\mathrm{X}}$ belongs to $\cF_t$ at every information set reached under certified execution and for every $\rho\in[0,1)$.
-\end{lemma}
-
-\begin{theorem}[Trajectory-level safety]\label{thm:safe}
-Suppose that at every step and every requester information set reached with positive probability, the executed channel belongs to $\cF_t$ and the state is updated by \cref{eq:update} with that channel. Then along every reachable history and at every prefix, every coalition in $\cC_K$ satisfies $q_C^t(j,v)\le b_{j,v}^{C}$ and reconstructs no structure it did not hold initially, and every coalition in $\cC_P$ satisfies \cref{eq:privacy}. The conclusion holds for any selection rule that chooses within $\cF_t$.
-\end{theorem}
-
-The theorem bounds the posterior of each registered structure for coalitions up to the configured size under the registered prior. It does not bound the average guessing success of an attacker, structures that were not registered, larger coalitions or recovery under a misspecified prior, and a controller that satisfies the cap may drive the posterior exactly to it. These limits shape how the experiments measure protection.
+\Cref{eq:k2,eq:rcheck,eq:pcheck} are conditions (a)--(c) of step-safety (\cref{sec:3-5}) evaluated on the final executed channel, and enforcement makes that channel the one recipients observe. \Cref{thm:safe} therefore applies to every run in which only certified candidates are executed and the state is updated by \cref{eq:update}, whichever certified candidate is selected, and \cref{lem:refuse} ensures that $\cF_t$ is never empty. The opportunity-preserving variant inherits the same guarantee.
 
 \subsection{Algorithm and complexity analysis}\label{sec:4-6}
 

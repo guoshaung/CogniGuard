@@ -96,7 +96,7 @@ where $\cC_K$ and $\cC_P$ contain all coalitions of size at most $k_K$ and $k_P$
 When a knowledge mechanism $G_K$ and a privacy mechanism $G_P$ jointly control a disclosure, two different questions arise. A \emph{guarantee failure} occurs when $G_K$ alone satisfies $\mathrm{Safe}_K$ and $G_P$ alone satisfies $\mathrm{Safe}_P$, yet their composition violates one of them. A \emph{newly induced leakage} is a leakage event that the composition produces and neither mechanism produces alone under the same selection rule. The first does not imply the second. In \cref{fig:risk}(b), the composition loses the reconstruction guarantee, but the privacy mechanism alone reveals the same unit, so no leak is new. Nor does joint control necessarily dominate a sequential one.
 
 \begin{proposition}[Sequential and joint control]\label{prop:keep}
-If both checks are evaluated with epistemic holdings on the final executed channel of every candidate, and the candidate set and the tie-breaking order are shared, then filtering the candidates first by $\mathrm{Safe}_K$ and then by $\mathrm{Safe}_P$ yields the same feasible set, and hence the same execution tree, as certifying both conditions at once.
+If both checks are evaluated with epistemic holdings on the channel that recipients actually observe, and the candidate set and the tie-breaking order are shared, then filtering the candidates first by $\mathrm{Safe}_K$ and then by $\mathrm{Safe}_P$ yields the same feasible set, and hence the same execution tree, as certifying both conditions at once.
 \end{proposition}
 
 Both procedures keep the intersection of the two feasible sets, so the proof is immediate. \Cref{prop:keep} places the source of guarantee failure in label metering or in checking an intermediate channel, not in the order of the checks. Among dual-safe policies, the service objective is to maximise the expected utility of replies,
@@ -104,3 +104,20 @@ Both procedures keep the intersection of the two feasible sets, so the proof is 
 \max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma),
 \end{equation}
 where $U(o)\in[0,1]$ is $1$ for a complete answer, $\beta\in(0,1)$ for a degraded answer that still serves the task, and $0$ for a refusal. Refusing every request satisfies both constraints with zero utility, which is why protection must be evaluated together with the service that remains. Solving \cref{eq:objective} over the full horizon is intractable in general; \cref{sec:4} optimises utility at each information set and does not claim global optimality.
+
+The objective \cref{eq:objective} constrains whole trajectories, whereas a controller decides one reply at a time. Three properties connect the two, and \cref{sec:4} relies on them. Consider a step at which requester $r_t$ is answered through a channel $m(o\mid y)$ at its information set $G$. We call $m$ \emph{step-safe} at $G$ if, for every coalition $C\in\cC_K\cup\cC_P$ that contains $r_t$ and every output $o$ with positive probability, (a) the epistemic holdings of $C$ after $o$ complete no witness that was not completed before; (b) the posterior of every asset value with $0<p_{j,v}^{C,0}<1$ after $o$ is at most $b_{j,v}^{C}$; and (c) the Bayes vulnerability of $C$ after $o$ is at most $\max\{\tau_P,V_1\}$, where $V_1$ is its value before the step.
+
+\begin{proposition}[Recovery bound implies no reconstruction]\label{prop:cap-k2}
+If every witness of every protected structure is a single value atom and every registered rule is valid in the world model, then condition (b) implies condition (a).
+\end{proposition}
+
+\begin{lemma}[Refusal is step-safe]\label{lem:refuse}
+The channel that outputs the refusal in every world is step-safe at every information set reached by step-safe channels, and mixing a step-safe channel with this refusal at any world-independent rate $\rho\in[0,1)$ keeps it step-safe.
+\end{lemma}
+
+\begin{theorem}[Step-safety implies dual safety]\label{thm:safe}
+If, at every step and every requester information set reached with positive probability, the executed channel is step-safe and beliefs are updated with that channel, then $\mathrm{Safe}_K$ and $\mathrm{Safe}_P$ of \cref{eq:safe} hold at every prefix of every reachable history. The conclusion holds for any rule that chooses among step-safe channels.
+\end{theorem}
+
+The proofs are given in Supplementary Section~S1. \Cref{prop:cap-k2} holds because $b_{j,v}^{C}<1$ whenever $0<p_{j,v}^{C,0}<1$, so no value can become certain; it explains when a probabilistic bound alone suffices to exclude reconstruction. \Cref{lem:refuse} holds because a world-independent output leaves every posterior and every support unchanged; it guarantees that a step-safe reply always exists. \Cref{thm:safe} follows by induction over steps: a coalition that does not contain the requester observes nothing new, and one that does refines the requester's information, so per-step conditions on the requester's information set bound every protected coalition. The theorem reduces the trajectory constraints of \cref{eq:objective} to checks that can be made reply by reply, which is the basis of the method in \cref{sec:4}. Its scope is the registered model. It bounds the posterior of each registered structure for coalitions up to the configured size under the registered prior; it does not bound the average guessing success of an attacker, structures that were not registered, larger coalitions or recovery under a misspecified prior, and a policy that satisfies the cap may drive the posterior exactly to it.
+
