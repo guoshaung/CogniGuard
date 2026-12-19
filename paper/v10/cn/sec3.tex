@@ -11,31 +11,31 @@ y\in\cY,\qquad \pi(y)>0 .
 \end{equation}
 \cref{eq:world}中，一个世界确定了与保护有关的全部隐藏量，即提供者资产的取值、用户的敏感属性以及由它们可推出的事实。在课程示例中，一个世界规定了评分流水线中三项检查的顺序、隐藏测试以及每名学生通过与否的结果。接收者 $p_i$ 的初始知识为 $\kappa_i$，例如其本人的提交和公开的课程材料，它把 $\cY$ 限制为与之相容的世界。
 
-每条回复都属于有限输出集合 $\cO(q_t)$，其中包括放行某个授权单元、按登记粒度给出的降级回答以及拒绝 $\mathrm{X}$。披露策略 $\sigma$ 把请求者所知的信息映射为 $\cO(q_t)$ 上的分布。记 $o_i^{\le t}$ 为 $p_i$ 截至第 $t$ 步观察到的输出，$o_C^{\le t}=(o_i^{\le t})_{i\in C}$ 为联盟 $C\subseteq P$ 的合并观察。由于策略只依赖请求者本人的信息，世界 $y$ 中合并观察的概率可以按 $C$ 的成员发出请求的各步分解：
+每条回复都属于有限输出集合 $\cO(q_t)$，其中包括发布某个授权单元、按登记粒度给出的降级回答以及拒绝 $\mathrm{X}$。披露策略 $\sigma$ 把请求者所知的信息映射为 $\cO(q_t)$ 上的分布。记 $o_i^{\le t}$ 为 $p_i$ 截至第 $t$ 步观察到的输出，$o_C^{\le t}=(o_i^{\le t})_{i\in C}$ 为联盟 $C\subseteq P$ 的合并观察。由于策略只依赖请求者本人的信息，世界 $y$ 中合并观察的概率可以按 $C$ 的成员发出请求的各步分解：
 \begin{equation}\label{eq:channel}
-P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{T}_C^t}\sigma_s\big(o_s\mid I_{r_s}^s(y)\big),
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{Q}_C^t}\sigma_s\big(o_s\mid I_{r_s}^s(y)\big),
 \end{equation}
 联盟的信念则由贝叶斯公式给出：
 \begin{equation}\label{eq:posterior}
 \pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y'}\pi(y'\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y')}.
 \end{equation}
-\cref{eq:channel}中，$\mathcal{T}_C^t=\{s\le t:r_s\in C\}$，$I_r^s(y)=(\kappa_r(y),o_r^{<s})$ 是世界 $y$ 中请求者 $r$ 在第 $s$ 步所知的信息。\cref{eq:posterior}中，$\pi(\cdot\mid\kappa_C)$ 是以联盟合并后的初始知识为条件的先验。\Cref{eq:channel}是公开策略诱导的观察信道。下文所有保护条件都在该信道上求值，因此一次拒绝或一条降级回答所携带的信息，恰好是它对隐藏世界的依赖所蕴含的信息。
+\cref{eq:channel}中，$\mathcal{Q}_C^t=\{s\le t:r_s\in C\}$ 是 $C$ 的成员发出请求的步骤集合，$I_r^s(y)=(\kappa_r(y),o_r^{<s})$ 是世界 $y$ 中请求者 $r$ 在第 $s$ 步所知的信息。\cref{eq:posterior}中，$\pi(\cdot\mid\kappa_C)$ 是以联盟合并后的初始知识为条件的先验。\Cref{eq:channel}是公开策略诱导的观察信道。下文所有保护条件都在该信道上求值，因此一次拒绝或一条降级回答所携带的信息，恰好是它对隐藏世界的依赖所蕴含的信息。
 
 \subsection{威胁模型}\label{sec:3-2}
 
-接收者遵守服务接口，但抱有好奇心；就知识保护而言至多 $k_K$ 名接收者、就隐私保护而言至多 $k_P$ 名接收者可能合并各自收到的全部内容。依据 Kerckhoffs 原则 \citep{kerckhoffs1883}，接收者知道披露策略和包括先验在内的登记模型，因而能够解读每一个输出，包括拒绝。他们观察不到交付给联盟以外成员的回复。控制器、智能体和登记信息是可信的；交付在运行时可能失败，这类失败被视为接收者所观察信道的一部分。请求序列事先固定。经由所有者未登记关系进行的推断、规模超过 $k_K$ 或 $k_P$ 的联盟、设定错误的先验以及自适应选择的请求，均不在安全保证的范围之内，相关讨论见\cref{sec:7-2}。
+接收者遵守服务接口，但抱有好奇心；规模至多为 $k_K$（知识保护）或 $k_P$（隐私保护）的接收者联盟可能合并各自收到的全部内容。依据 Kerckhoffs 原则 \citep{kerckhoffs1883}，接收者知道披露策略和包括先验在内的登记模型，因而能够解读每一个输出，包括拒绝。他们观察不到交付给联盟以外成员的回复。控制器、智能体和登记信息是可信的；交付在运行时可能失败，这类失败被视为接收者所观察信道的一部分。请求序列事先固定。经由所有者未登记关系进行的推断、规模超过 $k_K$ 或 $k_P$ 的联盟、设定错误的先验以及自适应选择的请求，均不在安全保证的范围之内，相关讨论见\cref{sec:7-2}。
 
 \subsection{知识资产重构}\label{sec:3-3}
 
 知识资产很少在一次回复中被完整披露。以评分检查的顺序为例，将关于单次失败的反馈与先后关系满足传递性这一规则相结合，就可以恢复该顺序。为此，本文用谓词原子表示知识：
 \begin{equation}\label{eq:atom}
-u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: u \text{ holds in } y\},
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: u\ \text{在}\ y\ \text{中成立}\},
 \end{equation}
-其中 $p$ 是谓词，$a_1,\dots,a_r$ 是其参数，$\cY_u$ 是 $u$ 的真值集合。$\mathit{weight}(t_2,0.4)$、$\mathit{before}(c_1,c_2)$、$\mathit{requires}(c_3,c_1)$ 和 $\mathit{checks}(c_2,t_1)$ 等原子分别表达参数、顺序、依赖和映射；这些例子用于说明该表示所能覆盖的内容，并不构成固定的分类体系。知识单元之间的关系登记为 Horn 规则 $b_1\wedge\dots\wedge b_l\rightarrow h$。所有者把每个受保护结构 $K_j$ 登记为世界的函数 $K_j:\cY\to V_j$，同时登记取值原子 $\mathit{tgt}(K_j,v)$，它恰好在 $\cY_{j,v}=\{y:K_j(y)=v\}$ 上成立。在课程示例中，$K_1$ 是三项检查的顺序，因此 $|V_1|=6$。
+\cref{eq:atom}中，$p$ 是谓词，$a_1,\dots,a_r$ 是其参数，$\cY_u$ 是 $u$ 的真值集合。$\mathit{weight}(t_2,0.4)$、$\mathit{before}(c_1,c_2)$、$\mathit{requires}(c_3,c_1)$ 和 $\mathit{checks}(c_2,t_1)$ 等原子分别表达参数、顺序、依赖和映射；这些例子用于说明该表示所能覆盖的内容，并不构成固定的分类体系。知识单元之间的关系登记为 Horn 规则 $u_1\wedge\dots\wedge u_l\rightarrow u_0$，这些规则构成规则集 $\cR$。所有者把每个受保护结构 $K_j$ 登记为世界的函数 $K_j:\cY\to V_j$，同时登记取值原子 $\mathit{tgt}(K_j,v)$，它恰好在 $\cY_{j,v}=\{y:K_j(y)=v\}$ 上成立。在课程示例中，$K_1$ 是三项检查的顺序，因此 $|V_1|=6$。
 
 登记信息区分四类内容：属于每个 $\kappa_i$ 的公开背景知识、服务被授权针对某一请求交付的信息、受保护结构，以及个人敏感属性。同一个原子可以对应回答的不同措辞；本文假设交付内容经由登记步骤映射为原子，而不是从任意文本中抽取。用户仅凭公开知识得出的结论不属于对资产的披露，因为它已经包含在每个 $\kappa_i$ 之中。
 
-若联盟所持有的知识在已登记规则下的闭包包含某个最小见证，则称该联盟重构了相应结构。在放行账本上，令 $H_i^t$ 为截至第 $t$ 步放行给 $p_i$ 的原子与 $\kappa_i$ 的并。联盟 $C$ 的账本持有和 $K_j$ 的见证族分别为
+若联盟所持有的知识在已登记规则下的闭包包含某个最小见证，则称该联盟重构了相应结构。在发布账本上，令 $H_i^t$ 为截至第 $t$ 步发布给 $p_i$ 的原子与 $\kappa_i$ 的并。联盟 $C$ 的账本持有和 $K_j$ 的见证族分别为
 \begin{equation}\label{eq:ledger}
 \begin{aligned}
 \mathcal{K}_C^t&=\Cl\Big(\bigcup_{i\in C}H_i^t\Big),\\
@@ -46,16 +46,16 @@ u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: u \text{ holds in } y\},
 \begin{equation}\label{eq:ledger-rec}
 \exists\,W\in\cW_j:\ W\subseteq\mathcal{K}_C^t .
 \end{equation}
-\cref{eq:ledger}中，先取并集，再求闭包。在课程示例中，学生 A 持有 $\mathit{before}(\text{format},\text{range})$，学生 B 持有 $\mathit{before}(\text{range},\text{rounding})$；二者合并后的集合在传递性下的闭包满足\cref{eq:ledger-rec}，而每名成员单独持有内容的闭包都不满足。同一结构的不同见证对应不同的恢复路径，其中任意一条都足以完成重构。
+\cref{eq:ledger,eq:ledger-rec}中，先取并集，再求闭包。在课程示例中，学生 A 持有 $\mathit{before}(\text{format},\text{range})$，学生 B 持有 $\mathit{before}(\text{range},\text{rounding})$；二者合并后的集合在传递性下的闭包满足\cref{eq:ledger-rec}，而每名成员单独持有内容的闭包都不满足。同一结构的不同见证对应不同的恢复路径，其中任意一条都足以完成重构。
 
-\Cref{eq:ledger-rec}只计入已放行的内容。然而，由于降级或拒绝只在某些世界中出现，联盟可能确定一个从未被放行的原子。认知持有计入合并观察所确定的全部原子：
+\Cref{eq:ledger-rec}只计入已发布的内容。然而，由于降级或拒绝只在某些世界中出现，联盟可能确定一个从未被发布的原子。认知持有计入合并观察所确定的全部原子：
 \begin{equation}\label{eq:hep}
 \begin{aligned}
 \Hep_\sigma(C,o)&=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\},\\
 \supp_\sigma(C,o)&=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)>0\},
 \end{aligned}
 \end{equation}
-认知重构则是在\cref{eq:ledger-rec}中以 $\Cl(\Hep_\sigma(C,o))$ 代替 $\mathcal{K}_C^t$。\cref{eq:hep}中，若一个原子在观察 $o$ 之后仍然可能的每个世界中都为真，则称它被持有。每个已放行的原子都满足这一条件，因此账本持有包含于认知持有，但反之不成立。只有当任何输出是否出现都不依赖于未放行的取值时，两种定义才一致；\cref{sec:5-4}的实验表明了二者在实际中出现差异的频繁程度。在不存在世界模型的场合，例如自由文本宿主（\cref{sec:6}），本文采用账本定义；只要世界模型可用，就采用认知定义。
+认知重构则是在\cref{eq:ledger-rec}中以 $\Cl(\Hep_\sigma(C,o))$ 代替 $\mathcal{K}_C^t$。\cref{eq:hep}中，若一个原子在观察 $o$ 之后仍然可能的每个世界中都为真，则称它被持有。每个已发布的原子都满足这一条件，因此账本持有包含于认知持有，但反之不成立。只有当任何输出是否出现都不依赖于未发布的取值时，两种定义才一致；\cref{sec:5-4}的实验表明了二者在实际中出现差异的频繁程度。在不存在世界模型的场合，例如自由文本宿主（\cref{sec:6}），本文采用账本定义；只要世界模型可用，就采用认知定义。
 
 确定性仍然是一个过弱的判据。联盟对 $K_j$ 取值 $v$ 的后验及相应的先验为
 \begin{equation}\label{eq:q}
@@ -69,7 +69,7 @@ q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_{j,v}^{C,0}=\pi(\cY_{j,v}\mid\kappa_C).
 \begin{equation}\label{eq:v1}
 V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y:S(y)=s\}\big).
 \end{equation}
-单独看来均获授权的回复，例如某组中通过测试的学生人数，会提高 $V_1$；只要在放行、降级与拒绝之间的选择依赖于 $S$，这一选择本身也会提高 $V_1$。在\cref{fig:risk}(a)的小组示例中，回答“一人”使某位同学未通过的后验从 $0.50$ 升至 $0.80$；而在“少于两人的计数不予公开”这一规则下作出的拒绝，会使该后验升至 $5/6$。本文要求，任何受保护联盟的脆弱性都不得超过阈值，除非其初始脆弱性已经超过该阈值：
+\cref{eq:v1}中，$\pi_C^t(\{y:S(y)=s\})$ 是联盟认为该属性取值为 $s$ 的后验概率。单独看来均获授权的回复，例如某组中通过测试的学生人数，会提高 $V_1$；只要在发布、降级与拒绝之间的选择依赖于 $S$，这一选择本身也会提高 $V_1$。在\cref{fig:risk}(a)的小组示例中，回答“一人”使某位同学未通过的后验从 $0.50$ 升至 $0.80$；而在“少于两人的计数不予公开”这一规则下作出的拒绝，会使该后验升至 $5/6$。本文要求，任何受保护联盟的脆弱性都不得超过阈值，除非其初始脆弱性已经超过该阈值：
 \begin{equation}\label{eq:privacy}
 V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H .
 \end{equation}
@@ -87,8 +87,8 @@ b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\
 \begin{equation}\label{eq:safe}
 \begin{aligned}
 \mathrm{Safe}_K(\sigma):\ &\forall C\in\cC_K,\ \forall j:\ \mathrm{Rec}^{\mathrm{ep}}_j(C,o)\Rightarrow\mathrm{Rec}^{\mathrm{ep}}_j(C,\kappa_C),\\
-&\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{whenever}\ 0<p_{j,v}^{C,0}<1;\\
-\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy} holds},
+&\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{当}\ 0<p_{j,v}^{C,0}<1\ \text{时};\\
+\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy}成立},
 \end{aligned}
 \end{equation}
 其中 $\cC_K$ 和 $\cC_P$ 分别包含规模不超过 $k_K$ 和 $k_P$ 的全部联盟。\cref{eq:safe}中，第一行禁止超出初始已知范围的认知重构，第二行限制概率恢复，第三行限制属性推断。
@@ -103,7 +103,7 @@ b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\
 \begin{equation}\label{eq:objective}
 \max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma),
 \end{equation}
-其中 $U(o)\in[0,1]$ 对完整回答取 $1$，对仍能服务任务的降级回答取 $\beta\in(0,1)$，对拒绝取 $0$。拒绝所有请求能够以零效用满足两项约束，这正是保护效果必须与剩余服务一并评估的原因。在整个时域上求解\cref{eq:objective}一般是不可行的；\cref{sec:4}在每个信息集上优化效用，并不声称达到全局最优。
+\cref{eq:objective}中，$U(o)\in[0,1]$ 对完整回答取 $1$，对仍能服务任务的降级回答取 $\beta\in(0,1)$，对拒绝取 $0$。拒绝所有请求能够以零效用满足两项约束，这正是保护效果必须与剩余服务一并评估的原因。在整个时域上求解\cref{eq:objective}一般是不可行的；\cref{sec:4}在每个信息集上优化效用，并不声称达到全局最优。
 
 \cref{eq:objective}约束的是整条轨迹，而控制器每次只决定一条回复。下面三条性质把二者联系起来，\cref{sec:4}的方法以它们为依据。考虑某一步：请求者 $r_t$ 在其信息集 $G$ 上通过信道 $m(o\mid y)$ 获得回复。若对 $\cC_K\cup\cC_P$ 中每个包含 $r_t$ 的联盟 $C$ 以及每个正概率输出 $o$ 都有：（a）$C$ 在观察到 $o$ 之后的认知持有不会补全此前未补全的见证；（b）每个满足 $0<p_{j,v}^{C,0}<1$ 的资产取值在 $o$ 之后的后验不超过 $b_{j,v}^{C}$；（c）$C$ 在 $o$ 之后的贝叶斯脆弱性不超过 $\max\{\tau_P,V_1\}$，其中 $V_1$ 为该步之前的取值，则称 $m$ 在 $G$ 上是\emph{逐步安全}的。
 

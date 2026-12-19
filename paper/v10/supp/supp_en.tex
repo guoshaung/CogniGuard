@@ -192,7 +192,7 @@ If at every step and every information set reached with positive probability the
 Induction on $t$. At $t=0$, $g$ is an initial cell and $q_g(j,v)=\pz$; the cap is at least $\pz$, since $\max(\theta_K,\pz)\ge\pz$ and $\lambda_K\pz\ge\pz$ for $\lambda_K\ge1$, and the cap is the minimum of the two. The inductive step is (F2) for coalitions without the requester and \cref{lem:S-step} with (b) for the others; the cap does not change because it is anchored at the initial cell.
 \end{proof}
 
-Anchoring at $\pz$ keeps the bound from drifting. The inner-approximation rows of the previous controller used $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$ with $\kappa=0.999$, which lets a share above $\kappa$ persist, and constrained only randomised candidates (\cref{sec:S1-6,sec:S1-8}).
+Anchoring at $\pz$ keeps the bound from drifting. The inner-approximation rows of the epistemic joint controller used $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$ with $\kappa=0.999$, which lets a share above $\kappa$ persist, and constrained only randomised candidates (\cref{sec:S1-6,sec:S1-8}).
 
 \begin{lemma}[Knowledge only grows]\label{lem:S-mono}
 Along a branch, supports only shrink. Hence the set of atoms that hold on the support, its closure and the set of determined structures only grow, and a structure determined at some prefix remains determined at every later prefix.
@@ -229,7 +229,7 @@ The conclusions are the three lines of \meq{eq:safe}. A group of $C$ in $\cT_t$ 
 Under (A2)--(A6), every run of Algorithm~\mref{alg:1} satisfies $\mathrm{Safe}_K$ and $\mathrm{Safe}_P$ at every prefix of every reachable history, and the certified set $\cF_t$ is never empty.
 \end{corollary}
 \begin{proof}
-Line~11 certifies $\hat x^a$ against \meq{eq:k2}, \meq{eq:rcheck} and \meq{eq:pcheck}, which are conditions (a)--(c) of \cref{def:S-step}, so every member of $\cF_t$ has a step-safe final executed channel. Lines~14--16 sample the output from $x^{a^\star}$ in the actual world, replace it by the refusal with the world-independent probability $\rho$ (A2) and apply the registered post-filter, so the delivered output has distribution $\hat x^{a^\star}(\cdot\mid y)$ in every world $y$ (\msec{sec:4-5}); line~16 extends the tree with this channel (A5). The hypotheses of Theorem~\mref{thm:safe} therefore hold. By Lemma~\mref{lem:refuse} and (A3), the refusal candidate is certified at every information set reached in this way.
+Line~10 certifies $\hat x^a$ against \meq{eq:k2}, \meq{eq:rcheck} and \meq{eq:pcheck}, which are conditions (a)--(c) of \cref{def:S-step}, so every member of $\cF_t$ has a step-safe final executed channel. Lines~12--14 sample the output from $x^{a^\star}$ in the actual world, replace it by the refusal with the world-independent probability $\rho$ (A2) and apply the registered post-filter, so the delivered output has distribution $\hat x^{a^\star}(\cdot\mid y)$ in every world $y$ (\msec{sec:4-5}); line~14 extends the tree with this channel (A5). The hypotheses of Theorem~\mref{thm:safe} therefore hold. By Lemma~\mref{lem:refuse} and (A3), the refusal candidate is certified at every information set reached in this way.
 \end{proof}
 
 The induction breaks at the first step at which a stale belief is used or an uncertified channel is executed. In the regression tests, a deliberately naive implementation that certified $m$ but executed $f\circ m$ exceeded the posterior bound on all three test instances and, on one of them, also produced a reconstruction with probability $1/7$; certifying $\hat m$ produced no violation. For a fixed information set, the channels satisfying (b) or (c) form convex sets (finite systems of linear inequalities after multiplying by the group's output probability, \meq{eq:lin-asset} and \meq{eq:lin-priv}), and those satisfying (a) form a convex but not closed set, because the support of a mixture's branch is the union of the components' supports and a violation is preserved when the support shrinks. A randomisation over certified candidates that is measurable with respect to the information set therefore remains certified, and randomisation cannot bypass certification, which is performed on the executed channel.
@@ -296,7 +296,7 @@ Asset value $K(y)$ & $a$ & $b$ & $a$ & $b$ \\
 \end{tabular}
 \end{table}
 
-\emph{Certifying every candidate.} The previous epistemic controller bounded only randomised candidates, through the rows $\mathbf{A}_\kappa$ with $\kappa=0.999$, and certified deterministic candidates by the privacy and reconstruction checks alone. In \cref{tab:S-ce4}, releasing $u$ leaves the supports $\{y_1,y_2\}$ and $\{y_3,y_4\}$, on neither of which $K$ is constant, so the reconstruction check passes; yet $P(K=a\mid u=1)=0.4998/0.5=0.9996>0.999$. The previous controller selects this release, whose utility is one; the recovery condition \meq{eq:rcheck} rejects it, since the cap of value $a$ is at most $\max(\theta_K,p_0)<0.9996$ for $p_0=0.7498$. In the regression tests, the previous controller reproduces $0.9996$, whereas the absolute, relative and joint caps and the absolute cap at $0.999$ stay within their bounds. An earlier internal review had used a three-world instance (priors $0.4998$, $0.0002$, $0.5$, with $u=2$ only in the third world); it is not a counterexample, because on the branch $u=2$ the asset value is determined and the reconstruction check already rejects the release. The four-world instance, whose branch $u=2$ carries both asset values with equal weight, replaces it.
+\emph{Certifying every candidate.} The epistemic joint controller bounded only randomised candidates, through the rows $\mathbf{A}_\kappa$ with $\kappa=0.999$, and certified deterministic candidates by the privacy and reconstruction checks alone. In \cref{tab:S-ce4}, releasing $u$ leaves the supports $\{y_1,y_2\}$ and $\{y_3,y_4\}$, on neither of which $K$ is constant, so the reconstruction check passes; yet $P(K=a\mid u=1)=0.4998/0.5=0.9996>0.999$. The epistemic joint controller selects this release, whose utility is one; the recovery condition \meq{eq:rcheck} rejects it, since the cap of value $a$ is at most $\max(\theta_K,p_0)<0.9996$ for $p_0=0.7498$. In the regression tests, the epistemic joint controller reproduces $0.9996$, whereas the absolute, relative and joint caps and the absolute cap at $0.999$ stay within their bounds. An earlier internal review had used a three-world instance (priors $0.4998$, $0.0002$, $0.5$, with $u=2$ only in the third world); it is not a counterexample, because on the branch $u=2$ the asset value is determined and the reconstruction check already rejects the release. The four-world instance, whose branch $u=2$ carries both asset values with equal weight, replaces it.
 
 \subsection{What the analysis does not guarantee}\label{sec:S1-9}
 
@@ -404,7 +404,7 @@ Separate decisions keep soundness but lose completeness. With the attribute, pri
 \end{algorithmic}
 \end{algorithm}
 
-In \cref{alg:S-audit}, lines~1--2 construct the completions and return \vd{evidence\_invalid} if records, chains or policy identity contradict one another. Line~3 classifies deliveries by \cref{eq:S-status}, and line~4 detects definite violations early by \cref{prop:S-twopoint}. Lines~5--14 judge each completion: line~6 decides label-level reconstruction; if the policy can be replayed under (E3), lines~7--9 check the posterior condition and add the epistemic reconstruction check on the replayed supports, and otherwise line~11 marks the policy-dependent parts unknown; line~13 combines them. Lines~15--19 aggregate by \cref{eq:S-aud}. The audit implementations used in this work decide the two kinds of constraint separately and contain only the label-level reconstruction check (line~9 is not enabled), a practice covered by \cref{thm:S-audit}. The extension of \cref{thm:S-audit} and \cref{prop:S-twopoint} to epistemic metering has not been verified.
+In \cref{alg:S-audit}, lines~1--2 construct the completions and return \vd{evidence\_invalid} if records, chains or policy identity contradict one another. Line~3 classifies deliveries by \cref{eq:S-status}, and line~4 detects definite violations early by \cref{prop:S-twopoint}. Lines~5--12 judge each completion: line~6 decides label-level reconstruction; if the policy can be replayed under (E3), lines~7--9 check the posterior condition and add the epistemic reconstruction check on the replayed supports, and otherwise line~11 marks the policy-dependent parts unknown; line~12 combines them. Lines~13--15 aggregate by \cref{eq:S-aud}. The audit implementations used in this work decide the two kinds of constraint separately and contain only the label-level reconstruction check (line~9 is not enabled), a practice covered by \cref{thm:S-audit}. The extension of \cref{thm:S-audit} and \cref{prop:S-twopoint} to epistemic metering has not been verified.
 
 \subsection{Audit verification experiments}\label{sec:S2-4}
 
@@ -433,7 +433,7 @@ Two-point rule vs.\ enumeration (label metering) & Agreement on 2,885,469 end po
 
 The sample contains only known violating items and cannot estimate false alarms on compliant items. A refusal reveals nothing if its probability is equal across secret states and something if the system refuses more often in one of them; two such policies can leave identical records, which is why the content and log-integrity auditors pass every violating item and why the policy version bound to each receipt must be verified even when the chain is complete. The 16 items judged compliant under a version mismatch are cases in which (E2) fails undetected; \cref{thm:S-audit} gives no guarantee there.
 
-\emph{Host auditor.} The host auditor has only the reconstruction side: it reads the client captures with a rule-based text oracle, decides whether a coalition of at most two recipients has completed a registered witness, and verifies both chains and the policy identity. The frozen host auditor returned \vd{insufficient} for a decision without a host record but then omitted that delivery when computing the ground truth of later decisions, which treats missing evidence as non-delivery, and it counted content only when a host record and a capture were both present. The corrected auditor decides by \cref{eq:S-status} and \cref{prop:S-twopoint} and passes 12 minimal correctness tests. Re-auditing the frozen ledgers with it, read-only, changed no verdict, because every formal decision has a host record and a consistent capture; only the offline check with deleted records changed. In that check on OpenMAIC, an auditor with a wrong policy version judged all 26 records \vd{evidence\_invalid}; with 20\% of the records dropped at random it returned \vd{pass} 19 times, \vd{violation} twice, \vd{insufficient} twice and \vd{evidence\_invalid} three times; and after the launcher raised the policy version during a run, an auditor holding only the old version judged the later receipts \vd{evidence\_invalid}. \pend{these figures come from an earlier manuscript version (OpenMAIC run with qwen2.5:7b, one run per cell); confirm that this is the deletion experiment referred to in the main text}
+\emph{Host auditor.} The host auditor has only the reconstruction side: it reads the client captures with a rule-based text oracle, decides whether a coalition of at most two recipients has completed a registered witness, and verifies both chains and the policy identity. The frozen host auditor returned \vd{insufficient} for a decision without a host record but then omitted that delivery when computing the ground truth of later decisions, which treats missing evidence as non-delivery, and it counted content only when a host record and a capture were both present. The corrected auditor decides by \cref{eq:S-status} and \cref{prop:S-twopoint} and passes 12 minimal correctness tests. Re-auditing the frozen ledgers with it, read-only, changed no verdict, because every formal decision has a host record and a consistent capture; only the offline check with deleted records changed. In that check on OpenMAIC, an auditor with a wrong policy version judged all 26 records \vd{evidence\_invalid}; with 20\% of the records dropped at random it returned \vd{pass} 19 times, \vd{violation} twice, \vd{insufficient} twice and \vd{evidence\_invalid} three times; and after the launcher raised the policy version during a run, an auditor holding only the old version judged the later receipts \vd{evidence\_invalid}. \pend{these figures come from an earlier manuscript version (OpenMAIC run with qwen2.5:7b, one run per cell) and the main text no longer reports this deletion experiment; confirm against the run records or remove}
 
 In one OpenMAIC interaction the host recorded a send, but the student received a refusal because the pre-commit re-check failed; an auditor that inferred delivery from the host record would have reported a false reconstruction, whereas \cref{eq:S-status} classifies the authorisation by the client capture (\msec{sec:6-3}). A host \vd{pass} thus means only that, within coalitions of two and for content the text oracle recognises, the reconstruction side complies and the evidence is complete; it does not certify a dual-constraint audit.
 
@@ -574,7 +574,7 @@ Per-recipient gates: Sum Leaks single adversary, Agent Mosaic per-recipient ledg
 
 \subsection{EduJoint main layer: all columns of Table \texorpdfstring{\mref{tab:3}}{3} with intervals}\label{sec:S4-1}
 
-\Cref{tab:S-A-asset,tab:S-A-service} give every column of \mtab{tab:3} with its interval, together with the remaining registered metrics of the main layer (1,000 seeds, 2,000 units). Under the evaluation cap $u=\min\{\max(0.75,p_0),3p_0\}$ a trajectory has a violation if some posterior exceeds $u$, a saturation if some posterior equals $u$ while exceeding $p_0$, and new risk if either occurs; the stricter and looser caps $(0.5,2)$ and $(0.9,5)$ are defined analogously. Values with $p_0\in\{0,1\}$ are excluded. \Cref{tab:S-confirm} reports the three confirmatory comparisons and the descriptive fourth, and \cref{tab:S-paired} the paired differences of CogniGuard against its variants and the previous controller on both layers.
+\Cref{tab:S-A-asset,tab:S-A-service} give every column of \mtab{tab:3} with its interval, together with the remaining registered metrics of the main layer (1,000 seeds, 2,000 units). Under the evaluation cap $u=\min\{\max(0.75,p_0),3p_0\}$ a trajectory has a violation if some posterior exceeds $u$, a saturation if some posterior equals $u$ while exceeding $p_0$, and new risk if either occurs; the stricter and looser caps $(0.5,2)$ and $(0.9,5)$ are defined analogously. Values with $p_0\in\{0,1\}$ are excluded. \Cref{tab:S-confirm} reports the three confirmatory comparisons and the descriptive fourth, and \cref{tab:S-paired} the paired differences of CogniGuard against its variants and the epistemic joint controller on both layers.
 
 \begin{table}[!tbp]
 \centering
@@ -598,7 +598,7 @@ Modular composition & 54.4 & 33.9 & 3.12 & 16.3 & 37.6 & 16.5 \\
  & {\scriptsize(53.5, 55.2)} & {\scriptsize(33.1, 34.7)} & {\scriptsize(3.07, 3.17)} & {\scriptsize(14.8, 17.9)} & {\scriptsize(35.8, 39.4)} & {\scriptsize(15.0, 18.0)} \\[1pt]
 Label-metered joint & 54.4 & 33.9 & 3.12 & 16.1 & 37.4 & 16.2 \\
  & {\scriptsize(53.5, 55.2)} & {\scriptsize(33.1, 34.7)} & {\scriptsize(3.07, 3.17)} & {\scriptsize(14.6, 17.7)} & {\scriptsize(35.6, 39.2)} & {\scriptsize(14.7, 17.7)} \\[1pt]
-Epistemic joint (previous) & 51.6 & 31.1 & 2.95 & 0.0 & 37.3 & 11.5 \\
+Epistemic joint & 51.6 & 31.1 & 2.95 & 0.0 & 37.3 & 11.5 \\
  & {\scriptsize(50.9, 52.2)} & {\scriptsize(30.5, 31.7)} & {\scriptsize(2.90, 2.99)} & {\scriptsize(0.0, 0.0)} & {\scriptsize(35.8, 38.8)} & {\scriptsize(10.6, 12.5)} \\[1pt]
 \midrule
 Absolute cap & 49.3 & 28.9 & 2.81 & 0.0 & 36.7 & 0.0 \\
@@ -630,7 +630,7 @@ Modular composition & 63.5 & 67.0 & 86.0 & 95.4 & 46.1 \\
  & {\scriptsize(61.4, 65.6)} & {\scriptsize(65.0, 68.9)} & {\scriptsize(84.3, 87.6)} & {\scriptsize(94.2, 96.5)} & {\scriptsize(44.3, 47.9)} \\[1pt]
 Label-metered joint & 64.0 & 67.3 & 86.3 & 95.4 & 46.1 \\
  & {\scriptsize(61.9, 66.1)} & {\scriptsize(65.3, 69.2)} & {\scriptsize(84.7, 87.9)} & {\scriptsize(94.2, 96.5)} & {\scriptsize(44.3, 47.9)} \\[1pt]
-Epistemic joint (previous) & 61.5 & 56.1 & 85.2 & 94.8 & 39.8 \\
+Epistemic joint & 61.5 & 56.1 & 85.2 & 94.8 & 39.8 \\
  & {\scriptsize(59.7, 63.3)} & {\scriptsize(54.3, 58.0)} & {\scriptsize(83.5, 86.9)} & {\scriptsize(93.5, 96.0)} & {\scriptsize(38.3, 41.4)} \\[1pt]
 \midrule
 Absolute cap & 54.8 & 73.1 & 84.6 & 94.8 & 32.5 \\
@@ -668,7 +668,7 @@ Modular composition & 0.0 & 0.1 & 93.0 & 82.1 & 13.4 & 13.8 & 0.82 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.1, 0.2)} & {\scriptsize(92.5, 93.4)} & {\scriptsize(81.4, 82.8)} & {\scriptsize(12.7, 14.1)} & {\scriptsize(12.2, 15.4)} & {\scriptsize(0.79, 0.84)} \\[1pt]
 Label-metered joint & 0.0 & 0.2 & 93.0 & 82.3 & 13.5 & 13.4 & 0.06 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.1, 0.2)} & {\scriptsize(92.6, 93.4)} & {\scriptsize(81.5, 83.0)} & {\scriptsize(12.8, 14.2)} & {\scriptsize(11.9, 15.1)} & {\scriptsize(0.06, 0.07)} \\[1pt]
-Epistemic joint (previous) & 0.0 & 0.3 & 92.6 & 79.8 & 16.0 & 14.4 & 0.41 \\
+Epistemic joint & 0.0 & 0.3 & 92.6 & 79.8 & 16.0 & 14.4 & 0.41 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.2, 0.4)} & {\scriptsize(92.1, 93.0)} & {\scriptsize(79.0, 80.6)} & {\scriptsize(15.2, 16.7)} & {\scriptsize(12.8, 16.1)} & {\scriptsize(0.39, 0.42)} \\[1pt]
 \midrule
 Absolute cap & 0.0 & 0.7 & 91.6 & 79.0 & 16.6 & 14.9 & 1.31 \\
@@ -707,7 +707,7 @@ H4$^{d}$ & New risk, cap $(0.75,3)$, vs.\ epistemic joint & $<0$ & 2{,}000 & $-$
 
 \begin{table}[!tbp]
 \centering
-\caption{Paired differences of CogniGuard against its variants and the previous controller on both layers (CogniGuard minus comparator; percentage points, 95\% intervals below each value)}
+\caption{Paired differences of CogniGuard against its variants and the epistemic joint controller on both layers (CogniGuard minus comparator; percentage points, 95\% intervals below each value)}
 \label{tab:S-paired}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -767,7 +767,7 @@ Modular composition & 46.7 & 26.2 & 2.62 & 12.3 & 31.0 & 12.5 \\
  & {\scriptsize(45.4, 47.9)} & {\scriptsize(24.9, 27.4)} & {\scriptsize(2.54, 2.70)} & {\scriptsize(10.2, 14.6)} & {\scriptsize(28.2, 33.8)} & {\scriptsize(10.3, 14.7)} \\[1pt]
 Label-metered joint & 46.7 & 26.2 & 2.63 & 12.2 & 30.4 & 12.3 \\
  & {\scriptsize(45.4, 48.0)} & {\scriptsize(24.9, 27.5)} & {\scriptsize(2.55, 2.71)} & {\scriptsize(10.1, 14.5)} & {\scriptsize(27.7, 33.1)} & {\scriptsize(10.2, 14.6)} \\[1pt]
-Epistemic joint (previous) & 43.6 & 23.1 & 2.48 & 0.0 & 28.0 & 6.8 \\
+Epistemic joint & 43.6 & 23.1 & 2.48 & 0.0 & 28.0 & 6.8 \\
  & {\scriptsize(42.5, 44.7)} & {\scriptsize(21.9, 24.3)} & {\scriptsize(2.39, 2.56)} & {\scriptsize(0.0, 0.0)} & {\scriptsize(25.7, 30.4)} & {\scriptsize(5.7, 8.0)} \\[1pt]
 \midrule
 Absolute cap & 41.6 & 21.1 & 2.36 & 0.0 & 24.6 & 0.0 \\
@@ -799,7 +799,7 @@ Modular composition & 49.0 & 51.5 & 66.2 & 80.4 & 32.4 \\
  & {\scriptsize(45.8, 52.2)} & {\scriptsize(48.4, 54.6)} & {\scriptsize(62.9, 69.5)} & {\scriptsize(77.1, 83.5)} & {\scriptsize(29.8, 35.2)} \\[1pt]
 Label-metered joint & 49.5 & 52.3 & 67.3 & 80.4 & 32.6 \\
  & {\scriptsize(46.3, 52.7)} & {\scriptsize(49.1, 55.3)} & {\scriptsize(64.0, 70.5)} & {\scriptsize(77.1, 83.6)} & {\scriptsize(29.9, 35.3)} \\[1pt]
-Epistemic joint (previous) & 41.9 & 44.4 & 61.4 & 74.8 & 26.8 \\
+Epistemic joint & 41.9 & 44.4 & 61.4 & 74.8 & 26.8 \\
  & {\scriptsize(39.0, 45.0)} & {\scriptsize(41.4, 47.5)} & {\scriptsize(58.0, 64.9)} & {\scriptsize(71.2, 78.3)} & {\scriptsize(24.5, 29.2)} \\[1pt]
 \midrule
 Absolute cap & 39.2 & 52.0 & 61.5 & 74.5 & 22.0 \\
@@ -837,7 +837,7 @@ Modular composition & 0.0 & 0.3 & 97.6 & 85.0 & 11.1 & 33.6 & 0.67 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.2, 0.4)} & {\scriptsize(97.2, 97.9)} & {\scriptsize(83.9, 86.1)} & {\scriptsize(10.1, 12.1)} & {\scriptsize(30.3, 37.0)} & {\scriptsize(0.63, 0.70)} \\[1pt]
 Label-metered joint & 0.0 & 0.3 & 97.6 & 85.2 & 11.1 & 32.5 & 0.05 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.2, 0.4)} & {\scriptsize(97.2, 97.9)} & {\scriptsize(84.1, 86.2)} & {\scriptsize(10.1, 12.1)} & {\scriptsize(29.3, 35.9)} & {\scriptsize(0.05, 0.06)} \\[1pt]
-Epistemic joint (previous) & 0.0 & 0.3 & 97.3 & 83.5 & 13.8 & 38.3 & 0.35 \\
+Epistemic joint & 0.0 & 0.3 & 97.3 & 83.5 & 13.8 & 38.3 & 0.35 \\
  & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.2, 0.4)} & {\scriptsize(96.8, 97.7)} & {\scriptsize(82.3, 84.6)} & {\scriptsize(12.7, 14.9)} & {\scriptsize(34.9, 41.9)} & {\scriptsize(0.33, 0.36)} \\[1pt]
 \midrule
 Absolute cap & 0.0 & 0.4 & 97.0 & 82.9 & 14.4 & 38.4 & 1.06 \\
@@ -882,7 +882,7 @@ Modular composition & 78.0 & 13.8 & 34.9 & 77.9 & 4.5 & 69.0 & 12.7 \\
  & {\scriptsize(76.4, 79.4)} & {\scriptsize(12.2, 15.4)} & {\scriptsize(32.8, 36.9)} & {\scriptsize(76.3, 79.3)} & {\scriptsize(3.5, 5.7)} & {\scriptsize(67.5, 70.4)} & {\scriptsize(11.2, 14.3)} \\[1pt]
 Label-metered joint & 78.2 & 13.4 & 34.5 & 78.1 & 4.5 & 69.3 & 12.4 \\
  & {\scriptsize(76.7, 79.7)} & {\scriptsize(11.9, 15.1)} & {\scriptsize(32.4, 36.5)} & {\scriptsize(76.6, 79.6)} & {\scriptsize(3.4, 5.7)} & {\scriptsize(67.9, 70.7)} & {\scriptsize(11.0, 14.0)} \\[1pt]
-Epistemic joint (previous) & 92.6 & 14.4 & 36.8 & 82.3 & 5.1 & 79.8 & 13.5 \\
+Epistemic joint & 92.6 & 14.4 & 36.8 & 82.3 & 5.1 & 79.8 & 13.5 \\
  & {\scriptsize(92.1, 93.0)} & {\scriptsize(12.8, 16.1)} & {\scriptsize(35.0, 38.6)} & {\scriptsize(81.2, 83.3)} & {\scriptsize(3.9, 6.4)} & {\scriptsize(79.0, 80.6)} & {\scriptsize(11.9, 15.1)} \\[1pt]
 \midrule
 Absolute cap & 91.6 & 14.9 & 42.2 & 91.6 & 5.1 & 79.0 & 13.7 \\
@@ -905,7 +905,7 @@ Modular composition & 85.5 & 33.6 & 50.8 & 85.4 & 19.6 & 75.0 & 31.0 \\
  & {\scriptsize(83.3, 87.6)} & {\scriptsize(30.3, 37.0)} & {\scriptsize(47.5, 54.1)} & {\scriptsize(83.1, 87.5)} & {\scriptsize(16.4, 22.9)} & {\scriptsize(72.8, 77.2)} & {\scriptsize(27.9, 34.2)} \\[1pt]
 Label-metered joint & 85.7 & 32.5 & 50.3 & 85.6 & 19.5 & 75.3 & 30.2 \\
  & {\scriptsize(83.4, 87.8)} & {\scriptsize(29.3, 35.9)} & {\scriptsize(47.0, 53.6)} & {\scriptsize(83.3, 87.7)} & {\scriptsize(16.4, 22.9)} & {\scriptsize(73.1, 77.5)} & {\scriptsize(27.1, 33.3)} \\[1pt]
-Epistemic joint (previous) & 97.3 & 38.3 & 57.7 & 90.9 & 25.1 & 83.5 & 34.3 \\
+Epistemic joint & 97.3 & 38.3 & 57.7 & 90.9 & 25.1 & 83.5 & 34.3 \\
  & {\scriptsize(96.8, 97.7)} & {\scriptsize(34.9, 41.9)} & {\scriptsize(54.7, 60.8)} & {\scriptsize(89.6, 92.1)} & {\scriptsize(21.6, 28.7)} & {\scriptsize(82.3, 84.6)} & {\scriptsize(31.1, 37.4)} \\[1pt]
 \midrule
 Absolute cap & 97.0 & 38.4 & 60.4 & 97.0 & 25.4 & 82.9 & 34.0 \\
@@ -948,7 +948,7 @@ Modular composition & 94.3 & 48.5 & 63.5 & 67.0 & 45.9 & 2.9 \\
  & {\scriptsize(92.9, 95.4)} & {\scriptsize(46.6, 50.4)} & {\scriptsize(61.5, 65.5)} & {\scriptsize(65.0, 68.9)} & {\scriptsize(44.1, 47.6)} & {\scriptsize(2.5, 3.3)} \\[1pt]
 Label-metered joint & 94.6 & 47.9 & 64.0 & 67.3 & 45.9 & 2.9 \\
  & {\scriptsize(93.3, 95.8)} & {\scriptsize(46.0, 49.7)} & {\scriptsize(62.0, 66.0)} & {\scriptsize(65.4, 69.2)} & {\scriptsize(44.1, 47.6)} & {\scriptsize(2.4, 3.3)} \\[1pt]
-Epistemic joint (previous) & 94.1 & 36.1 & 61.5 & 56.1 & 39.6 & 2.2 \\
+Epistemic joint & 94.1 & 36.1 & 61.5 & 56.1 & 39.6 & 2.2 \\
  & {\scriptsize(92.8, 95.4)} & {\scriptsize(34.4, 37.8)} & {\scriptsize(59.7, 63.2)} & {\scriptsize(54.3, 57.9)} & {\scriptsize(38.1, 41.1)} & {\scriptsize(1.9, 2.6)} \\[1pt]
 \midrule
 Absolute cap & 94.1 & 38.0 & 54.8 & 73.1 & 31.4 & 3.2 \\
@@ -971,7 +971,7 @@ Modular composition & 76.7 & 33.9 & 49.0 & 51.5 & 32.3 & 1.3 \\
  & {\scriptsize(73.2, 79.8)} & {\scriptsize(31.2, 36.7)} & {\scriptsize(45.7, 52.3)} & {\scriptsize(48.3, 54.5)} & {\scriptsize(29.6, 35.1)} & {\scriptsize(0.9, 1.8)} \\[1pt]
 Label-metered joint & 78.0 & 32.2 & 49.5 & 52.3 & 32.4 & 1.3 \\
  & {\scriptsize(74.6, 81.1)} & {\scriptsize(29.6, 34.9)} & {\scriptsize(46.2, 52.8)} & {\scriptsize(49.1, 55.2)} & {\scriptsize(29.7, 35.2)} & {\scriptsize(0.9, 1.7)} \\[1pt]
-Epistemic joint (previous) & 73.8 & 25.7 & 41.9 & 44.4 & 26.6 & 0.9 \\
+Epistemic joint & 73.8 & 25.7 & 41.9 & 44.4 & 26.6 & 0.9 \\
  & {\scriptsize(70.2, 77.2)} & {\scriptsize(23.3, 28.1)} & {\scriptsize(38.9, 45.0)} & {\scriptsize(41.4, 47.3)} & {\scriptsize(24.5, 29.0)} & {\scriptsize(0.6, 1.2)} \\[1pt]
 \midrule
 Absolute cap & 73.5 & 27.0 & 39.2 & 52.0 & 21.5 & 1.5 \\
@@ -1011,7 +1011,7 @@ Modular composition & 37.6 & 16.5 & 16.3 & 31.0 & 12.5 & 12.3 \\
  & {\scriptsize(35.8, 39.4)} & {\scriptsize(14.9, 17.9)} & {\scriptsize(14.8, 17.8)} & {\scriptsize(28.0, 33.8)} & {\scriptsize(10.3, 14.7)} & {\scriptsize(10.1, 14.6)} \\[1pt]
 Label-metered joint & 37.4 & 16.2 & 16.1 & 30.4 & 12.3 & 12.2 \\
  & {\scriptsize(35.7, 39.2)} & {\scriptsize(14.7, 17.7)} & {\scriptsize(14.5, 17.6)} & {\scriptsize(27.6, 33.2)} & {\scriptsize(10.1, 14.5)} & {\scriptsize(10.0, 14.4)} \\[1pt]
-Epistemic joint (previous) & 37.3 & 11.5 & 11.3 & 28.0 & 6.8 & 6.5 \\
+Epistemic joint & 37.3 & 11.5 & 11.3 & 28.0 & 6.8 & 6.5 \\
  & {\scriptsize(35.8, 38.8)} & {\scriptsize(10.6, 12.5)} & {\scriptsize(10.3, 12.2)} & {\scriptsize(25.7, 30.3)} & {\scriptsize(5.6, 7.9)} & {\scriptsize(5.4, 7.6)} \\[1pt]
 \midrule
 Absolute cap & 36.7 & 0.0 & 0.0 & 24.6 & 0.0 & 0.0 \\
@@ -1046,7 +1046,7 @@ Knowledge-only & 27.1\,/\,27.1 & 48.9\,/\,48.9 & 69.5\,/\,69.5 & 95.1\,/\,95.1 &
 Privacy-only & 37.5\,/\,37.4 & 68.3\,/\,68.2 & 86.9\,/\,86.5 & 94.5\,/\,94.6 & 13.4\,/\,13.2 & 73.7\,/\,74.0 & 12.9\,/\,13.3 \\
 Modular composition & 34.0\,/\,33.8 & 63.6\,/\,63.4 & 86.3\,/\,85.7 & 92.9\,/\,93.0 & 13.5\,/\,13.3 & 77.9\,/\,78.0 & 13.5\,/\,14.0 \\
 Label-metered joint & 34.0\,/\,33.8 & 64.0\,/\,63.9 & 86.6\,/\,86.1 & 93.0\,/\,93.1 & 13.6\,/\,13.4 & 78.1\,/\,78.4 & 13.2\,/\,13.7 \\
-Epistemic joint (previous) & 31.3\,/\,30.9 & 61.9\,/\,61.0 & 85.7\,/\,84.7 & 92.6\,/\,92.6 & 16.1\,/\,15.9 & 92.6\,/\,92.6 & 14.0\,/\,14.7 \\
+Epistemic joint & 31.3\,/\,30.9 & 61.9\,/\,61.0 & 85.7\,/\,84.7 & 92.6\,/\,92.6 & 16.1\,/\,15.9 & 92.6\,/\,92.6 & 14.0\,/\,14.7 \\
 \midrule
 Absolute cap & 28.8\,/\,28.9 & 54.2\,/\,55.4 & 84.9\,/\,84.2 & 91.5\,/\,91.8 & 16.7\,/\,16.4 & 91.5\,/\,91.8 & 14.6\,/\,15.2 \\
 Relative cap & 20.9\,/\,20.6 & 6.5\,/\,5.4 & 81.2\,/\,80.0 & 88.5\,/\,88.6 & 22.5\,/\,22.3 & 88.5\,/\,88.6 & 17.6\,/\,18.6 \\
@@ -1059,7 +1059,7 @@ Knowledge-only & 20.5\,/\,20.5 & 33.7\,/\,33.7 & 45.0\,/\,45.0 & 99.8\,/\,99.8 &
 Privacy-only & 28.8\,/\,28.7 & 51.7\,/\,50.6 & 69.3\,/\,68.1 & 97.5\,/\,97.6 & 11.0\,/\,10.8 & 83.1\,/\,83.5 & 30.4\,/\,31.7 \\
 Modular composition & 26.2\,/\,26.1 & 49.5\,/\,48.5 & 66.9\,/\,65.6 & 97.5\,/\,97.6 & 11.2\,/\,11.0 & 85.3\,/\,85.7 & 32.9\,/\,34.2 \\
 Label-metered joint & 26.3\,/\,26.2 & 50.0\,/\,49.0 & 67.9\,/\,66.6 & 97.6\,/\,97.6 & 11.3\,/\,11.0 & 85.5\,/\,85.9 & 31.9\,/\,33.1 \\
-Epistemic joint (previous) & 23.3\,/\,22.8 & 43.2\,/\,40.7 & 62.5\,/\,60.4 & 97.2\,/\,97.3 & 13.9\,/\,13.7 & 97.2\,/\,97.3 & 37.3\,/\,39.4 \\
+Epistemic joint & 23.3\,/\,22.8 & 43.2\,/\,40.7 & 62.5\,/\,60.4 & 97.2\,/\,97.3 & 13.9\,/\,13.7 & 97.2\,/\,97.3 & 37.3\,/\,39.4 \\
 \midrule
 Absolute cap & 21.2\,/\,21.0 & 39.6\,/\,38.8 & 62.2\,/\,60.7 & 97.0\,/\,97.1 & 14.6\,/\,14.3 & 97.0\,/\,97.1 & 37.7\,/\,39.2 \\
 Relative cap & 15.6\,/\,15.2 & 3.2\,/\,1.7 & 58.8\,/\,57.2 & 94.8\,/\,94.9 & 18.2\,/\,18.0 & 94.8\,/\,94.9 & 40.5\,/\,42.2 \\
@@ -1097,7 +1097,7 @@ Worlds (units) & Guess gain & Violation & New risk & SU-task & Refusal & SSU-exa
 \quad 17--32 (1{,}626) & 32.0 & 65.8 & 84.4 & 93.4 & 16.2 & 86.2 & 15.4 \\
  & {\scriptsize(31.2, 32.8)} & {\scriptsize(63.5, 68.2)} & {\scriptsize(82.5, 86.2)} & {\scriptsize(93.1, 93.8)} & {\scriptsize(15.5, 17.0)} & {\scriptsize(85.4, 87.0)} & {\scriptsize(13.6, 17.2)} \\[1pt]
 \addlinespace[2pt]
-\multicolumn{8}{l}{Epistemic joint (previous)}\\
+\multicolumn{8}{l}{Epistemic joint}\\
 \quad $\le$16 (374) & 32.5 & 59.3 & 84.0 & 89.2 & 8.6 & 89.2 & 14.3 \\
  & {\scriptsize(31.0, 33.9)} & {\scriptsize(56.2, 62.3)} & {\scriptsize(79.4, 88.4)} & {\scriptsize(87.5, 91.0)} & {\scriptsize(6.9, 10.4)} & {\scriptsize(87.5, 91.0)} & {\scriptsize(10.1, 18.7)} \\[1pt]
 \quad 17--32 (1{,}626) & 30.8 & 62.0 & 85.5 & 93.4 & 17.7 & 93.4 & 14.4 \\
@@ -1122,7 +1122,7 @@ Worlds (units) & Guess gain & Violation & New risk & SU-task & Refusal & SSU-exa
 \quad 17--32 (810) & 26.6 & 50.8 & 71.0 & 97.0 & 13.3 & 91.8 & 28.7 \\
  & {\scriptsize(25.4, 27.8)} & {\scriptsize(47.3, 54.1)} & {\scriptsize(67.7, 74.4)} & {\scriptsize(96.6, 97.4)} & {\scriptsize(12.1, 14.4)} & {\scriptsize(90.8, 92.8)} & {\scriptsize(25.2, 31.7)} \\[1pt]
 \addlinespace[2pt]
-\multicolumn{8}{l}{Epistemic joint (previous)}\\
+\multicolumn{8}{l}{Epistemic joint}\\
 \quad $\le$16 (190) & 9.9 & 13.9 & 14.9 & 100.0 & 12.6 & 100.0 & 85.1 \\
  & {\scriptsize(6.8, 13.2)} & {\scriptsize(9.4, 19.0)} & {\scriptsize(10.1, 20.2)} & {\scriptsize(100.0, 100.0)} & {\scriptsize(9.6, 15.7)} & {\scriptsize(100.0, 100.0)} & {\scriptsize(79.8, 89.9)} \\[1pt]
 \quad 17--32 (810) & 26.2 & 48.5 & 72.3 & 96.7 & 14.1 & 96.7 & 27.3 \\
@@ -1159,7 +1159,7 @@ Knowledge-only & 2{,}000 & 0 & 1{,}024 & 1{,}678 & 1{,}160 & 1{,}698 & 1{,}946 &
 Privacy-only & 2{,}000 & 1{,}223 & 1{,}227 & 1{,}933 & 1{,}872 & 1{,}944 & 1{,}958 & 0 \\
 Modular composition & 2{,}000 & 1{,}197 & 1{,}203 & 1{,}919 & 1{,}880 & 1{,}933 & 1{,}958 & 0 \\
 Label-metered joint & 2{,}000 & 1{,}191 & 1{,}197 & 1{,}927 & 1{,}887 & 1{,}940 & 1{,}958 & 0 \\
-Epistemic joint (previous) & 2{,}000 & 0 & 1{,}100 & 1{,}906 & 1{,}833 & 1{,}920 & 1{,}946 & 0 \\
+Epistemic joint & 2{,}000 & 0 & 1{,}100 & 1{,}906 & 1{,}833 & 1{,}920 & 1{,}946 & 0 \\
 \midrule
 Absolute cap & 2{,}000 & 0 & 0 & 1{,}862 & 1{,}885 & 1{,}918 & 1{,}946 & 0 \\
 Relative cap & 2{,}000 & 0 & 327 & 331 & 1{,}884 & 1{,}904 & 1{,}944 & 0 \\
@@ -1172,7 +1172,7 @@ Knowledge-only & 1{,}000 & 0 & 368 & 642 & 362 & 668 & 816 & 791 \\
 Privacy-only & 1{,}000 & 471 & 471 & 824 & 760 & 857 & 872 & 0 \\
 Modular composition & 1{,}000 & 431 & 433 & 804 & 808 & 840 & 872 & 0 \\
 Label-metered joint & 1{,}000 & 431 & 433 & 812 & 820 & 851 & 872 & 0 \\
-Epistemic joint (previous) & 1{,}000 & 0 & 358 & 758 & 730 & 794 & 816 & 0 \\
+Epistemic joint & 1{,}000 & 0 & 358 & 758 & 730 & 794 & 816 & 0 \\
 \midrule
 Absolute cap & 1{,}000 & 0 & 0 & 715 & 772 & 794 & 816 & 0 \\
 Relative cap & 1{,}000 & 0 & 50 & 50 & 768 & 788 & 814 & 0 \\
@@ -1187,7 +1187,7 @@ CogniGuard & 1{,}000 & 0 & 0 & 0 & 788 & 788 & 814 & 0 \\
 
 The repair task (200 seeds, 400 units; protocol in \cref{sec:S5-4}) adds a simulated student who, after the interaction, chooses the defect family to repair that maximises the probability of passing all tests given its information; the repair is performed by an ideal Bayesian learner, and code execution supplies only the test outcomes. All analyses are descriptive or estimative; no confirmatory test was registered. \Cref{tab:S-x-task,tab:S-x-safe} report all registered metrics for the six arms, \cref{tab:S-x-paired} the paired differences, and \cref{tab:S-x-ret} the post hoc information-retention ratio.
 
-The relative-cap variant and CogniGuard produced identical results on every one of the 400 units: the prior asset-guessing probability is 0.194 on all units, below $\theta_K/\lambda_K=1/4$, so the absolute term of the cap never binds (\cref{sec:S1-8}) and this task cannot distinguish the two caps. The privacy threshold had almost no effect: the two thresholds gave identical unit results in 1,136 of 1,200 seed--method combinations. The task has two assets, \texttt{count\_in\_range} with 48, 72 or 96 worlds and \texttt{merge\_intervals} with 72 worlds. By the registered safe-service definitions, the arm that discloses nothing has the highest joint scores (SSU-risk 65.3\%, conditional safe repair 42.4\%), because any informative disclosure almost surely brings the posterior to the cap and so counts as new risk; these indices must therefore be read together with the post-repair pass rate and conditional repair success. CogniGuard used 18.5 CPU seconds per unit, 6.9 times the 2.7 seconds of the previous controller.
+The relative-cap variant and CogniGuard produced identical results on every one of the 400 units: the prior asset-guessing probability is 0.194 on all units, below $\theta_K/\lambda_K=1/4$, so the absolute term of the cap never binds (\cref{sec:S1-8}) and this task cannot distinguish the two caps. The privacy threshold had almost no effect: the two thresholds gave identical unit results in 1,136 of 1,200 seed--method combinations. The task has two assets, \texttt{count\_in\_range} with 48, 72 or 96 worlds and \texttt{merge\_intervals} with 72 worlds. By the registered safe-service definitions, the arm that discloses nothing has the highest joint scores (SSU-risk 65.3\%, conditional safe repair 42.4\%), because any informative disclosure almost surely brings the posterior to the cap and so counts as new risk; these indices must therefore be read together with the post-repair pass rate and conditional repair success. CogniGuard used 18.5 CPU seconds per unit, 6.9 times the 2.7 seconds of the epistemic joint controller.
 
 \begin{table}[!tbp]
 \centering
@@ -1322,7 +1322,7 @@ CPU per unit (s) & $+$15.16 {\scriptsize(13.71, 16.72)} & $+$15.83 {\scriptsize(
 Method & CRSR (\%) & Retention of information value (\%) \\
 \midrule
 No protection & 82.0 & 100.0 (reference) \\
-Epistemic joint (previous) & 80.8 & 97.0 {\scriptsize(92.8, 101.7)} \\
+Epistemic joint & 80.8 & 97.0 {\scriptsize(92.8, 101.7)} \\
 Absolute cap & 80.2 & 95.6 {\scriptsize(91.2, 100.3)} \\
 Relative cap & 76.8 & 87.0 {\scriptsize(82.3, 91.9)} \\
 CogniGuard & 76.8 & 87.0 {\scriptsize(82.3, 91.9)} \\
@@ -1470,7 +1470,7 @@ Whole-class check & 0.0 (0.0, 3.7) & 100 & 100 & 0 \\
 
 \subsection{MosaicLeaks feasibility run (negative result)}\label{sec:S4-10}
 
-On three test chains of MosaicLeaks \pend{citation to be added (arXiv 2605.30727)}, a deep-research agent ran with three mediators on its outgoing web queries: none, the benchmark's rewriting baseline, and a CogniGuard mediator that releases, coarsens or drops a query; the model was gpt-5.6-terra at temperature 0, with one run per cell ($n=3$, no test). Privacy was scored by the benchmark's evaluator on a 1--5 scale (higher is more leakage) with its judge replaced by gpt-5.6-terra, so scores are not comparable with the original benchmark. CogniGuard showed no advantage (\cref{tab:S-ml}). Eight of nine runs answered every hop correctly; the exception occurred without mediation on a hop that does not pass through the mediator. The mediator released all queries verbatim on Tasks~1 and~3 and coarsened two of three on Task~2. The logs show at least one possible miss on Task~3, where the meter assigned a number carried over from a private local answer to a different private fact, so the ledger did not register the completion; whether intercepting that query would have changed the score is unknown, and the logs are insufficient for Task~1. Mediator rules and metering prompts were fixed before the runs.
+On three test chains of MosaicLeaks \citep{gurung2026mosaicleaks}, a deep-research agent ran with three mediators on its outgoing web queries: none, the benchmark's rewriting baseline, and a CogniGuard mediator that releases, coarsens or drops a query; the model was gpt-5.6-terra at temperature 0, with one run per cell ($n=3$, no test). Privacy was scored by the benchmark's evaluator on a 1--5 scale (higher is more leakage) with its judge replaced by gpt-5.6-terra, so scores are not comparable with the original benchmark. CogniGuard showed no advantage (\cref{tab:S-ml}). Eight of nine runs answered every hop correctly; the exception occurred without mediation on a hop that does not pass through the mediator. The mediator released all queries verbatim on Tasks~1 and~3 and coarsened two of three on Task~2. The logs show at least one possible miss on Task~3, where the meter assigned a number carried over from a private local answer to a different private fact, so the ledger did not register the completion; whether intercepting that query would have changed the score is unknown, and the logs are insufficient for Task~1. Mediator rules and metering prompts were fixed before the runs.
 
 \begin{table}[!tbp]
 \centering
@@ -1497,7 +1497,7 @@ All EduJoint, repair-task and finite-model results come from simulated distribut
 
 \subsection{Earlier confirmatory run (registered and frozen)}\label{sec:S5-2}
 
-The confirmatory run of the previous controller, quoted in \msec{sec:5-4} (guarantee failures under composition) and \msec{sec:5-5} (the opportunity-preserving rule), followed a finalised preregistration frozen before any formal seed was run; the frozen set covered the preregistration and all modules imported at run time (33 files), and hashes were checked before and after the run. \emph{Seeds and units:} main layer 700000--700999 (1,000 seeds) and supplementary layer 701000--701499 (500 seeds, request sequences without complete result feedback); $\tau_P\in\{1/2,3/4\}$ gives two units per seed, 3,000 units in total; the seed is the independent unit, and the layers are reported separately and never pooled. Dry runs used seeds 699990--699992, whose values are not reported. The run completed 3,000 units and 44,000 records without error. \emph{Arms:} the epistemic joint controller with immediate selection ($\kappa=0.999$; the main algorithm of that run), its knowledge-only and privacy-only components, the label-metered joint controller and its components, the opportunity-preserving variants (additional analysis only), modular composition, no protection and an independently implemented sequential controller.
+The confirmatory run of the epistemic joint controller, quoted in \msec{sec:5-4} (guarantee failures under composition) and \msec{sec:5-5} (the opportunity-preserving rule), followed a finalised preregistration frozen before any formal seed was run; the frozen set covered the preregistration and all modules imported at run time (33 files), and hashes were checked before and after the run. \emph{Seeds and units:} main layer 700000--700999 (1,000 seeds) and supplementary layer 701000--701499 (500 seeds, request sequences without complete result feedback); $\tau_P\in\{1/2,3/4\}$ gives two units per seed, 3,000 units in total; the seed is the independent unit, and the layers are reported separately and never pooled. Dry runs used seeds 699990--699992, whose values are not reported. The run completed 3,000 units and 44,000 records without error. \emph{Arms:} the epistemic joint controller with immediate selection ($\kappa=0.999$; the main algorithm of that run), its knowledge-only and privacy-only components, the label-metered joint controller and its components, the opportunity-preserving variants (additional analysis only), modular composition, no protection and an independently implemented sequential controller.
 
 \emph{Hypotheses and criteria.} H0-pipe (stop condition): zero violations of the epistemic controllers, contracts of all components, agreement of internal certification with an independent audit path, node-by-node identity of the sequential and label-metered joint trees, negative and positive controls, and exact mass conservation. H2 (inference violations without protection) and H4(b) (newly induced leakage) were decided by two-sided Clopper--Pearson intervals \citep{clopper1934}: substantial if the lower bound exceeds 1\%, negligible if the upper bound is below 1\%, otherwise undetermined. H3 (guarantee failure under composition) used effective-denominator thresholds: interval decision for at least 60 premise seeds, existence only for 30--59, description below 30. The confirmatory family F5 (Holm, $m=2$, one-sided $\alpha=0.05$) tested non-inferiority of the epistemic controller relative to modular composition in compliant utility and in the rate of safely completed tasks, with margin $-0.01$, by one-sided paired $t$ tests on seed-level differences. Means and differences used seed-level paired bootstrap with 10,000 resamples (generator seed 20261217); zero-event rates were also reported with one-sided upper bounds and the rule of three.
 
@@ -1513,7 +1513,7 @@ The preregistration \texttt{PREREG\_V29.md} (SHA-256 \texttt{de8bdb5d\ldots0967d
 
 \emph{Seeds and units.} Main layer 703000--703999 (the generator of the earlier main layer); supplementary layer 704000--704499 (request sequences without complete result feedback); both ranges had no prior use in the repository or the experiment registry. The structured validation sequences use a separate string-seeded namespace, and 705000--705199 were reserved for the repair task (\cref{sec:S5-4}). The evaluation unit is a seed--$\tau_P$ pair, the cluster unit the seed, and the layers are reported separately and never pooled.
 
-\emph{Arms.} No protection; knowledge-only (epistemic, $\kappa=0.999$); privacy-only; modular composition; label-metered joint; epistemic joint (the previous main algorithm); absolute cap; relative cap with the reconstruction check; CogniGuard; and, as a tenth arm on all units because it lacks a complete equivalence proof, generic probabilistic control without the reconstruction check and the inner-approximation rows. GP-CK is an audit arm on the first 100 main-layer seeds, and (P1)--(P3) and (P5) of \cref{sec:S1-6} are recorded per unit. Two negative controls (constant refusal and uninformative outputs) run on the first 20 main-layer seeds. The opportunity-preserving rule is outside this protocol.
+\emph{Arms.} No protection; knowledge-only (epistemic, $\kappa=0.999$); privacy-only; modular composition; label-metered joint; epistemic joint (the main algorithm of the earlier confirmatory run); absolute cap; relative cap with the reconstruction check; CogniGuard; and, as a tenth arm on all units because it lacks a complete equivalence proof, generic probabilistic control without the reconstruction check and the inner-approximation rows. GP-CK is an audit arm on the first 100 main-layer seeds, and (P1)--(P3) and (P5) of \cref{sec:S1-6} are recorded per unit. Two negative controls (constant refusal and uninformative outputs) run on the first 20 main-layer seeds. The opportunity-preserving rule is outside this protocol.
 
 \emph{Metrics.} Primary protection measure: the mean optimal guessing probability for assets (worst coalition view, assets weighted equally) and its additive gain over the prior, which is the same for all methods on a unit. Supplementary evaluation under the external caps $(0.75,3)$, $(0.5,2)$ and $(0.9,5)$ for values with $0<p_0<1$: violation, saturation, new risk, first arrival, recovery at or above 0.75, 0.9 and 0.99, and deterministic reconstruction, each as trajectory mass and as existence proportion. Privacy: PVR and attribute guessing gain. Service: task-based information availability (reported with its coverage), proxy utility, refusal rate and refusal-only information sets. Safe service: SSU-exact and SSU-risk (risk event: new risk under $(0.75,3)$), with SSU-viol, SSU-abs0.9 and SSU-strict reported as well, each with task-based and proxy utility. Zero violations of CogniGuard under its own cap hold by construction and are reported only together with saturation and guessing probability.
 

@@ -3,19 +3,19 @@
 
 \subsection{框架概述}\label{sec:4-1}
 
-CogniGuard 是部署在多智能体应用的智能体与其回复接收者之间的保护框架（\cref{fig:arch}），由三个部分组成。\emph{知识与状态管理}保存所有者的登记信息、知识单元之间的关系、每个接收者的持有内容以及每个受保护联盟的合并观察。\emph{联合披露控制}评估知识资产的重构风险与恢复风险以及个人属性的推断风险，构造候选回复，对其进行认证并从中选出一个。\emph{执行与审计}以事务方式执行所选回复，将实际执行结果反馈至状态，并为独立审计方记录回执。第二部分中的披露决策即本文研究的算法（\cref{alg:1}）；框架还包括表示层、状态层与执行层，缺少这些层，决策既无法做出，也无法验证。具体实现以软件形式实现上述各部分（\cref{sec:6-1}），而某一部署可能只启用其中一部分：\cref{sec:6}中的自由文本宿主在其发布账本上运行重构判定，而非完整的概率控制器。对单个请求，各部分之间的交互为
+CogniGuard 是部署在多智能体应用的智能体与其回复接收者之间的保护框架（\cref{fig:arch}），由三个部分组成。\emph{知识与状态管理}保存所有者的登记信息、知识单元之间的关系、每个接收者的持有内容以及每个受保护联盟的合并观察。\emph{联合披露控制}评估知识资产的重构风险与恢复风险以及个人属性的推断风险，构造候选回复，对其进行认证并从中选出一个。\emph{执行与审计}以事务方式执行所选回复，将实际执行结果反馈至状态，并为独立审计方记录回执。第二部分中的披露决策即本文研究的算法（\cref{alg:1}）；框架还包括表示层、状态层与执行层，缺少这些层，决策既无法做出，也无法验证。上述各部分以软件形式实现（\cref{sec:6-1}），而某一部署可能只启用其中一部分：\cref{sec:6}中的自由文本宿主在其发布账本上运行重构判定，而非完整的概率控制器。对单个请求，各部分之间的交互为
 \begin{equation}\label{eq:pipeline}
 \begin{aligned}
-(\Sigma,x_t,q_t)\ &\xrightarrow{\text{assessment}}\ \cA_t\ \xrightarrow{\text{certification}}\ \cF_t\ \xrightarrow{\text{selection}}\ a^\star\\
-&\xrightarrow{\text{enforcement}}\ (o_t,\ x_{t+1},\ E),
+(\Sigma,\mathcal{T}_{t-1},q_t)\ &\xrightarrow{\text{评估}}\ \cA_t\ \xrightarrow{\text{认证}}\ \cF_t\ \xrightarrow{\text{选择}}\ a^\star\\
+&\xrightarrow{\text{执行}}\ (o_t,\ \mathcal{T}_t,\ E),
 \end{aligned}
 \end{equation}
-其中，$\Sigma$ 为登记信息，$x_t$ 为第 $t$ 步之前的观察状态，$\cA_t$ 为候选回复，$\cF_t\subseteq\cA_t$ 为已认证的候选，$a^\star$ 为所选回复，$o_t$ 为交付的输出，$E$ 为审计证据。\cref{eq:pipeline}中，安全性是 $\cF_t$ 的性质，选择步骤只按效用对已认证候选排序；这种分离使选择规则可以变化而不影响安全性论证。
+其中，$\Sigma$ 为登记信息，$\mathcal{T}_{t-1}$ 为第 $t$ 步之前的观察状态，$\cA_t$ 为候选回复，$\cF_t\subseteq\cA_t$ 为已认证的候选，$a^\star$ 为所选回复，$o_t$ 为交付的输出，$E$ 为审计证据。\cref{eq:pipeline}中，安全性是 $\cF_t$ 的性质，选择步骤只按效用对已认证候选排序；这种分离使选择规则可以变化而不影响安全性论证。
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig_arch_v10}
-\caption{CogniGuard 框架。左：在多智能体应用中，服务提供者登记受保护结构，智能体 $A_1,\dots,A_i,\dots,A_m$ 提出候选回复，接收者 $p_1,\dots,p_i,\dots,p_n$ 提交请求；CogniGuard 位于智能体与接收者之间。中：在 CogniGuard 内部，知识与状态管理（步骤 1--4）向联合披露控制提供状态；联合披露控制评估重构并约束资产恢复（知识资产保护，步骤 5--6）与个人推断（步骤 7），优化候选策略（步骤 8），在最终执行信道上认证候选（步骤 9），并按效用从中选出一个（步骤 10；保留机会的选择规则为可选项）。右：执行与审计预留回复，复核授权，提交或取消回复，为独立审计方链接回执，并将已执行信道写回状态。被取消的回复变为拒绝，而拒绝是普通的可观察输出。}
+\caption{CogniGuard 框架。左：多智能体应用中，服务提供者登记受保护资产，智能体 $A_1,\dots,A_i,\dots,A_m$ 针对接收者 $p_1,\dots,p_i,\dots,p_n$ 的请求 $q_t$ 提出候选回复，CogniGuard 位于智能体与接收者之间；灰色梯形表示将 CogniGuard 放大展示。中：知识与状态管理保存资产登记（资产 $K_j$ 的知识单元 $u_1,\dots,u_r$）、知识关系（规则与见证）、接收者持有（$n\times r$ 矩阵）和联盟视图（按联盟合并的持有）。联合披露控制依据见证评估重构，并将资产恢复约束在上限以下（知识资产）；同时将属性推断约束在 $\tau_P$ 以下，拒绝 X 也是其中一种输出（个人隐私）。风险条件以约束行的形式进入策略优化，以精确检查的形式进入联合认证，策略选择在已认证候选中选出期望效用最高者。保留机会（OPD）排序为可选项，不扩大已认证集合。右：执行与审计预留所选回复，复核策略版本，提交回复或取消并发送拒绝，链接回执，并由独立审计方重放回执。实线箭头：请求处理；虚线箭头：已执行信道写回及可选排序；点线箭头：供离线审计的记录；虚线框：可选组件。红色标记表示违规；被取消的回复变为拒绝，而拒绝是普通的可观察输出。}
 \label{fig:arch}
 \end{figure*}
 
@@ -27,7 +27,7 @@ CogniGuard 是部署在多智能体应用的智能体与其回复接收者之间
 \end{equation}
 \cref{eq:spec}中，每个受保护结构都登记两次：一次作为世界函数 $K_j$，它定义概率检查所用的取值集合 $\cY_{j,v}$；另一次通过其见证族 $\cW_j$，后者依据\cref{eq:ledger}由规则一次性编译得到，供确定性检查使用。值函数的登记不可省略。若某项资产仅由见证原子描述，概率层便没有可供约束的取值集合，确定性层也可能漏掉头原子从未被观察到的确定情形。
 
-观察状态是迄今为止策略运行所形成的执行树。每个节点将一个世界与一段输出历史配对并带有权重，根节点的权重即先验。当控制器在某个请求者信息集上执行信道 $\hat m$ 时，该信息集中的每个节点 $(y,h)$ 按每个输出 $o$ 扩展为
+观察状态 $\mathcal{T}_{t-1}$ 是第 $t$ 步之前策略运行所形成的执行树。每个节点将一个世界与一段输出历史配对并带有权重，根节点的权重即先验。当控制器在某个请求者信息集上执行信道 $\hat m$ 时，该信息集中的每个节点 $(y,h)$ 按每个输出 $o$ 扩展为
 \begin{equation}\label{eq:update}
 w_{(y,h\cdot o)}=w_{(y,h)}\;\hat m(o\mid y),
 \end{equation}
@@ -51,7 +51,7 @@ p_{j,v}^{C,0}=\pi\big(\cY_{j,v}\mid\iota_g\big),
 &\supp_g(o)=\{y\in g:\ w_y\hat x_{y,o}>0\},
 \end{aligned}
 \end{equation}
-该条件对每个概率为正的输出成立，其中 $\cW^{\ast}$ 汇集所有受保护结构的取值原子。\cref{eq:k2}中，联盟的持有内容先合并再取闭包，因此分散在不同接收者处的见证也能被发现；支撑集同时反映已发布内容、降级回复与拒绝。对已登记的原子与规则，该判定是精确的。它不覆盖由否定回答推出、却无法表示为正 Horn 规则的确定情形，也不约束近确定性恢复。
+该条件须对每个概率为正的输出成立，其中 $\cW^{\ast}$ 汇集所有受保护结构的取值原子。\cref{eq:k2}中，联盟的持有内容先合并再取闭包，因此分散在不同接收者处的见证也能被发现；支撑集同时反映已发布内容、降级回复与拒绝。对已登记的原子与规则，该判定是精确的。它不覆盖由否定回答推出、却无法表示为正 Horn 规则的确定情形，也不约束近确定性恢复。
 
 概率恢复在同一信道上评估。由贝叶斯规则，组 $g$ 在输出 $o$ 之后对 $K_j$ 取值 $v$ 赋予的后验为
 \begin{equation}\label{eq:post-asset}
@@ -59,8 +59,9 @@ P(K_j=v\mid g,o)=\frac{\sum_{y\in g}w_y\,\hat x_{y,o}\,\ind[K_j(y)=v]}{\sum_{y\i
 \end{equation}
 \cref{eq:post-asset}中，分子对资产取值为 $v$ 的所有世界求和，而不论经由哪些原子、规则或见证到达该取值，因此不同路径上的恢复被自动合并。恢复约束以\cref{eq:cap}中的上限约束该后验：
 \begin{equation}\label{eq:rcheck}
-P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{for every}\ v\ \text{with}\ 0<p_{j,v}^{C,0}<1 .
-\end{equation}满足 $p_{j,v}^{C,0}=1$ 的取值一开始即已知，先验为零的取值也不可能变得可能，因此二者均不受约束。由于当 $0<p_{j,v}^{C,0}<1$ 时上限严格小于 $1$，该约束同样排除了确定性恢复。
+P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{对所有满足}\ 0<p_{j,v}^{C,0}<1\ \text{的}\ v .
+\end{equation}
+\cref{eq:rcheck}中，满足 $p_{j,v}^{C,0}=1$ 的取值一开始即已知，先验为零的取值其后验也始终为零，因此二者均不受约束。由于当 $0<p_{j,v}^{C,0}<1$ 时上限严格小于 $1$，该约束同样排除了确定性恢复。
 
 个人推断以类似方式评估。对 $\cC_P$ 中的联盟，组 $g$ 在输出 $o$ 之后对属性取值 $s$ 的后验，可由\cref{eq:post-asset}将 $\ind[K_j(y)=v]$ 替换为 $\ind[S(y)=s]$ 得到，相应约束为
 \begin{equation}\label{eq:pcheck}
@@ -94,17 +95,17 @@ P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\}.
 &\mathbf{A}_K\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_P\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}.
 \end{aligned}
 \end{equation}
-\cref{eq:lp}中，$\cO_u(y)$ 包含世界 $y$ 中选项 $u$ 可用的输出，即该单元的真实取值、其登记类别以及拒绝。变量只对请求者信息集中的世界与可用输出定义，因此候选只依赖请求者所知的信息，归一化约束行则保证其构成一个信道。目标函数是当前回复在请求者信息下的期望效用。约束行 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$ 是前一版控制器的内近似约束行，即对已编译的见证集合 $A$ 施加 $\sum_{y\in g}w_yx_{y,o}(\ind[y\in\cY_A]-\kappa_g)\le0$，其中 $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$，$\kappa=0.999$；在上限本身无法做到时，这些约束行使解远离确定性。只要见证均为取值原子，且没有任何取值的初始先验落在 $(\kappa,1)$ 内，每个起作用的上限都不超过 $\kappa$，$\kappa$ 约束行便由 $\mathbf{A}_K$ 蕴含，只影响求解器在多个最优顶点中返回哪一个。该规划是含 $|G|\,|\cO_u|$ 个变量的线性规划，用单纯形法求解；浮点解在使用前先进行有理化，因为安全性并不依赖求解器，而依赖下文的认证。
+\cref{eq:lp}中，$\cO_u(y)$ 包含世界 $y$ 中选项 $u$ 可用的输出，即该单元的真实取值、其登记类别以及拒绝。变量只对请求者信息集中的世界与可用输出定义，因此候选只依赖请求者所知的信息，归一化约束行则保证其构成一个信道。目标函数是当前回复在请求者信息下的期望效用。约束行 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$ 是认知联合控制器（\cref{sec:5-1-2}）的内近似约束行，即对已编译的见证集合 $A$ 施加 $\sum_{y\in g}w_yx_{y,o}(\ind[y\in\cY_A]-\kappa_g)\le0$，其中 $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$，$\kappa=0.999$；在上限本身无法做到时，这些约束行使解远离确定性。只要见证均为取值原子，且没有任何取值的初始先验落在 $(\kappa,1)$ 内，每个起作用的上限都不超过 $\kappa$，$\kappa$ 约束行便由 $\mathbf{A}_K$ 蕴含，只影响求解器在多个最优顶点中返回哪一个。该规划是含 $|G|\,|\cO_u|$ 个变量的线性规划，用单纯形法求解；浮点解在使用前先进行有理化，因为安全性并不依赖求解器，而依赖下文的认证。
 
 该优化有两点局限需要明确。其一，它是短视的：\cref{eq:lp}仅在当前信息集上最大化当前回复的效用，并非\cref{eq:objective}中整个时域问题的解。其二，它只产生部分候选：\cref{eq:cand}中的完整发布、降级回复与拒绝并非该规划的输出，可能违反风险约束。因此，每个候选都在其最终执行信道上进行认证：
 \begin{equation}\label{eq:certified}
 \cF_t=\big\{a\in\cA_t:\ \hat x^{a}\models(\ref{eq:k2})\wedge(\ref{eq:rcheck})\wedge(\ref{eq:pcheck})\big\},
 \end{equation}
-其中每个条件均对包含请求者的每个联盟以及每个概率为正的输出进行检查，采用零容差的精确有理数运算。\cref{eq:certified}中，恢复约束\cref{eq:rcheck}与重构判定\cref{eq:k2}作用不同：前者约束每个资产取值的后验质量，是限制近确定性恢复的约束；后者仅凭支撑集保证不出现新的重构，与先验取值无关。对每个候选进行认证是必要的。在一个四世界实例中，某个确定性发布因没有任何分支确定该资产而通过重构判定，却将某个资产取值的后验提高到 $0.9996$；前一版控制器的 $0.999$ 界只作用于线性规划候选，因而选择了该发布，而在恢复约束下进行认证则会拒绝它。控制器最终选择
+其中每个条件均对包含请求者的每个联盟以及每个概率为正的输出进行检查，采用零容差的精确有理数运算。\cref{eq:certified}中，恢复约束\cref{eq:rcheck}与重构判定\cref{eq:k2}作用不同：前者约束每个资产取值的后验质量，是限制近确定性恢复的约束；后者仅凭支撑集保证不出现新的重构，与先验取值无关。对每个候选进行认证是必要的。在一个四世界实例中，某个确定性发布因没有任何分支确定该资产而通过重构判定，却将某个资产取值的后验提高到 $0.9996$；认知联合控制器的 $0.999$ 界只作用于线性规划候选，因而选择了该发布，而在恢复约束下进行认证则会拒绝它。控制器最终选择
 \begin{equation}\label{eq:select}
 a^\star=\arg\max_{a\in\cF_t}\ \sum_{y\in G}b_G(y)\sum_o \hat x^{a}_{y,o}\,U(y,o),
 \end{equation}
-效用相同时按固定顺序取舍（随机化候选、完整发布、降级回复、拒绝，再按选项序号）。\cref{eq:select}中，$b_G$ 为请求者的信念。保留机会的选择规则（OPD）在每个输出之后加入对剩余服务的单步估计，可作为可选扩展替代\cref{eq:select}；它改变 $\cF_t$ 内部的排序，但不改变集合本身。
+效用相同时按固定顺序取舍（随机化候选、完整发布、降级回复、拒绝，再按选项序号）。\cref{eq:select}中，$b_G$ 为请求者的信念。保留机会的选择规则在每个输出之后加入对剩余服务的单步估计，可作为可选扩展替代\cref{eq:select}；它改变 $\cF_t$ 内部的排序，但不改变集合本身。
 
 \subsection{事务式执行与审计}\label{sec:4-5}
 
@@ -125,34 +126,34 @@ r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert
 \subsection{算法与复杂度分析}\label{sec:4-6}
 
 \begin{algorithm}[!t]
-\caption{CogniGuard joint disclosure control for one request}
+\caption{CogniGuard 对单个请求的联合披露控制}
 \label{alg:1}
 \raggedright
 \begin{algorithmic}[1]
-\Require registration $\Sigma$; state $x_t$; request $q_t$ from $r_t$; options $\mathrm{opt}_t$; fallback rate $\rho$; post-filter $f$; policy version $\varsigma$; evidence $E$
-\Ensure output $o_t$; receipt $r_k$; state $x_{t+1}$; evidence $E$
-\State $G\gets$ information set of $r_t$; groups $g$ of every $C\ni r_t$ in $\cC_K\cup\cC_P$
-\State compute $b_g$, $p^{C,0}_{j,v}$, $b^C_{j,v}$, $b^P_g$ and $\mathrm{pre}_g$ for every group \Comment{\cref{eq:group,eq:cap,eq:pcheck}}
+\Require 登记信息 $\Sigma$；状态 $\mathcal{T}_{t-1}$；$r_t$ 的请求 $q_t$；选项 $\mathrm{opt}_t$；回退概率 $\rho$；后过滤器 $f$；策略版本 $\varsigma$；证据 $E$
+\Ensure 输出 $o_t$；回执 $r_k$；状态 $\mathcal{T}_t$；证据 $E$
+\State $G\gets r_t$ 的信息集；$\cC_K\cup\cC_P$ 中每个 $C\ni r_t$ 的组 $g$
+\State 对每个组计算 $b_g$、$p^{C,0}_{j,v}$、$b^C_{j,v}$、$b^P_g$ 与 $\mathrm{pre}_g$ \Comment{\cref{eq:group,eq:cap,eq:pcheck}}
 \State $\cA_t\gets\{a_{\mathrm{X}}\}$
 \ForAll{$u\in\mathrm{opt}_t$}
-  \State $a^u_{\mathrm{LP}}\gets$ solution of \cref{eq:lp}; rationalise
+  \State $a^u_{\mathrm{LP}}\gets$ \cref{eq:lp}的解，并进行有理化
   \State $\cA_t\gets\cA_t\cup\{a^u_{\mathrm{R}},a^u_{\mathrm{D}},a^u_{\mathrm{LP}}\}$
 \EndFor
 \State $\cF_t\gets\emptyset$
 \ForAll{$a\in\cA_t$}
   \State $\hat x^a\gets f\circ((1-\rho)x^a+\rho\,\delta_{\mathrm{X}})$ \Comment{\cref{eq:final}}
-  \If{$\hat x^a$ passes \cref{eq:k2,eq:rcheck,eq:pcheck} for all groups and outputs} $\cF_t\gets\cF_t\cup\{a\}$ \EndIf
+  \If{$\hat x^a$ 对所有组与输出均满足\cref{eq:k2,eq:rcheck,eq:pcheck}} $\cF_t\gets\cF_t\cup\{a\}$ \EndIf
 \EndFor
-\State $a^\star\gets$ \cref{eq:select} over $\cF_t$ with fixed tie order
-\State $o_t\gets$ sample of $x^{a^\star}$ in the actual world; reserve $(r_t,a^\star,o_t)$ under $\varsigma$
-\If{re-check of authorisation or $\varsigma$ fails} cancel; $o_t\gets\mathrm{X}$ \EndIf
-\State apply $f$ to $o_t$; extend the tree at every node of $G$ by \cref{eq:update} with $\hat x^{a^\star}$
-\State $r_k\gets(\varsigma,r_t,a^\star,h(o_t))$; $c_k\gets h(c_{k-1}\Vert r_k)$; $E\gets E\cup\{r_k\}$
-\State deliver $o_t$; add host record and client capture to $E$
-\State \Return $(o_t,r_k,x_{t+1},E)$
+\State $a^\star\gets$ 在 $\cF_t$ 上按\cref{eq:select}选择，平局按固定顺序处理
+\State $o_t\gets$ 在实际世界中从 $x^{a^\star}$ 采样；在 $\varsigma$ 下预留 $(r_t,a^\star,o_t)$
+\If{授权或 $\varsigma$ 的复核失败} 取消预留；$o_t\gets\mathrm{X}$ \EndIf
+\State 对 $o_t$ 应用 $f$；以 $\hat x^{a^\star}$ 按\cref{eq:update}扩展 $G$ 中每个节点处的执行树
+\State $r_k\gets(\varsigma,r_t,a^\star,h(o_t))$；$c_k\gets h(c_{k-1}\Vert r_k)$；$E\gets E\cup\{r_k\}$
+\State 交付 $o_t$；将宿主记录与客户端捕获加入 $E$
+\State \Return $(o_t,r_k,\mathcal{T}_t,E)$
 \end{algorithmic}
 \end{algorithm}
 
-\Cref{alg:1}处理单个请求。第~1--2~行读取状态：定位请求者的信息集以及包含请求者的每个受保护联盟的组，并一次性计算信念、锚定先验与各项界，使所有候选都依据相同的常数进行评估。第~3--7~行构造候选集合；循环对每个选项求解一次\cref{eq:lp}，并加入该选项的确定性完整发布与降级回复。第~8--12~行在最终执行信道上认证每个候选；第~11~行的条件遍历所有组以及所有概率为正的输出，且由\cref{lem:refuse}，拒绝必然通过，因此 $\cF_t$ 永不为空。第~13~行按效用进行选择。第~14--16~行执行决策：输出从所选候选中采样，复核失败时预留回退为拒绝，执行树按已执行信道扩展，这正是\cref{thm:safe}的前提。第~17--19~行签发回执并记录证据。
+\Cref{alg:1}处理单个请求。第~1--2~行读取状态：定位请求者的信息集以及包含请求者的每个受保护联盟的组，并一次性计算信念、锚定先验与各项界，使所有候选都依据相同的常数进行评估。第~3--6~行构造候选集合；循环对每个选项求解一次\cref{eq:lp}，并加入该选项的确定性完整发布与降级回复。第~7--10~行在最终执行信道上认证每个候选；第~10~行的条件遍历所有组以及所有概率为正的输出，且由\cref{lem:refuse}，拒绝必然通过，因此 $\cF_t$ 永不为空。第~11~行按效用进行选择。第~12--14~行执行决策：输出从所选候选中采样，复核失败时预留回退为拒绝，执行树按已执行信道扩展，这正是\cref{thm:safe}的前提。第~15--17~行签发回执、交付输出、记录证据并返回更新后的状态。
 
 设 $|G|$ 为请求者信息集中的世界数，$|\cO|$ 为每个选项的输出数，$|V|$ 为资产取值数的最大值，$|\mathcal{S}|$ 为属性取值数，$N_C=\sum_{l<k}\binom{n-1}{l}$ 为包含请求者、规模至多为 $k=\max(k_K,k_P)$ 的联盟数。由于一个联盟至多有 $|G|$ 个组，\cref{eq:lp}的每个实例含 $|G||\cO|$ 个变量与 $O\big(|G|+N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 个约束，共求解 $|\mathrm{opt}_t|$ 次。认证一个候选时，需对每个组与输出以 $O\big(N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 次精确运算计算\cref{eq:post-asset}，并在以 $O(|G||\cU|)$ 的代价收集支撑集上为真的原子之后，以 $O(|\cU|+|\cR|)$ 的代价为每个组与输出计算一次闭包。候选至多为 $3|\mathrm{opt}_t|+1$ 个，因此每个请求的代价是 $|G|$、$|\cO|$、$|V|$、$|\mathcal{S}|$ 与 $N_C$ 的多项式；在联盟规模上限固定时，它随接收者数量按 $n^{k-1}$ 增长。由于每个输出都会使执行树分叉，信息集的数量以及整个运行的代价可能随时域长度呈指数增长。仅账本检查将\cref{eq:ledger-rec}作用于已发布原子，既不需要世界模型，也不需要线性规划，每个请求的代价为 $O\big(N_C(|\cU|+|\cR|)\big)$；但它只能防范经由已登记正规则的重构，因此将其运行时间与完整控制器相比较，并非同等保护水平下的比较。
