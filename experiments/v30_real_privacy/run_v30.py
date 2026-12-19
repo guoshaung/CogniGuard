@@ -19,12 +19,15 @@ import evalx as E  # noqa: E402
 
 CELLS = ["oulad:S1:main", "oulad:S2:main", "uci:S1:main", "uci:S2:main",
          "oulad:S1:no_withdrawn", "oulad:S1:lag28", "oulad:S1:svc_submitted"]
+# 正式阶段另加：两折交叉拟合第二折（4 个主单元）与 2013 → 2014 时间外推（OULAD S1、S2）
+FORMAL_EXTRA = ["oulad:S1:main_swap", "oulad:S2:main_swap", "uci:S1:main_swap", "uci:S2:main_swap",
+                "oulad:S1:temporal", "oulad:S2:temporal"]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--universe", default="dev", choices=["dev", "formal"])
-    ap.add_argument("--cells", default=",".join(CELLS))
+    ap.add_argument("--cells", default="")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个配置（计时用）")
     ap.add_argument("--points", default="", help="只跑并保存这些工作点的逐学生预测（json：{cell: [[meth, param_repr], ...]}，"
                                                    "来自开发宇宙的事先选择）；输出到仓库外 .project/raw_v30/<universe>/")
@@ -32,7 +35,8 @@ def main():
     warnings.filterwarnings("ignore")
     out = HERE / "results" / a.universe
     out.mkdir(parents=True, exist_ok=True)
-    for cell in a.cells.split(","):
+    cells = a.cells.split(",") if a.cells else (CELLS + FORMAL_EXTRA if a.universe == "formal" else CELLS)
+    for cell in cells:
         ds, sn, var = cell.split(":")
         f = out / f"{ds}_{sn}_{var}.jsonl"
         done = set()
