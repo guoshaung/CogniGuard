@@ -9,7 +9,7 @@ Run:  python3 gen_framework.py   ->  cogniguard_framework.svg   (render with ren
 import json, os, re, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, H = 1500, 900
+W, H = 1500, 940
 SPRITES = json.load(open(os.path.join(HERE, 'concept_sprites.json')))  # 3 agents, 3 recipients (from the concept SVG)
 
 # ---------------------------------------------------------------- palette (semantic)
@@ -91,17 +91,23 @@ def rect(x, y, w, h, fill='none', stroke='none', sw=1.2, rx=0, dash=None, op=Non
     add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}{o}/>')
 
 def line(pts, color=INK, sw=1.6, dash=None, arrow=False, op=None, cap='round'):
-    d = 'M' + ' L'.join(f'{x} {y}' for x, y in pts)
+    import math
+    pts = [tuple(p) for p in pts]
+    if arrow:
+        sw = 1.8                                   # one line width and one head size for every arrow
+        (x0, y0), (x1, y1) = pts[-2], pts[-1]
+        a = math.atan2(y1-y0, x1-x0); L, Wd = 10, 4.6
+        tip = (x1, y1)
+        pts[-1] = (x1 - (L-2)*math.cos(a), y1 - (L-2)*math.sin(a))   # shaft stops inside the head
+    d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
     da = f' stroke-dasharray="{dash}"' if dash else ''
     o = f' opacity="{op}"' if op else ''
-    add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="{cap}"{da}{o}/>')
+    add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="{'butt' if arrow else cap}"{da}{o}/>')
     if arrow:
-        (x0, y0), (x1, y1) = pts[-2], pts[-1]
-        import math
-        a = math.atan2(y1-y0, x1-x0); L, Wd = 9, 4.2
+        x1, y1 = tip
         p1 = (x1 - L*math.cos(a) + Wd*math.sin(a), y1 - L*math.sin(a) - Wd*math.cos(a))
         p2 = (x1 - L*math.cos(a) - Wd*math.sin(a), y1 - L*math.sin(a) + Wd*math.cos(a))
-        add(f'<path d="M{x1} {y1} L{p1[0]:.1f} {p1[1]:.1f} L{p2[0]:.1f} {p2[1]:.1f} Z" fill="{color}"/>')
+        add(f'<path d="M{x1:.1f} {y1:.1f} L{p1[0]:.1f} {p1[1]:.1f} L{p2[0]:.1f} {p2[1]:.1f} Z" fill="{color}"/>')
 
 def circle(x, y, r, fill='white', stroke=INK, sw=1.2, dash=None):
     d = f' stroke-dasharray="{dash}"' if dash else ''
