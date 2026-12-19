@@ -1,15 +1,15 @@
-%% Fig. 3 (v10): CogniGuard framework. Derived from fig_arch_v9 (kept unchanged) with the three framework components
-%% "Knowledge and State Management", "Joint Disclosure Control", "Enforcement and Auditing" and external entities.
-%% Colours: one blue family; tinted lanes = groupings without border; dashed border = optional; arrows: solid = request
-%% processing, dashed = state write-back, dotted = audit records.
+%% Fig. 3 (v10b): CogniGuard framework, left-middle-right layout: (left) the multi-agent application with the
+%% CogniGuard gate; (middle) a zoom into the gate: knowledge and state management and joint disclosure control;
+%% (right) enforcement and auditing. Pixel characters are original (figsrc/sprites_v10/make_sprites.py).
+%% fig_arch_v10_grid_version.tex keeps the previous grid layout.
 \documentclass[border=2pt]{standalone}
 \usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
-\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\usepackage{amsmath,amssymb,graphicx}\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
 \definecolor{bdark}{HTML}{1F3B63}\definecolor{bmid}{HTML}{4F7CB3}\definecolor{bsoft}{HTML}{A9C1DF}
-\definecolor{blight}{HTML}{EEF3FA}\definecolor{lanek}{HTML}{DCE7F5}\definecolor{lanep}{HTML}{E6ECF2}\definecolor{gr}{HTML}{5A5A5A}
+\definecolor{blight}{HTML}{EEF3FA}\definecolor{lanek}{HTML}{DCE7F5}\definecolor{lanep}{HTML}{E9EEF4}
+\definecolor{zoom}{HTML}{D6E2F2}\definecolor{gr}{HTML}{5A5A5A}\definecolor{prot}{HTML}{C0661E}
 \tikzset{
- region/.style={draw=bsoft,line width=0.6pt,rounded corners=3pt,fill=blight},
- ext/.style={draw=bmid,line width=0.6pt,rounded corners=3pt,fill=white},
+ panel/.style={draw=bsoft,line width=0.7pt,rounded corners=4pt,fill=blight},
  mod/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white},
  opt/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white,dash pattern=on 2pt off 1.5pt},
  hd/.style={font=\tiny\bfseries,text=bdark,anchor=north west,inner sep=0pt},
@@ -20,92 +20,89 @@
  aud/.style={-{Stealth[length=3.5pt]},line width=0.6pt,draw=bmid,dash pattern=on 0.8pt off 1.4pt},
  num/.style={circle,fill=bdark,text=white,font=\tiny\bfseries,inner sep=0pt,minimum size=8pt},
  chip/.style={draw=bdark,line width=0.5pt,rounded corners=1.2pt,fill=white,font=\tiny,inner sep=1.5pt,minimum height=8pt},
- rtitle/.style={font=\scriptsize\bfseries,text=bdark}}
-\newcommand{\person}[3]{\fill[#3] (#1,#2+4.2pt) circle (2.4pt);\fill[#3,rounded corners=2pt] (#1-3.7pt,#2-3.7pt) rectangle (#1+3.7pt,#2+1.3pt);}
+ ptitle/.style={font=\scriptsize\bfseries,text=bdark}}
+\newcommand{\spr}[4]{\node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#4pt]{#3}};}
 \newcommand{\step}[3]{\node[num] at (#1+6,#2-6) {#3};}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt]
-%% ===== external entities =====
-\draw[ext] (0,262) rectangle (112,294); \node[hd] at (6,290) {Service provider};
-\node[tx] at (6,280) {registers protected structures\\and their relations};
-\draw[ext] (128,262) rectangle (300,294); \node[hd] at (134,290) {Multi-agent host};
-\node[chip] at (150,272) {$A_1$};\node[chip] at (200,272) {$A_i$};\node[chip] at (250,272) {$A_m$};
-\node[font=\tiny] at (175,272) {$\cdots$};\node[font=\tiny] at (225,272) {$\cdots$};\node[note,anchor=west] at (264,272) {agents};
-\draw[ext] (316,262) rectangle (510,294); \node[hd] at (322,290) {Recipients};
-\person{344}{274}{bmid}\person{394}{274}{bmid}\person{444}{274}{bmid}
-\node[font=\tiny] at (369,274) {$\cdots$};\node[font=\tiny] at (419,274) {$\cdots$};
-\node[font=\tiny] at (354,270) {$p_1$};\node[font=\tiny] at (404,270) {$p_i$};\node[font=\tiny] at (454,270) {$p_n$};
-\draw[flow] (316,284) -- node[above,font=\tiny]{request $q_t$} (300,284);
-%% ===== regions =====
-\draw[region] (0,20) rectangle (120,250);  \node[rtitle,align=center] at (60,241) {Knowledge and State Management};
-\draw[region] (128,20) rectangle (376,250); \node[rtitle] at (252,241) {Joint Disclosure Control};
-\draw[region] (392,20) rectangle (510,250); \node[rtitle] at (451,241) {Enforcement and Auditing};
-%% ===== region 1 =====
-\draw[mod] (6,184) rectangle (114,230); \step{6}{230}{1}\node[hd] at (17,227) {Asset registration};
-\node[tx] at (10,216) {$K_j:\mathcal{Y}\to V_j$, value sets $\mathcal{Y}_{j,v}$;\\attribute $S$; prior $\pi$;\\$\theta_K,\lambda_K,\tau_P$; $\mathcal{C}_K,\mathcal{C}_P$};
-\draw[mod] (6,134) rectangle (114,176); \step{6}{176}{2}\node[hd] at (17,173) {Knowledge relations};
-\node[tx] at (10,162) {atoms $u=p(a_1,\dots,a_r)$;\\rules $\mathcal{R}$; witnesses $\mathcal{W}_j$};
-\draw[mod] (6,90) rectangle (114,126); \step{6}{126}{3}\node[hd] at (17,123) {Recipient holdings};
-\node[tx] at (10,112) {$H_i^t$ for $i=1,\dots,n$};
-\draw[mod] (6,28) rectangle (114,82); \step{6}{82}{4}\node[hd] at (17,79) {Coalition observations};
-\node[tx] at (10,68) {execution tree; groups $g\subseteq G$;\\$w\in\mathbb{R}_{\ge0}^{|G|}$, $b_g$, $p^{C,0}_{j,v}$};
-\draw[bmid,line width=0.5pt] (96,52) -- (88,42) (96,52) -- (104,42) (88,42) -- (84,33) (88,42) -- (92,33);
-\foreach \p in {(96,52),(88,42),(104,42),(84,33),(92,33)}{\fill[bdark] \p circle (1.2pt);}
-\draw[flow] (60,184) -- (60,176); \draw[flow] (60,134) -- (60,126); \draw[flow] (60,90) -- (60,82);
-%% ===== region 2: assessment lanes =====
-\fill[lanek,rounded corners=2pt] (134,150) rectangle (290,232);
-\node[font=\tiny\bfseries,text=bdark,anchor=north west] at (138,230) {Knowledge-asset protection};
-\fill[lanep,rounded corners=2pt] (296,150) rectangle (370,232);
-\node[font=\tiny\bfseries,text=bdark,anchor=north west,align=left] at (300,230) {Personal privacy\\protection};
-\draw[mod] (140,156) rectangle (212,214); \step{140}{214}{5}\node[hd] at (151,211.5) {Structural};\node[hd] at (151,204.5) {reconstruction};\node[hd] at (151,197.5) {assessment};
-\node[tx] at (144,188) {pool, then close:\\$\mathrm{Cl}_{\mathcal{R}}(\cdot)\cap\mathcal{W}^{\ast}\subseteq\mathrm{pre}_g$};
-\draw[mod] (218,156) rectangle (284,214); \step{218}{214}{6}\node[hd] at (229,211.5) {Asset};\node[hd] at (229,204.5) {recovery};\node[hd] at (229,197.5) {bounding};
-\node[tx] at (222,188) {$P(K_j{=}v\mid g,o)$\\$\le b^{C}_{j,v}$};
-\draw[mod] (300,156) rectangle (366,214); \step{300}{214}{7}\node[hd] at (311,211.5) {Personal};\node[hd] at (311,204.5) {inference};\node[hd] at (311,197.5) {control};
-\node[tx] at (304,188) {$P(S{=}s\mid g,o)$\\$\le b^{P}_{g}$};
-%% bus
-\draw[bdark,line width=0.6pt] (176,156) -- (176,142) (251,156) -- (251,142) (333,156) -- (333,142) (170,142) -- (333,142);
-\draw[flow] (170,142) -- (170,128); \node[note,anchor=west] at (172,135) {rows $\mathbf{A}_K,\mathbf{A}_P,\mathbf{A}_\kappa$};
-\draw[flow] (258,142) -- (258,128); \node[note,anchor=west] at (260,135) {exact checks};
-%% bottom row
-\draw[mod] (134,28) rectangle (208,128); \step{134}{128}{8}\node[hd] at (145,125.5) {Policy};\node[hd] at (145,118.5) {optimization};
-\node[chip] at (143,100) {X};\node[chip] at (158,100) {R$_u$};\node[chip] at (175,100) {D$_u$};\node[chip] at (194,100) {LP$_u$};
-\node[tx] at (138,86) {LP per option $u$:\\$\mathbf{x}\in[0,1]^{|G|\times|\mathcal{O}|}$,\\maximise $\mathbb{E}[U]$};
-\draw[mod] (216,28) rectangle (296,128); \step{216}{128}{9}\node[hd] at (227,125.5) {Joint};\node[hd] at (227,118.5) {certification};
-\node[tx] at (220,104) {final executed channel\\$\hat{\mathbf{x}}=f\circ((1-\rho)\mathbf{x}+\rho\,\delta_{\mathrm X})$\\every candidate, exact\\arithmetic $\Rightarrow\mathcal{F}_t$};
-\draw[mod] (304,28) rectangle (370,128); \step{304}{128}{10}\node[hd] at (316,125.5) {Policy};\node[hd] at (316,118.5) {selection};
-\node[tx] at (308,104) {$a^\star=\arg\max\limits_{a\in\mathcal{F}_t}\mathbb{E}[U]$\\fixed tie order};
-\draw[opt] (310,36) rectangle (364,56); \node[note] at (337,46) {OPD (optional)};
-\draw[flow] (208,44) -- node[above,font=\tiny]{$\mathcal{A}_t$} (216,44);
-\draw[flow] (296,44) -- node[above,font=\tiny]{$\mathcal{F}_t$} (304,44);
-%% ===== region 3 =====
-\draw[mod] (398,196) rectangle (504,230); \step{398}{230}{11}\node[hd] at (410,227) {Disclosure reservation};
-\node[tx] at (402,215) {reserve $(r_t,a^\star,o_t)$ under $\varsigma$};
-\draw[mod] (398,154) rectangle (504,188); \step{398}{188}{12}\node[hd] at (410,185) {Authorization re-check};
-\node[tx] at (402,173) {policy version $\varsigma$, grants};
-\draw[mod] (398,96) rectangle (504,146); \step{398}{146}{13}\node[hd] at (410,143) {Transactional delivery};
-\node[chip,minimum width=38pt] at (424,116) {commit};\node[chip,minimum width=38pt] at (476,116) {cancel: X};
-\node[note] at (451,103) {fallback rate $\rho$ is part of $\hat{\mathbf{x}}$};
-\draw[mod] (398,28) rectangle (504,88); \step{398}{88}{14}\node[hd] at (410,85) {Receipts and audit trail};
-\node[tx] at (402,73) {$r_k=(\varsigma,r_t,a^\star,h(o_t))$\\$c_k=h(c_{k-1}\Vert r_k)$};
-\node[chip] at (414,40) {D};\node[chip] at (428,40) {H};\node[chip] at (442,40) {C};\node[tx,anchor=west] at (450,40.5) {evidence $E$};
-\draw[flow] (451,196) -- (451,188); \draw[flow] (451,154) -- (451,146); \draw[flow] (451,96) -- (451,88);
-%% ===== external arrows =====
-\draw[flow] (56,262) -- (56,230);
-\draw[flow] (214,262) -- node[right,font=\tiny]{candidate replies} (214,250);
-\draw[flow] (114,56) -- (124,56) -- (124,191) -- (134,191);
-\node[note,rotate=90] at (121,120) {state $x_t$};
-\draw[flow] (370,76) -- (380,76) -- (380,214) -- node[above,font=\tiny]{$a^\star$} (398,214);
-\draw[flow] (504,124) -- (507,124) -- (507,256) -- node[above,font=\tiny,pos=0.3]{output $o_t$} (470,256) -- (470,262);
-\draw[back] (398,128) -- (386,128) -- (386,12) -- node[below,font=\tiny,pos=0.5]{executed channel $\hat{\mathbf{x}}$ written back to the state} (60,12) -- (60,28);
-\draw[ext] (398,-30) rectangle (510,-4); \node[hd] at (404,-8) {Independent auditor};
-\node[tx] at (404,-18) {PASS / VIOLATION / INSUFFICIENT /\\EVIDENCE\_INVALID};
-\draw[aud] (451,28) -- (451,-4);
-%% ===== legend =====
-\draw[flow] (0,-20) -- (18,-20); \node[note,anchor=west] at (21,-20) {request processing};
-\draw[back] (92,-20) -- (110,-20); \node[note,anchor=west] at (113,-20) {state write-back};
-\draw[aud] (176,-20) -- (194,-20); \node[note,anchor=west] at (197,-20) {audit records};
-\draw[opt] (250,-24) rectangle (266,-16); \node[note,anchor=west] at (269,-20) {optional};
-\node[num] at (310,-20) {1}; \node[note,anchor=west] at (316,-20) {step order};
+%% ================= LEFT: multi-agent application =================
+\draw[panel] (0,0) rectangle (150,250); \node[ptitle] at (75,241) {Multi-agent application};
+% service provider
+\spr{20}{214}{teacher.png}{24}
+\node[tx] at (34,224) {\textbf{Service provider}\\registers the protected\\structure $K$};
+\begin{scope}[shift={(84,186)}]
+ \foreach \p/\l in {(0,0)/F,(18,0)/R,(36,0)/D}{\node[circle,draw=prot,fill=white,line width=0.5pt,inner sep=0pt,minimum size=7pt,font=\tiny] at \p {\l};}
+ \draw[-{Stealth[length=2.5pt]},prot,line width=0.5pt] (3.5,0)--(14.5,0); \draw[-{Stealth[length=2.5pt]},prot,line width=0.5pt] (21.5,0)--(32.5,0);
+\end{scope}
+% agents
+\foreach \x/\l in {22/1,75/i,128/m}{\spr{\x}{160}{robot.png}{22}\node[font=\tiny] at (\x,146) {$A_{\l}$};}
+\node[font=\tiny] at (48,160) {$\cdots$};\node[font=\tiny] at (102,160) {$\cdots$};
+
+% gate
+\draw[draw=bdark,line width=0.9pt,rounded corners=3pt,fill=zoom] (10,98) rectangle (140,124);
+\node[font=\scriptsize\bfseries,text=bdark] at (75,111) {CogniGuard};
+% recipients
+\foreach \x/\f/\l in {22/student_a.png/1,75/student_b.png/i,128/student_c.png/n}{\spr{\x}{48}{\f}{24}\node[font=\tiny] at (\x,32) {$p_{\l}$};}
+\node[font=\tiny] at (48,48) {$\cdots$};\node[font=\tiny] at (102,48) {$\cdots$};
+\node[note] at (75,16) {students may pool what they receive};
+% flows in the application
+\draw[flow] (20,200) -- (20,173);
+\draw[flow] (10,52) -- (5,52) -- (5,160) -- (10,160); \node[font=\tiny,anchor=west] at (6,88) {$q_t$};
+\draw[flow] (75,148) -- node[right,font=\tiny,pos=0.4]{candidates} (75,124);
+\draw[flow] (75,98) -- node[right,font=\tiny,pos=0.5]{reply $o_t$} (75,64);
+\draw[flow] (124,186) -- (146,186) -- (146,111) -- (140,111);
+\node[note,rotate=90] at (142,152) {registration $\Sigma$};
+%% ================= ZOOM =================
+\fill[zoom,opacity=0.55] (140,124) -- (166,250) -- (166,0) -- (140,98) -- cycle;
+\draw[bmid,line width=0.5pt] (140,124) -- (166,250); \draw[bmid,line width=0.5pt] (140,98) -- (166,0);
+%% ================= MIDDLE: inside CogniGuard =================
+\draw[panel] (166,0) rectangle (392,250);
+\node[ptitle] at (250,241) {Inside CogniGuard};
+% knowledge and state management band
+\draw[draw=bsoft,line width=0.5pt,rounded corners=2pt,fill=white] (172,188) rectangle (386,232);
+\node[hd] at (176,229) {Knowledge and State Management};
+\foreach \x/\n/\ta/\tb/\s in {176/1/Asset/registry/{$K_j(y)\in V_j$}, 229/2/Knowledge/relations/{rules $\mathcal{R}$, $\mathcal{W}_j$}, 282/3/Recipient/holdings/{$H_i^t$}, 334/4/Coalition/views/{groups $g$, $w$}}{
+  \draw[mod] (\x,192) rectangle (\x+49,222); \node[num,minimum size=7pt] at (\x+5,217) {\n};
+  \node[hd] at (\x+11,220) {\ta}; \node[hd] at (\x+11,213.5) {\tb}; \node[tx] at (\x+4,203) {\s};}
+% joint disclosure control
+\node[hd] at (176,182) {Joint Disclosure Control};
+\fill[lanek,rounded corners=2pt] (172,118) rectangle (310,174);
+\node[font=\tiny\bfseries,text=bdark,anchor=north west] at (175,172) {Knowledge-asset protection};
+\fill[lanep,rounded corners=2pt] (316,118) rectangle (386,174);
+\node[font=\tiny\bfseries,text=bdark,anchor=north west,align=left] at (319,172) {Personal privacy};
+\draw[mod] (176,122) rectangle (240,162); \step{176}{162}{5}\node[hd] at (187,159.5) {Reconstruction};\node[hd] at (187,153) {assessment};
+\node[tx] at (180,142) {pool, then close:\\$\mathrm{Cl}_{\mathcal{R}}(\cdot)\cap\mathcal{W}^\ast$\\$\subseteq\mathrm{pre}_g$};
+\draw[mod] (246,122) rectangle (306,162); \step{246}{162}{6}\node[hd] at (257,159.5) {Recovery};\node[hd] at (257,153) {bounding};
+\node[tx] at (250,142) {$P(K_j{=}v\mid g,o)$\\$\le b^{C}_{j,v}$};
+\draw[mod] (320,122) rectangle (382,162); \step{320}{162}{7}\node[hd] at (331,159.5) {Inference};\node[hd] at (331,153) {control};
+\node[tx] at (324,142) {$P(S{=}s\mid g,o)$\\$\le b^{P}_{g}$};
+\draw[bdark,line width=0.6pt] (208,122)--(208,114) (276,122)--(276,114) (351,122)--(351,114) (196,114)--(351,114);
+\draw[flow] (196,114) -- (196,104); \draw[flow] (281,114) -- (281,104);
+\node[note,anchor=west] at (198,108.5) {linear rows};\node[note,anchor=west] at (283,108.5) {exact checks};
+\draw[mod] (176,8) rectangle (244,104); \step{176}{104}{8}\node[hd] at (187,101.5) {Policy};\node[hd] at (187,95) {optimization};
+\node[chip] at (186,80) {X};\node[chip] at (199,80) {R$_u$};\node[chip] at (214,80) {D$_u$};\node[chip] at (231,80) {LP$_u$};
+\node[tx] at (180,66) {LP per option:\\$\mathbf{x}\in[0,1]^{|G|\times|\mathcal{O}|}$};
+\draw[mod] (252,8) rectangle (320,104); \step{252}{104}{9}\node[hd] at (263,101.5) {Joint};\node[hd] at (263,95) {certification};
+\node[tx] at (256,80) {final executed\\channel $\hat{\mathbf{x}}$;\\every candidate,\\exact arithmetic};
+\draw[mod] (328,8) rectangle (386,104); \step{328}{104}{10}\node[hd] at (340,101.5) {Policy};\node[hd] at (340,95) {selection};
+\node[tx] at (332,80) {max $\mathbb{E}[U]$\\on $\mathcal{F}_t$};
+\draw[opt] (333,16) rectangle (381,34); \node[note] at (357,25) {OPD (optional)};
+\draw[flow] (244,40) -- node[above,font=\tiny]{$\mathcal{A}_t$} (252,40);
+\draw[flow] (320,40) -- node[above,font=\tiny]{$\mathcal{F}_t$} (328,40);
+\draw[flow] (279,188) -- (279,174);
+%% ================= RIGHT: enforcement and auditing =================
+\draw[panel] (400,0) rectangle (510,250); \node[ptitle,align=center] at (455,238) {Enforcement\\and Auditing};
+\draw[mod] (406,190) rectangle (504,222); \step{406}{222}{11}\node[hd] at (418,219) {Disclosure reservation};\node[tx] at (410,207) {reserve $(r_t,a^\star,o_t)$};
+\draw[mod] (406,150) rectangle (504,182); \step{406}{182}{12}\node[hd] at (418,179) {Authorization re-check};\node[tx] at (410,167) {policy version $\varsigma$};
+\draw[mod] (406,98) rectangle (504,142); \step{406}{142}{13}\node[hd] at (418,139) {Transactional delivery};
+\node[chip,minimum width=36pt] at (430,116) {commit};\node[chip,minimum width=36pt] at (480,116) {cancel: X};
+\node[note] at (455,104) {fallback is part of $\hat{\mathbf{x}}$};
+\draw[mod] (406,56) rectangle (504,90); \step{406}{90}{14}\node[hd] at (418,87) {Receipts};\node[tx] at (410,75) {$c_k=h(c_{k-1}\Vert r_k)$};
+\spr{424}{26}{auditor.png}{26}
+\node[tx] at (440,40) {\textbf{Independent}\\\textbf{auditor}\\PASS / VIOLATION /\\INSUFFICIENT /\\EVIDENCE\_INVALID};
+\draw[flow] (455,190) -- (455,182); \draw[flow] (455,150) -- (455,142); \draw[flow] (455,98) -- (455,90); \draw[aud] (455,56) -- (455,48);
+% links middle <-> right
+\draw[flow] (386,56) -- (394,56) -- node[left,font=\tiny,pos=0.85]{$a^\star$} (394,206) -- (406,206);
+\draw[back] (406,120) -- (398,120) -- (398,246) -- node[above,font=\tiny,pos=0.45]{executed channel written back} (346,246) -- (346,232);
 \end{tikzpicture}
 \end{document}
