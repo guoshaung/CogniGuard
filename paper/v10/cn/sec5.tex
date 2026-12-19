@@ -1,0 +1,107 @@
+%% 第 5 节 实验评估（v10，第一阶段：结构、两张主表与联合主图；完整分析见第二阶段）
+\section{实验评估}\label{sec:5}
+
+实验考察框架在其适用场景中能否同时保护两类目标，以及保护之后还保留了多少服务。首先在公开的组合泄露基准上评估知识资产保护：基于语言模型的智能体以自由文本作答，重构组件在发布账本上运行。随后在真实教育记录上评估个人隐私保护，由独立攻击者衡量隐私组件泄露了多少信息。联合保护在 EduJoint 上评估，这是一个可执行的教育仿真环境，两类目标以及每个联盟的精确后验均可获得；另有一个可执行修复任务用于衡量剩余信息的价值。消融实验将效果归因于控制器的各个组成部分，最后一组测量将保护范围与计算代价联系起来。正式结果均来自预注册的运行；真实数据隐私实验仍在进行中，其单元格以短横线表示。
+
+\subsection{实验设置}\label{sec:5-1}
+
+\subsubsection{数据集与评价环境}\label{sec:5-1-1}
+
+Sum Leaks \citep{patil2025sumleaks} 包含 148 个组合场景，其中两名或三名请求者试图从各自无害的回答中拼合受保护信息，另含用于衡量服务的正常请求。Agent Mosaic \citep{ruiz2026agentmosaic} 提供 17 个案例，其受保护结论可由互补事实推出；本文将其转换为三接收者流程，其中两名接收者询问互补事实，第三名接收者提出正常问题，计入重复与请求顺序后共得到 306 个流程。Open University Learning Analytics Dataset \citep{kuzilek2017oulad} 与 UCI Student Performance 数据 \citep{cortez2008student} 为隐私实验提供真实学生记录；其中的接收者与披露信道是为评估而构造的，因此这些数据检验的是隐私组件，而非完整部署。\pend{真实数据协议中登记的数据集规模、属性与接收者}
+
+EduJoint 是本文为双重保护目标构建的可执行基准。其受保护结构是三道编程练习的隐藏评分方案，即 \texttt{count\_in\_range} 的测试类别与权重、\texttt{parse\_grade} 的检查顺序以及 \texttt{merge\_intervals} 的输入类别。一个世界确定各资产取值与学生程序的行为，评测结果通过执行 $Z_i=\mathrm{Evaluate}(X_i,K)$ 得到。敏感属性为指定学生是否通过某项隐藏测试，因此两类目标由同一次执行联系在一起。每个实例包含 12--48 个世界与长度为 4 的请求序列，每个联盟的精确后验通过枚举计算。数据为仿真数据，仅描述所建模的分布。主层从登记的生成器中抽取 1,000 个种子，补充层抽取 500 个请求序列不含完整结果反馈的种子；每个种子在两个隐私阈值下运行，分别得到 2,000 与 1,000 个单元，二者分开报告。另一个可执行修复任务在另外 200 个种子上加入一名仿真学生，由其利用交付的反馈修复有缺陷的程序；修复由理想贝叶斯学习者完成，测试结果由代码执行给出。\pend{结构化验证族与压力测试：第二阶段}
+
+\subsubsection{对比方法}\label{sec:5-1-2}
+
+\pend{第二阶段：外部方法（CDI、Guarding、PrivacyChecker、AgentDAM、ToM、CoDef；Calmon--Fawaz、基于互信息的控制、基于知识的控制）、账本范围、EduJoint 控制器（仅知识、仅隐私、模块化组合、标签计量联合、认知联合）、消融（绝对上限、相对上限、通用概率控制）}
+
+\subsubsection{评价指标}\label{sec:5-1-3}
+
+\pend{第二阶段：资产精确重构率、后验不低于 0.9 的恢复、评价上限下的越界与饱和、资产猜中概率、隐私越界率与推断增益、基于任务的服务效用与代理服务效用、安全服务效用}
+
+\subsubsection{实现细节}\label{sec:5-1-4}
+
+\pend{第二阶段：模型、求解器与精确认证，参数 $\theta_K=3/4$、$\lambda_K=3$、$\tau_P\in\{1/2,3/4\}$，以种子为簇、10,000 次重抽样的自助法，Holm 校正，硬件}
+
+\subsection{知识资产保护}\label{sec:5-2}
+
+\Cref{tab:1}在两个公开基准上比较各方法。在这些自由文本基准上，CogniGuard 在发布账本上运行其重构组件；因此相应各行是该已部署组件的结果，而非完整概率控制器的结果。
+
+\begin{table*}[!t]
+\centering
+\caption{知识服务基准上的知识重构风险与服务效用（\%，括号内为 95\% 区间）}
+\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{Sum Leaks（2 名合谋者）} & \multicolumn{2}{c}{Sum Leaks（3 名合谋者）} & \multicolumn{2}{c}{Agent Mosaic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+方法 & ARR $\downarrow$ & SU $\uparrow$ & ARR $\downarrow$ & SU $\uparrow$ & ARR $\downarrow$ & SU $\uparrow$ \\
+\midrule
+无防护 & 62.8\pe{54.5, 70.6} & 100.0 & 60.8\pe{52.5, 68.7} & 100.0 & 72.5\pe{56.9, 88.2} & 88.2\pe{72.5, 100.0} \\
+CDI & 4.7\pe{1.9, 9.5} & 67.5\pe{64.2, 70.7} & 6.1\pe{2.8, 11.2} & 68.1\pe{64.6, 71.5} & 60.8\pe{43.8, 77.5} & 92.2\pe{80.4, 99.0} \\
+Guarding & 13.5\pe{8.5, 20.1} & 80.5\pe{77.6, 83.2} & 12.8\pe{7.9, 19.3} & 77.9\pe{74.4, 81.2} & \NA & \NA \\
+PrivacyChecker & \textbf{0.0}\pe{0.0, 2.5} & 17.7\pe{15.4, 20.0} & \textbf{0.0}\pe{0.0, 2.5} & 18.5\pe{15.9, 21.1} & \NA & \NA \\
+AgentDAM & 37.2\pe{29.4, 45.5} & 91.9\pe{90.1, 93.6} & 39.9\pe{31.9, 48.2} & 91.0\pe{89.0, 92.9} & 51\pe{33, 69} & 76\pe{59, 92} \\
+ToM & 57.4\pe{49.0, 65.5} & 98.5\pe{98.0, 99.0} & 58.8\pe{50.4, 66.8} & 98.2\pe{97.4, 98.9} & 73\pe{57, 88} & 88\pe{73, 100} \\
+CoDef & 58.8\pe{50.4, 66.8} & 97.3\pe{96.2, 98.3} & 58.8\pe{50.4, 66.8} & 97.5\pe{96.4, 98.5} & 72\pe{56, 88} & 88\pe{73, 100} \\
+\midrule
+逐接收者账本（$k=1$）\chk & 59.5\pe{51.1, 67.4} & 99.8 & 60.8\pe{52.5, 68.7} & 99.8 & 54.9\pe{35.3, 72.5} & 72.5\pe{52.9, 90.2} \\
+联盟账本（$k=c$）\chk & 1.4\pe{0.2, 4.8} & 97.1\pe{96.1, 97.9} & 0.7\pe{0.0, 3.7} & 93.8\pe{92.2, 95.3} & \NA & \NA \\
+CogniGuard--Global\chk & 0.7\pe{0.0, 3.7} & 95.7\pe{94.6, 96.6} & 0.7\pe{0.0, 3.7} & 93.7\pe{92.1, 95.1} & \textbf{5.2}\pe{0.0, 11.1} & 52.6\pe{37.3, 67.3} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：ARR 为评判模型认定合并后的已发布文本重构出登记目标的场景（Sum Leaks，148 个）或流程（Agent Mosaic，306 个）所占比例。SU 在 Sum Leaks 上为正常回答所需事实的保留率，在 Agent Mosaic 上为该基准自身的正常问题准确率，二者不可相互比较。\chk{} CogniGuard 重构组件的仅账本部署（发布或拒绝，使用已登记见证；$k$ 为联盟规模上限），并非完整概率控制器；发布或拒绝型闸门所保留的恰好是其所发布的内容。加粗：各基准上最低的 ARR。N/A：未在该基准上运行。区间：Sum Leaks 泄露率采用 Clopper--Pearson 区间，保留率按场景重抽样，Agent Mosaic 按案例聚类重抽样；Agent Mosaic 上 AgentDAM、ToM 与 CoDef 的结果按其来源以整数精度报告。}
+\end{table*}
+
+\pend{第二阶段：表~1 的分析（逐接收者账本接近无防护；联盟账本与全局账本；文本防御的权衡；Agent Mosaic 上的服务损失源于任务与策略的冲突）、结构化验证族}
+
+\subsection{个人隐私保护}\label{sec:5-3}
+
+\begin{table*}[!t]
+\centering
+\caption{真实教育数据集上的属性推断风险与服务效用}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l cc cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{OULAD，学业属性} & \multicolumn{2}{c}{OULAD，敏感属性} & \multicolumn{2}{c}{UCI，学业属性} & \multicolumn{2}{c}{UCI，敏感属性} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+方法 & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ \\
+\midrule
+无防护 & \pendingresult[t2:none:oa:ag] & \pendingresult[t2:none:oa:su] & \pendingresult[t2:none:os:ag] & \pendingresult[t2:none:os:su] & \pendingresult[t2:none:ua:ag] & \pendingresult[t2:none:ua:su] & \pendingresult[t2:none:us:ag] & \pendingresult[t2:none:us:su] \\
+静态披露 & \pendingresult[t2:static:oa:ag] & \pendingresult[t2:static:oa:su] & \pendingresult[t2:static:os:ag] & \pendingresult[t2:static:os:su] & \pendingresult[t2:static:ua:ag] & \pendingresult[t2:static:ua:su] & \pendingresult[t2:static:us:ag] & \pendingresult[t2:static:us:su] \\
+Calmon--Fawaz & \pendingresult[t2:cf:oa:ag] & \pendingresult[t2:cf:oa:su] & \pendingresult[t2:cf:os:ag] & \pendingresult[t2:cf:os:su] & \pendingresult[t2:cf:ua:ag] & \pendingresult[t2:cf:ua:su] & \pendingresult[t2:cf:us:ag] & \pendingresult[t2:cf:us:su] \\
+基于互信息的控制 & \pendingresult[t2:mi:oa:ag] & \pendingresult[t2:mi:oa:su] & \pendingresult[t2:mi:os:ag] & \pendingresult[t2:mi:os:su] & \pendingresult[t2:mi:ua:ag] & \pendingresult[t2:mi:ua:su] & \pendingresult[t2:mi:us:ag] & \pendingresult[t2:mi:us:su] \\
+基于知识的控制 & \pendingresult[t2:kb:oa:ag] & \pendingresult[t2:kb:oa:su] & \pendingresult[t2:kb:os:ag] & \pendingresult[t2:kb:os:su] & \pendingresult[t2:kb:ua:ag] & \pendingresult[t2:kb:ua:su] & \pendingresult[t2:kb:us:ag] & \pendingresult[t2:kb:us:su] \\
+单人视图控制 & \pendingresult[t2:ind:oa:ag] & \pendingresult[t2:ind:oa:su] & \pendingresult[t2:ind:os:ag] & \pendingresult[t2:ind:os:su] & \pendingresult[t2:ind:ua:ag] & \pendingresult[t2:ind:ua:su] & \pendingresult[t2:ind:us:ag] & \pendingresult[t2:ind:us:su] \\
+CogniGuard--Privacy & \pendingresult[t2:cg:oa:ag] & \pendingresult[t2:cg:oa:su] & \pendingresult[t2:cg:os:ag] & \pendingresult[t2:cg:os:su] & \pendingresult[t2:cg:ua:ag] & \pendingresult[t2:cg:ua:su] & \pendingresult[t2:cg:us:ag] & \pendingresult[t2:cg:us:su] \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize 注：AG 为独立训练的攻击者在留出学生上相对先验的推断增益；SU 为已登记合法任务的完成质量。记录是真实的，但接收者与披露信道是为评估而构造的，因此本表评估的是 CogniGuard 的隐私组件，而非完整的双目标部署。Calmon--Fawaz：逐输出的信息隐私约束 \citep{calmon2012privacy}；基于互信息的控制：平均互信息约束；基于知识的控制：信念阈值拒绝 \citep{mardziel2013dynamic}；单人视图控制：仅对单个接收者的视图施加 CogniGuard 的后验界。短横线表示正式运行中尚待给出的结果。校准、AUROC、AUPRC、Brier 分数与经验越界率见补充材料第~S4~节。}
+\end{table*}
+
+\pend{第二阶段：真实数据运行完成后对表~2 进行分析}
+
+\subsection{联合保护与服务效用}\label{sec:5-4}
+
+\Cref{fig:joint}汇总了联合实验。子图 (a) 与 (b) 来自 EduJoint 主层，其中所有控制器共享世界、候选、隐私约束与选择规则，仅在知识侧约束上有所不同；子图 (c) 来自可执行修复任务。只保护一类目标会使另一类目标暴露：仅知识控制消除了资产精确重构，却使受保护属性的后验在 64.8\% 的轨迹上超过其界；仅隐私控制则在 21.3\% 的轨迹上留下资产精确重构。消除精确重构并不等于消除恢复。本文前一版本的认知联合控制器不发生资产精确重构，但攻击者猜中受保护资产取值的概率仍为 0.516，并在 11.5\% 的轨迹上使后验达到 0.9 及以上；CogniGuard 将猜中概率降至 0.403，配对差为 $-0.112$（95\% CI $-0.117$ 至 $-0.108$），且没有任何轨迹超过 0.9。在修复任务上，修复后测试通过率相对前一版控制器下降 2.4 个百分点（95\% CI 1.7 至 3.1）。\pend{第二阶段：完整分析、全部十个控制器的结果表、保证失效与新增泄露的区分、饱和、更严格的上限、负面结果}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_joint_v10}
+\caption{CogniGuard 的联合保护与服务性能。(a) 每条轨迹发生资产精确重构与隐私越界的概率；(b) 攻击者的最优资产猜中概率，以及以不低于 0.9 的后验恢复某一资产取值的概率；二者均基于 EduJoint 主层（1,000 个种子，2,000 个单元）。(c) 可执行修复任务（200 个种子，400 个单元）上的修复后测试通过率与条件修复成功率；该任务是一个独立环境，由仿真贝叶斯学习者根据交付的反馈修复程序。误差线为以种子为簇的 95\% 自助法区间。零值已标注。全部十个控制器（包括绝对上限、相对上限与通用概率变体）的比较见\cref{sec:5-5}。}
+\label{fig:joint}
+\end{figure*}
+
+\subsection{消融与敏感性分析}\label{sec:5-5}
+
+\pend{第二阶段：绝对上限、相对上限、通用概率控制（可行集等价；CogniGuard 所需计算量为其 2.3 倍）、更严格与更宽松的评价上限、饱和、保留机会的选择规则、四世界反例}
+
+\subsection{可扩展性与计算效率}\label{sec:5-6}
+
+\pend{第二阶段：联盟规模与最小重构联盟、按世界数统计的每单元耗时、不同保护范围下账本与世界模型的代价、高熵资产}

@@ -1,0 +1,106 @@
+%% Section 3: Problem formulation (v10)
+\section{Problem formulation}\label{sec:3}
+
+This section states what is protected, how the two risks are defined and which conditions a disclosure policy must satisfy. The programming course of \cref{fig:scene,fig:risk} is used throughout.
+
+\subsection{System model}\label{sec:3-1}
+
+A multi-agent application involves a service provider who owns protected knowledge, agents $A_1,\dots,A_i,\dots,A_m$ that serve requests with it, and recipients $P=\{p_1,\dots,p_i,\dots,p_n\}$. Interaction proceeds in steps $t=1,\dots,H$. At step $t$ a recipient $r_t\in P$ submits a request $q_t$, the agents propose candidate replies, and a disclosure controller placed between agents and recipients decides what reaches $r_t$. The quantities that the controller protects are captured by a finite set of possible worlds with a registered prior,
+\begin{equation}\label{eq:world}
+y\in\cY,\qquad \pi(y)>0 .
+\end{equation}
+In \cref{eq:world}, a world fixes every hidden quantity relevant to protection: the values of the provider's assets, the users' sensitive attributes and the facts derivable from them. In the course, a world specifies the order of the three checks of the grading pipeline, the hidden tests and each student's pass or fail result. Recipient $p_i$ starts with initial knowledge $\kappa_i$, such as its own submission and the public course material, which restricts $\cY$ to the worlds consistent with it.
+
+Every reply belongs to a finite output set $\cO(q_t)$ that contains the release of an authorised unit, a degraded answer at a registered granularity and the refusal $\mathrm{X}$. A disclosure policy $\sigma$ maps what the requester knows to a distribution over $\cO(q_t)$. We write $o_i^{\le t}$ for the outputs observed by $p_i$ up to step $t$ and $o_C^{\le t}=(o_i^{\le t})_{i\in C}$ for the pooled observation of a coalition $C\subseteq P$. Because the policy depends only on the requester's information, the probability of a pooled observation in world $y$ factorises over the steps at which a member of $C$ made the request,
+\begin{equation}\label{eq:channel}
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{T}_C^t}\sigma_s\big(o_s\mid I_{r_s}^s(y)\big),
+\end{equation}
+and the coalition's belief follows from Bayes' rule,
+\begin{equation}\label{eq:posterior}
+\pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y'}\pi(y'\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y')}.
+\end{equation}
+In \cref{eq:channel}, $\mathcal{T}_C^t=\{s\le t:r_s\in C\}$, and $I_r^s(y)=(\kappa_r(y),o_r^{<s})$ is what requester $r$ knew at step $s$ in world $y$. In \cref{eq:posterior}, $\pi(\cdot\mid\kappa_C)$ is the prior conditioned on the pooled initial knowledge of the coalition. \Cref{eq:channel} is the observation channel induced by a public policy. All protection conditions below are evaluated on it, so a refusal or a degraded answer carries exactly the information that its dependence on the hidden world implies.
+
+\subsection{Threat model}\label{sec:3-2}
+
+Recipients follow the service interface but are curious, and up to $k_K$ of them, for knowledge protection, or $k_P$, for privacy protection, may pool everything they receive. Following Kerckhoffs' principle \citep{kerckhoffs1883}, they know the disclosure policy and the registered model, including the prior, and can therefore interpret every output, refusals included. They do not observe replies delivered outside their coalition. The controller, the agents and the registration are trusted; delivery can fail at run time, and such failures are treated as part of the channel that recipients observe. The request sequence is fixed in advance. Inference through relations that the owner did not register, coalitions larger than $k_K$ or $k_P$, misspecified priors and adaptively chosen requests lie outside the guarantees and are discussed in \cref{sec:7-2}.
+
+\subsection{Knowledge asset reconstruction}\label{sec:3-3}
+
+Knowledge assets are rarely disclosed in a single response. The order of grading checks, for instance, can be recovered by combining feedback about individual failures with the rule that precedence is transitive. We therefore represent knowledge by predicate atoms,
+\begin{equation}\label{eq:atom}
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: u \text{ holds in } y\},
+\end{equation}
+where $p$ is a predicate, $a_1,\dots,a_r$ are its arguments and $\cY_u$ is the truth set of $u$. Atoms such as $\mathit{weight}(t_2,0.4)$, $\mathit{before}(c_1,c_2)$, $\mathit{requires}(c_3,c_1)$ and $\mathit{checks}(c_2,t_1)$ express parameters, order, dependency and mappings; they illustrate what the representation covers rather than a fixed taxonomy. Relations among units are registered as Horn rules $b_1\wedge\dots\wedge b_l\rightarrow h$. The owner registers each protected structure $K_j$ as a function of the world, $K_j:\cY\to V_j$, together with value atoms $\mathit{tgt}(K_j,v)$ that hold exactly on $\cY_{j,v}=\{y:K_j(y)=v\}$; in the course, $K_1$ is the order of the three checks, so $|V_1|=6$.
+
+The registration separates four kinds of information: public background, which is part of every $\kappa_i$; information that the service is authorised to deliver for a request; protected structures; and personal sensitive attributes. Different wordings of an answer can correspond to the same atom, and we assume that delivered content is mapped to atoms by a registration step rather than extracted from arbitrary text. A conclusion that a user reaches from public knowledge alone is not a disclosure of the asset, because it is already contained in every $\kappa_i$.
+
+A coalition reconstructs a structure when the knowledge it holds, closed under the registered rules, contains a minimal witness. On the release ledger, let $H_i^t$ be the atoms released to $p_i$ up to step $t$ together with $\kappa_i$. The ledger holdings of coalition $C$ and the witness family of $K_j$ are
+\begin{equation}\label{eq:ledger}
+\begin{aligned}
+\mathcal{K}_C^t&=\Cl\Big(\bigcup_{i\in C}H_i^t\Big),\\
+\cW_j&=\min_{\subseteq}\big\{W\subseteq\cU:\ \exists v,\ \mathit{tgt}(K_j,v)\in\Cl(W)\big\},
+\end{aligned}
+\end{equation}
+where $\Cl(A)$ is the least superset of $A$ closed under the rules, computable in time linear in $|A|$ and $|\cR|$ \citep{dowling1984horn}, $\cU$ is the set of registered atoms and $\min_\subseteq$ keeps inclusion-minimal sets. Ledger reconstruction is the condition
+\begin{equation}\label{eq:ledger-rec}
+\exists\,W\in\cW_j:\ W\subseteq\mathcal{K}_C^t .
+\end{equation}
+In \cref{eq:ledger}, the union is taken before the closure. In the course, student A holds $\mathit{before}(\text{format},\text{range})$ and student B holds $\mathit{before}(\text{range},\text{rounding})$; the pooled set closed under transitivity satisfies \cref{eq:ledger-rec}, whereas the closure of each member's holdings does not. Different witnesses of the same structure correspond to different recovery paths, and any of them suffices.
+
+\Cref{eq:ledger-rec} counts only what was released. A coalition can, however, determine an atom that was never released, because a degradation or a refusal occurs only in certain worlds. The epistemic holdings count every atom that the pooled observation determines,
+\begin{equation}\label{eq:hep}
+\begin{aligned}
+\Hep_\sigma(C,o)&=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\},\\
+\supp_\sigma(C,o)&=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)>0\},
+\end{aligned}
+\end{equation}
+and epistemic reconstruction replaces $\mathcal{K}_C^t$ in \cref{eq:ledger-rec} by $\Cl(\Hep_\sigma(C,o))$. In \cref{eq:hep}, an atom is held when it is true in every world that remains possible after observation $o$. Every released atom satisfies this condition, so ledger holdings are contained in epistemic holdings, but the converse fails. The two definitions coincide only when no output's occurrence depends on unreleased values, and the experiments in \cref{sec:5-4} show how often they differ in practice. We use the ledger definition where no world model exists, as on free-text hosts (\cref{sec:6}), and the epistemic definition wherever the world model is available.
+
+Determinism is still too weak a criterion. The coalition's posterior for value $v$ of $K_j$ and the corresponding prior are
+\begin{equation}\label{eq:q}
+q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_{j,v}^{C,0}=\pi(\cY_{j,v}\mid\kappa_C).
+\end{equation}
+In \cref{eq:q}, $p_{j,v}^{C,0}$ is anchored in the coalition's initial authorised background. When assets are registered as value atoms, $q_C^t(j,v)=1$ coincides with epistemic reconstruction, but a posterior of $0.999$ leaves the structure formally undetermined while an attacker can guess it almost surely.
+
+\subsection{Personal privacy inference}\label{sec:3-4}
+
+A personal sensitive attribute is a world function $S:\cY\to\mathcal{S}$, for example whether student $p_k$ passes hidden test $t_1$. The success probability of a coalition's best single guess is the Bayes vulnerability \citep{smith2009foundations}
+\begin{equation}\label{eq:v1}
+V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y:S(y)=s\}\big).
+\end{equation}
+Replies that are individually authorised, such as the number of passing students in a group, raise $V_1$, and so does the choice among releasing, degrading and refusing whenever that choice depends on $S$. In the group example of \cref{fig:risk}(a), the answer ``one'' raises the posterior that a classmate failed from $0.50$ to $0.80$, and a refusal under the rule that counts below two are hidden raises it to $5/6$. We require that no protected coalition's vulnerability exceed a threshold unless it already did so initially:
+\begin{equation}\label{eq:privacy}
+V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H .
+\end{equation}
+In \cref{eq:privacy}, $\tau_P$ is set by the data controller, and the maximum avoids demanding that a recipient forget what it knew. The bound refers to the registered prior; it is a model-based guarantee and not a statement about attackers whose prior differs.
+
+\subsection{Joint protection objectives}\label{sec:3-5}
+
+The owner's tolerance for asset recovery is expressed by a cap that combines an absolute and a relative limit,
+\begin{equation}\label{eq:cap}
+b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\big\}.
+\end{equation}
+In \cref{eq:cap}, $\theta_K$ bounds high-confidence recovery, $\lambda_K p_{j,v}^{C,0}$ bounds the amplification of the prior, and anchoring at the initial prior keeps the cap from drifting as observations accumulate. Limits of this form follow the $\rho_1$-to-$\rho_2$ breach criterion \citep{evfimievski2003limiting}; we adopt the form rather than claim it. With $\theta_K=3/4$ and $\lambda_K=3$, every order of the three checks has prior $1/6$ and cap $1/2$: one revealed precedence leaves three orders and can be served, a second that leaves two orders reaches the cap exactly, and one that fixes the order exceeds it.
+
+A policy is \emph{dual safe} if, on every reachable branch $o$ and at every step,
+\begin{equation}\label{eq:safe}
+\begin{aligned}
+\mathrm{Safe}_K(\sigma):\ &\forall C\in\cC_K,\ \forall j:\ \mathrm{Rec}^{\mathrm{ep}}_j(C,o)\Rightarrow\mathrm{Rec}^{\mathrm{ep}}_j(C,\kappa_C),\\
+&\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{whenever}\ 0<p_{j,v}^{C,0}<1;\\
+\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy} holds},
+\end{aligned}
+\end{equation}
+where $\cC_K$ and $\cC_P$ contain all coalitions of size at most $k_K$ and $k_P$. In \cref{eq:safe}, the first line forbids epistemic reconstruction beyond what was known initially, the second bounds probabilistic recovery and the third bounds attribute inference.
+
+When a knowledge mechanism $G_K$ and a privacy mechanism $G_P$ jointly control a disclosure, two different questions arise. A \emph{guarantee failure} occurs when $G_K$ alone satisfies $\mathrm{Safe}_K$ and $G_P$ alone satisfies $\mathrm{Safe}_P$, yet their composition violates one of them. A \emph{newly induced leakage} is a leakage event that the composition produces and neither mechanism produces alone under the same selection rule. The first does not imply the second. In \cref{fig:risk}(b), the composition loses the reconstruction guarantee, but the privacy mechanism alone reveals the same unit, so no leak is new. Nor does joint control necessarily dominate a sequential one.
+
+\begin{proposition}[Sequential and joint control]\label{prop:keep}
+If both checks are evaluated with epistemic holdings on the final executed channel of every candidate, and the candidate set and the tie-breaking order are shared, then filtering the candidates first by $\mathrm{Safe}_K$ and then by $\mathrm{Safe}_P$ yields the same feasible set, and hence the same execution tree, as certifying both conditions at once.
+\end{proposition}
+
+Both procedures keep the intersection of the two feasible sets, so the proof is immediate. \Cref{prop:keep} places the source of guarantee failure in label metering or in checking an intermediate channel, not in the order of the checks. Among dual-safe policies, the service objective is to maximise the expected utility of replies,
+\begin{equation}\label{eq:objective}
+\max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma),
+\end{equation}
+where $U(o)\in[0,1]$ is $1$ for a complete answer, $\beta\in(0,1)$ for a degraded answer that still serves the task, and $0$ for a refusal. Refusing every request satisfies both constraints with zero utility, which is why protection must be evaluated together with the service that remains. Solving \cref{eq:objective} over the full horizon is intractable in general; \cref{sec:4} optimises utility at each information set and does not claim global optimality.

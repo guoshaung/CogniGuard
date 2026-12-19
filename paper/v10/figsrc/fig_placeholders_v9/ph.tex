@@ -1,0 +1,24 @@
+%% Placeholders at final size for figures that depend on the confirmatory run (no data drawn).
+\documentclass[border=1pt,multi=tikzpicture]{standalone}
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}\usepackage{tikz}
+\definecolor{bdark}{HTML}{1F3B63}\definecolor{bsoft}{HTML}{A9C1DF}\definecolor{pend}{HTML}{B03A2E}
+\newcommand{\axes}[5]{% x0 width height xlabel ylabel
+ \draw[bdark,line width=0.6pt,->] (#1,0) -- (#1+#2,0); \draw[bdark,line width=0.6pt,->] (#1,0) -- (#1,#3);
+ \node[font=\scriptsize,anchor=north] at (#1+#2/2,-4) {#4};
+ \node[font=\scriptsize,anchor=south,rotate=90] at (#1-4,#3/2) {#5};
+ \draw[bsoft,dashed,line width=0.5pt] (#1+6,6) rectangle (#1+#2-6,#3-6);}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\axes{18}{225}{120}{Asset risk: violation or saturation (\%)}{Task-based service (SU-task)}
+\node[font=\scriptsize,text=pend,align=center] at (130,60) {Placeholder at final size\\one marker per controller of Table 3\\(point estimate with 95\% interval bars)\\drawn from the confirmatory run; no data};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\axes{18}{105}{110}{Worlds (log scale)}{Decision time (ms, log)}
+\node[font=\scriptsize,anchor=south west] at (14,116) {(a)};
+\node[font=\tiny,text=pend,align=center] at (70,55) {ledger check vs\\CogniGuard,\\structured families;\\no data};
+\axes{148}{105}{110}{Concepts $n$ in ORDER($n$)}{Service rate}
+\node[font=\scriptsize,anchor=south west] at (144,116) {(b)};
+\node[font=\tiny,text=pend,align=center] at (200,55) {per controller;\\no data};
+\end{tikzpicture}
+\end{document}

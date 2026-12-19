@@ -1,0 +1,14 @@
+%% 第 2 节 相关工作（v10）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体应用}\label{sec:2-1}
+
+CAMEL、AutoGen、MetaGPT 和 ChatDev 等框架表明，承担不同角色的语言模型智能体可以通过对话相互协调，完成单一模型难以处理的任务 \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}；此后的综述梳理了这类系统在各领域中的应用 \citep{guo2024survey}。教育是最活跃的领域之一：课堂系统编排教师、助教和同学智能体来讲授完整课程 \citep{yu2026maic,openmaicSoftware}，辅导智能体在给出作业提示的同时，尽量不向带有对抗意图的学生泄露答案 \citep{zhao2026tutor}。在企业场景中，检索增强的智能体依据部门知识库和文档回答员工的问题 \citep{yuxiSoftware}。在医疗领域，由医生、患者和检测智能体构成的模拟环境再现了逐步披露信息的问诊过程 \citep{almansoori2025medagentsim}。这些应用具有一个共同模式，这也是本文的出发点：智能体代表服务提供者行事，而提供者的知识构成了服务的价值；智能体在多个会话中为大量用户服务，并处理这些用户的个人信息。面向智能体系统的风险分析因此把跨主体的信息流动和用户之间的合谋列为核心问题 \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}，但并未回答应用应当如何逐条回复地决定可以披露什么。
+
+\subsection{知识资产保护与重构}\label{sec:2-2}
+
+语言模型及其周边系统会以多种方式泄露受保护内容：训练数据可以被提取 \citep{carlini2021extracting}，检索语料会通过回答泄露 \citep{zeng2024goodbad}，受保护的系统提示词可以通过提取攻击恢复 \citep{zhang2024extraction}，智能体在多步任务中也会违背情境规范披露信息 \citep{shao2024privacylens}。现有防御大多作用于单条回答或单个智能体：依据隐私规范指导或检查智能体 \citep{wen2026cdi,wang2025privacyinaction}，对智能体可见的数据进行最小化或抽象化 \citep{zharmagambetov2025agentdam,bagdasarian2024airgap,abdelnabi2026firewalls}，用能力标签约束数据流 \citep{debenedetti2025camel}，或者在运行时借助经过验证的证据和防篡改账本来调解信息放行 \citep{ocelot2026}。单靠输出过滤是有局限的：当用户能够逆转变换时，语义审查无法同时做到有用与完备 \citep{glukhov2023censorship}。组合式攻击揭示了这些防御与多用户服务之间的差距。Sum Leaks 和 Agent Mosaic 构造了若干场景，其中单独无害的回答可以拼合出受保护的结论，并表明基于内容或表面意图的防御会放过大多数此类组合 \citep{patil2025sumleaks,ruiz2026agentmosaic}。这一底层问题早先在数据库领域以推断问题的形式得到研究，包括受保护数据经由逻辑和统计信道从允许的回答中被推出的途径 \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}、针对已发布视图并集的合谋检查 \citep{deutsch2005privacy}，以及针对合谋用户的逐记录查询配额 \citep{woodruff2004private}。对群体合并观察后所能推出内容的推理，对应于认知逻辑中的分布式知识 \citep{fagin1995reasoning}；已登记规则的推论则可以通过 Horn 闭包计算 \citep{dowling1984horn}。CogniGuard 建立在这些成熟工具之上，其新增之处在于把它们用于组合控制器实际执行的观察信道，在该信道上，降级和拒绝所携带的知识同样必须计入。
+
+\subsection{隐私推断与披露控制}\label{sec:2-3}
+
+属性推断通常以观察者信念的变化程度来量化。贝叶斯脆弱性衡量最优单次猜测的成功率 \citep{smith2009foundations}，逐点最大泄露界定单个结果所揭示的信息 \citep{saeidian2023pml}，面向统计推断的隐私保护则设计随机映射，在失真预算下限制平均泄露或最大泄露 \citep{calmon2012privacy}。后验与先验之比是差分隐私和 Pufferfish 框架语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}，不过差分隐私保护的是个体是否参与，而不是某个已知个体的属性。$\rho_1$-to-$\rho_2$ 泄露判据结合了对后验信念的绝对限制与相对限制 \citep{evfimievski2003limiting}，基于知识的策略则对查询回答施加信念阈值 \citep{mardziel2013dynamic}。另一条研究路线关注是否回答的决策。受控查询评估在已知策略下决定回答、拒绝还是撒谎，以确保秘密永远不被推出 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}；可模拟审计表明，除非决策只依赖攻击者已经知道的信息，否则拒绝本身就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}；当匿名化算法为攻击者所知时，也会出现类似效应 \citep{wong2007minimality}。在效用方面，抽象化能够在二元放行失效的情况下保留任务价值 \citep{abdelnabi2026firewalls}，智能体基准只有在策略得到遵守时才将任务计为完成 \citep{levy2026stwebagentbench}。这些判据和决策过程构成了本文隐私组件的基础。本文所针对的空白位于两条路线的交汇处：在多智能体应用中，同一条回复同时受到知识资产与个人隐私的约束，接收者会合并各自所得，而每一个决策，包括拒绝，都是一次观察。两条路线都没有刻画两种保护的安全保证在组合后何时仍然成立，也都没有把保护效果与剩余的服务放在一起评估。

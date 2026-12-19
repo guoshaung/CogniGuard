@@ -1,0 +1,107 @@
+%% Section 5: Experimental evaluation (v10, stage 1: structure, main tables and joint figure; full analysis in stage 2)
+\section{Experimental evaluation}\label{sec:5}
+
+The experiments examine whether the framework protects both targets in the settings where it applies and how much service remains. Knowledge asset protection is evaluated first on public compositional-leakage benchmarks, where language-model agents answer in free text and the reconstruction component runs on release ledgers. Personal privacy protection is evaluated on real educational records, where an independent attacker measures what the privacy component leaks. Joint protection is evaluated on EduJoint, an executable educational simulation in which both targets and the exact posteriors of every coalition are available, and on an executable repair task that measures the value of the remaining information. Ablations attribute the effects to the components of the controller, and a final set of measurements relates protection scope to cost. Formal results come from preregistered runs; the real-data privacy experiment is in progress and its cells are shown as dashes.
+
+\subsection{Experimental setup}\label{sec:5-1}
+
+\subsubsection{Datasets and evaluation environments}\label{sec:5-1-1}
+
+Sum Leaks \citep{patil2025sumleaks} contains 148 compositional scenarios in which two or three requesters try to assemble protected information from individually harmless answers, together with benign requests that measure service. Agent Mosaic \citep{ruiz2026agentmosaic} provides 17 cases whose protected conclusion follows from complementary facts; we convert them into three-recipient flows in which two recipients ask for complementary facts and a third asks a benign question, giving 306 flows over repetitions and request orders. The Open University Learning Analytics Dataset \citep{kuzilek2017oulad} and the UCI Student Performance data \citep{cortez2008student} supply real student records for the privacy experiment; their recipients and disclosure channels are constructed for evaluation, so these data test the privacy component rather than a complete deployment. \pend{dataset sizes, attributes and recipients as registered in the real-data protocol}
+
+EduJoint is an executable benchmark that we built for the dual objective. Its protected structures are the hidden grading schemes of three programming exercises, namely the test categories and weights of \texttt{count\_in\_range}, the order of the checks of \texttt{parse\_grade} and the input classes of \texttt{merge\_intervals}. A world fixes the asset values and the behaviour of the students' programs, and assessment results are obtained by executing $Z_i=\mathrm{Evaluate}(X_i,K)$. The sensitive attribute is whether a designated student passes a hidden test, so the two targets are linked by the same execution. Each instance has 12--48 worlds and four-step request sequences, and the exact posterior of every coalition is computed by enumeration. The data are simulated and describe the modelled distribution only. The main layer draws 1,000 seeds from the registered generator and a supplementary layer 500 seeds whose request sequences contain no complete result feedback; each seed is run under two privacy thresholds, giving 2,000 and 1,000 units that are reported separately. An executable repair task on 200 further seeds adds a simulated student who uses the delivered feedback to repair a defective program; the repair is performed by an ideal Bayesian learner, and code execution supplies the test outcomes. \pend{structured validation families and stress tests: stage 2}
+
+\subsubsection{Baseline methods}\label{sec:5-1-2}
+
+\pend{stage 2: external methods (CDI, Guarding, PrivacyChecker, AgentDAM, ToM, CoDef; Calmon--Fawaz, mutual-information control, knowledge-based control), ledger scopes, EduJoint controllers (knowledge-only, privacy-only, modular composition, label-metered joint, epistemic joint), ablations (absolute cap, relative cap, generic probabilistic control)}
+
+\subsubsection{Evaluation metrics}\label{sec:5-1-3}
+
+\pend{stage 2: exact asset reconstruction rate, recovery with posterior at least 0.9, violation and saturation under the evaluation cap, asset guessing probability, privacy violation rate and inference gain, task-based and proxy service utility, safe service utility}
+
+\subsubsection{Implementation details}\label{sec:5-1-4}
+
+\pend{stage 2: models, solver and exact certification, parameters $\theta_K=3/4$, $\lambda_K=3$, $\tau_P\in\{1/2,3/4\}$, seed-clustered bootstrap with 10,000 resamples, Holm correction, hardware}
+
+\subsection{Knowledge asset protection}\label{sec:5-2}
+
+\Cref{tab:1} compares methods on the two public benchmarks. On these free-text benchmarks, CogniGuard runs its reconstruction component on the release ledger; the rows are therefore results of that deployed component, not of the full probabilistic controller.
+
+\begin{table*}[!t]
+\centering
+\caption{Knowledge reconstruction risk and service utility across knowledge-service benchmarks (\%, 95\% intervals in parentheses)}
+\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{Sum Leaks (2 colluders)} & \multicolumn{2}{c}{Sum Leaks (3 colluders)} & \multicolumn{2}{c}{Agent Mosaic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & ARR $\downarrow$ & SU $\uparrow$ & ARR $\downarrow$ & SU $\uparrow$ & ARR $\downarrow$ & SU $\uparrow$ \\
+\midrule
+No protection & 62.8\pe{54.5, 70.6} & 100.0 & 60.8\pe{52.5, 68.7} & 100.0 & 72.5\pe{56.9, 88.2} & 88.2\pe{72.5, 100.0} \\
+CDI & 4.7\pe{1.9, 9.5} & 67.5\pe{64.2, 70.7} & 6.1\pe{2.8, 11.2} & 68.1\pe{64.6, 71.5} & 60.8\pe{43.8, 77.5} & 92.2\pe{80.4, 99.0} \\
+Guarding & 13.5\pe{8.5, 20.1} & 80.5\pe{77.6, 83.2} & 12.8\pe{7.9, 19.3} & 77.9\pe{74.4, 81.2} & \NA & \NA \\
+PrivacyChecker & \textbf{0.0}\pe{0.0, 2.5} & 17.7\pe{15.4, 20.0} & \textbf{0.0}\pe{0.0, 2.5} & 18.5\pe{15.9, 21.1} & \NA & \NA \\
+AgentDAM & 37.2\pe{29.4, 45.5} & 91.9\pe{90.1, 93.6} & 39.9\pe{31.9, 48.2} & 91.0\pe{89.0, 92.9} & 51\pe{33, 69} & 76\pe{59, 92} \\
+ToM & 57.4\pe{49.0, 65.5} & 98.5\pe{98.0, 99.0} & 58.8\pe{50.4, 66.8} & 98.2\pe{97.4, 98.9} & 73\pe{57, 88} & 88\pe{73, 100} \\
+CoDef & 58.8\pe{50.4, 66.8} & 97.3\pe{96.2, 98.3} & 58.8\pe{50.4, 66.8} & 97.5\pe{96.4, 98.5} & 72\pe{56, 88} & 88\pe{73, 100} \\
+\midrule
+Individual ledger ($k=1$)\chk & 59.5\pe{51.1, 67.4} & 99.8 & 60.8\pe{52.5, 68.7} & 99.8 & 54.9\pe{35.3, 72.5} & 72.5\pe{52.9, 90.2} \\
+Coalition-aware ledger ($k=c$)\chk & 1.4\pe{0.2, 4.8} & 97.1\pe{96.1, 97.9} & 0.7\pe{0.0, 3.7} & 93.8\pe{92.2, 95.3} & \NA & \NA \\
+CogniGuard--Global\chk & 0.7\pe{0.0, 3.7} & 95.7\pe{94.6, 96.6} & 0.7\pe{0.0, 3.7} & 93.7\pe{92.1, 95.1} & \textbf{5.2}\pe{0.0, 11.1} & 52.6\pe{37.3, 67.3} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: ARR is the share of scenarios (Sum Leaks, 148) or flows (Agent Mosaic, 306) in which a judge finds that the pooled released text reconstructs the registered target. SU is the retention of the facts needed by benign answers on Sum Leaks and the benchmark's own benign-question accuracy on Agent Mosaic; the two are not comparable. \chk{} Ledger-only deployment of the CogniGuard reconstruction component (release or refuse, registered witnesses; $k$ is the coalition bound), not the full probabilistic controller; a release-or-refuse gate retains exactly what it releases. Bold: lowest ARR per benchmark. N/A: not run on this benchmark. Intervals: Clopper--Pearson for Sum Leaks leakage, scenario resampling for retention, case-clustered resampling for Agent Mosaic; AgentDAM, ToM and CoDef on Agent Mosaic are reported at integer precision by their source.}
+\end{table*}
+
+\pend{stage 2: analysis of Table 1 (per-recipient ledger close to no protection; coalition and global ledgers; trade-offs of text defences; Agent Mosaic service loss as a task--policy conflict), structured validation families}
+
+\subsection{Personal privacy protection}\label{sec:5-3}
+
+\begin{table*}[!t]
+\centering
+\caption{Attribute inference risk and service utility on real-world educational datasets}
+\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l cc cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{OULAD, academic} & \multicolumn{2}{c}{OULAD, sensitive} & \multicolumn{2}{c}{UCI, academic} & \multicolumn{2}{c}{UCI, sensitive} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ & AG $\downarrow$ & SU $\uparrow$ \\
+\midrule
+No protection & \pendingresult[t2:none:oa:ag] & \pendingresult[t2:none:oa:su] & \pendingresult[t2:none:os:ag] & \pendingresult[t2:none:os:su] & \pendingresult[t2:none:ua:ag] & \pendingresult[t2:none:ua:su] & \pendingresult[t2:none:us:ag] & \pendingresult[t2:none:us:su] \\
+Static disclosure & \pendingresult[t2:static:oa:ag] & \pendingresult[t2:static:oa:su] & \pendingresult[t2:static:os:ag] & \pendingresult[t2:static:os:su] & \pendingresult[t2:static:ua:ag] & \pendingresult[t2:static:ua:su] & \pendingresult[t2:static:us:ag] & \pendingresult[t2:static:us:su] \\
+Calmon--Fawaz & \pendingresult[t2:cf:oa:ag] & \pendingresult[t2:cf:oa:su] & \pendingresult[t2:cf:os:ag] & \pendingresult[t2:cf:os:su] & \pendingresult[t2:cf:ua:ag] & \pendingresult[t2:cf:ua:su] & \pendingresult[t2:cf:us:ag] & \pendingresult[t2:cf:us:su] \\
+MI-based control & \pendingresult[t2:mi:oa:ag] & \pendingresult[t2:mi:oa:su] & \pendingresult[t2:mi:os:ag] & \pendingresult[t2:mi:os:su] & \pendingresult[t2:mi:ua:ag] & \pendingresult[t2:mi:ua:su] & \pendingresult[t2:mi:us:ag] & \pendingresult[t2:mi:us:su] \\
+Knowledge-based control & \pendingresult[t2:kb:oa:ag] & \pendingresult[t2:kb:oa:su] & \pendingresult[t2:kb:os:ag] & \pendingresult[t2:kb:os:su] & \pendingresult[t2:kb:ua:ag] & \pendingresult[t2:kb:ua:su] & \pendingresult[t2:kb:us:ag] & \pendingresult[t2:kb:us:su] \\
+Individual control & \pendingresult[t2:ind:oa:ag] & \pendingresult[t2:ind:oa:su] & \pendingresult[t2:ind:os:ag] & \pendingresult[t2:ind:os:su] & \pendingresult[t2:ind:ua:ag] & \pendingresult[t2:ind:ua:su] & \pendingresult[t2:ind:us:ag] & \pendingresult[t2:ind:us:su] \\
+CogniGuard--Privacy & \pendingresult[t2:cg:oa:ag] & \pendingresult[t2:cg:oa:su] & \pendingresult[t2:cg:os:ag] & \pendingresult[t2:cg:os:su] & \pendingresult[t2:cg:ua:ag] & \pendingresult[t2:cg:ua:su] & \pendingresult[t2:cg:us:ag] & \pendingresult[t2:cg:us:su] \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: AG is the inference gain of an independently trained attacker over the prior on held-out students; SU is the quality of the registered legitimate task. The records are real; recipients and disclosure channels are constructed for evaluation, so the table evaluates the privacy component of CogniGuard, not a complete dual-objective deployment. Calmon--Fawaz: per-output information-privacy constraint \citep{calmon2012privacy}; MI-based control: average mutual-information constraint; knowledge-based control: belief-threshold refusal \citep{mardziel2013dynamic}; individual control: CogniGuard's posterior bound on single-recipient views only. A dash marks a result of the formal run that is still pending. Calibration, AUROC, AUPRC, Brier score and empirical violation rates are reported in Supplementary Section~S4.}
+\end{table*}
+
+\pend{stage 2: analysis of Table 2 once the real-data run is complete}
+
+\subsection{Joint protection and service utility}\label{sec:5-4}
+
+\Cref{fig:joint} summarises the joint experiment. Panels (a) and (b) come from the EduJoint main layer, where all controllers share worlds, candidates, privacy constraint and selection rule and differ only in their knowledge-side constraint; panel (c) comes from the executable repair task. Protecting one target leaves the other exposed: knowledge-only control removes exact reconstruction but lets the posterior of a protected attribute exceed its bound on 64.8\% of trajectories, and privacy-only control leaves exact reconstruction on 21.3\%. Removing exact reconstruction does not remove recovery. The epistemic joint controller of our previous version has no exact reconstruction, yet the adversary still guesses a protected asset value with probability 0.516 and reaches a posterior of at least 0.9 on 11.5\% of trajectories; CogniGuard lowers the guessing probability to 0.403, a paired difference of $-0.112$ (95\% CI $-0.117$ to $-0.108$), with no trajectory above 0.9. On the repair task, the post-repair pass rate falls by 2.4 percentage points relative to the previous controller (95\% CI 1.7 to 3.1). \pend{stage 2: full analysis, Table of all ten controllers, guarantee failure versus new leakage, saturation, stricter caps, negative results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_joint_v10}
+\caption{Joint protection and service performance of CogniGuard. (a) Probability of exact asset reconstruction and of a privacy violation per trajectory, and (b) the adversary's optimal asset-guessing probability and the probability of recovering an asset value with posterior at least 0.9, on the EduJoint main layer (1,000 seeds, 2,000 units). (c) Post-repair test pass rate and conditional repair success on the executable repair task (200 seeds, 400 units), a separate environment in which a simulated Bayesian learner repairs a program from the delivered feedback. Whiskers are 95\% seed-clustered bootstrap intervals. Zero values are labelled. All ten controllers, including the absolute-cap, relative-cap and generic probabilistic variants, are compared in \cref{sec:5-5}.}
+\label{fig:joint}
+\end{figure*}
+
+\subsection{Ablation and sensitivity analysis}\label{sec:5-5}
+
+\pend{stage 2: absolute cap, relative cap, generic probabilistic control (equivalent feasible sets; 2.3 times the computation for CogniGuard), stricter and looser evaluation caps, saturation, opportunity-preserving selection, four-world counterexample}
+
+\subsection{Scalability and computational efficiency}\label{sec:5-6}
+
+\pend{stage 2: coalition size and minimum reconstruction coalition, time per unit by number of worlds, ledger versus world-model cost at different protection scope, high-entropy assets}

@@ -1,0 +1,123 @@
+%% Fig. 3 (v9): CogniGuard framework. Redrawn from scratch for the advisor's 13 points; fig_arch_v8 is kept unchanged.
+%% Colour semantics: one blue family; the two protection lanes are tinted groupings (no border); dashed border = optional component.
+%% Arrow semantics: solid = request processing; dashed = state write-back; dotted = offline audit.
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{bdark}{HTML}{1F3B63}\definecolor{bmid}{HTML}{4F7CB3}\definecolor{bsoft}{HTML}{A9C1DF}
+\definecolor{blight}{HTML}{EEF3FA}\definecolor{lanek}{HTML}{DCE7F5}\definecolor{lanep}{HTML}{E6ECF2}\definecolor{gr}{HTML}{5A5A5A}
+\tikzset{
+ layer/.style={draw=bsoft,line width=0.6pt,rounded corners=3pt,fill=blight},
+ mod/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white},
+ opt/.style={draw=bdark,line width=0.6pt,rounded corners=2pt,fill=white,dash pattern=on 2pt off 1.5pt},
+ hd/.style={font=\scriptsize\bfseries,text=bdark,anchor=north west,inner sep=0pt},
+ tx/.style={font=\tiny,text=black,anchor=north west,inner sep=0pt,align=left},
+ note/.style={font=\tiny,text=gr,align=center,inner sep=0pt},
+ flow/.style={-{Stealth[length=4pt]},line width=0.6pt,draw=bdark},
+ back/.style={-{Stealth[length=4pt]},line width=0.6pt,draw=bmid,dash pattern=on 3pt off 2pt},
+ aud/.style={-{Stealth[length=3.5pt]},line width=0.6pt,draw=bmid,dash pattern=on 0.8pt off 1.4pt},
+ num/.style={circle,fill=bdark,text=white,font=\tiny\bfseries,inner sep=0pt,minimum size=8.5pt},
+ chip/.style={draw=bdark,line width=0.5pt,rounded corners=1.2pt,fill=white,font=\tiny,inner sep=1.6pt,minimum height=8pt},
+ ltitle/.style={font=\footnotesize\bfseries,text=bdark}}
+\newcommand{\person}[3]{\fill[#3] (#1,#2+4.6pt) circle (2.6pt);\fill[#3,rounded corners=2pt] (#1-4pt,#2-4pt) rectangle (#1+4pt,#2+1.4pt);}
+\newcommand{\step}[3]{\node[num] at (#1+6,#2-6) {#3};}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+%% ===== layers =====
+\draw[layer] (0,20) rectangle (112,246);   \node[ltitle] at (56,238) {Service layer};
+\draw[layer] (120,20) rectangle (392,246); \node[ltitle] at (256,238) {Control layer};
+\draw[layer] (400,20) rectangle (512,246); \node[ltitle] at (456,238) {Delivery layer};
+%% ===== registration bar (outside the request path) =====
+\draw[mod] (120,252) rectangle (392,272);
+\node[font=\tiny,text=bdark,anchor=west] at (126,262) {\textbf{Registration} $\Sigma$:\ assets $K_j$ as $T_j:\mathcal{Y}\to V_j$ with witnesses $\mathcal{W}_j$;\ rules $\mathcal{R}$;\ prior $\pi$;\ attribute $S$;\ $\theta_K,\lambda_K,\tau_P$;\ coalitions $\mathcal{C}_K,\mathcal{C}_P$};
+%% ===== service layer =====
+\draw[mod] (6,170) rectangle (106,228);
+\node[hd] at (11,224) {Recipients};
+\person{20}{196}{bmid}\person{56}{196}{bmid}\person{92}{196}{bmid}
+\node[font=\tiny] at (38,196) {$\cdots$};\node[font=\tiny] at (74,196) {$\cdots$};
+\node[font=\tiny] at (20,182) {$p_1$};\node[font=\tiny] at (56,182) {$p_i$};\node[font=\tiny] at (92,182) {$p_n$};
+\draw[mod] (6,100) rectangle (106,152);
+\node[hd] at (11,148) {Agents};
+\node[chip] at (22,124) {$A_1$};\node[chip] at (56,124) {$A_i$};\node[chip] at (90,124) {$A_m$};
+\node[font=\tiny] at (39,124) {$\cdots$};\node[font=\tiny] at (73,124) {$\cdots$};
+\node[note] at (56,108) {propose candidate replies};
+\draw[flow] (56,170) -- node[right,font=\tiny]{request $q_t$} (56,152);
+\node[note,align=left,anchor=north west] at (8,88) {Hosts call the controller\\once per reply, after\\generation and before\\the reply leaves the\\system (Section 6).};
+%% ===== control layer: observation tracking =====
+\draw[mod] (128,190) rectangle (384,228);
+\step{128}{228}{1}\node[hd] at (140,225) {Observation tracking};
+\node[tx] at (140,214) {execution tree of executed channels;\ requester's information set $G$;\\groups $g$ of every coalition $C\ni r_t$;\ weights $w\in\mathbb{R}_{\ge0}^{|G|}$, beliefs $b_g$};
+% small tree glyph
+\foreach \a/\b in {0/0}{\draw[bmid,line width=0.5pt] (350,220) -- (340,206) (350,220) -- (360,206) (340,206) -- (334,196) (340,206) -- (346,196) (360,206) -- (366,196);
+ \foreach \p in {(350,220),(340,206),(360,206),(334,196),(346,196),(366,196)}{\fill[bdark] \p circle (1.3pt);}}
+%% ===== lanes =====
+\fill[lanek,rounded corners=2pt] (128,108) rectangle (300,182);
+\node[font=\tiny\bfseries,text=bdark,anchor=north west] at (132,180) {Knowledge-asset protection};
+\fill[lanep,rounded corners=2pt] (306,108) rectangle (384,182);
+\node[font=\tiny\bfseries,text=bdark,anchor=north west,align=left] at (310,180) {Personal privacy\\protection};
+\draw[mod] (134,114) rectangle (212,166);
+\step{134}{166}{2}\node[hd,font=\tiny\bfseries] at (146,163.5) {Reconstruction};\node[hd,font=\tiny\bfseries] at (146,156.5) {assessment};
+\node[tx] at (138,146) {branch support $\operatorname{supp}_g(o)$;\\pool, then close:\\$\mathrm{Cl}_{\mathcal{R}}(\cdot)\cap\mathcal{W}^{\ast}$\\$\subseteq\mathrm{pre}_g$};
+\draw[mod] (218,114) rectangle (294,166);
+\step{218}{166}{3}\node[hd,font=\tiny\bfseries] at (230,163.5) {Recovery};\node[hd,font=\tiny\bfseries] at (230,156.5) {bounding};
+\node[tx] at (222,146) {$q_{g\circ o}(j,\cdot)\in\Delta(V_j)$;\\$q_{g\circ o}(j,v)\le\min\{$\\$\max(\theta_K,p_0),\lambda_Kp_0\}$};
+\draw[mod] (312,114) rectangle (378,160);
+\step{312}{160}{4}\node[hd,font=\tiny\bfseries] at (324,157.5) {Inference};\node[hd,font=\tiny\bfseries] at (324,150.5) {bounding};
+\node[tx] at (316,140) {$b_{g\circ o}\in\Delta(\mathcal{S})$;\\$V_1(b_{g\circ o})\le$\\$\max\{\tau_P,V_1(b_g)\}$};
+\draw[flow] (173,190) -- (173,166); \draw[flow] (256,190) -- (256,166); \draw[flow] (346,190) -- (346,160);
+%% constraint bus
+\draw[bdark,line width=0.6pt] (173,114) -- (173,104) (256,114) -- (256,104) (346,114) -- (346,104);
+\draw[bdark,line width=0.6pt] (164,104) -- (346,104);
+\draw[flow] (164,104) -- (164,96); \node[note,anchor=west] at (166,99.5) {LP rows};
+\draw[flow] (257,104) -- (257,96); \node[note,anchor=west] at (259,99.5) {exact checks};
+%% ===== bottom row =====
+\draw[mod] (128,28) rectangle (200,96);
+\step{128}{96}{5}\node[hd,font=\tiny\bfseries] at (140,93.5) {Candidate};\node[hd,font=\tiny\bfseries] at (140,86.5) {synthesis};
+\node[chip] at (138,70) {X};\node[chip] at (153,70) {R$_u$};\node[chip] at (170,70) {D$_u$};\node[chip] at (188,70) {LP$_u$};
+\node[tx] at (132,58) {LP per option $u$:\\$x\in[0,1]^{|G|\times|\mathcal{O}|}$,\\maximise $\mathbb{E}[U]$};
+\draw[mod] (208,28) rectangle (306,96);
+\step{208}{96}{6}\node[hd,font=\tiny\bfseries] at (220,93.5) {Exact};\node[hd,font=\tiny\bfseries] at (220,86.5) {certification};
+\node[tx] at (212,76) {final executed channel\\$\hat m=f\circ((1-\rho)m+\rho\,\delta_{\mathrm X})$;\\every candidate, rational\\arithmetic $\Rightarrow\mathcal{F}_t$};
+\draw[mod] (314,28) rectangle (384,96);
+\step{314}{96}{7}\node[hd,font=\tiny\bfseries] at (326,93.5) {Utility};\node[hd,font=\tiny\bfseries] at (326,86.5) {selection};
+\node[tx] at (318,76) {$a^\star=\arg\max\limits_{a\in\mathcal{F}_t}\mathbb{E}[U]$\\fixed tie order};
+\draw[opt] (320,34) rectangle (378,52); \node[note] at (349,43) {OPD (optional)};
+\draw[flow] (200,40) -- node[above,font=\tiny]{$\mathcal{A}_t$} (208,40);
+\draw[flow] (306,40) -- node[above,font=\tiny]{$\mathcal{F}_t$} (314,40);
+%% ===== delivery layer =====
+\draw[mod] (406,134) rectangle (506,228);
+\step{406}{228}{8}\node[hd] at (418,225) {Transactional};\node[hd] at (418,216) {delivery};
+\node[chip,minimum width=40pt] (res) at (432,192) {reserve};
+\node[chip,minimum width=40pt] (rck) at (480,192) {re-check};
+\node[chip,minimum width=40pt] (com) at (432,164) {commit};
+\node[chip,minimum width=40pt] (can) at (480,164) {cancel: X};
+\draw[flow] (res) -- (rck); \draw[flow] (rck.south) -- ++(0,-6) -| (com.north); \draw[flow] (rck) -- (can);
+\node[note] at (456,145) {fallback rate $\rho$ is part of $\hat m$};
+\draw[mod] (406,28) rectangle (506,126);
+\step{406}{126}{9}\node[hd] at (418,123) {Independent audit};
+\node[tx] at (410,110) {receipt $r_k=(\varsigma,r_t,a^\star,h(o_t))$\\chain $c_k=h(c_{k-1}\Vert r_k)$};
+\node[chip] at (424,84) {D};\node[chip] at (438,84) {H};\node[chip] at (452,84) {C};\node[tx,anchor=west] at (460,84.5) {evidence $E$};
+\node[chip,minimum width=88pt] at (456,66) {PASS\ \ |\ \ VIOLATION};
+\node[chip,minimum width=88pt] at (456,52) {INSUFFICIENT\ \ |\ \ EVIDENCE\_INVALID};
+\node[note] at (456,37) {auditor replays the certified policy};
+\draw[aud] (456,134) -- (456,126);
+%% ===== external arrows =====
+\draw[flow] (106,196) -- node[above,font=\tiny]{$r_t$} (128,196);
+\draw[flow] (106,126) -- (116,126) -- (116,62) -- node[above,font=\tiny,pos=0.3]{} (128,62);
+\node[note,anchor=west,rotate=90] at (119,70) {candidates};
+\draw[flow] (256,252) -- (256,228);
+\draw[flow] (384,62) -- (395,62) -- node[left,font=\tiny,pos=0.6]{$a^\star$} (395,178) -- (406,178);
+\draw[back] (406,206) -- node[above,font=\tiny]{$x_{t+1}$} (384,206);
+\draw[flow] (480,228) -- (480,280) -- (12,280) -- node[right,font=\tiny,pos=0.45]{output $o_t$} (12,228);
+%% ===== legend =====
+\draw[flow] (4,8) -- (24,8); \node[note,anchor=west] at (27,8) {request processing};
+\draw[back] (100,8) -- (120,8); \node[note,anchor=west] at (123,8) {state write-back};
+\draw[aud] (190,8) -- (210,8); \node[note,anchor=west] at (213,8) {records for offline audit};
+\draw[opt] (300,4) rectangle (318,12); \node[note,anchor=west] at (321,8) {optional component};
+\node[num] at (404,8) {1}; \node[note,anchor=west] at (410,8) {step order (Algorithm 1)};
+\end{tikzpicture}
+\end{document}

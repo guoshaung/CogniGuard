@@ -1,0 +1,46 @@
+%% CogniGuard v10 English manuscript (ESWA). Iterates on v9 (paper/v9 is kept unchanged). Stage 1 of the 2026-12-19 restructuring.
+%% 2026-12-18: restructured per the formal restructuring request: problem definition (Sec. 3), CG-C method (Sec. 4), experiments without RQ labels (Sec. 5), system implementation (Sec. 6), discussion (Sec. 7).
+%% Placeholders: \TBD[key] = formal result pending (key for automatic filling); N/A = not applicable; red [to verify] = check before submission.
+%% Build: cd paper/v9/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: A Unified Framework for Knowledge Asset and Privacy Protection in Multi-Agent Applications\tnoteref{draft}}
+\tnotetext[draft]{Internal working draft (v10, stage 1, 2026-12-19). A dash (--) marks a formal result that is pending, N/A a metric or method that does not apply, and {\color{cgpend}red bracketed notes} items to be checked before submission.}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author. Email: \textcolor{red}{[to be added]}}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+Multi-agent applications increasingly rely on collaboration among intelligent agents to deliver personalized services in education, enterprise knowledge management and healthcare. Such applications often need simultaneous access to proprietary knowledge assets and sensitive user information. Disclosures distributed across recipients and interactions, however, can be combined to reconstruct protected knowledge or to infer personal attributes. Existing studies usually address these risks separately, so the combined effect of cumulative disclosure and observable decisions remains insufficiently characterized. This paper proposes CogniGuard, a unified framework for knowledge asset and privacy protection in multi-agent applications. The framework integrates structured knowledge representation, joint risk assessment, disclosure policy optimization and auditable enforcement. By modeling relationships among knowledge units and the cumulative observations of recipients, CogniGuard combines deterministic reconstruction checks with probabilistic recovery constraints and optimizes service utility under multiple security requirements. Transactional delivery and receipt verification further keep executed disclosures consistent with authorized ones. We evaluate CogniGuard on public benchmarks and executable educational simulations and integrate its protection components into three multi-agent applications. Compared with the previous joint controller, CogniGuard reduces the adversary's optimal asset-guessing probability by 11.2 percentage points. In simulated programming-repair tasks, it reduces asset-guessing probability by 11.5 percentage points at a cost of 2.4 percentage points in the post-repair test pass rate.
+%% Reserved for the real-data privacy result (OULAD/UCI): replace one of the two asset results above with
+%% "On real educational records, it reduces an independent attacker's inference gain by X percentage points ..." once the formal run is complete.
+\end{abstract}
+
+\begin{keyword}
+Multi-agent applications \sep Knowledge asset protection \sep Privacy inference \sep Disclosure control \sep Information reconstruction
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

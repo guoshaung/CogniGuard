@@ -1,0 +1,259 @@
+%% 图 3（框架图）。TikZ 源文件；坐标单位 pt，y 轴向下。编译：pdflatex fig_arch.tex
+%% 绘图约定：全图只用一个蓝色系；实线框 = 模块或组件；实线箭头 = 请求的处理流；
+%% 虚线箭头 = 记录或状态写回；粗体只用于模块名和组件名；每个组件名前有一个图标。
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\definecolor{cgdark}{HTML}{1F3A5F}
+\definecolor{cgmid}{HTML}{4F7CB0}
+\definecolor{cglight}{HTML}{DCE6F2}
+\definecolor{cgbg}{HTML}{F4F7FB}
+\definecolor{cgtext}{HTML}{1E1E1E}
+\newcommand{\mt}[1]{{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{cgdark}#1}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\fontsize{7.5}{8.5}\selectfont\color{cgdark}#1}}
+\newcommand{\bd}[1]{{\sffamily\fontsize{7}{8}\selectfont\color{cgtext}#1}}
+\newcommand{\sm}[1]{{\sffamily\fontsize{6}{7}\selectfont\color{cgtext}#1}}
+\DeclareMathSizes{7}{7}{5.2}{5}
+\DeclareMathSizes{7.5}{7.5}{5.5}{5}
+\DeclareMathSizes{6}{6}{5}{5}
+\tikzset{
+  mod/.style={rounded corners=5pt,draw=cgdark,line width=0.8pt,fill=cgbg},
+  comp/.style={rounded corners=2.5pt,draw=cgdark,line width=0.5pt,fill=white},
+  chip/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=cglight},
+  chipoff/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=white},
+  flow/.style={draw=cgdark,line width=0.6pt,-{Stealth[length=4pt,width=3.4pt]}},
+  rec/.style={draw=cgdark,line width=0.6pt,dash pattern=on 2.4pt off 1.6pt,-{Stealth[length=4pt,width=3.4pt]}},
+  ico/.style={draw=cgdark,line width=0.55pt,line cap=round,line join=round},
+  tl/.style={anchor=base west,inner sep=0pt},
+  tc/.style={anchor=base,inner sep=0pt},
+  tr/.style={anchor=base east,inner sep=0pt},
+}
+%% ---------- 图标（左上角定位，约 8pt 见方） ----------
+\newcommand{\icoRobot}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (1,2.6) rectangle (7,7.6); \draw[ico] (4,2.6)--(4,0.9); \fill[cgdark] (4,0.6) circle (0.6);
+  \fill[cgdark] (2.8,4.6) circle (0.6); \fill[cgdark] (5.2,4.6) circle (0.6); \draw[ico] (2.8,6.3)--(5.2,6.3);\end{scope}}
+\newcommand{\icoDoc}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (1.4,0.4)--(4.8,0.4)--(6.6,2.2)--(6.6,7.6)--(1.4,7.6)--cycle; \draw[ico] (4.8,0.4)--(4.8,2.2)--(6.6,2.2);
+  \draw[ico] (2.6,4)--(5.4,4); \draw[ico] (2.6,5.8)--(5.4,5.8);\end{scope}}
+\newcommand{\icoPerson}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (4,2.3) circle (1.7); \draw[ico] (0.9,7.6) .. controls (0.9,3.9) and (7.1,3.9) .. (7.1,7.6);\end{scope}}
+\newcommand{\icoList}[2]{\begin{scope}[shift={(#1,#2)}]
+  \foreach \yy in {1.6,4,6.4}{\fill[cgdark] (1.3,\yy) circle (0.6); \draw[ico] (3,\yy)--(7.2,\yy);}\end{scope}}
+\newcommand{\icoDb}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (4,1.7) ellipse (2.9 and 1.2); \draw[ico] (1.1,1.7)--(1.1,6.4); \draw[ico] (6.9,1.7)--(6.9,6.4);
+  \draw[ico] (1.1,6.4) arc (180:360:2.9 and 1.2); \draw[ico] (1.1,4.05) arc (180:360:2.9 and 1.2);\end{scope}}
+\newcommand{\icoGrid}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (0.9,0.9) rectangle (7.1,7.1); \draw[ico] (4,0.9)--(4,7.1); \draw[ico] (0.9,4)--(7.1,4); \fill[cgdark] (0.9,0.9) rectangle (4,4);\end{scope}}
+\newcommand{\icoBars}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (0.7,7.3)--(7.3,7.3); \draw[ico] (1.4,7.3) rectangle (2.8,4.6); \draw[ico] (3.4,7.3) rectangle (4.8,1.2); \draw[ico] (5.4,7.3) rectangle (6.8,3.2);\end{scope}}
+\newcommand{\icoFunnel}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (0.8,1)--(7.2,1)--(4.9,4.2)--(4.9,7.3)--(3.1,6.3)--(3.1,4.2)--cycle;\end{scope}}
+\newcommand{\icoTarget}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (4,4) circle (3.2); \draw[ico] (2.4,4.1)--(3.6,5.4)--(5.8,2.8);\end{scope}}
+\newcommand{\icoLock}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (1.3,3.6) rectangle (6.7,7.5); \draw[ico] (2.4,3.6)--(2.4,2.4) arc (180:0:1.6 and 1.6)--(5.6,3.6); \fill[cgdark] (4,5.5) circle (0.6);\end{scope}}
+\newcommand{\icoChain}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico,rounded corners=1.3pt] (0.6,2.6) rectangle (4.6,5.4); \draw[ico,rounded corners=1.3pt] (3.4,2.6) rectangle (7.4,5.4);\end{scope}}
+\newcommand{\icoLens}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (3.3,3.3) circle (2.4); \draw[ico,line width=0.8pt] (5.1,5.1)--(7.3,7.3);\end{scope}}
+%% ---------- 主体与角色的图形（中心定位） ----------
+\newcommand{\gRobot}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico,fill=cglight] (-5,-4) rectangle (5,4); \draw[ico] (0,-4)--(0,-6.5); \fill[cgdark] (0,-7) circle (0.9);
+  \fill[cgdark] (-2.1,-1) circle (0.9); \fill[cgdark] (2.1,-1) circle (0.9); \draw[ico] (-2,2)--(2,2);\end{scope}}
+\newcommand{\gPerson}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico,fill=cglight] (0,-4) circle (2.9); \draw[ico,fill=cglight] (-5.2,5) .. controls (-5.2,-1.4) and (5.2,-1.4) .. (5.2,5)--cycle;\end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\useasboundingbox (0,0) rectangle (522,338);
+
+%% ================= 三个模块的外框与名称 =================
+\draw[mod] (6,6) rectangle (118,304);
+\draw[mod] (130,6) rectangle (378,304);
+\draw[mod] (398,6) rectangle (516,304);
+\node[tc] at (62,19.5) {\mt{Multi-agent application}};
+\node[tc] at (254,19.5) {\mt{Disclosure control}};
+\node[tc] at (457,19.5) {\mt{Auditable delivery}};
+
+%% ================= 模块一：多智能体应用 =================
+\draw[comp] (12,28) rectangle (112,82);
+\icoRobot{16}{31.5}\node[tl] at (27,39.5) {\hd{Agents}};
+\gRobot{29}{58}\gRobot{52}{58}\gRobot{96}{58}
+\node[tc] at (74,60) {\bd{$\cdots$}};
+\node[tc] at (29,75.5) {\bd{$A_1$}};\node[tc] at (52,75.5) {\bd{$A_2$}};\node[tc] at (74,75.5) {\bd{$\cdots$}};\node[tc] at (96,75.5) {\bd{$A_m$}};
+
+\draw[comp] (42,102) rectangle (112,142);
+\icoDoc{46}{105.5}\node[tl] at (57,113.5) {\hd{Knowledge}};
+\node[tl] at (47,126) {\bd{asset $\alpha$: units $\mathcal{U}$,}};
+\node[tl] at (47,135.5) {\bd{witnesses $\mathcal{W}$}};
+\draw[flow] (77,102)--(77,82);
+
+\draw[comp] (12,226) rectangle (112,298);
+\icoPerson{16}{229.5}\node[tl] at (27,237.5) {\hd{Recipients $P_\alpha$}};
+\gPerson{29}{256}\gPerson{52}{256}\gPerson{96}{256}
+\node[tc] at (74,258) {\bd{$\cdots$}};
+\node[tc] at (29,272) {\bd{$p_1$}};\node[tc] at (52,272) {\bd{$p_2$}};\node[tc] at (74,272) {\bd{$\cdots$}};\node[tc] at (96,272) {\bd{$p_N$}};
+\draw[ico] (20,277)--(20,280)--(105,280)--(105,277);
+\node[tc] at (62,290.5) {\bd{may share replies}};
+
+\draw[flow] (27,226)--(27,82);
+\node[tl] at (32,178) {\bd{request $q_t$}};
+\node[tl] at (32,187.5) {\bd{from $p_i\in P_\alpha$}};
+
+%% 候选回应：应用 -> 披露控制
+\draw[flow] (112,45)--(136,45);
+
+%% ================= 模块二：披露控制 =================
+\begin{scope}[xshift=-6pt]
+\draw[comp] (142,28) rectangle (254,62);
+\icoList{146}{31.5}\node[tl] at (157,39.5) {\hd{Candidates $\mathcal{A}_t$}};
+\node[tl] at (147,49.5) {\bd{R release, D degrade,}};
+\node[tl] at (147,58) {\bd{X refuse, LP mixture}};
+
+\draw[comp] (266,28) rectangle (378,62);
+\icoDb{270}{31.5}\node[tl] at (281,39.5) {\hd{Recipient state $x_t$}};
+\node[tl] at (271,49.5) {\bd{holdings $\mathcal{H}_1,\dots,\mathcal{H}_N$,}};
+\node[tl] at (271,58) {\bd{beliefs $\pi_C^t$, events $E_t$}};
+
+%% 候选与状态汇合后分别进入两项检查
+\draw[cgdark,line width=0.6pt] (198,72)--(322,72);
+\fill[cgdark] (198,72) circle (1.1); \fill[cgdark] (322,72) circle (1.1);
+\draw[flow] (198,62)--(198,84);
+\draw[flow] (322,62)--(322,84);
+\node[tc,fill=cgbg,inner xsep=3pt,inner ysep=1pt] at (260,74.5) {\bd{for all $\xi\in\Xi(\mathcal{I}_i^t)$}};
+
+%% ---- 组合检查 ----
+\draw[comp] (142,84) rectangle (254,190);
+\icoGrid{146}{87.5}\node[tl] at (157,95.5) {\hd{Composition check}};
+\foreach \xx/\lab in {178.5/$u_1$,191.5/$u_2$,204.5/$\cdots$,217.5/$u_K$}{\node[tc] at (\xx,110) {\bd{\lab}};}
+% 持有矩阵：行 p_1, p_2, ..., p_N；列 u_1, u_2, ..., u_K
+\foreach \yy/\lab in {113/$p_1$,122/$p_2$,140/$p_N$}{
+  \node[tr] at (169,\yy+6.2) {\bd{\lab}};
+  \foreach \xx in {172,185,211}{\draw[cgdark,line width=0.4pt] (\xx,\yy) rectangle (\xx+13,\yy+8);}
+  \node[tc] at (204.5,\yy+5.6) {\bd{$\cdots$}};}
+\foreach \xx in {164.5,178.5,191.5,217.5}{\foreach \yy in {132.6,135,137.4}{\fill[cgdark] (\xx,\yy) circle (0.42);}}
+\fill[cgmid] (172,113) rectangle (185,121); \draw[cgdark,line width=0.4pt] (172,113) rectangle (185,121);
+\fill[cgmid] (185,122) rectangle (198,130); \draw[cgdark,line width=0.4pt] (185,122) rectangle (198,130);
+% 并集行（含候选单元）与见证行
+\draw[cgdark,line width=0.4pt] (150,151)--(226,151);
+\node[tr] at (169,160.2) {\bd{$\cup$}};
+\foreach \xx in {172,185}{\fill[cgmid] (\xx,154) rectangle (\xx+13,162); \draw[cgdark,line width=0.4pt] (\xx,154) rectangle (\xx+13,162);}
+\node[tc] at (204.5,159.6) {\bd{$\cdots$}};
+\draw[cgdark,line width=0.4pt,pattern=north east lines,pattern color=cgmid] (211,154) rectangle (224,162);
+\node[tr] at (169,169.8) {\bd{$w$}};
+\foreach \xx in {172,185,211}{\draw[cgdark,line width=0.4pt,fill=cglight] (\xx,163.6) rectangle (\xx+13,171.6);}
+\node[tc] at (204.5,169.2) {\bd{$\cdots$}};
+% 图例
+\fill[cgmid] (230,114) rectangle (236,120); \draw[cgdark,line width=0.4pt] (230,114) rectangle (236,120);
+\node[tl] at (238,119.4) {\sm{held}};
+\draw[cgdark,line width=0.4pt,pattern=north east lines,pattern color=cgmid] (230,124) rectangle (236,130);
+\node[tl] at (238,129.6) {\sm{$\mu(o)$}};
+\node[tc] at (198,180) {\bd{$w\not\subseteq\mathcal{H}(P_\alpha)\cup\mu(o)$}};
+\node[tc] at (198,187.2) {\sm{for every witness $w\in\mathcal{W}$}};
+
+%% ---- 推断检查 ----
+\draw[comp] (266,84) rectangle (378,190);
+\icoBars{270}{87.5}\node[tl] at (281,95.5) {\hd{Inference check}};
+\draw[cgdark,line width=0.4pt] (282,158)--(372,158);
+\draw[cgdark,line width=0.4pt] (282,158)--(282,108);
+\node[tr] at (279,112) {\bd{$V_1$}};
+\draw[cgdark,line width=0.4pt] (280,120)--(372,120); \node[tr] at (279,122.2) {\bd{$\tau$}};
+\foreach \xx/\ha/\hb/\lab in {297/16/23/$\{i\}$,322/25/31/{$\{i,j\}$},362/29/35/$P_\alpha$}{
+  \draw[cgdark,line width=0.4pt,fill=cglight] (\xx-6.5,158) rectangle (\xx-0.5,158-\ha);
+  \draw[cgdark,line width=0.4pt,fill=cgmid] (\xx+0.5,158) rectangle (\xx+6.5,158-\hb);
+  \node[tc] at (\xx,166.5) {\bd{\lab}};}
+\node[tc] at (342,166.5) {\bd{$\cdots$}};\node[tc] at (342,146) {\bd{$\cdots$}};
+\draw[cgdark,line width=0.4pt,fill=cglight] (318,104) rectangle (324,110); \node[tl] at (326,109.6) {\sm{$\pi_C^{t}$}};
+\draw[cgdark,line width=0.4pt,fill=cgmid] (345,104) rectangle (351,110); \node[tl] at (353,109.6) {\sm{$\pi_C^{t+1}$}};
+\node[tc] at (322,180) {\bd{$V_1(\pi_C^{t+1})\le\max(\tau,V_1(\pi_C^{t}))$}};
+\node[tc] at (322,187.2) {\sm{for every view $C\ni i$}};
+
+%% ---- 联合筛选 ----
+\draw[flow] (198,190)--(198,202);
+\draw[flow] (322,190)--(322,202);
+\draw[comp] (142,202) rectangle (378,234);
+\icoFunnel{146}{205.5}\node[tl] at (157,213.5) {\hd{Joint screening}};
+\node[tl] at (147,227) {\bd{$\mathcal{M}_t=\{a\in\mathcal{A}_t:\ \mathrm{Inv}(x_t\oplus o)\ \ \forall o\in\mathrm{supp}(a)\}$}};
+\draw[chipoff] (300,206) rectangle (316,216); \node[tc] at (308,213.4) {\sm{R}}; \draw[cgdark,line width=0.5pt] (301.5,214.5)--(314.5,207.5);
+\draw[chip] (319,206) rectangle (335,216); \node[tc] at (327,213.4) {\sm{D}};
+\draw[chip] (338,206) rectangle (354,216); \node[tc] at (346,213.4) {\sm{X}};
+\draw[chip] (357,206) rectangle (373,216); \node[tc] at (365,213.4) {\sm{LP}};
+\node[tr] at (373,227) {\sm{struck out: infeasible}};
+
+%% ---- 回应选择（OPD） ----
+\draw[flow] (260,234)--(260,246);
+\node[tl] at (265,243) {\sm{feasible set $\mathcal{M}_t$}};
+\draw[comp] (142,246) rectangle (378,298);
+\icoTarget{146}{249.5}\node[tl] at (157,257.5) {\hd{Reply selection (OPD)}};
+\node[tl] at (147,272) {\bd{$a^\star=\arg\max\limits_{a\in\mathcal{M}_t}\big[\,\mathbb{E}\,U(a)-\lambda\,\mathcal{C}(x_t,a)\big]$}};
+\node[tl] at (147,291) {\bd{$\mathcal{C}(x_t,a)=V(x_t)-\sum_{o}p_o\,V(x_t\oplus o)$}};
+\foreach \yy/\lab/\wa/\wb in {266/D/20/24,276/X/0/32,286/LP/13/22}{
+  \node[tr] at (311,\yy+5.3) {\sm{\lab}};
+  \draw[cgdark,line width=0.4pt,fill=cgmid] (314,\yy) rectangle (314+\wa,\yy+6.5);
+  \draw[cgdark,line width=0.4pt,fill=cglight] (314+\wa,\yy) rectangle (314+\wa+\wb,\yy+6.5);}
+\node[tl] at (361,271.6) {\bd{$a^\star$}};
+\draw[cgdark,line width=0.4pt,fill=cgmid] (300,251.5) rectangle (306,257.5); \node[tl] at (308,257.2) {\sm{now}};
+\draw[cgdark,line width=0.4pt,fill=cglight] (330,251.5) rectangle (336,257.5); \node[tl] at (338,257.2) {\sm{future}};
+
+\end{scope}
+
+%% ================= 模块三：可审计交付（自下而上） =================
+\draw[comp] (404,226) rectangle (510,298);
+\draw[flow] (372,253)--(409,253);
+\node[tc] at (382,249.5) {\bd{$a^\star$}};
+\icoLock{408}{229.5}\node[tl] at (419,237.5) {\hd{Release transaction}};
+\draw[chip] (409,246) rectangle (452,260); \node[tc] at (430.5,255.5) {\bd{Reserve}};
+\draw[chip] (462,246) rectangle (505,260); \node[tc] at (483.5,255.5) {\bd{Re-check}};
+\draw[flow] (452,253)--(462,253);
+\draw[chip] (409,280) rectangle (452,294); \node[tc] at (430.5,289.5) {\bd{Commit}};
+\draw[chip] (462,280) rectangle (505,294); \node[tc] at (483.5,289.5) {\bd{Cancel}};
+\draw[flow] (474,260)--(474,270)--(430.5,270)--(430.5,280);
+\draw[flow] (494,260)--(494,280);
+\node[tc] at (452,267.6) {\sm{pass}};
+\node[tl] at (496.5,273) {\sm{fail}};
+
+%% 输出经宿主送达接收者
+\draw[cgdark,line width=0.6pt] (430.5,294)--(430.5,316);
+\draw[cgdark,line width=0.6pt] (483.5,294)--(483.5,316);
+\draw[flow] (483.5,316)--(62,316)--(62,298);
+\fill[cgdark] (430.5,316) circle (1.1);
+\node[tc] at (250,312.5) {\bd{output $o$ after commit, fixed refusal after cancel; delivered to $p_i$ through the host}};
+
+%% 状态写回（预留时即计入持有）
+\draw[rec] (404,234)--(392,234)--(392,45)--(372,45);
+\node[tc,rotate=90] at (387.3,140) {\sm{state update:\ \ $\mathcal{H}_i\leftarrow\mathcal{H}_i\cup\mu(o)$}};
+
+%% ---- 交付证据 ----
+\draw[rec] (457,226)--(457,212);
+\node[tl] at (461,221.5) {\sm{receipt $r_k$}};
+\draw[comp] (404,126) rectangle (510,212);
+\icoChain{408}{129.5}\node[tl] at (419,137.5) {\hd{Delivery evidence}};
+\foreach \yy/\lab/\sym in {146/D/r,161/H/h,176/C/c}{
+  \node[tl] at (409,\yy+7.2) {\hd{\lab}};
+  \draw[chip] (421,\yy) rectangle (439,\yy+10); \node[tc] at (430,\yy+7.2) {\bd{$\sym_1$}};
+  \draw[chip] (447,\yy) rectangle (465,\yy+10); \node[tc] at (456,\yy+7.2) {\bd{$\sym_2$}};
+  \node[tc] at (475.5,\yy+6.6) {\bd{$\cdots$}};
+  \draw[chip] (486,\yy) rectangle (504,\yy+10); \node[tc] at (495,\yy+7.2) {\bd{$\sym_k$}};}
+\foreach \yy in {146,161}{
+  \draw[cgdark,line width=0.5pt,-{Stealth[length=2.6pt,width=2.4pt]}] (439,\yy+5)--(447,\yy+5);
+  \draw[cgdark,line width=0.5pt,-{Stealth[length=2.6pt,width=2.4pt]}] (465,\yy+5)--(470,\yy+5);
+  \draw[cgdark,line width=0.5pt,-{Stealth[length=2.6pt,width=2.4pt]}] (481,\yy+5)--(486,\yy+5);}
+\node[tl] at (409,197.5) {\sm{D receipts and H host records:}};
+\node[tl] at (409,205.5) {\sm{hash chains; C: client captures}};
+
+%% ---- 独立审计 ----
+\draw[flow] (457,126)--(457,112);
+\node[tl] at (461,121.5) {\sm{evidence $E$}};
+\draw[comp] (404,28) rectangle (510,112);
+\icoLens{408}{31.5}\node[tl] at (419,39.5) {\hd{Independent audit}};
+\node[tl] at (409,51.5) {\bd{replay $\sigma$ on $\mathrm{Comp}(E)$}};
+\foreach \yy/\lab in {57/PASS,70/VIOLATION,83/INSUFFICIENT,96/EVIDENCE\_INVALID}{
+  \draw[chip] (409,\yy) rectangle (505,\yy+10.5); \node[tc] at (457,\yy+7.6) {\sm{\lab}};}
+
+%% ================= 线型图例 =================
+\draw[flow] (136,330)--(160,330); \node[tl] at (164,332.4) {\sm{processing of a request}};
+\draw[rec] (256,330)--(280,330); \node[tl] at (284,332.4) {\sm{record or state write-back}};
+\end{tikzpicture}
+\end{document}
