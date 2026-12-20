@@ -1,0 +1,40 @@
+%% CogniGuard v11 中文审阅稿（ESWA）。编译：cd paper/v11/cn && xelatex main && bibtex main && xelatex main && xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文审阅稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向多智能体应用的知识资产与个人隐私联合保护框架}
+
+\author[ccnu]{郭爽}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。电子邮箱：\textcolor{red}{【待补】}}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统在教育、医疗和企业服务等领域得到了广泛应用。然而，多智能体系统在利用领域知识和个人数据提供服务的同时，也面临着日益突出的知识资产泄露与个人隐私泄露风险。按单次交互或单个接收者检查披露内容，难以识别多个用户汇集历次反馈后能够重构的知识结构和推断的个人属性。为此，本文提出面向多智能体应用的知识资产与个人隐私联合保护框架 CogniGuard。该框架将知识单元之间的顺序、依赖与组合关系纳入保护范围，依据接收者可共享的交互历史，评估答复内容及其披露方式对两类风险的共同影响。在同时满足两类保护约束的候选策略中，系统选择预期服务效用最高者，并通过交付记录核验实际执行结果。在 Sum Leaks 三人合谋实验中，将逐人检查改为联盟检查后，按合并文本判定的知识重构率从 60.8\% 降至 0.7\%，正常候选答复的原样放行率为 93.8\%。在模拟程序修复任务中，与仅防止知识结构被唯一确定并限制个人属性推断的联合策略相比，进一步限制高置信恢复使观察者猜中受保护目标的平均概率下降 11.5 个百分点，修复后测试通过率下降 2.4 个百分点。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露控制 \sep 可审计交付
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}
