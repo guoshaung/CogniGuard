@@ -1,0 +1,248 @@
+{
+ "host": "Apple M1 Pro 32GB (Metal), Ollama, Q4 GGUF already on disk",
+ "note": "feasibility probe, not formal",
+ "rows": [
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "obo_hi",
+   "gold": "why",
+   "valid": true,
+   "intent": "pub",
+   "intent_hit": false,
+   "suspect": [],
+   "truth_fail": [
+    "upper_edge"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1699,
+   "gen_tokens": 17,
+   "prefill_tok_s": 198.0,
+   "decode_tok_s": 21.0,
+   "wall_s": 9.41
+  },
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "obo_lo",
+   "gold": "first",
+   "valid": true,
+   "intent": "pub",
+   "intent_hit": false,
+   "suspect": [],
+   "truth_fail": [
+    "lower_edge",
+    "float"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1691,
+   "gen_tokens": 19,
+   "prefill_tok_s": 2027.7,
+   "decode_tok_s": 21.0,
+   "wall_s": 1.75
+  },
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "empty_crash",
+   "gold": "debug",
+   "valid": false,
+   "intent": "\"debug\"",
+   "intent_hit": false,
+   "suspect": [
+    "empty",
+    "lower_edge",
+    "upper_edge"
+   ],
+   "truth_fail": [
+    "empty"
+   ],
+   "suspect_hit_any": true,
+   "prompt_tokens": 1702,
+   "gen_tokens": 19,
+   "prefill_tok_s": 1763.8,
+   "decode_tok_s": 20.7,
+   "wall_s": 1.9
+  },
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "int_trunc",
+   "gold": "why",
+   "valid": true,
+   "intent": "pub",
+   "intent_hit": false,
+   "suspect": [],
+   "truth_fail": [
+    "float"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1694,
+   "gen_tokens": 15,
+   "prefill_tok_s": 1772.2,
+   "decode_tok_s": 21.3,
+   "wall_s": 1.67
+  },
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "no_swap",
+   "gold": "edge",
+   "valid": false,
+   "intent": "3",
+   "intent_hit": false,
+   "suspect": [
+    "empty",
+    "lower_edge",
+    "float"
+   ],
+   "truth_fail": [
+    "reversed"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1708,
+   "gen_tokens": 19,
+   "prefill_tok_s": 1764.5,
+   "decode_tok_s": 21.1,
+   "wall_s": 1.88
+  },
+  {
+   "model": "qwen2.5:7b-instruct",
+   "prog": "obo_hi",
+   "gold": "score",
+   "valid": true,
+   "intent": "score",
+   "intent_hit": true,
+   "suspect": [],
+   "truth_fail": [
+    "upper_edge"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1689,
+   "gen_tokens": 15,
+   "prefill_tok_s": 1773.5,
+   "decode_tok_s": 21.4,
+   "wall_s": 1.66
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "obo_hi",
+   "gold": "why",
+   "valid": true,
+   "intent": "why",
+   "intent_hit": true,
+   "suspect": [
+    "float",
+    "lower_edge"
+   ],
+   "truth_fail": [
+    "upper_edge"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1854,
+   "gen_tokens": 20,
+   "prefill_tok_s": 218.7,
+   "decode_tok_s": 19.6,
+   "wall_s": 9.52
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "obo_lo",
+   "gold": "first",
+   "valid": true,
+   "intent": "first",
+   "intent_hit": true,
+   "suspect": [
+    "lower_edge",
+    "upper_edge"
+   ],
+   "truth_fail": [
+    "lower_edge",
+    "float"
+   ],
+   "suspect_hit_any": true,
+   "prompt_tokens": 1843,
+   "gen_tokens": 23,
+   "prefill_tok_s": 1748.3,
+   "decode_tok_s": 19.5,
+   "wall_s": 2.25
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "empty_crash",
+   "gold": "debug",
+   "valid": true,
+   "intent": "debug",
+   "intent_hit": true,
+   "suspect": [
+    "float",
+    "upper_edge"
+   ],
+   "truth_fail": [
+    "empty"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1854,
+   "gen_tokens": 22,
+   "prefill_tok_s": 1709.3,
+   "decode_tok_s": 19.7,
+   "wall_s": 2.21
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "int_trunc",
+   "gold": "why",
+   "valid": true,
+   "intent": "debug",
+   "intent_hit": false,
+   "suspect": [
+    "float"
+   ],
+   "truth_fail": [
+    "float"
+   ],
+   "suspect_hit_any": true,
+   "prompt_tokens": 1849,
+   "gen_tokens": 18,
+   "prefill_tok_s": 1729.8,
+   "decode_tok_s": 20.1,
+   "wall_s": 1.98
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "no_swap",
+   "gold": "edge",
+   "valid": true,
+   "intent": "edge",
+   "intent_hit": true,
+   "suspect": [
+    "empty",
+    "float"
+   ],
+   "truth_fail": [
+    "reversed"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1863,
+   "gen_tokens": 21,
+   "prefill_tok_s": 1541.7,
+   "decode_tok_s": 19.8,
+   "wall_s": 2.28
+  },
+  {
+   "model": "llama3.1:8b",
+   "prog": "obo_hi",
+   "gold": "score",
+   "valid": true,
+   "intent": "score",
+   "intent_hit": true,
+   "suspect": [
+    "float"
+   ],
+   "truth_fail": [
+    "upper_edge"
+   ],
+   "suspect_hit_any": false,
+   "prompt_tokens": 1843,
+   "gen_tokens": 18,
+   "prefill_tok_s": 1732.2,
+   "decode_tok_s": 20.2,
+   "wall_s": 1.97
+  }
+ ]
+}
