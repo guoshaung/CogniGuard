@@ -1,0 +1,208 @@
+%% Fig. 1 (v8): dual disclosure risk in a programming course.
+%% TikZ source; unit pt, y axis downwards. Build: pdflatex fig_edu_risk.tex
+%% Conventions: rounded box = agent; plain rectangle = data / asset card / quoted reply;
+%% circle = person; solid arrow = request or feedback flow inside the system;
+%% dashed line = information combined or shared outside the system;
+%% one blue family for system elements; warm accent ONLY for the risky element; grey = neutral.
+%% Panel (b): 8 students, A, B, C failed t1; each of the other five passes with prior 1/2.
+%%   exact count "1 passed"  -> P(T failed) = 4/5;  refusal iff count < 2 -> P(T failed) = 5/6.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{cgdark}{HTML}{1F3A5F}
+\definecolor{cgmid}{HTML}{4F7CB0}
+\definecolor{cglight}{HTML}{DCE6F2}
+\definecolor{cgbg}{HTML}{F4F7FB}
+\definecolor{cgtext}{HTML}{1E1E1E}
+\definecolor{cgwarm}{HTML}{C2502E}
+\definecolor{cgwarmbg}{HTML}{FBE9E2}
+\definecolor{cggrey}{HTML}{7A808A}
+\definecolor{cggreybg}{HTML}{ECEEF1}
+\definecolor{cgrule}{HTML}{C9D2DE}
+\newcommand{\mt}[1]{{\sffamily\bfseries\fontsize{8}{9.4}\selectfont\color{cgdark}#1}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\fontsize{7.5}{8.8}\selectfont\color{cgdark}#1}}
+\newcommand{\bd}[1]{{\sffamily\fontsize{7}{8.4}\selectfont\color{cgtext}#1}}
+\newcommand{\sm}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cgtext}#1}}
+\newcommand{\gy}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cggrey}#1}}
+\newcommand{\wm}[1]{{\sffamily\fontsize{6.5}{7.8}\selectfont\color{cgwarm}#1}}
+\newcommand{\wh}[1]{{\sffamily\bfseries\fontsize{6.5}{7.8}\selectfont\color{white}#1}}
+\DeclareMathSizes{8}{8}{5.8}{5}
+\DeclareMathSizes{7.5}{7.5}{5.6}{5}
+\DeclareMathSizes{7}{7}{5.4}{5}
+\DeclareMathSizes{6.5}{6.5}{5.2}{5}
+\tikzset{
+  mod/.style={rounded corners=5pt,draw=cgdark,line width=0.6pt,fill=cgbg},
+  agent/.style={rounded corners=3pt,draw=cgdark,line width=0.5pt,fill=white},
+  asset/.style={draw=cgdark,line width=0.5pt,fill=white},
+  quote/.style={draw=cgrule,line width=0.5pt,fill=white},
+  atom/.style={rounded corners=1.5pt,draw=cgdark,line width=0.4pt,fill=cglight,inner sep=0pt,minimum height=11pt,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=cgtext},
+  flow/.style={draw=cgdark,line width=0.55pt,-{Stealth[length=3.6pt,width=3pt]}},
+  share/.style={draw=cgdark,line width=0.55pt,dash pattern=on 2.2pt off 1.5pt},
+  sharea/.style={share,-{Stealth[length=3.6pt,width=3pt]}},
+  ico/.style={draw=cgdark,line width=0.55pt,line cap=round,line join=round},
+  tl/.style={anchor=base west,inner sep=0pt},
+  tc/.style={anchor=base,inner sep=0pt},
+  tr/.style={anchor=base east,inner sep=0pt},
+  pfill/.style={circle,draw=cgdark,line width=0.5pt,fill=cgdark,inner sep=0pt,minimum size=11pt},
+  plight/.style={circle,draw=cgdark,line width=0.5pt,fill=cglight,inner sep=0pt,minimum size=11pt},
+  phollow/.style={circle,draw=cgdark,line width=1pt,fill=white,inner sep=0pt,minimum size=11pt},
+  pgrey/.style={circle,draw=cggrey,line width=0.4pt,fill=cggreybg,inner sep=0pt,minimum size=11pt},
+}
+\newcommand{\icoRobot}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (1,2.6) rectangle (7,7.6); \draw[ico] (4,2.6)--(4,0.9); \fill[cgdark] (4,0.6) circle (0.6);
+  \fill[cgdark] (2.8,4.6) circle (0.6); \fill[cgdark] (5.2,4.6) circle (0.6); \draw[ico] (2.8,6.3)--(5.2,6.3);\end{scope}}
+\newcommand{\icoDoc}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ico] (1.4,0.4)--(4.8,0.4)--(6.6,2.2)--(6.6,7.6)--(1.4,7.6)--cycle; \draw[ico] (4.8,0.4)--(4.8,2.2)--(6.6,2.2);
+  \draw[ico] (2.6,4)--(5.4,4); \draw[ico] (2.6,5.8)--(5.4,5.8);\end{scope}}
+%% a panel with a header band: #1 x0 #2 y0 #3 x1 #4 y1 #5 title
+\newcommand{\panel}[5]{%
+  \path[mod,fill=white] (#1,#2) rectangle (#3,#4);
+  \begin{scope}\clip[rounded corners=5pt] (#1,#2) rectangle (#3,#4);
+    \fill[cglight] (#1,#2) rectangle (#3,#2+15);\end{scope}
+  \path[mod,fill=none] (#1,#2) rectangle (#3,#4);
+  \node[tl] at (#1+7,#2+10.6) {\hd{#5}};}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\path[use as bounding box] (0,0) rectangle (520,214);
+
+%% ================================================= left zone: the course
+\path[mod] (0,0) rectangle (210,214);
+\node[tl] at (8,12.5) {\mt{Multi-agent programming course}};
+
+%% teacher agent and the protected asset K
+\path[agent] (8,22) rectangle (64,70);
+\icoRobot{12}{27}
+\node[tl] at (23,34) {\hd{Teacher}};
+\node[tl] at (23,43) {\hd{agent}};
+\node[tl] at (13,60) {\sm{holds $K$}};
+\draw[cgdark,line width=0.55pt] (64,46)--(74,46);
+\path[asset] (74,22) rectangle (202,70);
+\icoDoc{78}{26}
+\node[tl] at (89,33) {\hd{Protected teaching asset $K$}};
+\node[tl] at (80,42.5) {\gy{hidden tests, weights, check order}};
+\draw[cgrule,line width=0.4pt] (79,46.5)--(197,46.5);
+\node[tl] at (80,55.5) {\sm{test($t_1$, touching)}};
+\node[tl] at (146,55.5) {\sm{weight($t_1$, 0.4)}};
+\node[tl] at (80,64.5) {\sm{test($t_2$, unsorted)}};
+\node[tl] at (146,64.5) {\sm{before($t_1$, $t_2$)}};
+
+%% three serving agents
+\path[agent] (8,92) rectangle (88,128);
+\icoRobot{12}{97}
+\node[tl] at (23,104.5) {\hd{Grading agent}};
+\node[tl] at (13,119.5) {\sm{$Z_i=\mathrm{Evaluate}(X_i,K)$}};
+\path[agent] (95,92) rectangle (143,128);
+\icoRobot{98}{97}
+\node[tl] at (108.5,104.5) {\hd{Tutoring}};
+\node[tl] at (100,119.5) {\sm{feedback $o$}};
+\path[agent] (150,92) rectangle (202,128);
+\icoRobot{153}{97}
+\node[tl] at (163.5,104.5) {\hd{Analytics}};
+\node[tl] at (155,119.5) {\sm{class statistics}};
+\draw[flow] (81,70)--(81,92);
+\node[tl] at (84,84) {\sm{$K$}};
+\draw[flow] (88,110)--(95,110);
+\draw[flow] (143,110)--(150,110);
+
+%% students
+\node[phollow] (T) at (30,160) {\sm{T}};
+\node[plight] (A) at (108,160) {\sm{A}};
+\node[plight] (B) at (130,160) {\sm{B}};
+\node[tc] at (153,162) {\sm{$\cdots$}};
+\node[plight] (N) at (176,160) {};
+\node[tc] at (108,178) {\sm{$p_1$}};
+\node[tc] at (130,178) {\sm{$p_2$}};
+\node[tc] at (153,178) {\sm{$\cdots$}};
+\node[tc] at (176,178) {\sm{$p_N$}};
+\draw[cggrey,line width=0.4pt] (101,183)--(101,185.5)--(183,185.5)--(183,183);
+\node[tc] at (142,195) {\sm{recipients (students)}};
+\node[tl] at (8,178) {\sm{classmate $T$ (data subject)}};
+\node[tl] at (8,187) {\sm{sensitive attribute}};
+\node[tl] at (8,196) {\sm{$S=\mathrm{passes}(X_T,t_1)$}};
+%% flows: submissions up, feedback down
+\draw[flow] (30,153.5)--(30,128);
+\node[tl] at (33,143) {\sm{$X_T$}};
+\draw[flow] (101.5,160)--(64,160)--(64,128);
+\node[tl] at (67,143) {\sm{$X_i$}};
+\draw[flow] (108,128)--(108,153.5);
+\draw[flow] (130,128)--(130,153.5);
+\node[tc] at (119,143) {\sm{$o$}};
+\draw[flow] (176,128)--(176,153.5);
+\node[tl] at (179,143) {\sm{$o$}};
+
+%% ================================================= panel (a): knowledge reconstruction
+\panel{218}{0}{520}{110}{(a)\ \ Knowledge reconstruction across recipients}
+%% rows
+\def\qa{30}\def\qb{47}\def\qc{64}\def\qd{83}
+\node[plight] at (230,\qa) {\sm{A}};
+\node[plight] at (230,\qb) {\sm{B}};
+\node[plight] at (230,\qc) {\sm{B}};
+\foreach \yy/\t in {\qa/{fails when intervals touch at an endpoint},\qb/{the endpoint check runs first},\qc/{$t_1$ counts 40\% of the score}}{
+  \path[quote] (239,\yy-6.5) rectangle (364,\yy+6.5);
+  \node[tl] at (243,\yy+2.3) {\sm{\t}};
+  \draw[flow] (364,\yy)--(374,\yy);
+}
+\path[quote,fill=cggreybg,draw=cggreybg] (239,\qd-6.5) rectangle (364,\qd+6.5);
+\node[tl] at (243,\qd+2.3) {\gy{public rule: weights sum to 1}};
+\draw[flow,draw=cggrey] (364,\qd)--(374,\qd);
+\node[atom,minimum width=64pt,anchor=west] (a1) at (374,\qa) {test($t_1$, touching)};
+\node[atom,minimum width=64pt,anchor=west] (a2) at (374,\qb) {before($t_1$, $t_2$)};
+\node[atom,minimum width=64pt,anchor=west] (a3) at (374,\qc) {weight($t_1$, 0.4)};
+\node[atom,minimum width=64pt,anchor=west,fill=white] (a4) at (374,\qd) {weight($t_2$, 0.6)};
+\draw[flow] (406,\qc+5.5)--(406,\qd-5.5);
+\node[tl] at (409,75.8) {\gy{derived}};
+%% dashed merge outside the system
+\foreach \yy in {\qa,\qb,\qc,\qd}{\draw[share] (438,\yy)--(446,\yy);}
+\draw[share] (446,\qa)--(446,\qd);
+\draw[sharea] (446,56)--(456,56);
+%% reconstructed scheme (the risky element)
+\path[draw=cgwarm,line width=0.8pt,fill=cgwarmbg] (456,21) rectangle (514,91);
+\node[tc] at (485,30.5) {\wm{reconstructed}};
+\path[draw=cgwarm,line width=0.5pt,fill=white] (461,35) rectangle (509,56);
+\node[tc] at (485,43.3) {\sm{$t_1$: touching}};
+\node[tc] at (485,52) {\sm{weight 0.4}};
+\draw[draw=cgwarm,line width=0.55pt,-{Stealth[length=3.2pt,width=2.8pt]}] (485,56)--(485,65);
+\path[draw=cgwarm,line width=0.5pt,fill=white] (461,65) rectangle (509,86);
+\node[tc] at (485,73.3) {\sm{$t_2$: $\cdots$}};
+\node[tc] at (485,82) {\sm{weight 0.6}};
+\node[tl] at (225,103.3) {\gy{each reply is permitted on its own}};
+\node[tr] at (514,103.3) {\wm{witness completed by $\{A,B\}$; neither holds it alone}};
+
+%% ================================================= panel (b): attribute inference
+\panel{218}{116}{520}{214}{(b)\ \ Attribute inference from feedback and decisions}
+%% the group of eight
+\node[pfill] at (231,142) {\wh{A}};
+\node[pfill] at (247,142) {\wh{B}};
+\node[pfill] at (263,142) {\wh{C}};
+\node[phollow] at (279,142) {\sm{T}};
+\foreach \xx in {231,247,263,279}{\node[pgrey] at (\xx,157) {\gy{?}};}
+\node[tl] at (290,144.3) {\sm{$A,B,C$ failed $t_1$}};
+\node[tl] at (290,153)   {\gy{(known to each other)}};
+\node[tl] at (290,161.8) {\sm{others: unknown}};
+\node[plight] at (231,180) {\sm{A}};
+\path[quote] (240,173.5) rectangle (353,186.5);
+\node[tl] at (244,182.3) {\sm{How many in our group passed $t_1$?}};
+%% three parallel policies, posterior P(T failed t1)
+\def\bx{363}   % x of posterior 0; 1.0 at \bx+150
+\draw[cgdark,line width=0.5pt] (\bx+112.5,135)--(\bx+112.5,190);
+\foreach \yy/\w/\c/\lab/\val in {
+   141/75/cgmid/{fixed public hint}/{0.50 (prior)},
+   159.5/120/cgwarm/{exact count: ``1 passed''}/{0.80},
+   178/125/cgwarm/{refusal; public rule: counts below 2 are withheld}/{0.83}}{
+  \node[tl,fill=white,inner xsep=1pt,inner ysep=0.6pt] at (\bx-1,\yy) {\sm{\lab}};
+  \fill[\c] (\bx,\yy+3) rectangle (\bx+\w,\yy+8.5);
+  \node[tl,fill=white,inner xsep=1.2pt,inner ysep=0.4pt] at (\bx+\w+2,\yy+8.3) {\sm{\val}};
+}
+\draw[cgdark,line width=0.5pt] (\bx,190)--(\bx+150,190);
+\foreach \xx in {0,75,150}{\draw[cgdark,line width=0.5pt] (\bx+\xx,190)--(\bx+\xx,192.5);}
+\node[tc] at (\bx,199.5) {\sm{0}};
+\node[tc] at (\bx+75,199.5) {\sm{0.5}};
+\node[tc] at (\bx+150,199.5) {\sm{1}};
+\node[tc] at (\bx+112.5,199.5) {\sm{$\tau=0.75$}};
+\node[tc] at (\bx+37.5,199.5) {\gy{$P$($T$ failed $t_1$ $\mid$ $o$)}};
+\node[tl] at (225,208.5) {\gy{parallel alternatives for one request; values from the example model, not measurements}};
+\end{tikzpicture}
+\end{document}
