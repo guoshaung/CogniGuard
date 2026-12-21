@@ -1,0 +1,9 @@
+level,method,candidate space,unified final certification,n,status,SU_task,d_SU_task vs B5,guess_asset,privacy_gain,strict_violation,PVR,per-decision: decisions where B5 > method,per-decision: method > B5,cpu_s
+B1-K,B1-K,knowledge-only LP+R/D/X,no (K only),36,"{""ok"": 36}",0.8955,"+0.0056 [-0.0009, +0.0134]",0.4005,0.0596,0.0,0.3791949472096531,,,3.65
+B1-P,B1-P,privacy-only LP+R/D/X,no (P only),36,"{""ok"": 36}",0.9715,"+0.0815 [+0.0509, +0.1153]",0.5008,0.0095,0.5200542613221614,0.0,,,0.16
+B2,B2,"min-combination of independent LP_K, LP_P",no,16,"{""ok"": 16, ""invariant_break"": 20}",0.9079,"-0.0000 [-0.0001, +0.0000]",0.3615,0.0031,0.03787878787878787,0.07089525058275058,,,2.6
+B3,B3,min-combination,yes,36,"{""ok"": 36}",0.8937,"+0.0038 [-0.0229, +0.0298]",0.3346,0.0,0.0,0.0,47,,2.66
+B4,B4,"R, D, X, LP_K, LP_P, combination",yes,36,"{""ok"": 36}",0.8873,"-0.0026 [-0.0293, +0.0224]",0.364,0.0077,0.0,0.0,39,,2.77
+B4mix,B4mix,B4 + best certified mixture of all independent candidates,yes,36,"{""ok"": 36}",0.8542,"-0.0358 [-0.0683, -0.0069]",0.3695,0.0101,0.0,0.0,38,,3.63
+B5,CG-C,"joint LP over K ∩ P (+R, D, X)",yes,36,"{""ok"": 36}",0.8899,,0.3973,0.0249,0.0,0.0,,,3.51
+B6,A1-J,B5 + stage-2 joint risk,yes,36,"{""ok"": 36}",0.889,"-0.0009 [-0.0053, +0.0030]",0.3808,0.013,0.0,0.0,,,4.91

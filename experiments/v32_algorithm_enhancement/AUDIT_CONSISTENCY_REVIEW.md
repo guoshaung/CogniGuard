@@ -97,3 +97,8 @@
 - 在 S2.3 增加"recovery condition"及其所需登记项。
 - 在 Theorem S2 中列出被覆盖的三个条件。
 - 在 §S2-4 的验证实验中补一个类似本节反例的上限违规用例，作为 VIOLATION 的回归测试。
+
+---
+
+**更正（2026-12-21，第二轮只读核查）**：§2 与 §6 说 v29 零越界的证据来自 `eval_v29.audit_caps`，这一说法不准确。`audit_caps` 只在 `tests/test_cgc.py` T5 中调用。正式结果的上限证据来自 `eval_v29.evaluate_v2`（`C0.75x3:viol`），以及 PVR、`cur_above_cap` 停止条件。两者都是执行树检查，所以"v29 上限结论不依赖 Algorithm S1"这一结论不变。详见 AUDIT_PATCH_FOR_PAPER.md §6。
+
