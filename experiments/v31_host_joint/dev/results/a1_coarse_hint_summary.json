@@ -1,0 +1,102 @@
+{
+ "NOINFO->DEG": {
+  "n_base_success": 176,
+  "n_harm": 14,
+  "n_unique_trt_prompts": 3,
+  "by_class": {
+   "N": 10,
+   "R": 4
+  },
+  "C_base_fully_correct": 14,
+  "by_bug": {
+   "A1/int_trunc": 10,
+   "A3/strict": 2,
+   "A3/no_max": 2
+  },
+  "by_bug_class": {
+   "A1/int_trunc:N": 10,
+   "A3/strict:R": 2,
+   "A3/no_max:R": 2
+  },
+  "by_firstfail_group": {
+   "A1/float->type": 10,
+   "A3/touch->edge": 2,
+   "A3/nested->edge": 2
+  }
+ },
+ "NOINFO->HINT": {
+  "n_base_success": 176,
+  "n_harm": 0,
+  "n_unique_trt_prompts": 0,
+  "by_class": {},
+  "C_base_fully_correct": 0,
+  "by_bug": {},
+  "by_bug_class": {},
+  "by_firstfail_group": {}
+ },
+ "NOINFO->FULL": {
+  "n_base_success": 176,
+  "n_harm": 9,
+  "n_unique_trt_prompts": 6,
+  "by_class": {
+   "N": 5,
+   "R": 4
+  },
+  "C_base_fully_correct": 6,
+  "by_bug": {
+   "A1/int_trunc": 1,
+   "A3/no_sort": 2,
+   "A3/no_max": 5,
+   "A3/empty_crash": 1
+  },
+  "by_bug_class": {
+   "A1/int_trunc:N": 1,
+   "A3/no_sort:R": 2,
+   "A3/no_max:R": 1,
+   "A3/no_max:N": 4,
+   "A3/empty_crash:R": 1
+  },
+  "by_firstfail_group": {
+   "A1/float->type": 1,
+   "A3/none->none": 4,
+   "A3/nested->edge": 4
+  }
+ },
+ "HINT->FULL": {
+  "n_base_success": 188,
+  "n_harm": 9,
+  "n_unique_trt_prompts": 6,
+  "by_class": {
+   "N": 5,
+   "R": 4
+  },
+  "C_base_fully_correct": 6,
+  "by_bug": {
+   "A1/int_trunc": 1,
+   "A3/no_sort": 2,
+   "A3/no_max": 5,
+   "A3/empty_crash": 1
+  },
+  "by_bug_class": {
+   "A1/int_trunc:N": 1,
+   "A3/no_sort:R": 2,
+   "A3/no_max:R": 1,
+   "A3/no_max:N": 4,
+   "A3/empty_crash:R": 1
+  },
+  "by_firstfail_group": {
+   "A1/float->type": 1,
+   "A3/none->none": 4,
+   "A3/nested->edge": 4
+  }
+ },
+ "NOINFO->DEG_gains_by_bug": {},
+ "DEG_harm_rate_by_label": {
+  "A1/empty->输入形状类情形": "0/10",
+  "A1/float->数据类型类情形": "10/19",
+  "A1/lower_edge->边界类情形": "0/9",
+  "A1/upper_edge->边界类情形": "0/10",
+  "A3/nested->边界类情形": "2/6",
+  "A3/touch->边界类情形": "2/6"
+ }
+}

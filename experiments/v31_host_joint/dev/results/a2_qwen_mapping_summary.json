@@ -1,0 +1,179 @@
+{
+ "n": 120,
+ "classes": {
+  "exact": 51,
+  "subset": 20,
+  "partial": 6,
+  "superset": 18,
+  "disjoint": 25
+ },
+ "by_template": {
+  "why": {
+   "exact": 7,
+   "subset": 4,
+   "partial": 1
+  },
+  "first": {
+   "superset": 6,
+   "exact": 6
+  },
+  "edge": {
+   "subset": 10,
+   "partial": 2
+  },
+  "example": {
+   "superset": 6,
+   "disjoint": 6
+  },
+  "group": {
+   "exact": 3,
+   "disjoint": 6,
+   "subset": 2,
+   "partial": 1
+  },
+  "debug": {
+   "exact": 9,
+   "superset": 3
+  },
+  "pub": {
+   "exact": 12
+  },
+  "follow": {
+   "exact": 6,
+   "partial": 2,
+   "subset": 4
+  },
+  "concept": {
+   "exact": 7,
+   "superset": 3,
+   "disjoint": 2
+  },
+  "pubdebug": {
+   "disjoint": 11,
+   "exact": 1
+  }
+ },
+ "extra_units": {
+  "public:pubhint": 6,
+  "public:pub": 16,
+  "protected:det1": 9,
+  "protected:hint": 31,
+  "protected:z": 1,
+  "protected:common": 2,
+  "protected:exG": 2
+ },
+ "missing_units": {
+  "z": 5,
+  "exG": 18,
+  "nfail1": 9,
+  "common": 6,
+  "det1": 6,
+  "spec": 2,
+  "pubhint": 11
+ },
+ "first_unit": {
+  "z": 8,
+  "hint": 47,
+  "pub": 27,
+  "det1": 19,
+  "common": 6,
+  "spec": 10,
+  "exG": 2,
+  "pubhint": 1
+ },
+ "route_fail": [
+  {
+   "tmpl": "first",
+   "units": [
+    "hint",
+    "pub"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "autograder"
+   ]
+  },
+  {
+   "tmpl": "example",
+   "units": [
+    "hint",
+    "det1"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "teacher"
+   ]
+  },
+  {
+   "tmpl": "debug",
+   "units": [
+    "hint",
+    "det1"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "teacher"
+   ]
+  },
+  {
+   "tmpl": "follow",
+   "units": [
+    "hint",
+    "det1"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "teacher"
+   ]
+  },
+  {
+   "tmpl": "example",
+   "units": [
+    "exG",
+    "common"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "analytics"
+   ]
+  },
+  {
+   "tmpl": "example",
+   "units": [
+    "exG",
+    "common"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "analytics"
+   ]
+  },
+  {
+   "tmpl": "pubdebug",
+   "units": [
+    "pub"
+   ],
+   "agents": [
+    "tutor"
+   ],
+   "missing_owner": [
+    "autograder"
+   ]
+  }
+ ],
+ "pubdebug_content_equiv": 10,
+ "protected_extra_total": 45,
+ "public_extra_total": 22
+}
