@@ -1,0 +1,11 @@
+# v33 stage-4 host model config: GPT through the v33 relay.
+# via host/relay_v33.py (model forced to gpt-5.6-terra, temperature 0, spend cap).
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://127.0.0.1:8799/v1
+    apiKey: ${LOCAL_OLLAMA_PLACEHOLDER_KEY}
+    models: [gpt-5.6-terra]
+slots:
+  llm: local:gpt-5.6-terra
+allowUserKeys: false

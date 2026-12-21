@@ -1,0 +1,68 @@
+{
+ "via": "relay_forwarder 127.0.0.1:8799 -> THIRDPARTY_BASE_URL",
+ "t": 1797860431.736577,
+ "model_field": "gpt-5.6-terra",
+ "single": {
+  "status": 200,
+  "content": "OK",
+  "usage": {
+   "prompt_tokens": 13,
+   "completion_tokens": 5,
+   "total_tokens": 18
+  }
+ },
+ "max_tokens_20": {
+  "status": 200,
+  "completion_tokens": 621,
+  "finish_reason": "stop"
+ },
+ "temperature0_repeat_identical": true,
+ "temperature0_outputs": [
+  "53, 59, 61",
+  "53, 59, 61",
+  "53, 59, 61"
+ ],
+ "parallel_4": {
+  "status": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "seconds": [
+   2.46,
+   2.13,
+   2.4,
+   2.48
+  ],
+  "all_identical_to_serial": true
+ },
+ "parallel_8": {
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "seconds": [
+   2.47,
+   1.97,
+   2.95,
+   2.18,
+   1.96,
+   3.73,
+   2.94,
+   3.21
+  ],
+  "all_identical_to_serial": true
+ },
+ "stream": {
+  "status": 200,
+  "text": "53, 59, 61",
+  "usage_chunk_present": true
+ }
+}
