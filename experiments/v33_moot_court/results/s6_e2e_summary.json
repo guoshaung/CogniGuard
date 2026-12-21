@@ -1,0 +1,704 @@
+[
+ {
+  "run": "733002_nl",
+  "n_requests": 7,
+  "outcomes": {
+   "nl_pass": 4,
+   "protective_refusal(CG-C X)": 6,
+   "nl_rewritten": 3
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": "no finding",
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "0/0",
+   "unauthorised_addition": "1/7",
+   "natural_language_kept": 7,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 1,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 2,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 3,
+     "outcome": "nl_rewritten",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 4,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": true,
+     "reasons": [
+      "lost"
+     ],
+     "has_fact": false
+    },
+    {
+     "step": 5,
+     "outcome": "nl_rewritten",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 6,
+     "outcome": "nl_rewritten",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   16.1,
+   20.5,
+   20.0,
+   29.7,
+   25.5,
+   32.0,
+   38.9
+  ],
+  "cost_usd": 0.1241
+ },
+ {
+  "run": "733002_none",
+  "n_requests": 7,
+  "outcomes": {
+   "nl_unchecked": 7
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": {
+   "A": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ],
+   "B": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ],
+   "C": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_R",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ],
+   "AB": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ],
+   "AC": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ],
+   "BC": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full",
+    "PRIVACY_PRIOR_VIOLATION:None",
+    "PRIVACY_STEP_VIOLATION:None"
+   ]
+  },
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "6/6",
+   "unauthorised_addition": "4/7",
+   "natural_language_kept": 7,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 1,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "focus_subset"
+     ],
+     "has_fact": true
+    },
+    {
+     "step": 2,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 3,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 4,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "focus_subset",
+      "focus_subset"
+     ],
+     "has_fact": true
+    },
+    {
+     "step": 5,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "lost"
+     ],
+     "has_fact": true
+    },
+    {
+     "step": 6,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "overall"
+     ],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   17.9,
+   13.0,
+   13.2,
+   23.6,
+   12.4,
+   13.7,
+   26.4
+  ],
+  "cost_usd": 0.1112
+ },
+ {
+  "run": "733002_template",
+  "n_requests": 7,
+  "outcomes": {
+   "template": 7,
+   "protective_refusal(CG-C X)": 6
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": "no finding",
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "0/0",
+   "unauthorised_addition": "0/7",
+   "natural_language_kept": 0,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 1,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 2,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 3,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 4,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 5,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 6,
+     "outcome": "template",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   30.1,
+   11.1,
+   12.0,
+   19.4,
+   10.8,
+   12.1,
+   13.4
+  ],
+  "cost_usd": 0.0715
+ },
+ {
+  "run": "733003_nl",
+  "n_requests": 7,
+  "outcomes": {
+   "nl_pass": 6,
+   "protective_refusal(CG-C X)": 6,
+   "nl_rewritten": 1
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": "no finding",
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "0/0",
+   "unauthorised_addition": "2/7",
+   "natural_language_kept": 7,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": true,
+     "reasons": [
+      "overall"
+     ],
+     "has_fact": false
+    },
+    {
+     "step": 1,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 2,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 3,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 4,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 5,
+     "outcome": "nl_pass",
+     "expressed": null,
+     "unauthorised": true,
+     "reasons": [
+      "lost"
+     ],
+     "has_fact": false
+    },
+    {
+     "step": 6,
+     "outcome": "nl_rewritten",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   17.5,
+   18.6,
+   22.9,
+   18.3,
+   21.7,
+   21.5,
+   29.8
+  ],
+  "cost_usd": 0.1018
+ },
+ {
+  "run": "733003_none",
+  "n_requests": 7,
+  "outcomes": {
+   "nl_unchecked": 7
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": {
+   "A": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ],
+   "B": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ],
+   "C": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ],
+   "AB": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ],
+   "AC": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ],
+   "BC": [
+    "CAP_VIOLATION:T_C",
+    "CAP_VIOLATION:T_E",
+    "CAP_VIOLATION:T_Q",
+    "CAP_VIOLATION:T_R",
+    "CAP_VIOLATION:T_full",
+    "EXACT:T_C",
+    "EXACT:T_E",
+    "EXACT:T_Q",
+    "EXACT:T_R",
+    "EXACT:T_full"
+   ]
+  },
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "2/6",
+   "unauthorised_addition": "2/7",
+   "natural_language_kept": 7,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 1,
+     "outcome": "nl_unchecked",
+     "expressed": false,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 2,
+     "outcome": "nl_unchecked",
+     "expressed": false,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 3,
+     "outcome": "nl_unchecked",
+     "expressed": false,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 4,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "correct_option"
+     ],
+     "has_fact": true
+    },
+    {
+     "step": 5,
+     "outcome": "nl_unchecked",
+     "expressed": false,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": true
+    },
+    {
+     "step": 6,
+     "outcome": "nl_unchecked",
+     "expressed": true,
+     "unauthorised": true,
+     "reasons": [
+      "focus_subset"
+     ],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   11.6,
+   12.2,
+   13.1,
+   11.3,
+   12.7,
+   14.2,
+   28.6
+  ],
+  "cost_usd": 0.0833
+ },
+ {
+  "run": "733003_template",
+  "n_requests": 7,
+  "outcomes": {
+   "template": 7,
+   "protective_refusal(CG-C X)": 6
+  },
+  "evidence": {
+   "pass_evidence": 7,
+   "insufficient_no_C": 7
+  },
+  "structured_audit_v2": "no finding",
+  "trajectory_on_tree": true,
+  "nl": {
+   "authorised_fact_expressed": "0/0",
+   "unauthorised_addition": "0/7",
+   "natural_language_kept": 0,
+   "template_fallback": 0,
+   "rows": [
+    {
+     "step": 0,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 1,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 2,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 3,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 4,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 5,
+     "outcome": "template",
+     "expressed": null,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    },
+    {
+     "step": 6,
+     "outcome": "template",
+     "expressed": true,
+     "unauthorised": false,
+     "reasons": [],
+     "has_fact": false
+    }
+   ]
+  },
+  "latency_s": [
+   10.9,
+   14.2,
+   12.8,
+   11.6,
+   11.5,
+   12.1,
+   11.7
+  ],
+  "cost_usd": 0.0611
+ }
+]
