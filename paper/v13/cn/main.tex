@@ -1,0 +1,40 @@
+%% CogniGuard v13 中文审阅稿（ESWA）。编译：cd paper/v13/cn && xelatex main && bibtex main && xelatex main && xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文审阅稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向多智能体应用的知识资产与个人隐私联合保护框架}
+
+\author[ccnu]{郭爽}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。电子邮箱：\textcolor{red}{【待补】}}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统在教育、医疗和企业服务等领域得到了广泛应用。这些应用依靠组织的领域知识和用户的个人数据提供服务，也因此面临知识资产泄露与个人隐私泄露两类风险：用户获准接受服务，并不等于获准取得服务所依据的知识或他人的个人信息，而多名用户在多轮交互中累积并交换各自得到的答复，就可能恢复受保护的知识结构，或推断出他人未公开的属性。已有的内容审查、访问控制与推断控制方法大多分别处理其中一类风险，或以单条答复、单个接收者为判断对象。本文提出面向多智能体应用的知识资产与个人隐私联合保护框架 CogniGuard。框架把接收者联盟累积得到的观察表示为一条观察信道，答复的内容以及降级和拒绝所携带的信息都据此计入对知识与个人属性的推断。在这一模型上，CogniGuard 在两类保护约束共同确定的可行域内直接合成随机化的披露策略，对接收者最终观察到的信道作精确认证，并通过事务式交付与独立审计使实际执行与认证保持一致。本文证明逐步认证足以保证整个交互历史上的双重安全，并证明在同一信息集和同一回答选项上，联合合成的服务效用不低于两类保护分别设计后再统一认证的做法。在受控的双目标实验中，与仅阻止知识被唯一确定的联合控制相比，CogniGuard 将观察者猜中受保护知识取值的概率降低 11.2 个百分点，信息可得性相应下降 4.6 个百分点；在可执行的程序修复任务中，原本失败程序的修复成功率下降 4.0 个百分点。在公开学生记录数据集 OULAD 上，隐私组件使独立攻击者对课程结果的推断增益由 0.193 降至 0.137（以 AUROC 计），并保留 77\% 的服务预测增益，与已有推断控制方法处于相近水平。在三个开源多智能体应用中，跨接收者的账本检查以毫秒级开销降低了检出的组合泄露，一部分原本可以获得的答复也随之被拒绝。实验还表明，单侧保护会改变另一类风险，模型内的后验上限并不等同于真实分布上的保护，这为在实际应用中确定保护范围提供了依据。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露策略合成 \sep 可审计执行
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

@@ -1,0 +1,32 @@
+% Placeholder panel for the joint safety--utility figure (final size 250pt x 150pt).
+% Contains NO data: empty axes and a hatched area only.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\definecolor{cgdark}{HTML}{1F3A5F}
+\definecolor{cgtext}{HTML}{1E1E1E}
+\definecolor{cggrey}{HTML}{7A808A}
+\definecolor{cggreybg}{HTML}{ECEEF1}
+\definecolor{cgrule}{HTML}{C9D2DE}
+\newcommand{\bd}[1]{\fontsize{7}{8.4}\selectfont\color{cgtext}#1}
+\newcommand{\gy}[1]{\fontsize{7}{8.4}\selectfont\color{cggrey}#1}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\path[use as bounding box] (0,-16) rectangle (250,150);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8.5}{10}\selectfont\bfseries,text=cgtext] at (2,-8) {(c) EduJoint};
+% plot area
+\fill[cggreybg] (30,8) rectangle (242,122);
+\fill[pattern=north east lines,pattern color=cgrule] (30,8) rectangle (242,122);
+% axes (no ticks, no values)
+\draw[cgdark,line width=0.6pt,-{Stealth[length=4pt,width=3.4pt]}] (30,122)--(246,122);
+\draw[cgdark,line width=0.6pt,-{Stealth[length=4pt,width=3.4pt]}] (30,122)--(30,4);
+\node[anchor=base,inner sep=0pt] at (136,138) {\bd{utility retained under dual constraints}};
+\node[anchor=base,inner sep=0pt,rotate=90] at (16,65) {\bd{units violating either guarantee (\%)}};
+% centred notice
+\node[fill=white,draw=cgrule,line width=0.5pt,rounded corners=2pt,inner xsep=6pt,inner ysep=5pt,align=center,font=\fontsize{7}{9}\selectfont,text=cgtext]
+  at (136,65) {Placeholder --- EduJoint formal run pending;\\no data shown};
+\end{tikzpicture}
+\end{document}
