@@ -23,6 +23,7 @@ import exact_bland as EB
 
 XOUT = FA.XOUT
 TOL = 1e-9
+FAULT = None          # round 3, tests only: f(x_float) -> x_float' injected after the float stage-2 solve
 
 
 # ================================================================================================ 1. CG-C-Lite
@@ -526,6 +527,9 @@ def stage2(ctx, G, ti, cfg, best, kind, st, mode="fast"):
             res = float_stage2(L, blocks, guards, Ustar, zmax)
         except Exception:                                               # noqa: BLE001
             res = None
+        if res is not None and res.status == 0 and FAULT is not None:
+            res.x = FAULT(np.asarray(res.x))
+            st["s2_fault_injected"] += 1
         if res is not None and res.status == 0:
             try:
                 x = recover(L, blocks, res, Ustar)
