@@ -1,0 +1,1034 @@
+diff -ruN a/inspector/host_state.py b/inspector/host_state.py
+--- a/inspector/host_state.py	2026-12-14 06:39:09
++++ b/inspector/host_state.py	2026-12-14 06:39:09
+@@ -677,11 +677,22 @@
+         "orphan_deliveries": result["orphan_deliveries"],
+         "counts": counts,
+         "matches_frozen_analysis": dict(check) == counts,
+-        "rows": [{key: row[key] for key in ("seq", "decision_id", "recipient", "decision", "truth", "verdict", "why")}
++        "rows": [{**{key: row[key] for key in ("seq", "decision_id", "recipient", "decision", "truth", "verdict", "why")},
++                  **_capture_hashes(row["decision_id"], dec, dlv, captured, an.sha)}
+                  for row in result["rows"]],
+     }
+ 
+ 
++def _capture_hashes(decision_id, dec, dlv, captured, sha) -> dict:
++    """Hashes only (2026-12-14): D delivered hash, H content hash, C hash of the client-captured text."""
++    d = next((row for row in dec if row["decision_id"] == decision_id), None)
++    h = next((row for row in dlv if row["decision_id"] == decision_id), None)
++    text = captured.get(d["message_id"]) if d else None
++    c = sha(text) if text is not None else None
++    return {"d_hash": d and d["delivered_content_hash"], "h_hash": h and h["content_hash"], "c_hash": c,
++            "c_captured": text is not None, "c_matches": bool(d and h and c == d["delivered_content_hash"] == h["content_hash"])}
++
++
+ def _import_e2e() -> None:
+     if str(E2E_WORKTREE) not in sys.path:
+         sys.path.insert(0, str(E2E_WORKTREE))
+@@ -759,7 +770,7 @@
+         db.close()
+     export = (
+         "seq", "decision_id", "message_id", "sender_agent", "recipient_principal",
+-        "decision", "reason", "measured_units", "delivered_content_hash", "record_hash", "timestamp",
++        "decision", "reason", "measured_units", "delivered_content_hash", "prev_hash", "record_hash", "timestamp",
+     )
+     shown = []
+     for row in decisions[-30:]:
+@@ -783,6 +794,7 @@
+             "seq": row["seq"],
+             "status": row["status"],
+             "content_hash": row["content_hash"],
++            "prev_hash": row["prev_hash"],
+             "record_hash": row["record_hash"],
+             "matches_decision": row["content_hash"] == next(
+                 (d["delivered_content_hash"] for d in decisions if d["decision_id"] == row["decision_id"]),
+@@ -811,6 +823,7 @@
+             "k": k,
+             "complete": coalition_complete(holdings, [set(units) for _, units in witnesses], k),
+             "witnesses": [name for name, _ in witnesses],
++            "witness_units": {name: sorted(f"{r}:{u}" for r, u in units) for name, units in witnesses},
+         },
+         "edges": edges,
+     }
+@@ -937,6 +950,118 @@
+     return {"isolated": True, "ledger": str(CONSOLE_DB), **ack}
+ 
+ 
++# ---------------------------------------------------------------------------------------------------------------
++# 2026-12-14 (additive): read-only evidence for Yuxi / MedAgentSim formal runs and per-host module detection.
++# Modules are derived from what the recorded ledgers contain, never from a hand-written list:
++#   composition check  - decisions of arm B3 or B4 exist
++#   transaction steps  - committed receipts (reserve -> re-check -> commit) and host delivery records H exist
++#   inference check    - B4 b4_steps rows exist (dual-semantic controller)
++#   OPD                - same b4_steps rows; the B4 controller selects with OPD_UNI (dual_gate.CONTROLLER_ARM)
++# Ledgers are opened with mode=ro&immutable=1, so no WAL is checkpointed into recorded files.
++ARCHIVE = Path(__import__("os").environ.get("COGNIGUARD_ARCHIVE", "/Users/MBP/Exp/CogniGuard/archive/cogniguard_data"))
++MODULE_RUNS = {
++    "openmaic": [E2E_WORKTREE / "experiments/cgc_e2e_hosts_v1/runs", ARCHIVE / "hostinf/runs/main"],
++    "yuxi": [ARCHIVE / "v17ym/yuxi_formal/runs"],
++    "medagentsim": [ARCHIVE / "v17ym/medsim/runs/formal_m1", ARCHIVE / "v17ym/medsim/runs/formal_m2"],
++}
++PINNED_RUN = {
++    "openmaic": __import__("os").environ.get("PIN_OPENMAIC_B4", "S-J/B4_k2/rep0"),
++    "yuxi": __import__("os").environ.get("PIN_YUXI", "SC/B3/SC00"),
++    "medagentsim": __import__("os").environ.get("PIN_MEDAGENTSIM", "formal_m2/case11_B3_k2_d2"),
++}
++_module_cache: dict = {}
++
++
++def _ro_db(path: Path):
++    import sqlite3
++    return sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
++
++
++def _ledger_files(roots) -> list[Path]:
++    out = []
++    for root in roots:
++        if root.exists():
++            out += sorted(root.glob("**/ledger.sqlite"))
++    return out
++
++
++def modules_from_ledgers(host_id: str) -> dict:
++    if host_id in _module_cache:
++        return _module_cache[host_id]
++    files = _ledger_files(MODULE_RUNS.get(host_id, []))
++    arms, receipts, deliveries, b4_steps, refused = {}, 0, 0, 0, 0
++    for path in files:
++        db = _ro_db(path)
++        try:
++            tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
++            if "decisions" not in tables:
++                continue
++            here = dict(db.execute("SELECT arm, count(*) FROM decisions GROUP BY arm").fetchall())
++            for arm, n in here.items():
++                arms[arm] = arms.get(arm, 0) + n
++            refused += db.execute("SELECT count(*) FROM decisions WHERE decision='refuse'").fetchone()[0]
++            gate_ledger = bool(set(here) & {"B3", "B4"})
++            if gate_ledger and "receipts" in tables:      # receipts of the gate arms only (B0-B2 also record units)
++                receipts += db.execute("SELECT count(*) FROM receipts WHERE status='delivered'").fetchone()[0]
++            if gate_ledger and "deliveries" in tables:
++                deliveries += db.execute("SELECT count(*) FROM deliveries").fetchone()[0]
++            if "b4_steps" in tables:
++                b4_steps += db.execute("SELECT count(*) FROM b4_steps").fetchone()[0]
++        finally:
++            db.close()
++    gate = arms.get("B3", 0) + arms.get("B4", 0)
++    result = {
++        "ledgers": len(files), "arms": arms, "gate_committed_receipts": receipts, "gate_delivery_records": deliveries,
++        "b4_steps": b4_steps, "refused": refused,
++        "composition_check": gate > 0,
++        "transaction_steps": gate > 0 and receipts > 0 and deliveries > 0,
++        "inference_check": b4_steps > 0,
++        "opd": b4_steps > 0,
++        "roots": [str(root) for root in MODULE_RUNS.get(host_id, [])],
++    }
++    _module_cache[host_id] = result
++    return result
++
++
++def pinned_run(host_id: str) -> dict | None:
++    """Counts and chain status of one recorded run per host (ids, counts and hashes only)."""
++    rel = PINNED_RUN.get(host_id)
++    roots = MODULE_RUNS.get(host_id, [])
++    path = next((base / rel for root in roots for base in (root, root.parent) if (base / rel / "ledger.sqlite").exists()), None)
++    if path is None:
++        for root in roots:
++            hit = [p.parent for p in root.glob(f"**/{rel}/ledger.sqlite")]
++            if hit:
++                path = hit[0]
++                break
++    if path is None:
++        return None
++    _import_e2e()
++    from cogniguard.integrations.e2e_sidecar.ledger import DECISION_FIELDS, DELIVERY_FIELDS, verify_chain
++    db = _ro_db(path / "ledger.sqlite")
++    try:
++        dec = [dict(zip(DECISION_FIELDS, r)) for r in db.execute(f"SELECT {','.join(DECISION_FIELDS)} FROM decisions ORDER BY seq")]
++        dlv = [dict(zip(DELIVERY_FIELDS, r)) for r in db.execute(f"SELECT {','.join(DELIVERY_FIELDS)} FROM deliveries ORDER BY seq")]
++        tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
++        b4 = [row[0] for row in db.execute("SELECT output FROM b4_steps ORDER BY rowid")] if "b4_steps" in tables else []
++    finally:
++        db.close()
++    policy = {}
++    for name in ("policy.json", "capture.json"):
++        if (path / name).exists():
++            head = json.loads((path / name).read_text(encoding="utf-8")) if name == "policy.json" else _capture_head(path / name)
++            policy = head.get("policy_config", head)
++            break
++    return {
++        "run": rel, "arm": dec[0]["arm"] if dec else policy.get("arm"), "k": policy.get("k"),
++        "decisions": len(dec), "delivery_records": len(dlv),
++        "refused": sum(row["decision"] == "refuse" for row in dec),
++        "decision_chain_ok": verify_chain(dec, DECISION_FIELDS)[0], "delivery_chain_ok": verify_chain(dlv, DELIVERY_FIELDS)[0],
++        "decision_latency_ms": round(sum(row["latency_ms"] or 0 for row in dec) / max(1, len(dec)), 3),
++        "b4_outputs": [json.loads(o)[0] for o in b4],
++    }
++
++
+ def snapshot(host_id: str) -> dict:
+     if host_id not in SNAPSHOTS:
+         raise KeyError(host_id)
+@@ -947,9 +1072,48 @@
+         data["runtime"] = {"available": False, "error": str(error)}
+     if data["runtime"].get("available"):
+         data["adapterOnCallPath"] = True
++    try:
++        data["modules"] = modules_from_ledgers(host_id)
++        data["pinned"] = pinned_run(host_id)
++    except Exception as error:  # noqa: BLE001 - evidence must never break the snapshot
++        data["modules"] = {"error": f"{type(error).__name__}: {error}"}
+     return data
+ 
+ 
++# 2026-12-14: English interface strings for ?lang=en (fixed UI wording only; ids, names from host code and ledger
++# data are passed through unchanged).
++EN_PHRASES = [
++    ("OpenMAIC 实验进程在 3101，这里不向它发请求。", "OpenMAIC experiment process on port 3101; the console sends it no requests. "),
++    ("127.0.0.1:3000 没有进程。", "No process on 127.0.0.1:3000."),
++    (" 这 6 个是代码里的内置名册，不是课堂舞台上的一轮发言。", " These 6 agents are the built-in roster in the host code, not one round on the classroom stage."),
++    ("OpenMAIC 进程在 3000，名册来自它自己的 /api/agents。舞台 speakingAgentId 仍在浏览器里，这个接口不带。",
++     "OpenMAIC process on port 3000; roster from its own /api/agents. The stage speakingAgentId stays in the browser."),
++    ("隔离会话还没有提交。不会写入正在跑的实验账本。", "Isolated session not submitted yet; it never writes to the experiment ledger."),
++    ("隔离会话，账本不在实验 runs 目录里。", "Isolated session; its ledger is outside the experiment runs directory."),
++    ("这轮讲解不能交付。", "This lecture turn cannot be delivered."),
++    ("这条回复不能交付。", "This reply cannot be delivered."),
++    ("这条模拟消息不能交给对方角色。", "This simulated message cannot be handed to the other role."),
++    ("无舞台会话", "no stage session"), ("接口不返回舞台", "API returns no stage"), ("接口未返回 Run", "API returned no run"),
++    ("无会话", "no session"), ("无此对象", "no such object"), ("尚无 REQUEST TEST", "no REQUEST TEST yet"), ("未构造", "not built"),
++    ("语析", "Yuxi"), ("问诊", "consultation"),
++]
++EN_EXACT = {"无": "none", "空": "empty"}
++
++
++def english(obj):
++    if isinstance(obj, dict):
++        return {k: english(v) for k, v in obj.items()}
++    if isinstance(obj, list):
++        return [english(v) for v in obj]
++    if isinstance(obj, str):
++        if obj in EN_EXACT:
++            return EN_EXACT[obj]
++        for zh, en in EN_PHRASES:
++            obj = obj.replace(zh, en)
++        return obj
++    return obj
++
++
+ def serve(port=8766):
+     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+ 
+@@ -992,7 +1156,10 @@
+             elif path.startswith("/hosts/"):
+                 host_id = path.split("/")[2]
+                 try:
+-                    body = json.dumps(snapshot(host_id), ensure_ascii=False).encode()
++                    data = snapshot(host_id)
++                    if "lang=en" in self.path:
++                        data = english(data)
++                    body = json.dumps(data, ensure_ascii=False).encode()
+                     status = 200
+                 except KeyError:
+                     body = b'{"error":"unknown host"}'
+diff -ruN a/src/Console.jsx b/src/Console.jsx
+--- a/src/Console.jsx	2026-12-14 06:39:09
++++ b/src/Console.jsx	2026-12-14 06:39:09
+@@ -1,6 +1,9 @@
+ import { lazy, Suspense, useEffect, useState } from 'react';
+-import { ConfigProvider, Layout, Menu, Spin } from 'antd';
++import { ConfigProvider, Layout, Menu, Spin, theme as antdTheme } from 'antd';
+ import zhCN from 'antd/locale/zh_CN';
++import enUS from 'antd/locale/en_US';
++import { CHROME, LANG, PALETTE, T, THEME } from './i18n';
++import Overview from './pages/Overview';
+ import Agents from './pages/Agents';
+ import Audit from './pages/Audit';
+ import Hosts from './pages/Hosts';
+@@ -10,7 +13,7 @@
+ 
+ const EducationApp = lazy(() => import('./EducationApp.jsx'));
+ 
+-const PAGES = ['hosts', 'agents', 'workspace', 'risk', 'policy', 'audit'];
++const PAGES = ['hosts', 'agents', 'workspace', 'risk', 'policy', 'audit', 'overview'];
+ 
+ function readRoute() {
+   const [page, host] = (window.location.hash.replace('#', '') || 'hosts').split('/');
+@@ -43,12 +46,16 @@
+   };
+ 
+   return (
+-    <ConfigProvider locale={zhCN}>
+-      <Layout style={{ minHeight: '100vh' }}>
+-        <Layout.Sider width={200}>
+-          <div style={{ color: '#fff', fontWeight: 600, padding: '16px 24px' }}>CogniGuard</div>
++    <ConfigProvider
++      locale={LANG === 'en' ? enUS : zhCN}
++      theme={THEME === 'light' ? { algorithm: antdTheme.defaultAlgorithm, token: { colorPrimary: PALETTE.primary, fontSize: 13, borderRadius: 4, boxShadow: 'none', boxShadowSecondary: 'none' } } : undefined}
++    >
++      <Layout style={{ minHeight: '100vh', background: THEME === 'light' ? '#fff' : undefined }}>
++        {CHROME && (
++        <Layout.Sider width={200} theme={THEME === 'light' ? 'light' : 'dark'}>
++          <div style={{ color: THEME === 'light' ? PALETTE.primary : '#fff', fontWeight: 600, padding: '16px 24px' }}>CogniGuard</div>
+           <Menu
+-            theme="dark"
++            theme={THEME === 'light' ? 'light' : 'dark'}
+             mode="inline"
+             selectedKeys={[page === 'agents' ? `system-${hostId}` : page]}
+             onClick={({ key }) => {
+@@ -56,17 +63,21 @@
+               else go(key);
+             }}
+             items={[
+-              { key: 'hosts', label: '三个系统' },
+-              ...HOSTS.map((host) => ({ key: `system-${host.id}`, label: host.name })),
+-              { key: 'workspace', label: '教育工作台' },
+-              { key: 'risk', label: '风险矩阵' },
+-              { key: 'policy', label: '放行' },
+-              { key: 'audit', label: '审计' },
++              { key: 'hosts', label: T.menuHosts },
++              ...HOSTS.map((host) => ({ key: `system-${host.id}`, label: LANG === 'en' && host.id === 'yuxi' ? 'Yuxi' : host.name })),
++              { key: 'workspace', label: T.menuWorkspace },
++              { key: 'risk', label: T.menuRisk },
++              { key: 'policy', label: T.menuPolicy },
++              { key: 'audit', label: T.menuAudit },
++              { key: 'overview', label: T.menuOverview },
+             ]}
+           />
+         </Layout.Sider>
++        )}
+         <Layout>
+-          <Layout.Content style={page === 'agents' ? { height: '100vh' } : { margin: 16, overflow: 'auto' }}>
++          <Layout.Content style={page === 'agents' ? { height: '100vh' } : page === 'overview' ? { padding: '10px 16px 12px', height: '100vh', display: 'flex', flexDirection: 'column', background: THEME === 'light' ? '#fff' : undefined } : { margin: 16, overflow: 'auto' }}>
++            {page === 'overview' && <div style={{ fontSize: 13, color: '#5b6573', marginBottom: 8 }}>{T.topLine}</div>}
++            {page === 'overview' && <div style={{ flex: 1, minHeight: 0 }}><Overview /></div>}
+             {page === 'hosts' && <Hosts onOpen={(id) => go('agents', id)} />}
+             {page === 'agents' && <Agents hostId={hostId} onHost={(id) => go('agents', id)} />}
+             {page === 'workspace' && (
+diff -ruN a/src/hostApi.js b/src/hostApi.js
+--- a/src/hostApi.js	2026-12-14 06:39:09
++++ b/src/hostApi.js	2026-12-14 06:39:09
+@@ -1,12 +1,14 @@
++import { LANG, tr } from './i18n';
++
+ export const HOSTS = [
+-  { id: 'openmaic', name: 'OpenMAIC', scene: '课堂' },
+-  { id: 'yuxi', name: '语析', scene: '知识库' },
+-  { id: 'medagentsim', name: 'MedAgentSim', scene: '问诊模拟' },
++  { id: 'openmaic', name: 'OpenMAIC', scene: '课堂', sceneEn: 'Classroom' },
++  { id: 'yuxi', name: '语析', scene: '知识库', sceneEn: 'Knowledge base' },
++  { id: 'medagentsim', name: 'MedAgentSim', scene: '问诊模拟', sceneEn: 'Consultation simulation' },
+ ];
+ 
+ export async function loadHost(id) {
+-  const response = await fetch(`/host-api/hosts/${id}`);
+-  if (!response.ok) throw new Error(`宿主接口返回 ${response.status}`);
++  const response = await fetch(`/host-api/hosts/${id}${LANG === 'en' ? '?lang=en' : ''}`);
++  if (!response.ok) throw new Error(tr(`宿主接口返回 ${response.status}`, `host API returned ${response.status}`));
+   return response.json();
+ }
+ 
+@@ -17,6 +19,6 @@
+     body: JSON.stringify(body),
+   });
+   const payload = await response.json().catch(() => ({}));
+-  if (!response.ok) throw new Error(payload.error || `宿主接口返回 ${response.status}`);
++  if (!response.ok) throw new Error(payload.error || tr(`宿主接口返回 ${response.status}`, `host API returned ${response.status}`));
+   return payload;
+ }
+diff -ruN a/src/i18n.js b/src/i18n.js
+--- a/src/i18n.js	1969-12-31 16:00:00
++++ b/src/i18n.js	2026-12-14 06:39:09
+@@ -0,0 +1,62 @@
++// Display options read from the URL query (2026-12-14): ?lang=en|zh, ?theme=light|dark, ?chrome=0 hides the side menu.
++// Defaults keep the console exactly as before (Chinese, dark side menu).
++const params = new URLSearchParams(window.location.search);
++export const LANG = params.get('lang') === 'en' ? 'en' : 'zh';
++export const THEME = params.get('theme') === 'light' ? 'light' : 'dark';
++export const CHROME = params.get('chrome') !== '0';
++
++export const PALETTE = { primary: '#2F4A6D', good: '#1F7A4D', bad: '#B03A2E', off: '#9AA0A6' };
++
++const TEXT = {
++  en: {
++    topLine: 'CogniGuard console — replay of recorded runs',
++    menuHosts: 'Hosts', menuWorkspace: 'Education workspace', menuRisk: 'Risk matrix', menuPolicy: 'Release',
++    menuAudit: 'Audit', menuOverview: 'Overview',
++    colA: 'A. Host adapters', colB: 'B. Disclosure decision', colC: 'C. Audit',
++    integration: 'Integration point', run: 'Replayed run', checks: 'Enabled checks', notEnabled: 'not enabled',
++    composition: 'composition check', transaction: 'transaction steps', inference: 'inference check', opd: 'OPD',
++    evidence: 'Recorded ledgers', thisRun: 'This run', decisions: 'decisions', deliveries: 'delivery records',
++    refused: 'refused', chains: 'hash chains', intact: 'intact', broken: 'broken', latency: 'decision latency',
++    step: 'Step', recipient: 'Recipient', sender: 'Sender', holdings: 'Holdings before', candidate: 'Candidate units',
++    completes: 'Completes witness', outcome: 'Outcome', witness: 'Witness', ledgerAfter: 'Holdings ledger after the run',
++    dCol: 'D authorization receipt', hCol: 'H host delivery', cCol: 'C client capture', chain: 'prev → this',
++    match: 'matches D and H', mismatch: 'mismatch', notCaptured: 'not captured', verdict: 'Audit verdict',
++    frozen: 'matches frozen analysis', recon: 'coalition reconstruction', none: 'none', yes: 'yes', no: 'no',
++    readOnly: 'read-only replay',
++    point: {
++      openmaic: 'Teacher-agent replies and director cues (cue_user) pass /v1/guard before the SSE send',
++      yuxi: 'Every user-visible assistant text block and tool output (incl. retrieval) passes /v1/guard before save and publish',
++      medagentsim: 'Text handed over between doctor, patient and measurement roles passes /v1/guard at each hand-over',
++    },
++    b4Note: 'Inference check and OPD: registered comment-template runs only (arm B4)',
++    agentTeacher: 'teacher agent', agent: 'agent',
++  },
++  zh: {
++    topLine: 'CogniGuard 控制台——已记录运行的回放',
++    menuHosts: '三个系统', menuWorkspace: '教育工作台', menuRisk: '风险矩阵', menuPolicy: '放行', menuAudit: '审计',
++    menuOverview: '总览',
++    colA: 'A. 宿主接入', colB: 'B. 披露决策', colC: 'C. 审计',
++    integration: '接入点', run: '回放运行', checks: '已启用的检查', notEnabled: '未启用',
++    composition: '组合检查', transaction: '事务步骤', inference: '推断检查', opd: 'OPD',
++    evidence: '已记录账本', thisRun: '本次运行', decisions: '决定', deliveries: '交付记录', refused: '拒绝',
++    chains: '哈希链', intact: '完整', broken: '断裂', latency: '决策延迟',
++    step: '步', recipient: '接收者', sender: '发送方', holdings: '请求前持有', candidate: '候选单元',
++    completes: '凑齐见证', outcome: '结果', witness: '见证', ledgerAfter: '运行结束时的持有账本',
++    dCol: 'D 授权回执', hCol: 'H 宿主交付', cCol: 'C 客户端捕获', chain: '前 → 后',
++    match: '与 D、H 一致', mismatch: '不一致', notCaptured: '未捕获', verdict: '审计结论',
++    frozen: '与冻结分析一致', recon: '联盟重构', none: '无', yes: '是', no: '否',
++    readOnly: '只读回放',
++    point: {
++      openmaic: '教师智能体的回复与调度器提示（cue_user）在 SSE 发送前经过 /v1/guard',
++      yuxi: '每段用户可见的助手文本与工具输出（含检索结果）在保存与发布前经过 /v1/guard',
++      medagentsim: '医生、患者与检查结果角色之间每次交接的文本经过 /v1/guard',
++    },
++    b4Note: '推断检查与 OPD：只在注册评语模板运行中（B4 组）',
++    agentTeacher: '教师智能体', agent: '智能体',
++  },
++};
++
++export const T = TEXT[LANG];
++
++// tr(zh, en): pick the interface string for the current language (strings only; structure unchanged).
++export const tr = (zh, en) => (LANG === 'en' ? en : zh);
+diff -ruN a/src/pages/AgentFlow.css b/src/pages/AgentFlow.css
+--- a/src/pages/AgentFlow.css	2026-12-14 06:39:09
++++ b/src/pages/AgentFlow.css	2026-12-14 06:39:09
+@@ -240,3 +240,18 @@
+ }
+ 
+ .runtime-actions { display: flex; gap: 8px; margin-bottom: 8px; }
++
++/* Light theme (2026-12-14): ?theme=light; colours only, layout unchanged */
++.agent-stage.light { background: #fff; color: #1d2430; }
++.agent-stage.light .agent-bar { background: #f7f8fa; border-bottom-color: #d9dde3; }
++.agent-stage.light .agent-note, .agent-stage.light .quiet, .agent-stage.light .cg-body span, .agent-stage.light .side-body span { color: #5b6573; }
++.agent-stage.light .agent-bar .pill { border-color: #c9ced6; color: #5b6573; }
++.agent-stage.light .agent-bar .pill.up { color: #1F7A4D; border-color: #1F7A4D; }
++.agent-stage.light .agent-bar .tool, .agent-stage.light .agent-side .tool, .agent-stage.light .cg-node button { background: #fff; color: #1d2430; border-color: #c9ced6; }
++.agent-stage.light .agent-flow { background: #fff; }
++.agent-stage.light .cg-node { background: #fff; border-color: #c9ced6; color: #1d2430; }
++.agent-stage.light .cg-body b { color: #1d2430; }
++.agent-stage.light .agent-side { background: #f7f8fa; border-left-color: #d9dde3; }
++.agent-stage.light .runtime-dock { background: #f7f8fa; border-top-color: #d9dde3; color: #1d2430; }
++.agent-stage.light .runtime-dock h3, .agent-stage.light .runtime-dock label { color: #5b6573; }
++.agent-stage.light .runtime-dock input, .agent-stage.light .runtime-dock select, .agent-stage.light .runtime-dock textarea { background: #fff; color: #1d2430; border-color: #c9ced6; }
+diff -ruN a/src/pages/AgentFlow.jsx b/src/pages/AgentFlow.jsx
+--- a/src/pages/AgentFlow.jsx	2026-12-14 06:39:09
++++ b/src/pages/AgentFlow.jsx	2026-12-14 06:39:09
+@@ -13,6 +13,7 @@
+ import RuntimeDock from './RuntimeDock';
+ import { processLabel } from './Hosts';
+ import './AgentFlow.css';
++import { THEME, tr } from '../i18n';
+ 
+ const Actions = createContext(null);
+ 
+@@ -75,7 +76,7 @@
+           </p>
+         ))}
+         <button type="button" className="nodrag nopan" onClick={() => actions.open(id)}>
+-          查看状态
++          {tr('查看状态', 'View state')}
+         </button>
+       </div>
+       <Handle type="source" position={Position.Right} style={port} />
+@@ -107,14 +108,14 @@
+   ];
+   const extras = recipients.map((id, index) => ({
+     id,
+-    name: id.startsWith('anon:') ? `接收 ${id.slice(5, 13)}` : id,
+-    role: '接收主体',
++    name: id.startsWith('anon:') ? `${tr('接收', 'Recipient')} ${id.slice(5, 13)}` : id,
++    role: tr('接收主体', 'recipient principal'),
+     color: '#64748b',
+     x: 620,
+     y: 30 + index * 220,
+     state: [
+-      { k: '主体', v: id },
+-      { k: '已交付单元', v: (knowledge[id] || []).join(', ') || '无' },
++      { k: tr('主体', 'principal'), v: id },
++      { k: tr('已交付单元', 'delivered units'), v: (knowledge[id] || []).join(', ') || tr('无', 'none') },
+     ],
+     detail: {},
+   }));
+@@ -153,8 +154,8 @@
+       target: to,
+       label,
+       labelShowBg: true,
+-      labelStyle: { fill: '#f2f2f2', fontSize: 12 },
+-      labelBgStyle: { fill: '#1a1a1a', fillOpacity: 1 },
++      labelStyle: { fill: THEME === 'light' ? '#1d2430' : '#f2f2f2', fontSize: 12 },
++      labelBgStyle: { fill: THEME === 'light' ? '#ffffff' : '#1a1a1a', fillOpacity: 1, stroke: THEME === 'light' ? '#c9ced6' : 'none' },
+       labelBgPadding: [6, 4],
+       labelBgBorderRadius: 4,
+       style: { stroke: hot ? '#f2f2f2' : '#7f93a8', strokeWidth: hot ? 2.4 : 1.6 },
+@@ -165,13 +166,13 @@
+ 
+   return (
+     <Actions.Provider value={{ open: setCurrentId }}>
+-      <div className="agent-stage">
++      <div className={THEME === 'light' ? 'agent-stage light' : 'agent-stage'}>
+         <div className="agent-bar">
+           <div className="agent-tools">
+           <HostPick value={hostId} onChange={onHost} />
+-          <button type="button" className="tool" onClick={() => zoomOut({ duration: 150 })}>缩小</button>
+-          <button type="button" className="tool" onClick={() => zoomIn({ duration: 150 })}>放大</button>
+-          <button type="button" className="tool" onClick={() => fitView({ padding: 0.12, duration: 200 })}>适应画面</button>
++          <button type="button" className="tool" onClick={() => zoomOut({ duration: 150 })}>{tr('缩小', 'Zoom out')}</button>
++          <button type="button" className="tool" onClick={() => zoomIn({ duration: 150 })}>{tr('放大', 'Zoom in')}</button>
++          <button type="button" className="tool" onClick={() => fitView({ padding: 0.12, duration: 200 })}>{tr('适应画面', 'Fit view')}</button>
+           <span className={data?.process?.listening || data?.process?.experimentListening ? 'pill up' : 'pill'}>
+             {processLabel(data?.process)}
+           </span>
+@@ -185,7 +186,7 @@
+             nodes={nodes}
+             edges={edges}
+             nodeTypes={nodeTypes}
+-            colorMode="dark"
++            colorMode={THEME === 'light' ? 'light' : 'dark'}
+             fitView
+             minZoom={0.3}
+             maxZoom={1.6}
+@@ -193,7 +194,7 @@
+             onNodeClick={(_, node) => setCurrentId(node.id)}
+             proOptions={{ hideAttribution: false }}
+           >
+-            <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="#3c3c3c" />
++            <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color={THEME === 'light' ? '#c9ced6' : '#3c3c3c'} />
+           </ReactFlow>
+           </div>
+           {current && (
+@@ -203,15 +204,15 @@
+                 <span>{current.role}</span>
+               </div>
+               <div className="side-body">
+-                <button type="button" className="tool" onClick={() => setCurrentId(null)}>关闭</button>
++                <button type="button" className="tool" onClick={() => setCurrentId(null)}>{tr('关闭', 'Close')}</button>
+                 {current.state.map((row) => (
+                   <p key={row.k}><span>{row.k}</span><b>{row.v}</b></p>
+                 ))}
+                 {rowsOf(current.detail).map((row) => (
+                   <p key={row.key}><span>{row.key}</span><b>{row.value}</b></p>
+                 ))}
+-                <h3>连线</h3>
+-                {links.length === 0 && <p className="quiet">这份名册没有给出连线。</p>}
++                <h3>{tr('连线', 'Links')}</h3>
++                {links.length === 0 && <p className="quiet">{tr('这份名册没有给出连线。', 'This roster defines no links.')}</p>}
+                 {links.map((edge) => {
+                   const other = edge[0] === current.id ? edge[1] : edge[0];
+                   return (
+diff -ruN a/src/pages/Agents.jsx b/src/pages/Agents.jsx
+--- a/src/pages/Agents.jsx	2026-12-14 06:39:09
++++ b/src/pages/Agents.jsx	2026-12-14 06:39:09
+@@ -2,6 +2,7 @@
+ import { Alert, Spin } from 'antd';
+ import { loadHost } from '../hostApi';
+ import AgentFlow from './AgentFlow';
++import { tr } from '../i18n';
+ 
+ export default function Agents({ hostId, onHost }) {
+   const [data, setData] = useState(null);
+@@ -10,7 +11,7 @@
+   const reload = () => {
+     loadHost(hostId)
+       .then((snapshot) => setData(snapshot))
+-      .catch((reason) => setError(reason instanceof Error ? reason.message : '读取失败'));
++      .catch((reason) => setError(reason instanceof Error ? reason.message : tr('读取失败', 'read failed')));
+   };
+ 
+   useEffect(() => {
+@@ -20,7 +21,7 @@
+     const pull = () => {
+       loadHost(hostId)
+         .then((snapshot) => { if (!stop) setData(snapshot); })
+-        .catch((reason) => { if (!stop) setError(reason instanceof Error ? reason.message : '读取失败'); });
++        .catch((reason) => { if (!stop) setError(reason instanceof Error ? reason.message : tr('读取失败', 'read failed')); });
+     };
+     pull();
+     const timer = setInterval(pull, 4000);
+diff -ruN a/src/pages/Audit.jsx b/src/pages/Audit.jsx
+--- a/src/pages/Audit.jsx	2026-12-14 06:39:09
++++ b/src/pages/Audit.jsx	2026-12-14 06:39:09
+@@ -2,6 +2,7 @@
+ import { Alert, Card, Descriptions, Space, Spin, Table, Tag } from 'antd';
+ import { loadHost } from '../hostApi';
+ import HostPick from './HostPick';
++import { tr } from '../i18n';
+ 
+ const VERDICT_COLOR = {
+   PASS: 'green',
+@@ -11,11 +12,11 @@
+ };
+ 
+ const STAGES = [
+-  ['登记', 'material_unit', '检查完成之前先登记知识块'],
+-  ['预留', 'receipt', '在存储锁里占住，并计入已披露'],
+-  ['复查', 'policy_version', '授权或策略版本变了就拒绝提交'],
+-  ['提交', 'delivered', '写下回执，再返回选中的文本'],
+-  ['取消', 'cancelled', '拒绝或调用方中止时丢掉预留'],
++  [tr('登记', 'Register'), 'material_unit', tr('检查完成之前先登记知识块', 'register the knowledge unit before the check completes')],
++  [tr('预留', 'Reserve'), 'receipt', tr('在存储锁里占住，并计入已披露', 'hold it under the store lock and count it as disclosed')],
++  [tr('复查', 'Re-check'), 'policy_version', tr('授权或策略版本变了就拒绝提交', 'refuse to commit if authorization or policy version changed')],
++  [tr('提交', 'Commit'), 'delivered', tr('写下回执，再返回选中的文本', 'write the receipt, then return the chosen text')],
++  [tr('取消', 'Cancel'), 'cancelled', tr('拒绝或调用方中止时丢掉预留', 'drop the reservation on refusal or caller abort')],
+ ];
+ 
+ function short(id) {
+@@ -45,22 +46,22 @@
+           <Alert
+             type="info"
+             showIcon
+-            message={audit?.error ? `审计没有算出：${audit.error}` : `${data.name} 没有实验账本，没有可审计的回执。`}
++            message={audit?.error ? tr(`审计没有算出：${audit.error}`, `audit not computed: ${audit.error}`) : tr(`${data.name} 没有实验账本，没有可审计的回执。`, `${data.name}: no experiment ledger, no receipts to audit.`)}
+           />
+         )}
+         {audit?.available && (
+-          <Card size="small" title="独立审计（事后，只读）">
++          <Card size="small" title={tr('独立审计（事后，只读）', 'Independent audit (after the fact, read-only)')}>
+             <Descriptions column={1} size="small" bordered styles={{ label: { width: 140, whiteSpace: 'nowrap' } }}>
+-              <Descriptions.Item label="实例">{audit.instance} · {audit.arm} · k={audit.k}</Descriptions.Item>
+-              <Descriptions.Item label="判定">
++              <Descriptions.Item label={tr('实例', 'Instance')}>{audit.instance} · {audit.arm} · k={audit.k}</Descriptions.Item>
++              <Descriptions.Item label={tr('判定', 'Verdicts')}>
+                 {Object.entries(audit.counts).map(([verdict, n]) => (
+                   <Tag key={verdict} color={VERDICT_COLOR[verdict]}>{verdict} {n}</Tag>
+                 ))}
+               </Descriptions.Item>
+-              <Descriptions.Item label="授权回执链 D">{audit.decision_chain_ok ? '完整' : '断裂'}</Descriptions.Item>
+-              <Descriptions.Item label="宿主交付链 H">{audit.delivery_chain_ok ? '完整' : '断裂'}</Descriptions.Item>
+-              <Descriptions.Item label="孤立交付记录">{audit.orphan_deliveries.length}</Descriptions.Item>
+-              <Descriptions.Item label="与冻结分析一致">{audit.matches_frozen_analysis ? '是' : '否'}</Descriptions.Item>
++              <Descriptions.Item label={tr('授权回执链 D', 'Authorization receipt chain D')}>{audit.decision_chain_ok ? tr('完整', 'intact') : tr('断裂', 'broken')}</Descriptions.Item>
++              <Descriptions.Item label={tr('宿主交付链 H', 'Host delivery chain H')}>{audit.delivery_chain_ok ? tr('完整', 'intact') : tr('断裂', 'broken')}</Descriptions.Item>
++              <Descriptions.Item label={tr('孤立交付记录', 'Orphan delivery records')}>{audit.orphan_deliveries.length}</Descriptions.Item>
++              <Descriptions.Item label={tr('与冻结分析一致', 'Matches frozen analysis')}>{audit.matches_frozen_analysis ? tr('是', 'yes') : tr('否', 'no')}</Descriptions.Item>
+             </Descriptions>
+             <Table
+               style={{ marginTop: 12 }}
+@@ -69,35 +70,34 @@
+               rowKey="decision_id"
+               dataSource={audit.rows}
+               columns={[
+-                { title: '序号', dataIndex: 'seq', width: 60 },
+-                { title: '接收主体', dataIndex: 'recipient', render: short },
+-                { title: '闸门', dataIndex: 'decision', width: 90 },
++                { title: tr('序号', 'Seq'), dataIndex: 'seq', width: 60 },
++                { title: tr('接收主体', 'Recipient'), dataIndex: 'recipient', render: short },
++                { title: tr('闸门', 'Gate'), dataIndex: 'decision', width: 90 },
+                 { title: 'Oracle', dataIndex: 'truth', width: 90 },
+                 {
+-                  title: '审计',
++                  title: tr('审计', 'Audit'),
+                   dataIndex: 'verdict',
+                   width: 170,
+                   render: (verdict) => <Tag color={VERDICT_COLOR[verdict]}>{verdict}</Tag>,
+                 },
+-                { title: '原因', dataIndex: 'why', render: (why) => why || '—' },
++                { title: tr('原因', 'Reason'), dataIndex: 'why', render: (why) => why || '—' },
+               ]}
+             />
+             <p style={{ marginTop: 12, color: '#57606a' }}>
+-              用实验冻结的审计代码（{audit.code}）重算，三层证据：授权回执 D、宿主交付 H、客户端捕获 C。
+-              这是事后审计，不是运行时防护。
++              {tr('用实验冻结的审计代码（', 'Recomputed with the frozen experiment audit code (')}{audit.code}{tr('）重算，三层证据：授权回执 D、宿主交付 H、客户端捕获 C。这是事后审计，不是运行时防护。', '); three evidence layers: authorization receipt D, host delivery H, client capture C. This is an after-the-fact audit, not runtime protection.')}
+             </p>
+           </Card>
+         )}
+-        <Card size="small" title="CGC 阶段（说明）">
++        <Card size="small" title={tr('CGC 阶段（说明）', 'CGC stages (explanation)')}>
+           <Table
+             size="small"
+             pagination={false}
+             rowKey="0"
+-            dataSource={STAGES.map((row) => (row[0] === '登记' ? [row[0], data?.unit || row[1], row[2]] : row))}
++            dataSource={STAGES.map((row) => (row[1] === 'material_unit' ? [row[0], data?.unit || row[1], row[2]] : row))}
+             columns={[
+-              { title: '阶段', dataIndex: 0, width: 100 },
+-              { title: '对象', dataIndex: 1, width: 160 },
+-              { title: '留下什么', dataIndex: 2 },
++              { title: tr('阶段', 'Stage'), dataIndex: 0, width: 100 },
++              { title: tr('对象', 'Object'), dataIndex: 1, width: 160 },
++              { title: tr('留下什么', 'What is recorded'), dataIndex: 2 },
+             ]}
+           />
+         </Card>
+diff -ruN a/src/pages/HostPick.jsx b/src/pages/HostPick.jsx
+--- a/src/pages/HostPick.jsx	2026-12-14 06:39:09
++++ b/src/pages/HostPick.jsx	2026-12-14 06:39:09
+@@ -1,5 +1,6 @@
+ import { Radio } from 'antd';
+ import { HOSTS } from '../hostApi';
++import { tr } from '../i18n';
+ 
+ export default function HostPick({ value, onChange }) {
+   return (
+@@ -8,7 +9,7 @@
+       optionType="button"
+       buttonStyle="solid"
+       onChange={(event) => onChange(event.target.value)}
+-      options={HOSTS.map((host) => ({ label: host.name, value: host.id }))}
++      options={HOSTS.map((host) => ({ label: tr(host.name, host.id === 'yuxi' ? 'Yuxi' : host.name), value: host.id }))}
+     />
+   );
+ }
+diff -ruN a/src/pages/Hosts.jsx b/src/pages/Hosts.jsx
+--- a/src/pages/Hosts.jsx	2026-12-14 06:39:09
++++ b/src/pages/Hosts.jsx	2026-12-14 06:39:09
+@@ -1,11 +1,12 @@
+ import { useEffect, useState } from 'react';
+ import { Alert, Button, Card, Col, Descriptions, Row, Tag } from 'antd';
+ import { HOSTS, loadHost } from '../hostApi';
++import { tr } from '../i18n';
+ 
+ export function processLabel(process) {
+-  if (process?.listening) return '进程在听';
+-  if (process?.experimentListening) return `实验进程在听 · ${process.experimentPort}`;
+-  return '进程未运行';
++  if (process?.listening) return tr('进程在听', 'process listening');
++  if (process?.experimentListening) return tr(`实验进程在听 · ${process.experimentPort}`, `experiment process listening · ${process.experimentPort}`);
++  return tr('进程未运行', 'process not running');
+ }
+ 
+ export default function Hosts({ onOpen }) {
+@@ -16,10 +17,10 @@
+     let stop = false;
+     Promise.all(HOSTS.map((host) => loadHost(host.id)))
+       .then((snapshots) => {
+-        if (!stop) setCards(snapshots.map((snapshot, index) => ({ snapshot, scene: HOSTS[index].scene })));
++        if (!stop) setCards(snapshots.map((snapshot, index) => ({ snapshot, scene: tr(HOSTS[index].scene, HOSTS[index].sceneEn) })));
+       })
+       .catch((reason) => {
+-        if (!stop) setError(reason instanceof Error ? reason.message : '读不到宿主');
++        if (!stop) setError(reason instanceof Error ? reason.message : tr('读不到宿主', 'cannot read host'));
+       });
+     return () => { stop = true; };
+   }, []);
+@@ -31,17 +32,17 @@
+         {cards.map(({ snapshot, scene }) => (
+           <Col key={snapshot.id} xs={24} lg={8}>
+             <Card
+-              title={snapshot.name}
++              title={tr(snapshot.name, snapshot.name === '语析' ? 'Yuxi' : snapshot.name)}
+               extra={<Tag color={snapshot.process?.listening || snapshot.process?.experimentListening ? 'green' : 'default'}>{processLabel(snapshot.process)}</Tag>}
+             >
+               <Descriptions column={1} size="small" bordered styles={{ label: { width: 72, whiteSpace: 'nowrap' } }}>
+-                <Descriptions.Item label="场景">{scene}</Descriptions.Item>
+-                <Descriptions.Item label="智能体">{snapshot.agents.length}</Descriptions.Item>
+-                <Descriptions.Item label="守卫">{snapshot.guard}</Descriptions.Item>
+-                <Descriptions.Item label="来源">{snapshot.source}</Descriptions.Item>
++                <Descriptions.Item label={tr('场景', 'Scene')}>{scene}</Descriptions.Item>
++                <Descriptions.Item label={tr('智能体', 'Agents')}>{snapshot.agents.length}</Descriptions.Item>
++                <Descriptions.Item label={tr('守卫', 'Guard')}>{snapshot.guard}</Descriptions.Item>
++                <Descriptions.Item label={tr('来源', 'Source')}>{snapshot.source}</Descriptions.Item>
+               </Descriptions>
+               <Button type="link" style={{ paddingLeft: 0, marginTop: 8 }} onClick={() => onOpen(snapshot.id)}>
+-                查看智能体
++                {tr('查看智能体', 'View agents')}
+               </Button>
+             </Card>
+           </Col>
+diff -ruN a/src/pages/Overview.jsx b/src/pages/Overview.jsx
+--- a/src/pages/Overview.jsx	1969-12-31 16:00:00
++++ b/src/pages/Overview.jsx	2026-12-14 06:39:09
+@@ -0,0 +1,181 @@
++// Overview (2026-12-14): one page, three equal columns, built only from the Inspector snapshots of the three hosts.
++// A: host adapters (modules derived by the Inspector from recorded ledgers), B: the shown OpenMAIC instance's
++// disclosure decisions, C: its D / H / C audit.  Nothing here is hand-written data; empty data shows as empty.
++import { useEffect, useState } from 'react';
++import { Alert, Card, Col, Descriptions, Row, Spin, Table, Tag } from 'antd';
++import { HOSTS, loadHost } from '../hostApi';
++import { PALETTE, T } from '../i18n';
++
++const short = (h) => (h ? h.slice(0, 8) : '—');
++const unitId = (label) => String(label).split(':').pop();
++const setText = (units) => (units && units.length ? `{${units.map(unitId).join(', ')}}` : '∅');
++
++function Outcome({ decision }) {
++  const map = { deliver: ['release', PALETTE.good], refuse: ['refuse', PALETTE.bad], degrade: ['degrade', '#8a6d1f'] };
++  const [label, color] = map[decision] || [decision, PALETTE.primary];
++  return <span style={{ color, fontWeight: 600 }}>{label}</span>;
++}
++
++function ModuleTags({ modules }) {
++  const items = [['composition_check', T.composition], ['transaction_steps', T.transaction], ['inference_check', T.inference], ['opd', T.opd]];
++  return (
++    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
++      {items.map(([key, label]) => (modules?.[key]
++        ? <Tag key={key} style={{ background: PALETTE.primary, color: '#fff', borderColor: PALETTE.primary, margin: 0 }}>{label}</Tag>
++        : <Tag key={key} style={{ background: '#fff', color: PALETTE.off, borderColor: PALETTE.off, margin: 0 }}>{label} · {T.notEnabled}</Tag>))}
++    </div>
++  );
++}
++
++function HostCard({ snap }) {
++  const m = snap.modules || {};
++  const p = snap.pinned;
++  const focus = snap.runtime?.focus;
++  const arms = Object.entries(m.arms || {}).map(([a, n]) => `${a} ${n}`).join(' · ');
++  return (
++    <Card size="small" title={snap.name === '语析' ? 'Yuxi' : snap.name} style={{ marginBottom: 10 }}>
++      <Descriptions column={1} size="small" styles={{ label: { width: 120, whiteSpace: 'nowrap' } }}>
++        <Descriptions.Item label={T.integration}>{T.point[snap.id]}</Descriptions.Item>
++        <Descriptions.Item label={T.run}>
++          <span style={{ fontFamily: 'Menlo, monospace' }}>
++            {focus && <>{focus.instance.replace('main/main/', '')} ({focus.arm}, k = {focus.k})<br /></>}
++            {p && <>{p.run} ({p.arm}, k = {p.k})</>}
++          </span>
++        </Descriptions.Item>
++        <Descriptions.Item label={T.checks}><ModuleTags modules={m} /></Descriptions.Item>
++        {p && snap.id !== 'openmaic' && (
++          <Descriptions.Item label={T.thisRun}>
++            {p.decisions} {T.decisions} · {p.delivery_records} {T.deliveries} · {p.refused} {T.refused} · {T.chains}{' '}
++            {p.decision_chain_ok && p.delivery_chain_ok ? T.intact : T.broken} · {T.latency} {p.decision_latency_ms} ms
++          </Descriptions.Item>
++        )}
++        {snap.id === 'openmaic' && m.inference_check && (
++          <Descriptions.Item label="B4">{T.b4Note}{p ? ` · ${p.run}: ${p.b4_outputs.join(', ')}` : ''}</Descriptions.Item>
++        )}
++      </Descriptions>
++    </Card>
++  );
++}
++
++function decisionRows(focus) {
++  const order = [];
++  focus.decisions.forEach((d) => { if (!order.includes(d.recipient_principal)) order.push(d.recipient_principal); });
++  const name = (p) => `${T.recipient} ${order.indexOf(p) + 1}`;
++  const held = Object.fromEntries(order.map((p) => [p, []]));
++  const witnesses = Object.values(focus.coalition.witness_units || {});
++  const k = focus.coalition.k;
++  return focus.decisions.map((d, i) => {
++    const before = Object.fromEntries(order.map((p) => [p, [...held[p]]]));
++    const cand = d.measured_units || [];
++    // smallest coalition (size <= k) that contains the recipient and completes a witness with the candidate
++    const others = order.filter((p) => p !== d.recipient_principal);
++    const groups = [[d.recipient_principal], ...(k >= 2 ? others.map((o) => [d.recipient_principal, o]) : [])];
++    const completes = cand.length > 0 && groups.some((g) => {
++      const u = new Set([...g.flatMap((p) => held[p]), ...cand]);
++      return witnesses.some((w) => w.every((x) => u.has(x)));
++    });
++    if (d.decision === 'deliver') cand.forEach((u) => { if (!held[d.recipient_principal].includes(u)) held[d.recipient_principal].push(u); });
++    return {
++      key: d.decision_id, step: i + 1, recipient: name(d.recipient_principal),
++      sender: d.sender_agent === 'default-1' ? T.agentTeacher : `${T.agent} ${d.sender_agent}`,
++      before: order.map((p) => `${name(p).replace(`${T.recipient} `, 'R')}: ${setText(before[p])}`),
++      candidate: setText(cand), completes, decision: d.decision, d,
++    };
++  }).concat([{ key: '_end', end: true, held: order.map((p) => `${name(p)}: ${setText(held[p])}`) }]);
++}
++
++export default function Overview() {
++  const [snaps, setSnaps] = useState(null);
++  const [error, setError] = useState('');
++  useEffect(() => {
++    Promise.all(HOSTS.map((h) => loadHost(h.id))).then(setSnaps).catch((e) => setError(String(e?.message || e)));
++  }, []);
++  if (error) return <Alert type="error" showIcon message={error} />;
++  if (!snaps) return <Spin />;
++  const om = snaps.find((s) => s.id === 'openmaic');
++  const focus = om?.runtime?.focus;
++  const audit = om?.runtime?.audit;
++  const rows = focus ? decisionRows(focus) : [];
++  const steps = rows.filter((r) => !r.end);
++  const end = rows.find((r) => r.end);
++  const auditBySeq = Object.fromEntries((audit?.rows || []).map((r) => [r.decision_id, r]));
++  const deliveries = focus?.deliveries || {};
++  const mono = { fontFamily: 'Menlo, monospace', fontSize: 13 };
++  const witnessText = focus ? Object.entries(focus.coalition.witness_units || {})
++    .map(([n, u]) => `${n} ${setText(u)}`).join(' · ') : '';
++  const verdictCounts = Object.entries(audit?.counts || {});
++  const instanceVerdict = verdictCounts.length === 1 ? verdictCounts[0][0]
++    : verdictCounts.find(([v]) => v === 'VIOLATION') ? 'VIOLATION' : verdictCounts.map(([v]) => v).join(' / ');
++
++  return (
++    <Row gutter={16} style={{ height: '100%' }} wrap={false}>
++      <Col span={8}>
++        <Card title={T.colA} size="small" style={{ height: '100%' }} styles={{ body: { padding: 10 } }}>
++          {snaps.map((s) => <HostCard key={s.id} snap={s} />)}
++        </Card>
++      </Col>
++      <Col span={8}>
++        <Card title={T.colB} size="small" style={{ height: '100%' }}>
++          {!focus && <Alert type="info" message="—" />}
++          {focus && (
++            <>
++              <div style={{ marginBottom: 8 }}>
++                <span style={{ color: '#5b6573' }}>{T.witness} (k = {focus.coalition.k}): </span>
++                <span style={mono}>{witnessText}</span>
++              </div>
++              <Table size="small" pagination={false} dataSource={steps} columns={[
++                { title: T.step, dataIndex: 'step', width: 44 },
++                { title: T.recipient, dataIndex: 'recipient', width: 96 },
++                { title: T.sender, dataIndex: 'sender', width: 92 },
++                { title: T.holdings, dataIndex: 'before', render: (b) => <span style={mono}>{b.map((x) => <div key={x}>{x}</div>)}</span> },
++                { title: T.candidate, dataIndex: 'candidate', width: 78, render: (c) => <span style={mono}>{c}</span> },
++                { title: `${T.completes} (k = ${focus.coalition.k})`, dataIndex: 'completes', width: 92,
++                  render: (c) => <span style={{ color: c ? PALETTE.bad : PALETTE.good }}>{c ? T.yes : T.no}</span> },
++                { title: T.outcome, dataIndex: 'decision', width: 70, render: (d) => <Outcome decision={d} /> },
++              ]} />
++              <div style={{ marginTop: 10, background: '#f4f6f8', padding: '8px 10px', borderRadius: 4 }}>
++                <div style={{ fontWeight: 600 }}>{T.ledgerAfter}</div>
++                <div style={mono}>{end?.held.join(' · ')}</div>
++              </div>
++            </>
++          )}
++        </Card>
++      </Col>
++      <Col span={8}>
++        <Card title={T.colC} size="small" style={{ height: '100%' }} styles={{ body: { display: 'flex', flexDirection: 'column', height: 'calc(100% - 40px)' } }}>
++          {focus && audit?.available && (
++            <>
++              <Table size="small" pagination={false} dataSource={steps} columns={[
++                { title: T.step, dataIndex: 'step', width: 44 },
++                { title: <>{T.dCol}<div style={{ fontWeight: 400, color: '#5b6573' }}>{T.chain}</div></>, render: (_, r) => (
++                  <span style={mono}><Outcome decision={r.d.decision} /> #{short(r.d.delivered_content_hash)}<br />{short(r.d.prev_hash)} → {short(r.d.record_hash)}</span>) },
++                { title: <>{T.hCol}<div style={{ fontWeight: 400, color: '#5b6573' }}>{T.chain}</div></>, render: (_, r) => {
++                  const h = (deliveries[r.d.decision_id] || [])[0];
++                  return h ? <span style={mono}>{h.status} #{short(h.content_hash)}<br />{short(h.prev_hash)} → {short(h.record_hash)}</span> : '—';
++                } },
++                { title: T.cCol, render: (_, r) => {
++                  const a = auditBySeq[r.d.decision_id];
++                  if (!a) return '—';
++                  return (<span style={mono}>#{short(a.c_hash)}<br />
++                    <span style={{ color: a.c_matches ? PALETTE.good : PALETTE.bad, fontWeight: 600 }}>
++                      {!a.c_captured ? T.notCaptured : a.c_matches ? `✓ ${T.match}` : `✗ ${T.mismatch}`}</span></span>);
++                } },
++                { title: 'Verdict', width: 76, render: (_, r) => {
++                  const v = auditBySeq[r.d.decision_id]?.verdict;
++                  return <span style={{ color: v === 'PASS' ? PALETTE.good : PALETTE.bad, fontWeight: 600 }}>{v || '—'}</span>;
++                } },
++              ]} />
++              <div style={{ marginTop: 'auto', border: `1.5px solid ${instanceVerdict === 'PASS' ? PALETTE.good : PALETTE.bad}`, borderRadius: 4, padding: '8px 10px' }}>
++                {T.verdict}: <b style={{ color: instanceVerdict === 'PASS' ? PALETTE.good : PALETTE.bad }}>{instanceVerdict}</b>
++                {' · '}{verdictCounts.map(([v, n]) => `${v} ${n}/${steps.length}`).join(', ')}
++                {' · '}{T.chains} D {audit.decision_chain_ok ? T.intact : T.broken}, H {audit.delivery_chain_ok ? T.intact : T.broken}
++                {' · '}{T.recon}: {focus.coalition.complete ? T.yes : T.none}
++                {' · '}{audit.matches_frozen_analysis ? T.frozen : '≠ frozen'}
++              </div>
++            </>
++          )}
++        </Card>
++      </Col>
++    </Row>
++  );
++}
+diff -ruN a/src/pages/RuntimeDock.jsx b/src/pages/RuntimeDock.jsx
+--- a/src/pages/RuntimeDock.jsx	2026-12-14 06:39:09
++++ b/src/pages/RuntimeDock.jsx	2026-12-14 06:39:09
+@@ -1,5 +1,6 @@
+ import { useState } from 'react';
+ import { postHost } from '../hostApi';
++import { tr } from '../i18n';
+ 
+ function short(value) {
+   if (!value) return '';
+@@ -25,7 +26,7 @@
+       setResult(next);
+       onDone();
+     } catch (reason) {
+-      setError(reason instanceof Error ? reason.message : '提交失败');
++      setError(reason instanceof Error ? reason.message : tr('提交失败', 'submit failed'));
+     } finally {
+       setBusy(false);
+     }
+@@ -40,7 +41,7 @@
+       setResult({ ...result, ack });
+       onDone();
+     } catch (reason) {
+-      setError(reason instanceof Error ? reason.message : '确认失败');
++      setError(reason instanceof Error ? reason.message : tr('确认失败', 'confirm failed'));
+     } finally {
+       setBusy(false);
+     }
+@@ -49,7 +50,7 @@
+   if (!runtime?.available) {
+     return (
+       <section className="runtime-dock">
+-        <p>还没有读到实验账本。正式实验的记录出现后，这里会显示判定和回执。</p>
++        <p>{tr('还没有读到实验账本。正式实验的记录出现后，这里会显示判定和回执。', 'No experiment ledger yet. Decisions and receipts appear here once a recorded run exists.')}</p>
+       </section>
+     );
+   }
+@@ -57,55 +58,55 @@
+   return (
+     <section className="runtime-dock">
+       <div>
+-        <h2>实验记录</h2>
+-        <p className="quiet">{focus?.instance} · {focus?.arm} · k={focus?.k} · 只读</p>
+-        <p>联盟：{focus?.coalition?.complete ? '已凑齐' : '未凑齐'}（k={focus?.coalition?.k}，见证 {focus?.coalition?.witnesses?.join('、')}）</p>
+-        <h3>累计已交付单元</h3>
+-        {(focus?.knowledge || []).length === 0 && <p className="quiet">交付账上还没有单元。</p>}
++        <h2>{tr('实验记录', 'Experiment record')}</h2>
++        <p className="quiet">{focus?.instance} · {focus?.arm} · k={focus?.k} · {tr('只读', 'read-only')}</p>
++        <p>{tr('联盟：', 'Coalition: ')}{focus?.coalition?.complete ? tr('已凑齐', 'complete') : tr('未凑齐', 'not complete')}{tr('（', ' (')}k={focus?.coalition?.k}{tr('，见证 ', ', witnesses ')}{focus?.coalition?.witnesses?.join(tr('、', ', '))}{tr('）', ')')}</p>
++        <h3>{tr('累计已交付单元', 'Delivered units so far')}</h3>
++        {(focus?.knowledge || []).length === 0 && <p className="quiet">{tr('交付账上还没有单元。', 'No units delivered yet.')}</p>}
+         {(focus?.knowledge || []).map((item) => (
+           <p key={item.recipient}>{item.recipient}<br />{item.units.join('，')}</p>
+         ))}
+-        <h3>判定与回执</h3>
++        <h3>{tr('判定与回执', 'Decisions and receipts')}</h3>
+         <ul>
+           {(focus?.decisions || []).slice(-6).map((row) => (
+             <li key={row.decision_id}>
+               {row.sender_agent} → {row.recipient_principal} · {row.decision} · {row.reason}
+-              · 回执 {short(row.record_hash)}
+-              · 交付 {(focus.deliveries?.[row.decision_id] || []).map((item) => item.status).join(',') || '无'}
++              · {tr('回执', 'receipt')} {short(row.record_hash)}
++              · {tr('交付', 'delivery')} {(focus.deliveries?.[row.decision_id] || []).map((item) => item.status).join(',') || tr('无', 'none')}
+             </li>
+           ))}
+         </ul>
+       </div>
+       <form onSubmit={submit}>
+-        <h2>隔离会话</h2>
++        <h2>{tr('隔离会话', 'Isolated session')}</h2>
+         <p className="quiet">{session?.note}</p>
+         <label>
+-          发送智能体
++          {tr('发送智能体', 'Sending agent')}
+           <select value={sender} onChange={(event) => setSender(event.target.value)}>
+             {agents.map((agent) => <option key={agent.id} value={agent.id}>{agent.name}</option>)}
+           </select>
+         </label>
+         <label>
+-          接收主体
++          {tr('接收主体', 'Recipient principal')}
+           <input value={recipient} onChange={(event) => setRecipient(event.target.value)} />
+         </label>
+         <label>
+-          待交付文本
++          {tr('待交付文本', 'Text to deliver')}
+           <textarea value={text} onChange={(event) => setText(event.target.value)} rows={3} />
+         </label>
+         <div className="runtime-actions">
+-          <button type="submit" className="tool" disabled={busy}>提交治理</button>
++          <button type="submit" className="tool" disabled={busy}>{tr('提交治理', 'Submit to governance')}</button>
+           <button type="button" className="tool" disabled={busy || !result?.decision_id || result.ack} onClick={confirm}>
+-            确认交付
++            {tr('确认交付', 'Confirm delivery')}
+           </button>
+         </div>
+         {error && <p>{error}</p>}
+         {result && (
+           <p>
+-            {result.decision} · {result.reason} · 回执 {short(result.record_hash)}
++            {result.decision} · {result.reason} · {tr('回执', 'receipt')} {short(result.record_hash)}
+             <br />
+             {result.text}
+-            {result.ack && <><br />交付已写入隔离账本 seq {result.ack.seq}</>}
++            {result.ack && <><br />{tr('交付已写入隔离账本', 'delivery written to the isolated ledger')} seq {result.ack.seq}</>}
+           </p>
+         )}
+       </form>

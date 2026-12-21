@@ -1,0 +1,66 @@
+%% Semantic palette and concept glyphs for CogniGuard framework concepts (v12). Vector TikZ only.
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{arrows.meta,calc,shapes.geometric,decorations.pathreplacing,backgrounds}
+% semantic colours (fill / stroke / accent)
+\definecolor{appF}{HTML}{E9EDF2}\definecolor{appS}{HTML}{5D6B7B}
+\definecolor{stF}{HTML}{E2EDF8}\definecolor{stS}{HTML}{3D6E9F}\definecolor{stA}{HTML}{8DB3DA}
+\definecolor{kaF}{HTML}{FCEADA}\definecolor{kaS}{HTML}{C06A22}\definecolor{kaA}{HTML}{EAA163}
+\definecolor{prF}{HTML}{EFE7F6}\definecolor{prS}{HTML}{75539B}\definecolor{prA}{HTML}{AE91CF}
+\definecolor{jcF}{HTML}{DCF0EB}\definecolor{jcS}{HTML}{2B8577}\definecolor{jcA}{HTML}{7CC4B6}
+\definecolor{enF}{HTML}{E5E8F2}\definecolor{enS}{HTML}{4B5888}\definecolor{enA}{HTML}{9AA4C8}
+\definecolor{bad}{HTML}{C4453A}\definecolor{ink}{HTML}{25303B}\definecolor{mute}{HTML}{6B7682}
+\newcommand{\fs}{\fontsize{6.4}{7.4}\selectfont}
+\newcommand{\fh}{\fontsize{7.6}{9}\selectfont\bfseries}
+\tikzset{
+ zone/.style={rounded corners=5pt,line width=0.6pt},
+ lab/.style={font=\fs,text=ink,inner sep=1pt},
+ hd/.style={font=\fh,inner sep=0pt},
+ fl/.style={-{Stealth[length=3.6pt,width=3pt]},line width=0.7pt},
+ fb/.style={-{Stealth[length=3.6pt,width=3pt]},line width=0.6pt,dash pattern=on 2.6pt off 1.6pt},
+ nd/.style={circle,inner sep=0pt,minimum size=5.6pt,line width=0.45pt},
+ cl/.style={minimum width=5pt,minimum height=5pt,inner sep=0pt,line width=0.3pt,draw=white}}
+% person and agent (flat vector)
+\newcommand{\pers}[3][appS]{\begin{scope}[shift={(#2,#3)},scale=1.5]\fill[#1] (0,4.7) circle (1.65);\fill[#1] (-2.9,0) -- (-2.9,1.4) arc[start angle=180,end angle=0,x radius=2.9,y radius=1.9] -- (2.9,0) -- cycle;\end{scope}}
+\newcommand{\agent}[2]{\begin{scope}[shift={(#1,#2)},scale=1.4]\draw[appS,line width=0.5pt] (0,5.2) -- (0,6.5);\fill[appS] (0,6.8) circle (0.6);\draw[appS,line width=0.55pt,fill=white,rounded corners=1pt] (-3.2,0.4) rectangle (3.2,5.2);\fill[appS] (-1.3,3) circle (0.55) (1.3,3) circle (0.55);\end{scope}}
+% knowledge graph: servable units (state blue), protected structure (orange), two reconstruction paths, holder marks
+\newcommand{\kg}[1][1]{\begin{scope}[scale=#1]
+ \foreach \n/\x/\y in {a/0/18,b/0/4,c/14/24,d/14/11,e/28/18,f/28/2,g/42/10}{\coordinate (\n) at (\x,\y);}
+ \draw[stS,line width=0.45pt] (a)--(c) (b)--(d) (c)--(e) (d)--(f) (a)--(d);
+ \draw[kaS,line width=0.9pt] (c)--(e) (e)--(g) (f)--(g) (d)--(f);
+ \foreach \n in {a,b,c,d}{\node[nd,draw=stS,fill=stF] at (\n) {};}
+ \foreach \n in {e,f}{\node[nd,draw=kaS,fill=kaF] at (\n) {};}
+ \node[nd,draw=kaS,fill=kaS,minimum size=7.5pt] at (g) {};
+ \fill[appS] ($(a)+(2.6,2.6)$) circle (1.1); \fill[stS] ($(b)+(2.6,2.6)$) circle (1.1); \fill[appS] ($(c)+(2.6,2.6)$) circle (1.1); \fill[stS] ($(d)+(2.6,2.6)$) circle (1.1);
+ \end{scope}}
+% holdings matrix: n recipients x r units, coalition rows highlighted (orange frame)
+\newcommand{\hc}[3]{\ifnum#3=1 \node[cl,fill=stS] at (#1,#2) {};\fi\ifnum#3=0 \node[cl,fill=stF] at (#1,#2) {};\fi\ifnum#3=2 \node[cl,fill=kaA] at (#1,#2) {};\fi}
+\newcommand{\hmat}{%
+ \foreach \v [count=\c] in {1,0,1,0,0}{\hc{\c*5.4}{0}{\v}}
+ \foreach \v [count=\c] in {0,1,0,1,0}{\hc{\c*5.4}{-10.8}{\v}}
+ \foreach \v [count=\c] in {1,0,0,0,1}{\hc{\c*5.4}{-21.6}{\v}}
+ \node[lab] at (16.2,-5) {$\vdots$};\node[lab] at (16.2,-15.8) {$\vdots$};
+ \draw[kaS,line width=0.6pt,rounded corners=1pt] (2.2,-13.6) rectangle (30,2.8);
+ \node[lab,anchor=east] at (2,0) {$p_1$};\node[lab,anchor=east] at (2,-10.8) {$p_i$};\node[lab,anchor=east] at (2,-21.6) {$p_n$};
+ \node[lab] at (16.2,7.5) {$u_1\,\cdots\,u_r$};}
+\newcommand{\pooled}{\foreach \v [count=\c] in {2,2,2,2,0}{\hc{\c*5.4}{0}{\v}}}
+% posterior bars with a cap (orange) / before-after with a bound (purple)
+\newcommand{\kabars}{\draw[kaS,line width=0.4pt] (0,0)--(40,0);
+ \foreach \x/\h in {2/6,11/15,20/9,31/4}{\fill[kaA] (\x,0) rectangle ++(6,\h);}
+ \draw[kaS,line width=0.5pt,dash pattern=on 2pt off 1pt] (0,22)--(40,22); \draw[kaS,line width=0.7pt] (0,16)--(40,16);
+ \node[lab,anchor=west,text=kaS] at (40,22) {$\theta_K$};\node[lab,anchor=west,text=kaS] at (40,15) {$\lambda_K p^0$};}
+\newcommand{\prbars}{\draw[prS,line width=0.4pt] (0,0)--(40,0);
+ \foreach \x/\h/\g in {2/9/8,14/12/17,26/7/3}{\fill[prF] (\x,0) rectangle ++(5,\h);\fill[prA] (\x+5,0) rectangle ++(5,\g);}
+ \draw[prS,line width=0.7pt] (0,19)--(40,19); \node[lab,anchor=west,text=prS] at (40,19) {$\tau_P$};}
+% feasible region: asset half-plane (orange) and privacy half-plane (purple) intersect in teal; candidates
+\newcommand{\feas}[1][1]{\begin{scope}[scale=#1]
+ \fill[kaF] (0,0) -- (52,0) -- (52,14) -- (0,38) -- cycle; \fill[prF,opacity=0.9] (0,0) -- (34,0) -- (52,38) -- (0,38) -- cycle;
+ \fill[jcF] (0,0) -- (34,0) -- (41,14.7) -- (0,38) -- cycle;
+ \draw[kaS,line width=0.7pt] (0,38) -- (52,14); \draw[prS,line width=0.7pt] (34,0) -- (52,38);
+ \draw[jcS,line width=0.6pt] (0,0) -- (34,0) -- (41,14.7) -- (0,38) -- cycle;
+ \fill[jcS] (8,8) circle (1.4); \fill[jcS] (18,20) circle (1.4); \fill[jcS] (26,6) circle (1.4);
+ \draw[bad,line width=0.7pt] (45,30) ++(-1.8,-1.8) -- ++(3.6,3.6) ++(0,-3.6) -- ++(-3.6,3.6);
+ \node[star,star points=5,star point ratio=2.2,fill=jcS,inner sep=0pt,minimum size=6pt] at (41,14.7) {};
+ \end{scope}}
+% receipt chain
+\newcommand{\chain}{\foreach \i in {0,1,2}{\draw[enS,line width=0.5pt,fill=white,rounded corners=1pt] (\i*13,0) rectangle ++(9,7);\draw[enA,line width=0.4pt] (\i*13+2,2.3)--++(5,0) (\i*13+2,4.6)--++(5,0);}
+ \draw[enS,line width=0.5pt] (9,3.5)--(13,3.5) (22,3.5)--(26,3.5);}

@@ -1,0 +1,30 @@
+%% 第2章：相关工作（v12）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体系统及其应用}\label{sec:2-1}
+
+基于大语言模型的智能体通常由角色设定、记忆、规划与行动等部分组成，多个智能体通过对话、共享状态或工具调用协同完成单个模型难以独立处理的任务 \citep{wang2024survey,guo2024survey,tran2025collaboration}。CAMEL、AutoGen、MetaGPT 与 ChatDev 等框架展示了角色分工与对话式协作的可行性 \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}，随后的工作把这种组织方式带入具体应用。教育领域的多智能体课堂由教师、助教与同伴智能体共同组织教学，并根据学习者的表现生成个性化反馈 \citep{yu2026maic,openmaicSoftware,chu2025education}，辅导智能体还需要在给出提示的同时避免向带有对抗意图的学生泄露答案 \citep{zhao2026tutor}；医疗领域的系统按病例复杂程度调整智能体之间的协作结构，或在模拟问诊中逐步获取病人信息 \citep{kim2024mdagents,almansoori2025medagentsim}；企业知识服务则由智能体检索部门知识库并组织答复 \citep{yuxiSoftware}。
+
+这些应用的共同点，是智能体代表服务方使用其专业资源，同时处理多名用户的历史记录和个人数据。多智能体系统的风险分析因此把跨主体的信息流动、用户之间的合谋以及共享状态带来的泄露列为主要问题 \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}。这些分析指出了风险的存在，但没有给出应用在逐次答复时应当如何决定披露内容的具体方法，这正是本文关注的环节。
+
+\subsection{知识资产保护与知识重构}\label{sec:2-2}
+
+语言模型及其周边系统会以多种方式泄露受保护的内容：训练数据可以被提取 \citep{carlini2021extracting}，系统提示可以被逆向恢复 \citep{zhang2024extraction}，检索增强生成系统的知识库会通过答复泄露，攻击者甚至可以利用应用自身的反馈逐步取回知识库内容 \citep{zeng2024goodbad,qi2025spill,jiang2024ragthief}。针对知识库的成员推断攻击说明，即使不提取原文，也可以判断某份文档是否在知识库中 \citep{anderson2024membership}。在防护方面，水印与数据集推断方法帮助所有者在事后证明知识库被使用 \citep{jovanovic2025ward,lv2025ragwm}，输出过滤与语义审查则试图在答复离开系统前阻止敏感内容；但当用户可以变换或组合输出时，语义审查难以同时做到有用和完整 \citep{glukhov2023censorship}。这些方法通常把受保护对象界定为文档、文本片段或整个知识库。
+
+本文关注的知识资产有所不同。组织内部的评审依据、决策结构和评价标准，其价值往往在于若干关系的组合，而局部知识正是提供服务所必需的。允许用户获得局部指导，并不等于允许其恢复完整的受保护结构。数据库领域早已把这类问题作为推断问题研究：通过逻辑或统计通道，从允许的回答中推出受保护数据 \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}；合谋检查考虑多方已发布视图的并集 \citep{deutsch2005privacy}，联合推出的知识对应认知逻辑中的分布式知识 \citep{fagin1995reasoning}，已登记规则的推论则可以通过 Horn 闭包在线性时间内计算 \citep{dowling1984horn}。Sum Leaks 与 Agent Mosaic 把同样的组合风险带入语言模型智能体的场景，并表明基于内容或意图的逐条防御会放过大部分组合 \citep{patil2025sumleaks,ruiz2026agentmosaic}。CogniGuard 沿用合并持有与规则闭包这两个思想，并把它们用于控制器实际执行的观察信道上，使降级与拒绝所携带的信息也被计入；在联盟无法唯一确定资产时，框架还限制其对资产取值的置信程度。
+
+\subsection{隐私推断与披露控制}\label{sec:2-3}
+
+语言模型能够从看似普通的文本中准确推断作者的个人属性 \citep{staab2024beyond}，基于情境完整性的评测也表明，模型和智能体在多方场景中会在人类不会透露的情况下披露私人信息 \citep{mireshghallah2024secret,shao2024privacylens,juneja2025magpie}。这些研究说明，个人属性推断不依赖于身份识别，而可以由多条看似无害的信息共同完成。
+
+度量推断风险的一个主要思路是刻画观察者信念的变化。贝叶斯脆弱性衡量最优单次猜测的成功概率 \citep{smith2009foundations}，逐点最大泄露刻画单个输出所揭示的信息 \citep{saeidian2023pml}。Calmon 与 Fawaz 在统计推断框架下设计随机化映射，以失真预算为约束，限制后验与先验之比或平均互信息 \citep{calmon2012privacy}；Salamatian 等将这一思路用于用户公开数据的发布 \citep{salamatian2015managing}。后验与先验之比也是差分隐私与 Pufferfish 框架语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}，但差分隐私保护的是“是否参与”，并不直接限制对已知个人属性的推断。Evfimievski 等的 $\rho_1$-to-$\rho_2$ 泄露判据把绝对与相对的后验限制结合起来 \citep{evfimievski2003limiting}，基于知识的策略则在查询序列上执行信念阈值 \citep{mardziel2013dynamic}。另一条研究路线关注“是否回答”这一决定本身：受控查询评估在已知策略下决定回答、拒绝或说谎，使秘密不被推出 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}，可模拟审计证明，除非拒绝与否只依赖查询者已知的内容，否则拒绝本身就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}；当匿名化算法公开时也存在类似现象 \citep{wong2007minimality}。
+
+CogniGuard 的隐私组件以这些判据与决策方法为基础，本文也把 Calmon 与 Fawaz、Salamatian 等以及 Mardziel 等的方法重新实现为实验中的对照。这些方法大多以单个秘密或单个敏感属性为保护对象，所刻画的推断来自同一查询者的观察序列。本文的不同之处在于：受保护对象同时包括结构化知识与他人的个人属性，二者可能通过共同的隐藏因素相互关联，而观察者是可以合并答复的接收者联盟。
+
+\subsection{多智能体安全与运行时执行}\label{sec:2-4}
+
+面向智能体的防御在运行时约束其可接触的数据与可执行的动作。数据最小化与抽象化减少智能体接收的个人数据 \citep{zharmagambetov2025agentdam,bagdasarian2024airgap,abdelnabi2026firewalls}，上下文隐私检查依据规范审查信息流 \citep{wang2025privacyinaction,wen2026cdi}，守卫智能体对目标智能体的输入与输出执行访问控制 \citep{xiang2025guardagent}，规则语言与信息流控制则在执行层面约束智能体的行为和数据流向 \citep{debenedetti2025camel,costa2025fides,wang2026agentspec}。另有工作在运行时以经过验证的证据和防篡改账本中介数据释放 \citep{ocelot2026}。在可验证执行方面，哈希链与时间戳为记录的完整性提供了基础 \citep{haber1991timestamp,fips180-4}。
+
+这些机制解决的是“谁能接触什么数据、在什么条件下执行什么动作”。它们大多以标签或规则判断单条信息流是否允许，并不刻画多名接收者合并观察之后对受保护结构和个人属性的后验。另一方面，推断控制方法虽然刻画了后验，却通常假设决策会按预期执行，没有讨论回退、取消与交付失败如何改变接收者实际观察到的信道，也没有讨论如何从交付记录出发核验安全性质。
+
+综合以上四个方向，多智能体应用已经提出了跨接收者、跨轮次的保护需求，知识重构研究提供了合并推导的表示，推断控制研究提供了后验约束与随机化披露的数学工具，运行时执行研究提供了在真实系统中落实决策的机制。本文的工作位于它们的交汇处：在同一个观察模型上同时约束结构化知识的恢复与个人属性的推断，在两类约束的交集中合成披露策略，并保证实际交付的正是经过认证的信道。本文沿用的各项工具，包括 Horn 闭包、贝叶斯脆弱性、锚定先验的泄露判据、线性规划与可模拟审计，均来自已有研究，本文并不将其作为自身贡献。

@@ -1,0 +1,40 @@
+%% CogniGuard v12 中文审阅稿（ESWA）。编译：cd paper/v12/cn && xelatex main && bibtex main && xelatex main && xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文审阅稿）}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向多智能体应用的知识资产与个人隐私联合保护框架}
+
+\author[ccnu]{郭爽}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。电子邮箱：\textcolor{red}{【待补】}}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统在教育、医疗和企业服务等领域得到了广泛应用。然而，这些应用在利用领域知识和个人数据提供服务的同时，也面临着日益突出的知识资产泄露与个人隐私泄露风险。已有研究分别从敏感内容识别、访问控制、概率推断限制和知识重构防护等角度开展工作，但当多个接收者在多轮交互中累积并交换各自获得的答复时，如何在同一次服务决策中同时约束结构化知识的恢复与个人属性的推断，仍需要进一步研究。本文提出面向多智能体应用的知识资产与个人隐私联合保护框架 CogniGuard。该框架把资产所有者登记的结构化知识、数据主体的个人属性和接收者联盟的观察纳入同一个观察模型，在知识重构、高置信恢复和个人属性推断三类约束的交集中直接合成随机化披露策略，而不是分别生成后再过滤；随后在考虑回退与后置处理的最终可观察信道上精确认证所选策略，并通过事务式交付与独立审计约束实际执行。在受控的双目标实验中，与仅阻止知识被唯一确定的联合控制相比，CogniGuard 将观察者猜中受保护知识取值的概率降低 11.2 个百分点，代价是信息可得性下降 4.6 个百分点；在可执行的程序修复任务中，原本失败程序的修复成功率下降 4.0 个百分点。在两个公开教育数据集上，隐私组件使独立攻击者对课程结果的推断增益由 0.193 降至 0.137（以 AUROC 计），并保留 77\% 的服务预测增益，与已有推断控制方法处于相近水平。在三个开源多智能体应用中，跨接收者的账本检查以毫秒级开销降低了检出的组合泄露。实验还表明，单侧保护会改变另一类风险，模型内的后验上限并不等同于真实分布上的保护，这为在实际应用中确定保护范围提供了依据。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露策略合成 \sep 可审计执行
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

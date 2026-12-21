@@ -1,0 +1,944 @@
+<!doctype html><html><head><meta charset="utf-8"><title>v11mn → v12 中文稿差异</title><style>body{font-family:'Noto Serif CJK SC','Noto Sans CJK SC',serif;max-width:900px;margin:24px auto;padding:0 16px;font-size:13px;line-height:1.7;color:#222}
+h1{font-size:20px}h2{font-size:16px;border-bottom:1px solid #ccc;margin-top:28px}h2 span{font-size:11px;color:#888;margin-left:8px;font-family:monospace}
+.blk{margin:10px 0;padding:8px 10px;border-left:3px solid #bbb;background:#fafafa;white-space:pre-wrap;word-break:break-all}
+.lab{font-size:11px;color:#666;margin-bottom:2px}.old{background:#fdecec}.new{background:#eaf6ea}
+del{background:#f8c8c8;text-decoration:line-through;color:#8a1f1f}ins{background:#c9ecc9;text-decoration:none;color:#1d5e1d}</style></head><body><h1>CogniGuard 中文稿：v11mn → v12 差异（逐段）</h1><p>红色删除线为删去内容，绿色为新增内容。段落改动较小时在原位标出，改写较大时分列原文与新文。</p><h2>摘要<span>main.tex</span></h2><div class="blk"><div class="mix">%% CogniGuard v1<del>1</del><ins>2</ins> 中文审阅稿（ESWA）。编译：cd paper/v1<del>1</del><ins>2</ins>/cn &amp;&amp; xelatex main &amp;&amp; bibtex main &amp;&amp; xelatex main &amp;&amp; xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文审阅稿）}</div></div><div class="blk"><div class="lab">原文</div><div class="old">\begin{abstract}
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统在教育、医疗和企业服务等领域得到了广泛应用。然而，多智能体系统在利用领域知识和个人数据提供服务的同时，也面临着日益突出的知识资产泄露与个人隐私泄露风险。按单次交互或单个接收者检查披露内容，难以识别多个用户汇集历次反馈后能够重构的知识结构和推断的个人属性。为此，本文提出面向多智能体应用的知识资产与个人隐私联合保护框架 CogniGuard。该框架将知识单元之间的顺序、依赖与组合关系纳入保护范围，依据接收者可共享的交互历史，评估答复内容及其披露方式对两类风险的共同影响。在同时满足两类保护约束的候选策略中，系统选择预期服务效用最高者，并通过交付记录核验实际执行结果。在 Sum Leaks 三人合谋实验中，将逐人检查改为联盟检查后，按合并文本判定的知识重构率从 60.8\% 降至 0.7\%，正常候选答复的原样放行率为 93.8\%。在模拟程序修复任务中，与仅防止知识结构被唯一确定并限制个人属性推断的联合策略相比，进一步限制高置信恢复使观察者猜中受保护目标的平均概率下降 11.5 个百分点，修复后测试通过率下降 2.4 个百分点。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露控制 \sep 可审计交付
+\end{keyword}</div></div><div class="blk"><div class="lab">新文</div><div class="new">\begin{abstract}
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统在教育、医疗和企业服务等领域得到了广泛应用。然而，这些应用在利用领域知识和个人数据提供服务的同时，也面临着日益突出的知识资产泄露与个人隐私泄露风险。已有研究分别从敏感内容识别、访问控制、概率推断限制和知识重构防护等角度开展工作，但当多个接收者在多轮交互中累积并交换各自获得的答复时，如何在同一次服务决策中同时约束结构化知识的恢复与个人属性的推断，仍需要进一步研究。本文提出面向多智能体应用的知识资产与个人隐私联合保护框架 CogniGuard。该框架把资产所有者登记的结构化知识、数据主体的个人属性和接收者联盟的观察纳入同一个观察模型，在知识重构、高置信恢复和个人属性推断三类约束的交集中直接合成随机化披露策略，而不是分别生成后再过滤；随后在考虑回退与后置处理的最终可观察信道上精确认证所选策略，并通过事务式交付与独立审计约束实际执行。在受控的双目标实验中，与仅阻止知识被唯一确定的联合控制相比，CogniGuard 将观察者猜中受保护知识取值的概率降低 11.2 个百分点，代价是信息可得性下降 4.6 个百分点；在可执行的程序修复任务中，原本失败程序的修复成功率下降 4.0 个百分点。在两个公开教育数据集上，隐私组件使独立攻击者对课程结果的推断增益由 0.193 降至 0.137（以 AUROC 计），并保留 77\% 的服务预测增益，与已有推断控制方法处于相近水平。在三个开源多智能体应用中，跨接收者的账本检查以毫秒级开销降低了检出的组合泄露。实验还表明，单侧保护会改变另一类风险，模型内的后验上限并不等同于真实分布上的保护，这为在实际应用中确定保护范围提供了依据。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露策略合成 \sep 可审计执行
+\end{keyword}</div></div><h2>第1章 引言<span>sec1.tex</span></h2><div class="blk"><div class="lab">原文</div><div class="old">%% 第1章：引言（v11）
+\section{引言}\label{sec:1}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{CogniGuard_Fig1_Visual.pdf}
+\caption{多智能体知识服务中的双重披露风险。（a）多智能体系统利用服务提供者的知识资产与个人数据提供服务。（b）不同接收者通过合并反馈，可以重构未公开的知识结构，也可能提高对他人敏感属性的推断能力。图中概率为示例模型的计算结果。}
+\label{fig:scene}
+\end{figure*}
+
+随着大语言模型（LLMs）推理与协作能力的提升，多智能体系统开始把规划、检索、评测和对话等工作交给分工不同的智能体协同完成 \citep{li2023camel,wu2023autogen,hong2024metagpt,guo2024survey}，并已用于课堂教学 \citep{yu2026maic}、企业知识服务 \citep{yuxiSoftware} 和临床问诊模拟 \citep{almansoori2025medagentsim} 等场景。为完成任务，智能体需要调用服务方的领域知识和用户的个人数据：评测智能体依据未公开的评分流程判定提交，辅导智能体结合用户的历次记录作出解释。服务方为完成任务可以使用什么，与用户最终能从答复中推得什么，并不是同一个问题。一条答复也许只包含用户有权知道的内容，用户却可以把它与本人的背景、此前收到的答复以及其他用户收到的答复放在一起推理。由此产生两类相互关联的风险。其一是知识资产泄露：服务方知识的价值常常在于知识单元之间的顺序、依赖与组合，这些结构可以由分散的片段重构，即使没有任何一条答复逐字披露它。其二是个人隐私泄露：同一批答复及其给出方式，可能让用户推断出其他人的成绩、检验结果等个人属性。
+
+已有研究从不同方向应对这些风险，各自覆盖的范围并不相同。逐条防护在答复离开智能体之前加以审查，例如依据情境完整性检查信息流 \citep{wang2025privacyinaction}、在执行中生成隐私指令 \citep{wen2026cdi}、约束智能体可接触的数据 \citep{zharmagambetov2025agentdam}，或以抽象回答代替原始数据 \citep{abdelnabi2026firewalls}。这类方法判断的是一次交互中的一条答复；Sum Leaks 与 Agent Mosaic 表明，把受保护的结论拆成若干无害请求并分给不同用户，即可绕过逐次、逐人的判断 \citep{patil2025sumleaks,ruiz2026agentmosaic}。跨轮推断控制考虑的是一系列回答的累积效果：受控查询评估在已知策略下决定回答、拒绝或说谎，以免秘密被推出 \citep{biskup2004cqe}；可模拟审计指出，除非拒绝与否只取决于查询者已知的内容，拒绝本身也会泄露信息 \citep{kenthapadi2005simulatable}；基于知识的策略为查询者关于秘密的信念设定阈值 \citep{mardziel2013dynamic}；信息论隐私机制则限制发布数据对敏感属性的揭示程度 \citep{calmon2012privacy,salamatian2015managing}。这些方法通常以单个秘密或单个敏感属性为保护对象。数据库推断问题的研究还讨论了多方合谋，检查已发布视图的并集能否推出受保护数据 \citep{farkas2002inference,staddon2003dynamic,deutsch2005privacy}，其判断主要基于对已发布内容的确定性推导。多智能体应用把这几类问题汇集到同一次披露决策中：需要保护的既有以顺序、依赖与组合为价值所在的知识结构，也有其他用户的个人属性；多名用户可以共享答复；系统选择回答、降级、提示或拒绝的方式本身也会被看到。
+
+如\cref{fig:scene}所示，在多智能体编程评测应用中，系统即使仅向学生提供个人程序的错误反馈，不同学生仍可能通过交换反馈还原服务方未公开的评测流程。与此同时，面向协作学习的个性化建议也可能使接收者推断其他学生的学习表现。由于同一反馈可能同时包含与知识资产和个人属性相关的信息，其披露风险需要结合不同接收者的累积观察进行评估。系统以何种方式作答同样会被观察到，例如是否给出提示本身就可能改变接收者的判断。\cref{sec:3}将这些推断形式化，\cref{sec:4}据此分析如何同时约束答复的内容与披露方式。
+本文提出 CogniGuard，一个在多智能体应用中联合保护知识资产与个人隐私的框架。该框架位于智能体与接收者之间，由三个组件构成。知识与状态建模把受保护结构表示为由规则相互关联的谓词原子，并跟踪每个接收者以及每个接收者联盟已经观察到的内容。联合披露控制根据这一状态为两个目标推导约束，合成候选回复（完整回答、降级回答、拒绝以及随机化混合），在交付实际将要执行的信道上认证每个候选，并从通过认证的回复中选出效用最高者。执行与审计以事务方式交付回复，使接收者观察到的正是经过认证的内容，并记录可供独立审计方核验的回执。该框架所使用的各项工具，包括规则闭包、贝叶斯脆弱性、锚定于先验的泄露判据、线性规划和可模拟审计，均为已有成果。本框架的贡献在于：一种在同一组观察上定义两个目标的问题建模，一种同时约束两个目标的决策过程，以及一条使安全保证对实际发送的内容始终成立的交付路径。
+
+本文的主要贡献如下。
+\begin{itemize}
+\item 本文对多智能体应用中的联合保护问题进行形式化建模。知识资产被定义为已登记的结构，其损失通过基于合并持有集的重构以及每个资产取值的后验来度量；个人隐私通过联盟的贝叶斯脆弱性来度量；二者均在接收者所观察的信道上求值。一个逐步条件蕴含两种保护在每条可达历史上均成立，该建模还刻画了组合各自独立的机制何时会失去安全保证。
+\item 本文设计了 CogniGuard 框架，它集成了知识与状态建模、联合约束推导、联合策略合成、最终信道认证、基于效用的选择以及可审计交付；本文还分析了其处理单个请求的开销。
+\item 本文在三种设置中评估该框架，每种设置都依据其所能度量的内容选定：以公开的多智能体基准考察跨接收者重构，以真实学生记录考察独立攻击者的属性推断，以一个可执行模拟同时考察两个目标并获得精确后验。本文还将框架中可部署的组件集成到三个宿主应用中。在 Sum Leaks 上，联盟感知的检查把重构率从 62.8\% 降至 0.7--1.4\%，同时保留了 93\% 以上的所需事实。在模拟中，与仅阻止精确重构的联合控制器相比，对恢复施加上限使攻击者的资产猜测成功率降低 11.2 个百分点，代价是信息可得性下降 4.6 个百分点；实验还展示了每种保护如何改变另一目标所面临的风险。
+\end{itemize}
+
+\Cref{sec:2}回顾相关工作。\Cref{sec:3}给出问题建模，\cref{sec:4}介绍该框架。\Cref{sec:5}对框架进行评估，\cref{sec:6}描述其实现及在应用中的集成，\cref{sec:7}讨论其适用范围，\cref{sec:8}总结全文。</div></div><div class="blk"><div class="lab">新文</div><div class="new">%% 第1章：引言（v12）
+\section{引言}\label{sec:1}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{CogniGuard_Fig1_Moot_v3.pdf}
+\caption{模拟法庭教学中的累积推断。（a）辩手 D 在公开庭审中陈述，评审与辅导智能体 $A_1,\dots,A_m$ 依据保密的评审备忘录向接收者 $p_1,\dots,p_n$ 分别给出私人反馈。（b）$p_1$ 与 $p_i$ 各自的反馈只排除一半候选规则，合并后仅剩一种规则组合，使“D 在该项评价中达标”的后验概率由 0.35 升至 0.80。图中概率来自第 3 章的说明性模型，并非实验测量。}
+\label{fig:scene}
+\end{figure*}
+
+随着大语言模型推理与协作能力的提升，多智能体系统通过角色分工、工具调用与共享状态，把外部知识、专业资源、历史记录和个人数据组织到同一个服务过程中 \citep{li2023camel,wu2023autogen,hong2024metagpt,wang2024survey,guo2024survey}。在智能教育中，教师、助教与同伴智能体共同组织课堂，并针对每名学习者给出反馈 \citep{yu2026maic,chu2025education}；在企业知识服务中，智能体依据各部门的知识库回答员工的问题 \citep{yuxiSoftware}；在专业评估与辅助决策中，多个智能体结合专业资源对个体情况作出判断 \citep{kim2024mdagents,almansoori2025medagentsim}。这些应用之所以有价值，正是因为它们能够调用通用模型并不具备的组织知识和个人数据。
+
+服务方允许智能体使用这些资源完成任务，并不等于允许用户从答复中获得资源本身。一项专业服务可以依据内部评审标准给出指导，用户却无权取得标准原文，也无权通过多次正常请求逐步恢复其内部结构；一个人可以公开自己的工作成果或论证，但这并不意味着其他人有权知道组织对其作出的内部评价。授权通常针对具体的服务行为作出，而用户最终能从答复中推知什么，取决于答复与其已有知识、此前的答复以及其他用户所获信息之间的组合。本文研究的正是这两种授权之间的落差：系统应当提供有价值且经过授权的服务，同时不让答复在累积之后超出资产所有者和数据主体所允许的推断范围。
+
+单条答复经过授权，并不能保证多条答复组合之后仍然安全。同一用户在多轮交互中获得的答复会逐步缩小隐藏信息的可能范围；不同用户交换各自的答复，可以把分散的线索合并起来；公开背景，例如他人在公开场合的表现，又可能把关于组织知识的推断转化为关于个人的推断。服务方选择完整回答、降级回答还是拒绝，本身也会被看到，因为只在某些情况下才出现的拒绝同样携带信息 \citep{kenthapadi2005simulatable}。这些现象并不构成一个完备的风险分类，但它们共同说明，一次披露是否安全取决于接收者累积起来的观察，而不仅仅取决于这条答复的内容。
+
+现有研究从不同方向应对这些风险。敏感内容识别与上下文隐私检查在答复离开智能体之前审查其内容 \citep{wen2026cdi,wang2025privacyinaction,zharmagambetov2025agentdam}，访问控制与信息流控制约束智能体能够接触和传递的数据 \citep{debenedetti2025camel,costa2025fides,abdelnabi2026firewalls}；它们处理的主要是单条答复或单条数据流，而 Sum Leaks 与 Agent Mosaic 表明，把受保护的结论拆成若干无害请求并分给不同用户，即可绕过逐次、逐人的判断 \citep{patil2025sumleaks,ruiz2026agentmosaic}。概率推断控制刻画一系列回答对秘密的累积影响，并给出逐输出或平均意义上的泄露限制 \citep{calmon2012privacy,salamatian2015managing,mardziel2013dynamic}；数据库推断控制与受控查询评估则检查已发布内容的组合能否推出受保护的数据 \citep{farkas2002inference,biskup2004cqe,deutsch2005privacy}。这些工作分别覆盖了本文问题的不同侧面。仍然需要研究的是：当受保护的对象既包括组织定义的结构化知识，又包括他人的个人属性，并且多个接收者可以合并多轮答复时，如何在同一次服务决策中同时约束这两类推断，并使实际交付与所认证的策略保持一致。
+
+\Cref{fig:scene} 用一个模拟法庭教学的合成算例说明这一问题。参与者可以旁听其他辩手的公开庭审，并从评审与辅导智能体那里获得针对自身表现的私人反馈。两名参与者各自收到的反馈只涉及自己的论证，却分别透露了评审备忘录中某项评价依据的一部分；二人交换反馈之后，便能确定这项依据，并据此更有把握地推断另一名辩手未公开的评价结果。整个过程中，没有人请求评审备忘录，也没有人询问他人的评价。
+
+这个算例说明，知识资产与个人隐私不能被当作两个互不相关的过滤目标。同一次披露可能同时影响两类风险：被恢复的评价依据既是需要保护的组织知识，又是推断个人评价的证据。只针对一类风险的保护还会改变另一类风险，因为为保护知识而作出的拒绝或降级本身就是可观察事件，其出现与否可能与个人属性相关。即使在最后统一检查两类约束，分别为两类风险生成的候选策略也可能都无法同时满足双方的要求，从而遗漏联合可行域中服务效用更高的随机化披露策略（\cref{sec:4-4} 给出了一个可以精确计算的例子）。因此，保护需要在两类约束共同确定的可行域中直接合成披露策略，并以接收者最终能够观察到的信道作为认证对象。
+
+基于上述分析，本文提出 CogniGuard，一个面向多智能体应用的知识资产与个人隐私联合保护框架。它位于智能体与接收者之间，由知识与状态建模、联合披露控制、执行与审计三部分组成。本文的主要贡献如下。
+\begin{itemize}
+\item 建立多轮、多接收者知识服务中的统一披露模型。该模型把资产所有者登记的结构化知识、数据主体的个人属性和接收者联盟的观察放在同一个观察信道上，区分策略选择与策略执行，并据此定义精确重构、高置信恢复与个人属性推断三类安全要求。
+\item 提出双重约束下的联合披露策略合成与最终信道认证方法。CogniGuard 在知识与隐私约束的交集中直接合成随机化策略，并在考虑回退与后置处理的最终可观察信道上精确认证；本文证明逐步认证足以保证整个交互历史上的双重安全，并给出联合合成相对于“独立生成、统一认证”的单步优势及其成立条件。
+\item 设计面向实际宿主的执行、状态维护与独立审计机制。框架通过预留、复核、提交与回执链使实际交付与认证策略保持一致，并给出区分审计剖面、能够在证据不足时拒绝作出安全结论的审计过程。
+\item 在受控双目标实验、两个公开真实数据集和三个开源多智能体应用上进行多层次验证，揭示了单侧保护造成的风险转移、效用最大化下的边界饱和，以及模型内保证在真实数据分布上的适用范围。
+\end{itemize}
+
+\Cref{sec:2} 讨论相关工作，\cref{sec:3} 给出问题定义与形式化模型，\cref{sec:4} 介绍 CogniGuard 的方法，\cref{sec:5} 报告实验研究，\cref{sec:6} 讨论在真实多智能体应用中的实现与验证，\cref{sec:7} 讨论框架的机制与局限，\cref{sec:8} 总结全文。
+</div></div><h2>第2章 相关工作<span>sec2.tex</span></h2><div class="blk"><div class="mix">%% 第2章：相关工作（v1<del>1</del><ins>2</ins>）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体<ins>系统及其</ins>应用<del>及其披露风险</del>}\label{sec:2-1}
+
+<ins>基于大语言模型的智能体通常由角色设定、记忆、规划与行动等部分组成，多个智能体通过对话、共享状态或工具调用协同完成单个模型难以独立处理的任务 \citep{wang2024survey,guo2024survey,tran2025collaboration}。</ins>CAMEL、AutoGen、MetaGPT <del>和</del><ins>与</ins> ChatDev <del>表明，承担不同</del><ins>等框架展示了</ins>角色<del>的语言模型智能体能够通过</del><ins>分工与</ins>对话<del>相互</del><ins>式</ins>协<del>调，解决单一模型难以处理</del><ins>作</ins>的<del>任务</del><ins>可行性</ins> \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}<del>；此</del><ins>，随</ins>后的<del>综述梳理了</del><ins>工作把</ins>这<del>类系统在各领域中的</del><ins>种组织方式带入具体</ins>应用<del> \citep{guo2024survey}</del>。教育<del>是其中最活跃的</del>领域<del>之一。</del><ins>的多智能体</ins>课堂<del>系统编排</del><ins>由</ins>教师、助教<del>和</del><ins>与</ins>同<del>学</del><ins>伴</ins>智能体<del>来讲授完整</del><ins>共同组织教学，并根据学习者</ins>的<del>课程</del><ins>表现生成个性化反馈</ins> \citep{yu2026maic,openmaicSoftware<ins>,chu2025education</ins>}，辅导智能体<ins>还需要</ins>在给出<del>作业</del>提示的同时<del>，尽量不</del><ins>避免</ins>向带有对抗意图的学生泄露答案 \citep{zhao2026tutor}<del>。企业助手依据部门知识库和文档回答员工</del><ins>；医疗领域</ins>的<ins>系统按病例复杂程度调整智能体之间的协作结构，或在模拟</ins>问<del>题</del><ins>诊中逐步获取病人信息</ins> \citep{<del>yux</del><ins>k</ins>i<del>Sof</del><ins>m2024mdagen</ins>t<del>ware}；由医生、患者和检测智能体构成的临床模拟则再现了信息逐步揭示的问诊过程 \citep{</del><ins>s,</ins>almansoori2025medagentsim}<ins>；企业知识服务则由智能体检索部门知识库并组织答复 \citep{yuxiSoftware}</ins>。
+
+这些应用<del>具有一个对保护至关重要</del>的共同<del>结构。</del><ins>点，是</ins>智能体代表服务<del>提供者行事</del><ins>方使用其专业资源</ins>，<del>而提供者的知识赋予服务以价值；智能体在</del><ins>同时处理</ins>多<del>个会话中为大量</del><ins>名</ins>用户<del>提供服务，并处理关于这些用户及第三方</del>的<ins>历史记录和</ins>个人<del>信息</del><ins>数据</ins>。<del>因此，针对智能体系统和</del>多智能体系统的风险分析<ins>因此</ins>把跨主体的信息流动<del>和</del><ins>、</ins>用户之间的合谋<ins>以及共享状态带来的泄露</ins>列为<del>核心关切</del><ins>主要问题</ins> \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}。<del>基准测试使这一关切变得可以度量：Sum Leaks 和 Agent Mosaic 构造了这样的场景，其中分别提供给不同请求者、单独看来无害的回答拼合出一个受保护的结论 \citep{patil2025sumleaks,ruiz2026agentmosaic}；MosaicLeaks 则针对发出搜索查询的智能体研究了同一效应 \citep{gurung2026mosaicleaks}。</del>这些分析<del>尚未回答</del><ins>指出了风险</ins>的<del>问题是：当回复将被合并时</del><ins>存在</ins>，<ins>但没有给出</ins>应用<ins>在逐次答复时</ins>应当如何<del>逐条回复地</del>决定<del>可以</del>披露<del>什么</del><ins>内容的具体方法，这正是本文关注的环节</ins>。
+
+\subsection{<del>防范</del><ins>知识资产保护与知识</ins>重构<del>的知识保护</del>}\label{sec:2-2}
+
+语言模型及其周边系统会以多种方式泄露受保护<ins>的</ins>内容：训练数据可以被提取 \citep{carlini2021extracting}，<del>检索语料会通过回答泄露 \citep{zeng2024goodbad}，</del>系统提示<del>词</del>可以<del>通过提取攻击</del><ins>被逆向</ins>恢复 \citep{zhang2024extraction}，<del>智能体在多</del><ins>检索增强生成系统的知识库会通过答复泄露，攻击者甚至可以利用应用自身的反馈逐</ins>步<del>任务中也会违背情境规范披露信息 \citep{shao2024privacylens}。大多数防御作用于单条</del><ins>取</ins>回<del>答或单个智能体：依据隐私规范指导或检查智能体 \citep{wen2026cdi,wang2025privacyinaction}，对智能体可见的数据进行最小化或抽象化</del><ins>知识库内容</ins> \citep{z<del>h</del><ins>eng2024goodb</ins>a<del>rmagambetov</del><ins>d,qi</ins>2025<del>agentdam</del><ins>spill</ins>,<del>bagdasar</del><ins>j</ins>ian<ins>g</ins>2024<ins>r</ins>a<ins>gth</ins>i<del>rgap,abd</del>e<del>lnabi2026</del>f<del>irewalls</del>}<ins>。针对知识库的成员推断攻击说明</ins>，<del>用能力标签约束数据流</del><ins>即使不提取原文，也可以判断某份文档是否在知识库中</ins> \citep{<ins>an</ins>de<del>be</del><ins>rso</ins>n<del>edetti</del>202<del>5ca</del><ins>4</ins>me<del>l</del><ins>mbership</ins>}<ins>。在防护方面</ins>，<del>或</del><ins>水印与数据集推断方法帮助所有</ins>者在<del>运行时借助经过验</del><ins>事后</ins>证<del>的证据和防篡改账本来调解释放</del><ins>明知识库被使用</ins> \citep{<ins>j</ins>o<ins>vanovi</ins>c<del>elot</del>202<del>6</del><ins>5ward,lv2025ragwm</ins>}<del>。单靠</del><ins>，</ins>输出过滤<del>存</del><ins>与语义审查则试图</ins>在<del>已知的局限：</del><ins>答复离开系统前阻止敏感内容；但</ins>当用户<del>能够逆转</del><ins>可以</ins>变换或组合输出时，语义审查<del>无法</del><ins>难以</ins>同时做到有用<del>与</del><ins>和</ins>完<del>备</del><ins>整</ins> \citep{glukhov2023censorship}。<del>前述组合式基准揭示了</del>这<del>一局限在多用户场景中的后果：基于内容</del><ins>些方法通常把受保护对象界定为文档、文本片段</ins>或<del>表面意图的防御会放过大多数组合</del><ins>整个知识库</ins>。
+
+<ins>本文关注的知识资产有所不同。组织内部的评审依据、决策结构和评价标准，其价值往往在于若干关系的组合，而局部知识正是提供服务所必需的。允许用户获得局部指导，并不等于允许其恢复完整的受保护结构。数据库领域早已把这类问题作为推断问题研究：通过逻辑或统计通道，</ins>从允许的回答中推出受保护<del>信息的问题，早先已在</del>数据<del>库领域以推断问题的形式得到研究。这方面的工作识别了受保护数据可能经由其被推出的逻辑信道与统计信道</del> \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}<del>，在</del><ins>；合谋检查考虑多方</ins>已发布视图的并集<del>上检查合谋</del> \citep{deutsch2005privacy}，<del>并针对</del><ins>联</ins>合<del>谋用户限制逐记录查询 \citep{woodruff2004private}。一个群体合并观察后所能</del>推出的<del>内容，</del><ins>知识</ins>对应<del>于</del>认知逻辑中的分布式知识 \citep{fagin1995reasoning}<del>；</del><ins>，</ins>已登记规则的推论<ins>则</ins>可以通过 Horn 闭包在线性时间内计算 \citep{dowling1984horn}。<del>这些成果保护</del><ins>Sum Leaks 与 Agent Mosaic 把同样</ins>的<del>是单条记录或查询答案。多</del><ins>组合风险带入语言模型</ins>智能体<del>应用中</del>的<del>知识资产在两方面与之不同：其一</del><ins>场景</ins>，<del>受保护</del><ins>并表明基于内容或意图</ins>的<del>是一种结构，例如顺序或依赖图，它可以经由若干等价的片段</del><ins>逐条防御会放过大部分</ins>组合<del>得到；其二，据以重构该结构的观察不仅包括已释放的内容，还包括降级回答和拒绝</del><ins> \citep{patil2025sumleaks,ruiz2026agentmosaic}</ins>。CogniGuard 沿用<del>这条路线中的</del><ins>合并持有与</ins>规则闭包<del>和合</del><ins>这两个思想，</ins>并<del>持有集，但将其应</del><ins>把它们</ins>用于<del>组合</del>控制器实际执行的<ins>观察</ins>信道<ins>上</ins>，<del>并且</del><ins>使降级与拒绝所携带的信息也被计入；</ins>在联盟无法<ins>唯一</ins>确定资产时，<del>进一步</del><ins>框架还</ins>限<del>定联盟可以接近该</del><ins>制其对</ins>资产<ins>取值</ins>的<ins>置信</ins>程度。</div></div><div class="blk"><div class="lab">原文</div><div class="old">属性推断通常以观察者信念的变化程度来量化。贝叶斯脆弱性衡量最优单次猜测的成功率 \citep{smith2009foundations}，逐点最大泄露则界定单个结果所揭示的信息 \citep{saeidian2023pml}。面向统计推断的隐私保护设计随机化映射，在失真预算下限制后验与先验之比，或者限制关于敏感属性的平均泄露信息量 \citep{calmon2012privacy}；后续工作将这类映射应用于用户共享的公开数据 \citep{salamatian2015managing}。后验与先验之比也是差分隐私和 Pufferfish 框架语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}，不过差分隐私保护的是个体是否参与，而不是某个已知个体的属性。$\rho_1$-to-$\rho_2$ 泄露判据结合了对后验信念的绝对限制与相对限制 \citep{evfimievski2003limiting}，基于知识的策略则对查询回答施加信念阈值 \citep{mardziel2013dynamic}。
+
+另一条研究路线关注是否作答的决策。受控查询评估在已知策略下决定回答、拒绝还是撒谎，以确保秘密永远不被推出 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}。可模拟审计表明，除非决策只依赖攻击者已经知道的信息，否则拒绝本身就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}；当匿名化算法公开时，也会出现类似效应 \citep{wong2007minimality}。在效用方面，在二元释放决策失效之处，抽象化仍能保留任务价值 \citep{abdelnabi2026firewalls}；智能体基准只有在策略得到遵守时才将任务计为完成 \citep{levy2026stwebagentbench}。
+
+这些判据和决策过程构成了 CogniGuard 隐私组件的基础，本文将其中三种重新实现为基线。然而，它们都没有处理两条路线交汇的情形。在多智能体应用中，同一条回复同时受到知识资产与个人隐私的约束，接收者会合并各自所得，而每一个决策，包括为另一目标作出的拒绝，都是一次观察。两种保护的安全保证在组合之后何时仍然成立，以及当二者同时成立时还能保留怎样的服务，正是本文所要研究的问题。
+</div></div><div class="blk"><div class="lab">新文</div><div class="new">语言模型能够从看似普通的文本中准确推断作者的个人属性 \citep{staab2024beyond}，基于情境完整性的评测也表明，模型和智能体在多方场景中会在人类不会透露的情况下披露私人信息 \citep{mireshghallah2024secret,shao2024privacylens,juneja2025magpie}。这些研究说明，个人属性推断不依赖于身份识别，而可以由多条看似无害的信息共同完成。
+
+度量推断风险的一个主要思路是刻画观察者信念的变化。贝叶斯脆弱性衡量最优单次猜测的成功概率 \citep{smith2009foundations}，逐点最大泄露刻画单个输出所揭示的信息 \citep{saeidian2023pml}。Calmon 与 Fawaz 在统计推断框架下设计随机化映射，以失真预算为约束，限制后验与先验之比或平均互信息 \citep{calmon2012privacy}；Salamatian 等将这一思路用于用户公开数据的发布 \citep{salamatian2015managing}。后验与先验之比也是差分隐私与 Pufferfish 框架语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}，但差分隐私保护的是“是否参与”，并不直接限制对已知个人属性的推断。Evfimievski 等的 $\rho_1$-to-$\rho_2$ 泄露判据把绝对与相对的后验限制结合起来 \citep{evfimievski2003limiting}，基于知识的策略则在查询序列上执行信念阈值 \citep{mardziel2013dynamic}。另一条研究路线关注“是否回答”这一决定本身：受控查询评估在已知策略下决定回答、拒绝或说谎，使秘密不被推出 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}，可模拟审计证明，除非拒绝与否只依赖查询者已知的内容，否则拒绝本身就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}；当匿名化算法公开时也存在类似现象 \citep{wong2007minimality}。
+
+CogniGuard 的隐私组件以这些判据与决策方法为基础，本文也把 Calmon 与 Fawaz、Salamatian 等以及 Mardziel 等的方法重新实现为实验中的对照。这些方法大多以单个秘密或单个敏感属性为保护对象，所刻画的推断来自同一查询者的观察序列。本文的不同之处在于：受保护对象同时包括结构化知识与他人的个人属性，二者可能通过共同的隐藏因素相互关联，而观察者是可以合并答复的接收者联盟。
+
+\subsection{多智能体安全与运行时执行}\label{sec:2-4}
+
+面向智能体的防御在运行时约束其可接触的数据与可执行的动作。数据最小化与抽象化减少智能体接收的个人数据 \citep{zharmagambetov2025agentdam,bagdasarian2024airgap,abdelnabi2026firewalls}，上下文隐私检查依据规范审查信息流 \citep{wang2025privacyinaction,wen2026cdi}，守卫智能体对目标智能体的输入与输出执行访问控制 \citep{xiang2025guardagent}，规则语言与信息流控制则在执行层面约束智能体的行为和数据流向 \citep{debenedetti2025camel,costa2025fides,wang2026agentspec}。另有工作在运行时以经过验证的证据和防篡改账本中介数据释放 \citep{ocelot2026}。在可验证执行方面，哈希链与时间戳为记录的完整性提供了基础 \citep{haber1991timestamp,fips180-4}。
+
+这些机制解决的是“谁能接触什么数据、在什么条件下执行什么动作”。它们大多以标签或规则判断单条信息流是否允许，并不刻画多名接收者合并观察之后对受保护结构和个人属性的后验。另一方面，推断控制方法虽然刻画了后验，却通常假设决策会按预期执行，没有讨论回退、取消与交付失败如何改变接收者实际观察到的信道，也没有讨论如何从交付记录出发核验安全性质。
+
+综合以上四个方向，多智能体应用已经提出了跨接收者、跨轮次的保护需求，知识重构研究提供了合并推导的表示，推断控制研究提供了后验约束与随机化披露的数学工具，运行时执行研究提供了在真实系统中落实决策的机制。本文的工作位于它们的交汇处：在同一个观察模型上同时约束结构化知识的恢复与个人属性的推断，在两类约束的交集中合成披露策略，并保证实际交付的正是经过认证的信道。本文沿用的各项工具，包括 Horn 闭包、贝叶斯脆弱性、锚定先验的泄露判据、线性规划与可模拟审计，均来自已有研究，本文并不将其作为自身贡献。
+</div></div><h2>第3章 问题定义与建模<span>sec3.tex</span></h2><div class="blk"><div class="mix">%% 第3章：问题<ins>定义与形式化</ins>建模（v1<del>1</del><ins>2</ins>）
+\section{问题<ins>定义与形式化</ins>建模}\label{sec:3}
+
+<ins>本章定义 CogniGuard 所要</ins>保护<ins>的对象和需要满足的安全要求。\Cref{sec:3-1} 给出多智能体服务中的披露模型，\cref{sec:3-2} 和 \cref{sec:3-3} 分别刻画结构化知识资产与个人属性的推断，\cref{sec:3-4} 把两类要求与服务目标合并为一个联合</ins>问题<del>包含三个</del><ins>。如何构造并认证满足这些</ins>要<del>素：接收者所观察内容</del><ins>求</ins>的<del>模型、关于提供者知识中接收者不得获知内容的定义</del><ins>披露策略</ins>，<del>以及关于个人信息中接收者不得获知内容的定义。本节依次介绍这三个要素，然后给出</del><ins>留到 </ins>\cref{sec:4}<del>的方法所追求的联合目标。本节以编程教育为贯穿示例，因为每个要素都能在其中以紧凑的形式出现：评测服务依据未公开的评分流程判定提交：格式、范围与舍入三项检查的执行顺序、检查与隐藏测试的对应关系以及测试权重构成服务方的评测资产；系统只向学生报告其程序最先触发的错误，并可能附上学习建议，而这些反馈也可能改变对其他学生结果的判断（\cref{fig:scene}）</del><ins> 讨论</ins>。
+
+\subsection{多智能体<del>应用中的</del><ins>服务与</ins>披露<ins>模型</ins>}\label{sec:3-1}
+
+<del>一个</del><ins>考虑由服务方运营的</ins>多智能体应用<del>涉及拥有受保护知识的</del><ins>。</ins>服务<del>提供者、利用这些知识响应请求的</del>智能体 $<ins>\cA=\{</ins>A_1,\dots,A_i,\dots,A_m<ins>\}</ins>$<ins> 使用组织的专业资源与个人数据</ins>，<del>以及</del><ins>为</ins>接收者 $P=\{p_1,\dots,p_i,\dots,p_n\}$<ins> 提供服务，$m$ 与 $n$ 无需相等。资产所有者决定哪些知识结构需要保护，数据控制者决定哪些个人属性需要保护；个人属性所描述的数据主体可以不是接收者，例如 \cref{fig:scene} 中的辩手 D</ins>。交互按步 $t=1,\dots,H$ 进行。在第 $t$ 步，接收者 $r_t\in P$ 提交请求 $q_t$，智能体起草<del>回</del><ins>答</ins>复，<del>设置在</del><ins>位于</ins>智能体与接收者之间的披露控制器<ins>从有限输出集合 $\cO(q_t)$ 中</ins>决定<del>将什么</del>交付给 $r_t$<ins> 的内容</ins>。<ins>$\cO(q_t)$ 包括对某个已授权单元的释放、按登记粒度给出的降级答复以及拒绝 $\mathrm{X}$；这些输出本身都在授权边界之内，安全约束限制的是它们在累积之后允许形成的推断。
+
+</ins>控制器<del>必须</del><ins>需要</ins>保护的<del>一切都</del><ins>全部隐藏量</ins>由一个带<del>有</del>登记先验的有限可能世界集合刻画：
+\begin{equation}\label{eq:world}
+y\in\cY,\qquad \pi(y)&gt;0 .
+\end{equation}
+\cref{eq:world}中，一个世界确定<del>了与保护有关的全部隐藏量：提供者</del>资产的取值、个人的敏感属性<del>，</del>以及<del>由</del><ins>与</ins>它们<del>可推出</del><ins>相关</ins>的<del>事</del><ins>其他隐藏因素。</ins>实<del>。在评测示例中</del><ins>际发生的世界 $y^\star$ 只有一个</ins>，<del>一</del><ins>但控制器与接收者都只能确定它属于某</ins>个世界<del>规定了三项检查的执行顺序、检查与隐藏测试的对应关系、各测试的权重，以及每名学生的程序会触发哪些检查、是否通过</del><ins>集合</ins>。接收者 $p_i$ <del>具有</del><ins>的</ins>初始知识 $\kappa_i$<ins> 包括公开背景与其本人的资料</ins>，例如其<ins>他辩手在公开庭审中的陈述和</ins>本人的<del>提交、该提交会触发的检查和公开的课程材料</del><ins>论证</ins>，它排除<del>了</del>与之不相容的世界<ins>；随着观察的积累，接收者能够区分的世界越来越少，与其全部观察相容的世界构成其\emph{信息集}</ins>。
+
+<del>每条回复取自有限输出集合 $\cO(q_t)$，其中包括对某个授权单元的释放、按登记粒度给出的降级回答以及拒绝 $\mathrm{X}$。</del>披露策略 $\sigma$ 由两部分组成。其一是选择规则 $d_s$，它只依据请求者在第 $s$ 步的信息集 $G_s$ 选出一个候选<del>，</del><ins>；</ins>$G_s$ 由请求者所知的 $I_{r_s}^s(y)=(\kappa_{r_s}(y),o_{r_s}^{&lt;s})$ 确定。其二是所选候选 $a$ 的最终执行信道 $\hat x^{a}_{y,o}$，即隐藏世界为 $y$ 时输出 $o$ 的概率<del>；它</del><ins>。执行信道</ins>可以读取服务方获准使用的隐藏量，例如某个单元的真实取值或<del>检查顺序</del><ins>评审依据</ins>，<del>并且</del><ins>这样答复才可能有信息量；它还</ins>已经并入运行时回退与<ins>可观察的</ins>后置处理（\cref{<ins>s</ins>e<del>q</del><ins>c</ins>:<del>final</del><ins>4-5</ins>}）。记 $o_i^{\le t}$ 为 $p_i$ 截至第 $t$ 步观察到的输出，$o_C^{\le t}=(o_i^{\le t})_{i\in C}$ 为联盟 $C\subseteq P$ 的合并观察。若给定世界与请求者的信息集<ins>之</ins>后，输出不再依赖请求者看不到的历史，<del>则</del>世界 $y$ 中合并观察的概率可以按 $C$ 的成员发出请求的各步分解：
+\begin{equation}\label{eq:channel}
+a_s^\star=d_s\big(G_s;\,q_s,\Sigma\big),\qquad
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{Q}_C^t}\hat x^{\,a_s^\star}_{y,o_s},
+\end{equation}
+联盟的信念则由贝叶斯公式给出：
+\begin{equation}\label{eq:posterior}
+\pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y&#x27;}\pi(y&#x27;\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y&#x27;)}.
+\end{equation}
+\cref{eq:channel}中，$\mathcal{Q}_C^t=\{s\le t:r_s\in C\}$ 汇集<del>了</del> $C$ 的成员发出请求的各步，$<del>G_s</del><ins>\Sigma</ins>$ 是<del>世界 $y$ 中请求者 $r_s$ 在第 $s$ 步的</del><ins>登记</ins>信息<del>集</del>。由于 $d_s$ 只读取 $G_s$，同一信息集内的所有世界选出同一个候选，世界只通过执行信道进入输出；若选择读取了 $G_s$ 以外的信息，选择本身就会成为一条未经认证的信道。若输出还依赖请求者看不到的历史，例如<ins> </ins>\cref{sec:6}<ins> </ins>中<ins>的</ins>账本闸门是否拒绝取决于其他接收者已被释放的内容，<del>则</del>上述乘积不成立，$P_\sigma(o_C^{\le t}\mid y)$ <del>须</del><ins>需要</ins>在执行树上对与 $o_C^{\le t}$ 相容的全部历史求和得到（\cref{eq:update}）<del>，宿主上的账本闸门只在这一一般形式或补充材料第~S3~节的部署模型下解释</del>。\cref{eq:posterior}中，$\pi(\cdot\mid\kappa_C)$ 是以联盟合并后的初始知识为条件的先验。\Cref{eq:channel}<ins> </ins>是公开策略的观察信道，<del>下</del><ins>后</ins>文的<del>所有保护</del><ins>全部安全</ins>条件都在<del>该</del><ins>这一</ins>信道上求值。<del>因此，</del>一次拒绝或一条降级<del>回</del>答<ins>复</ins>所携带的信息，<del>恰好</del><ins>正</ins>是它对隐藏世界的依赖所蕴含的信息<del>；</del><ins>，</ins>不予披露的决定本身<del>就</del><ins>也</ins>是一次观察。
+
+接收者<del>即</del><ins>是</ins>保护所针对的观察者。他们按预期方式使用服务，但可能抱有好奇心<del>；在知识保护中</del><ins>，并且</ins>至多 $k_K$ 个接收者<del>、在隐私保护中</del><ins>可以为恢复知识资产而合并各自收到的全部内容，</ins>至多 $k_P$ 个接收者<del>组成的联盟，</del>可<del>能</del><ins>以为推断个人属性而</ins>合并<del>各自收到的全部</del>内容<ins>。$k_K$ 与 $k_P$ 是一般参数，实验中取 $2$ 只是其中一种设置</ins>。依据 Kerckhoffs 原则 \citep{kerckhoffs1883}，接收者知道披露策略<del>和</del><ins>与</ins>包括先验在内的登记模型，因而能够解读<ins>包括拒绝在内的</ins>每一个输出<del>，包括拒绝。</del><ins>；</ins>他们看不到交付给<del>本</del>联盟以外成员的<del>回</del><ins>答</ins>复。控制器、智能体<del>和</del><ins>与</ins>登记信息是可信的<del>；</del><ins>，</ins>交付在运行时可能失败，这类失败<del>成为</del><ins>计入</ins>接收者所观察<ins>的</ins>信道<del>的一部分</del>。请求序列事先固定。所有者未登记的关系、规模超过 $k_K$ 或 $k_P$ 的联盟、设定错误的先验以及自适应选择的请求，均不在<del>下</del><ins>后</ins>文<del>所建立的</del>安全保证<ins>的</ins>范围之内，<del>相关问题在</del>\cref{sec:7}<del>中</del><ins> </ins>讨论<ins>这些情形</ins>。
+
+\subsection{<ins>结构化</ins>知识资产<del>及其重构</del><ins>与联盟知识</ins>}\label{sec:3-2}
+
+<del>使</del>知识<del>成为</del>资产<del>的</del><ins>不是一份文件</ins>，<del>往往</del><ins>也不</ins>是<del>其结构</del><ins>全部领域知识</ins>，而<del>非某一条单独</del><ins>是资产所有者依据应用策略指定需要保护</ins>的<del>陈述。评分流水线执行各项检查的顺序、课程单元之间的依赖</del><ins>特定</ins>关系、<ins>决策结构或评价依据及其组合。教学材料中的大部分知识本来就应当传授给学习者，只有被登记的结构才受到保护。在 \cref{fig:scene} 的算例中，评审备忘录针对一个关于迟延上诉的问题列出了若干评价依据；其中的一个局部结构由两个</ins>隐藏<del>测试与其所考查的检查之间的映射</del><ins>因素组成：期限从判决登记（entry）还是从送达（service）起算</ins>，以及<ins>适用的例外是法院关闭（court closure，图中记为 Closure）还是当事人丧失行为能力（incapacity）。这个局部结构有四种可能的规则组合，它连同备忘录中的其他依据一起构成受保护的知识资产。该情境是为说明问题而构造的合成教学算例，并不描述真实的法律制度、判例或竞赛</ins>评分<del>细</del><ins>规</ins>则<del>中的权重，都作为整体而具有价值，并且都可能在从未被逐字披露的情况下被恢复</del>。<del>因此，</del><ins>
+
+</ins>本文用谓词原子表示知识：
+\begin{equation}\label{eq:atom}
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: y\models u\},
+\end{equation}
+其中 $p$ 是谓词，$a_1,\dots,a_r$ 是<del>其</del>参数，$\cY_u$ 是<del>该</del>原子成立的世界集合。\cref{eq:atom}中，$\mathit{<ins>start}(\text{service})$、$\mathit{exc}(\text{incapacity})$、$\mathit{</ins>before}(c_1,c_2<del>)$、$\mathit{requires}(c_3,c_1)$、$\mathit{checks}(c_2,t_1</del>)$ 和 $\mathit{weight}(t<del>_2</del>,0.4)$ 等原子<ins>可以</ins>分别表达<ins>评价依据的取值、</ins>顺序<del>、依赖、映射和</del><ins>与</ins>参数<del>；这些例子用于说明该表示所能表达的内容，并不构成固定的分类体系</del>。原子之间的<ins>推导</ins>关系登记为 Horn 规则 $u_1\wedge\dots\wedge u_l\rightarrow u_0$，<del>这些规则</del>汇集为规则集 $\cR$<del>；先后关系的传递性就是这样一条规则</del>。所有者把每个受保护结构 $K_j$ 登记为世界的函数 $K_j:\cY\to V_j$，<del>同时</del><ins>并</ins>登记取值原子 $\mathit{tgt}(K_j,v)$，它恰好在 $\cY_{j,v}=\{y:K_j(y)=v\}$ 上成立。在<del>课程示</del><ins>算</ins>例中，$K_1$ 是<del>三项检查</del><ins>备忘录中这一局部结构</ins>的<del>顺序</del><ins>规则组合</ins>，$|V_1|=<del>6</del><ins>4</ins>$<ins>；四种组合构成资产的取值空间，而完整的世界还包括备忘录的其他内容、各辩手的评价及其他隐藏因素，世界的数目远不止四个</ins>。<del>
+
+</del>登记区分四类信息：属于每个 $\kappa_i$ 的公开背景<del>知识</del>、服务<del>被授权</del>针对某一请求<ins>获准</ins>交付的<del>内容</del><ins>知识单元</ins>、受保护<ins>的</ins>结构，以及个人属性。<del>用户</del>仅凭公开<del>知识</del><ins>背景</ins>就能得出的结论不构成对资产的披露，<del>因为它已经由每个 $\kappa_i$ 所蕴含；</del>从授权内容中进行的正常学习也不属于泄露。<del>回答</del><ins>
+
+当应用具有可以枚举</ins>的<del>不同措辞</del><ins>世界模型时，联盟所知的内容由其观察之后仍然</ins>可能<del>对应同</del><ins>的世界刻画。联盟 $C$ 在合并观察 $o$ 之后的可能支撑与认知持有集分别为
+\begin{equation}\label{eq:hep}
+\begin{aligned}
+\supp_\sigma(C,o)&amp;=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)&gt;0\},\\
+\Hep_\sigma(C,o)&amp;=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\}.
+\end{aligned}
+\end{equation}
+\cref{eq:hep}中，若</ins>一个原子<del>；本文假设交付内容经由登记步骤映射为</del><ins>在观察之后仍然可能的每个世界中都成立，则称它被联盟持有。若 $K_j$ 在支撑上取唯一的值，而在联盟的初始可能集合上并不唯一，则称联盟\emph{认知重构}了 $K_j$。这一定义自动计入降级与拒绝所携带的信息：一个从未被释放的</ins>原子，<ins>也可能因为某个输出只在部分世界中出现</ins>而<del>不是从任意文本中抽取</del><ins>被联盟确定</ins>。
+
+<del>若联盟所持有</del><ins>许多应用无法枚举完整的世界模型，例如以自由文本交付答复的宿主应用。此时控制器只能记录每名接收者实际获得</ins>的知识<del>在已登记规则下的闭包包含某个结构的一个极小见证集，则称该联盟重构了这一结构</del><ins>单元</ins>。<del>在释放账本上，</del>令 $H_i^t$ <del>包含</del><ins>为</ins>截至第 $t$ 步释放给 $p_i$ 的原子<del>以及</del><ins>与</ins> $\kappa_i$<del>。</del><ins> 的并集，</ins>联盟<del> $C$ 的</del>持有集与 $K_j$ 的见证集族<del>分别</del>为
+\begin{equation}\label{eq:ledger}
+\begin{aligned}
+\mathcal{K}_C^t&amp;=\Cl\Big(\bigcup_{i\in C}H_i^t\Big),\\
+\cW_j&amp;=\min_{\subseteq}\big\{W\subseteq\cU:\ \exists v,\ \mathit{tgt}(K_j,v)\in\Cl(W)\big\},
+\end{aligned}
+\end{equation}
+其中 $\Cl(A)$ 是包含 $A$ 且在规则下封闭的最小集合，可在关于 $|A|$ 和 $|\cR|$ 的线性时间内计算 \citep{dowling1984horn}；$\cU$ 是已登记原子的集合，$\min_\subseteq$ 保留按包含关系极小的集合。<del>于是，</del>账本重构定义为
+\begin{equation}\label{eq:ledger-rec}
+\exists\,W\in\cW_j:\ W\subseteq\mathcal{K}_C^t .
+\end{equation}
+\cref{eq:ledger,eq:ledger-rec}中，<del>对</del><ins>先合并</ins>联盟<del>取并集先于求闭包</del><ins>成员的持有</ins>，<del>正是</del><ins>再进行推导，</ins>这<del>一点</del>使跨接收者的组合变得可见<del>。\cref{fig:scene}(b) 左半给出了一个具体实例，其中各项关系的</del><ins>；每条知识</ins>来<del>源并不相同。设评分流程执行格式（A）、范围（B）与舍入（C）三项检查，六种执行顺序等可能，系统只报告最先触发的错误；所有者把检查顺序、检查与隐藏测试 T1--T3 的对应关系以及各测试的权重分别登记为受保护结构。$p_1$ 知道</del>自<del>己的程序会触发 A 与 B，收到的首条报错为 A，于是得知 $\mathit{before}(A,B)$；$p_i$ 知道自己的程序会触发 B 与 C，收到的首条报错为 B，于是得知 $\mathit{before}(B,C)$。单看任何一人的反馈，都仍有三种顺序与之相容；两人合并之后，传递性规则给出 $\mathit{before}(A,C)$，相容顺序只剩 ABC。$\{\mathit{before}(A,B),\mathit{before}(B,C)\}$ 因而是顺序结构的一个极小见证集：其中每个原子都只在一人的持有集中，完整顺序只出现在合并持有集的闭包里，这是组合推导。$p_1$ 收到的建议“与 Z 一起复习 T2 中的范围错误”则不同，它直接把 $\mathit{checks}(B,T2)$ 交给了 $p_1$，这是直接披露，$p_1$ 单独的账本就会记录它。各测试的权重原子不在任何持有集的闭包中，权重结构没有被恢复。因此，这组反馈恢复的是评分流程的一部分，即完整的检查顺序和映射结构中的一项对应关系，而不是整套评分规则。推导还依赖于</del><ins>哪名</ins>接收者<del>确知</del><ins>，仍保留在各</ins>自<del>己</del>的<del>程序会触发哪些检查</del><ins>记录 $H_i^t$ 中</ins>，<del>若不能确定这一点，上述结论</del><ins>联盟闭包本身</ins>并不<del>直接成立</del><ins>区分来源</ins>。不同的<ins>极小</ins>见证集对应不同的恢复路径，<ins>满足</ins>其中任意一条<del>都已足够：同一顺序也可以由哪项检查居首、哪项检查居末来确定</del><ins>即构成重构</ins>。
+
+<del>账本只计入已释放</del><ins>两种表示</ins>的<del>内容，然而由于降级或拒绝只在某些世界中发生，联盟可能确定一</del><ins>关系如下。每</ins>个<del>从未</del>被释放的原子<del>。认知持有集计入合并观察所确定的每一个原子：
+\begin{equation}\label{eq:hep}
+\begin{aligned}
+\Hep_\sigma(C,o)&amp;=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\},\\
+\supp_\sigma(C,o)&amp;=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)&gt;0\},
+\end{aligned}
+\end{equation}
+认知重构则是</del>在<del>\cref{eq:ledger-rec}中以 $\Cl(\Hep_\sigma(C,o))$ 代替 $\mathcal{K}_C^t$。\cref{eq:hep}中，若一个原子在观察 $o$ 之后仍然可能的每个世界中</del><ins>支撑上</ins>都<del>为真，则称它被持有。每个已释放的原子都满足这一条件</del><ins>成立</ins>，因此账本持有集包含于认知持有集；<del>只要某个输出是否出现依赖于未释放的取值，</del>反<del>向包含就</del><ins>之则</ins>不成立<ins>，因为账本不记录降级与拒绝带来的信息</ins>。<ins>在完整的世界语义下，</ins>对<del>于不具备可枚举</del>世界模型<ins>有效</ins>的<del>应</del><ins> Horn 规则不会产生支撑之外的新知识，它们的作</ins>用<del>，例如\cref{sec:6}中的自由文本宿主应用，可用的</del>是<del>账本定义；只要</del><ins>在没有</ins>世界模型<del>存在</del><ins>时</ins>，<del>就采</del>用<del>认知</del><ins>登记的推导关系近似联盟能够得出的结论。正 Horn 规则只能表达合取式的推导，不能完整覆盖否</ins>定<del>义</del><ins>、条件判断和自然语言推理，因此账本表示给出的是对登记推导路径的保护，而不是对一切推断的保护</ins>。
+
+<del>作</del><ins>算例中的推导如下。在公开背景下，四种规则组合等可能。$p_1$ 收到的反馈指出其应当从送达之日起算，$p_1$ 因此持有 $\mathit{start}(\text{service})$，与之相容的规则组合剩下两种；$p_i$ 收到的反馈追问其当事人是否仍能指示律师，$p_i$ 因此持有 $\mathit{exc}(\text{incapacity})$，同样剩下两种。登记规则 $\mathit{start}(\text{service})\wedge\mathit{exc}(\text{incapacity})\rightarrow\mathit{tgt}(K_1,(\text{service},\text{incapacity}))$ 使 $\{\mathit{start}(\text{service}),\mathit{exc}(\text{incapacity})\}$ 成</ins>为<ins> $K_1$ 的一个极小见证集。两条反馈分别来自两名接收者，单独一人的闭包都不包含这一取值原子；二人合并之后，相容的组合只剩一种，$K_1$ 被确定。被恢复的只是备忘录中的这一局部依据，备忘录中关于救济等其他问题的依据仍然未知。
+
+仅以“是否被唯一确定”衡量</ins>损失<del>的度量，重构</del>仍然过于粗糙<del>。</del><ins>：</ins>一个联盟若把<del>六</del><ins>四</ins>种<del>可能的顺序</del><ins>组合</ins>缩小到<ins>其中</ins>一<del>个</del><ins>种具有很高的</ins>后验<del>为 $0.999$ 的候选</del>，<del>它</del>在形式上并未确定<del>该</del>资产，却可以当作已经确定一样行事。因此，本文<del>以</del><ins>用</ins>每个取值的后验<del>来</del>度量恢复<ins>程度</ins>，并<del>将其</del><ins>把它</ins>锚定在联盟的初始先验上：
+\begin{equation}\label{eq:q}
+q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_{j,v}^{C,0}=\pi(\cY_{j,v}\mid\kappa_C).
+\end{equation}
+\cref{eq:q}中，$p_{j,v}^{C,0}$ 只依赖<del>于</del>联盟<ins>获准拥有</ins>的<del>授权</del><ins>初始</ins>背景<del>知识</del>。当资产通过取值原子登记时，$q_C^t(j,v)=1$ 与认知重构一致，<del>而 </del>$q_C^t(j,v)$ 小于 1 <del>的取值</del><ins>时</ins>则刻画<del>了</del>联盟<del>已经接近到何</del><ins>距离确定资产还有多远。算例中每</ins>种<del>程度</del><ins>组合的初始先验为 $1/4$，单条反馈使对应组合的后验升至 $1/2$，合并两条反馈后升至 $1$</ins>。
+
+\subsection{个人属性<del>及其</del>推断<ins>与后验风险</ins>}\label{sec:3-3}
+
+<ins>本文讨论的</ins>个人隐私<del>关注</del><ins>风险是对指定个人属性的推断，而不是一般意义上的身份识别：数据主体的身份通常是已知的，受保护</ins>的是<del>个人的</del><ins>其某项</ins>属性<del>，而非提供者</del>的<del>知识</del><ins>取值</ins>。敏感属性是<del>一个</del>世界<ins>的</ins>函数 $S:\cY\to\mathcal{S}$，<del>例如另一名学生是否未通过考核，而该属性的</del><ins>其</ins>持有者<del>完全</del>可以不是接收者。联盟<ins>在第 $t$ 步对属性取值 $s$ 的后验概率为 $\pi_C^t(\{y:S(y)=s\})$，</ins>最优单次猜测的成功概率即其贝叶斯脆弱性 \citep{smith2009foundations}：
+\begin{equation}\label{eq:v1}
+V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y:S(y)=s\}\big).
+\end{equation}
+\cref{eq:v1}中，<del>$\pi_C^t(\{y:S(y)=s\})$ 是联盟认为该属性取值为 $s$ 的</del>后验概率<del>。各自均获授权</del><ins>描述</ins>的<del>回复可能提高 </del><ins>是对某个指定取值的信念，</ins>$V_1$<del>；只要</del><ins> 描述的是最优猜测能够达到的成功率，二者与观察前的值之差构成推断增益。这三个量并不总是同向变化。
+
+</ins>在<del>释放、降级、提示与拒绝之间的选择依赖于与</del><ins>算例中，令</ins> $S<ins>_D=1</ins>$ <del>相关</del><ins>表示 D 在这一项评价中达标。D </ins>的<del>隐藏量</del><ins>公开陈述同时涉及送达起算与丧失行为能力</ins>，这<del>一选择本身同样可能使</del><ins>是所有接收者共有的公开背景。假定 D 的论证与评审依据的两个因素都相符时，</ins>其<del>提高</del><ins>达标概率为 $0.80$，否则为 $0.20$</ins>。<ins>只有公开背景时，
+\begin{equation}\label{eq:moot-prior}
+P(S_D=1)=\tfrac14\times0.80+\tfrac34\times0.20=0.35 .
+\end{equation}
+</ins>\cref{<del>f</del><ins>eq:moot-pr</ins>i<del>g:scene</del><ins>or</ins>}<del>(b) 右半是一个由多名接收者合并答复造成的例子。记 </del><ins>中，</ins>$<del>S=</del>1<ins>/4</ins>$ <del>表示学生</del><ins>是四种规则组合中与</ins> <del>Z</del><ins>D</ins> <del>未通过，</del><ins>的论证完全相符的那一种的</ins>先验<del> $P(S=1)=1/2$</del><ins>概率</ins>。$p_1$ <del>收到建议</del><ins>的反馈或</ins> <del>$r_1$“与 Z 一起复习 T2 中的范围错误”，</del>$p_i$ <del>收到建议 $r_2$“</del><ins>的反馈单独都只留下两种组合，其中一种</ins>与 <del>Z 结对加练”；$p_1$、$p_i$ 与 Z 互不相同。两条建议起初分别只对各自的接收者可见，两人交换信息之后，才构成联盟 $\{p_1,p_i\}$</del><ins>D</ins> 的<del>联合观察。示例模型假设两条建议在给定 $S$ 时条件独立</del><ins>论证相符</ins>，<del>且 $P(r_k\mid S=1)=3/4$、$P(r_k\mid S=0)=1/4$（$k=1,2$），似然比为 $3$。于是单条建议的后验为</del><ins>因此</ins> $P(S<ins>_D</ins>=1\mid r_<del>k</del><ins>1</ins>)=<del>3/4</del><ins>P(S_D=1\mid r_i)=0.50</ins>$<del>，</del><ins>；</ins>合并<ins>两条反馈</ins>后<del>的后验为 </del><ins>组合被确定，</ins>$P(S<ins>_D</ins>=1\mid r_1,r_<del>2</del><ins>i</ins>)=<del>(9/32)/(9/32+1/32)=9/1</del><ins>0.8</ins>0$。<del>这里用到</del><ins>对二元属性而言，三个阶段</ins>的<del>是给定</del><ins>最优猜测成功率分别为 $0.65$、$0.50$ 与 $0.80$：单条反馈使“达标”的后验上升，却使最优猜测暂时更难，因此不能认为每一次观察都必然提高最优猜测的成功率。若形式模型要求</ins> $S<ins>_D</ins>$ <del>时</del><ins>是世界</ins>的<del>条件独立：$S$ 已知时</del><ins>确定性函数</ins>，<ins>可以在世界中加入</ins>一<del>条建议不再提供关于另一条的信息，</del><ins>个潜在评价</ins>因<del>此联合似然比等于两条建议各自似然比的乘积，即 $P(r_1,r_2\mid S=1)/P(r_1,r_2\mid S=0)=3\times3=9$，后验比由先验比 $1$ 变为 $9$。条件独立并不意味着两条建议无条件独立；合并后推断的增强由两个似然比相乘决定。这些概率是用于说明累积推断的示例模型假设，不是实验测量或真实教学统计。取</del><ins>素</ins> $\<ins>varepsilon\in\{1,\do</ins>t<ins>s,10\}$，令其均匀分布且独立于规则组合，并定义 D 在两项都相符时当且仅当 $\v</ins>a<del>u_P=3/4</del><ins>repsilon\le8</ins>$ <del>时</del><ins>达标</ins>，<del>每名接收者单独</del><ins>否则当且仅当 $\varepsilon\le2$ 达标，这样构造</ins>的<del>视图恰好位于</del><ins>联合世</ins>界<ins>分布即给出</ins>上<del>，联盟视图却超过了界，尽管两</del><ins>述</ins>条<del>建议都没有直接说出 Z 的结果</del><ins>件概率</ins>。
+
+<del>除</del><ins>这一推断之所以能够发生，在于知识资产与个人属性共享隐藏因素：规则组合既是需要保护的评价依据，又决定</ins>了<del>答复</del><ins> D </ins>的<del>内容</del><ins>公开论证是否会被评为达标。公开背景提供了 D 论证了什么</ins>，<del>作答</del><ins>新增</ins>的<del>方式也会改变</del><ins>反馈则提供了评审依据是什么，二者结合才形成</ins>对<ins> D 的推断。在这里，知识资产成为了推断</ins>个人属性的<del>判断。为便于\cref{sec:4-5}分析这一点</del><ins>辅助信息；反过来</ins>，<del>再考虑一个只有单个观察</del><ins>若接收</ins>者<del>的情形，它与上例的数值彼此无关。沿用\cref{sec:3-2}中</del><ins>得知</ins> <del>$p_1$</del><ins>D</ins> 的<del>处境：$p_1$ 只看过自己的首条报错 A</del><ins>评价结果</ins>，<del>此时 ABC、ACB 与 CAB 三种顺序各有 $1/3$ 的概率。另一名学生 $W$ 的程序等可</del><ins>也</ins>能<del>触发 A 与 C 或 B 与 C，且与检查顺序独立；受保护的属性是 $W$ 的首条报错是否为 C。在 ABC 下，无论 $W$ 触发哪一对检查，C 都不会最先报告；在 ACB 下，只有触发 B 与 C 时 C 才最先报告；在 CAB 下，两种情况都先报告 C。三种顺序下该事件的条件概率</del><ins>反推评审</ins>依<del>次为 $0$、$1/2$、$1$，因此在任何提示之前，$p_1$ 认为该事件发生的概率为 $1/2$，即 $V_1=1/2$。凡是改变三种顺序相对可能性的回复，都会随之改变这一判断。\cref{sec:4-5}将说明，对顺序透露同样多信息的两条提示，对这一属性的影响可以不同，而不给提示也会改变这一判断</del><ins>据</ins>。本文<ins>并不假定所有资产与属性都存在这种联系，它是否存在取决于具体应用的世界模型。
+
+数据控制者</ins>要求，任何受保护联盟的<ins>贝叶斯</ins>脆弱性都不得升至阈值以上，除非其初始值已经高于该阈值：
+\begin{equation}\label{eq:privacy}
+V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H .
+\end{equation}
+\cref{eq:privacy}中，$\tau_P$ 由数据控制者设定，取最大值是为了<del>避免</del><ins>不</ins>要求接收者遗忘其原本已知的内容。<ins>算例取 $\tau_P=0.75$，初始 $V_1=0.65$，上界为 $0.75$：单条反馈之后 $V_1=0.50$，满足要求；联盟 $\{p_1,p_i\}$ 合并反馈之后 $V_1=0.80$，超过上界。这一约束限制的是最可能取值的后验。当多数类的先验不低于 $\tau_P$ 时，它要求每个受保护视图在模型中与属性相互独立；当多数类的先验低于 $\tau_P$ 时，少数类取值的后验却可以从较低的先验上升到 $\tau_P$，相对增益可能很大。数据控制者若关心少数类取值被放大的程度，需要使用比值型约束，或者为少数类单独设定阈值。此外，</ins>该<del>界</del><ins>约束</ins>针对的是登记先验<del>；</del><ins>，</ins>它是关于模型的保证，而不是关于先验或特征与之不同的攻击者的论断，\cref{sec:5-<del>3</del><ins>5</ins>}<ins> </ins>在真实<del>记录</del><ins>数据</ins>上考察了<del>这一区别</del><ins>二者的差距</ins>。
+
+\subsection{联合<del>保护</del><ins>安全要求与服务</ins>目标}\label{sec:3-4}
+
+<ins>资产</ins>所有者对<del>资产</del>恢复<ins>程度</ins>的容忍<del>程度</del>由一个结合绝对限制与相对限制的上限表示：
+\begin{equation}\label{eq:cap}
+b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\big\}.
+\end{equation}
+\cref{eq:cap}中，$\theta_K$ 限制高置信恢复，$\lambda_K$ 限制先验可<ins>以</ins>被放大的倍数<del>；锚定在初始先验上，可以避免上限随观察的累积而漂移</del>。该形式沿用 \citet{evfimievski2003limiting} 的 $\rho_1$-to-$\rho_2$ 泄露判据<del>；</del><ins>，</ins>本文只是采用这一形式<del>，并不将其作为本文的贡献</del>。上限<del>通过</del><ins>由初始先验而不是当前后验决定，否则每一次披露都会抬高下一次的上限，多轮累积之后上限将失去意义。由于先验因取值而异，不同取值的上限也不同：先验较低的取值主要受相对项约束，先验较高的取值主要受绝对项约束，先验已为</ins> $<del>p_{j,v}^{C,</del>0<del>}</del>$ <del>依赖于联盟和</del><ins>或 $1$ 的</ins>取值<ins>不受约束</ins>。取 $\theta_K=3/4$、$\lambda_K=3$，<del>并对三项检查的六</del><ins>算例中每</ins>种<del>顺序取均匀先验，</del><ins>规</ins>则<del>每个取值</del><ins>组合</ins>的先验为 $1/<del>6</del><ins>4</ins>$，上限为 $<ins>3/4$。单条反馈使后验达到 $</ins>1/2$<del>：揭示一</del><ins>，在上限之内；两</ins>条<del>先</del><ins>反馈合并之</ins>后<del>关系的回复剩下三种顺序</del><ins>后验为 $1$</ins>，<del>可以提供；而确定整个顺序的回复则</del><ins>既构成重构，也</ins>超过上限<ins>。知识资产的上限与个人隐私的上界含义不同：前者对资产的每个取值分别限制后验，后者只限制属性最可能取值的后验，二者不能相互替代</ins>。
+
+若在每个可达分支 $o$ 上、在每一步均满足以下条件，则称策略是\emph{双重安全}的：
+\begin{equation}\label{eq:safe}
+\begin{aligned}
+\mathrm{Safe}_K(\sigma):\ &amp;\forall C\in\cC_K,\ \forall j:\ \mathrm{Rec}^{\mathrm{ep}}_j(C,o)\Rightarrow\mathrm{Rec}^{\mathrm{ep}}_j(C,\kappa_C),\\
+&amp;\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{当}\ 0&lt;p_{j,v}^{C,0}&lt;1;\\
+\mathrm{Safe}_P(\sigma):\ &amp;\forall C\in\cC_P:\ \text{\cref{eq:privacy} 成立},
+\end{aligned}
+\end{equation}
+其中 $\cC_K$ <del>和</del><ins>与</ins> $\cC_P$ 分别包含规模至多为 $k_K$ 和 $k_P$ 的全部联盟。\cref{eq:safe}中，第一行禁止超出初始<del>已</del>知<del>范围</del><ins>识</ins>的<del>认知</del><ins>精确</ins>重构，第二行限制<del>概率性</del><ins>高置信</ins>恢复，第三行限制<ins>个人</ins>属性推断。<del>
+
+这两项要求无法由两</del><ins>三</ins>个<del>相互独立的过滤器来满足，因为同一个披露决策同时作用于二者。每一次保护资产的拒绝或降级</del><ins>条件</ins>都<del>是一个可观察事件，其发生与否可能取决于某项个人属性；而每一次由属性驱动的拒绝，反过来也可能揭示关于资产的信息。因此，只保护一个目标的机制会改变另一个目标的推断风险，两个各自安全的机制的组合未必安全。对于这类组合，有必要区分两个问题。若知识机制单独满足 $\mathrm{Safe}_K$、隐私机制单独满足 $\mathrm{Safe}_P$，而二者的组合违反其中之一，则称发生了\emph{保证失效}。若某一泄露事件由组合产生，而在相同选择规则下两个机制单独运行时都不会产生，则称之为\emph{新诱发泄露}。前者并不蕴含后者：组合可能失去重构保证，而被泄露的单元恰好是隐私机制本来就会释放的单元。同样，联合控制也并不必然强于正确的顺序控制。
+
+\begin{proposition}[顺序控制与联合控制]\label{prop:keep}
+若两项检查都使用认知持有集，并</del>在接收者<del>实际</del><ins>最终</ins>观察到的<ins>输出上求值，也就是在已经并入回退与后置处理的执行</ins>信道上求值<del>，且二者共享候选集合与平局打破顺序，则先按 $\mathrm{Safe}_K$、再按 $\mathrm{Safe}_P$ 筛选候选，与同时认证两个条件所得的可行集相同，从而得到相同的执行树。
+\end{proposition}
+
+两种过程保留的都是两个可行集的交集，因此证明是直接的。该命题把保证失效的根源定位于其在实践中实际出现之处：检查的是已释放的标签而非认知持有集，或者检查的信道并非实际执行的信道。本文所说的联合保护，是指两个条件在同一个关于接收者观察的共享模型上求值，而不是指检查按特定顺序执行</del>。
+
+在双重安全的策略中，服务目标是<del>回</del><ins>答</ins>复的期望效用：
+\begin{equation}\label{eq:objective}
+\max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma).
+\end{equation}
+\cref{eq:objective}中，$U(o)\in[0,1]$ 对完整<del>回</del>答<ins>复</ins>取 $1$，对仍能服务于任务的降级<del>回</del>答<ins>复</ins>取 $\beta\in(0,1)$，对拒绝取 $0$。拒绝所有请求能以零效用满足两项约束，这<del>正</del><ins>也</ins>是保护效果必须与剩余服务一并评估的原因。在整个时域上<ins>精确</ins>求解<ins> </ins>\cref{eq:objective}<ins> </ins>一般<del>是</del>难以处理<del>的，因此\cref{sec:4}的方法转而优化每条回复的效用。
+
+该目标约束的是整条轨迹</del>，而控制器每次只决定一条<del>回</del><ins>答</ins>复。<del>二者之间的联系建立在一个逐步条件之上。考虑某一步</del><ins>于是，问题变为</ins>：<del>请求者 $r_t$ 在其信息集 $G$ 上通过信道 $m(o\mid y)$ 获得回复。若对每个包含 $r_t$ 的联盟 $C\in\cC_K\cup\cC_P$ 以及每个正概率输出 $o$，均有：（a）$C$ 在 $o$ 之后的认知持有集不会补全任何此前未补全的见证集；（b）每个满足 $0&lt;p_{j,v}^{C,0}&lt;1$ 的资产取值在 $o$ 之后的后验至多为 $b_{j,v}^{C}$；（c）$C$ 在 $o$ 之后的贝叶斯脆弱性至多为 $\max\{\tau_P,V_1\}$，其中 $V_1$ 为该步之前的取值；则称 $m$ 在 $G$ 上是\emph{逐步安全}的。
+
+\begin{proposition}[恢复界蕴含无重构]\label{prop:cap-k2}
+若每个受保护结构的每个见证集都是单个取值原子，且每条登记规则在世界模型中均有效，则条件（b）蕴含条件（a）。
+\end{proposition}
+
+\begin{lemma}[拒绝是逐步安全的]\label{lem:refuse}
+在所有世界中都输出拒绝的信道，在由逐步安全信道到达的每个信息集上都是逐步安全的；将一个逐步安全的信道以任意与世界无关的比例 $\rho\in[0,1)$ 与该拒绝混合，所得信道仍是逐步安全的。
+\end{lemma}
+
+\begin{theorem}[逐步安全蕴含双重安全]\label{thm:safe}
+若</del>在每一步<del>、在以正概率到达的每个请求者信息集上，所执行的信道都是逐步安全的，且信念按该信道更新，则\cref{eq:safe}中的 $\mathrm{Safe}_K$ 与 $\mathrm{Safe}_P$ 在每条可达历史的每个前缀上均成立。该结论对任何</del>只依据请求者<ins>的</ins>信息集<del>、</del><ins>，构造并选择一个</ins>在<ins>两类约束下仍具有较高服务效用的披露策略，并保证这些</ins>逐步<ins>决策合起来满足整条轨迹上的双重</ins>安全<del>信道之间进行选择的规则都成立。
+\end{theorem}
+
+这三项结果的论证都很简短，完整证明见补充材料第~S1~节</del>。\C<del>ref{prop:cap-k2}成立，是因为当 $0&lt;p_{j,v}^{C,0}&lt;1$ 时 $b_{j,v}^{C}&lt;1$，任何取值都不可能变为确定，任何取值原子也都不可能被确定。\Cref{lem:refuse}成立，是因为与世界无关的输出不改变任何后验和任何支撑集，这保证了逐步安全的回复总是存在。\Cref{thm:safe}由对步数的归纳得到：不包含请求者的联盟观察不到任何新内容，而包含请求者的联盟所掌握的信息是对请求者信息的细化，因此在请求者信息集上检查的逐步条件约束了每个受保护联盟。该定理把\cref{eq:objective}中的轨迹约束转化为可以逐条回复进行的检查，并且对选择规则不加限制。它所约束的是：在登记先验下、针对规模不超过设定值的联盟，每个已登记结构的后验。它不约束攻击者的平均猜测成功率，不覆盖未登记的结构，而且满足上限的策略可能恰好把后验推至上限；\c</del>ref{sec:<del>5</del><ins>4</ins>}<del>直接度量了</del><ins> 回答</ins>这<del>些量</del><ins>一问题</ins>。
+</div></div><h2>第4章 方法<span>sec4.tex</span></h2><div class="blk"><div class="lab">原文</div><div class="old">%% 第4章：CogniGuard 框架（v11）
+\section{CogniGuard 框架}\label{sec:4}
+
+\Cref{sec:3}将双重安全归约为对逐条回复施加的条件。要在运行中的应用里满足这些条件，仅有一条决策规则是不够的。控制器必须知道每个联盟已经持有什么、相信什么；必须把资产所有者与数据控制方的要求转化为对下一条回复的约束；必须在这些约束之内找到能够响应请求的回复；还必须确保最终交付的回复正是经过检查的那一条。CogniGuard 将这些任务组织为三个组件，本节按请求依次经过它们的顺序加以介绍。
+
+\subsection{框架概述}\label{sec:4-1}
+
+CogniGuard 位于多智能体应用的智能体与其回复的接收者之间（\cref{fig:arch}）。\emph{知识与状态建模}保存资产所有者与数据控制方的登记信息、知识单元之间的关系、记录接收者持有集的账本，以及在存在世界模型时承载每个受保护联盟信念的执行树。\emph{联合披露控制}从该状态推导资产约束与隐私约束，合成候选回复，在实际将要执行的信道上对其进行认证，并按效用从中选出一个。\emph{执行与审计}以事务方式执行所选回复，将执行结果反馈至状态，并为独立审计方记录回执。对单个请求，各组件之间的交互为
+\begin{equation}\label{eq:pipeline}
+\begin{aligned}
+(\Sigma,\mathcal{T}_{t-1},q_t)\ &amp;\xrightarrow{\text{合成}}\ \cA_t\ \xrightarrow{\text{认证}}\ \cF_t\ \xrightarrow{\text{选择}}\ a^\star\\
+&amp;\xrightarrow{\text{执行}}\ (o_t,\ \mathcal{T}_t,\ E),
+\end{aligned}
+\end{equation}
+其中 $\Sigma$ 为登记信息，$\mathcal{T}_{t-1}$ 为第 $t$ 步之前的状态，$\cA_t$ 为依据推导出的约束合成的候选回复，$\cF_t\subseteq\cA_t$ 为其中通过认证的候选，$a^\star$ 为所选回复，$o_t$ 为交付的输出，$E$ 为审计证据。\cref{eq:pipeline}中，安全性仅是 $\cF_t$ 的性质，选择步骤只对已认证的候选进行排序；因此，只要选择规则仍只依赖请求者的信息集，更换它无需重新展开安全性论证。某一部署可以只启用框架的一部分。\cref{sec:6}中的自由文本宿主在没有世界模型的情况下于其释放账本上运行重构检查，而\cref{sec:5}中的结构化评估运行完整的控制器。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_arch_v13}
+\caption{CogniGuard 框架。左：一个多智能体应用。资产所有者登记可共享资源与受保护资产 $K_j$；数据控制方登记敏感属性 $S$、界 $\tau_P$ 以及受保护联盟 $\cC_P$。接收者 $p_1,\dots,p_i,\dots,p_n$ 发送请求 $q_t$，CogniGuard 将其转发给智能体 $A_1,\dots,A_i,\dots,A_m$；草拟回复保留在内部，只有受控输出 $o_t$ 才会到达接收者，而接收者可能合并这些输出。中：知识与状态建模维护基于账本的表示（接收者持有集 $H^t$，按联盟合并并取闭包）和世界模型表示（含信息集 $g$ 与信念 $b_g$ 的执行树 $\mathcal{T}_t$）。知识资产保护涵盖确定性重构与高置信恢复：在前者中，极小见证集 $W_1$ 或 $W_2$ 中任意一个都能确定受保护顺序 $K_j$，而推导出的原子 $A\prec C$ 单独则不能；后者受 $b^C_{j,v}=\min\{\max(\theta_K,p^{C,0}_{j,v}),\lambda_K p^{C,0}_{j,v}\}$ 约束，图中示出六种顺序上均匀先验的情形（$\theta_K=0.75$，$\lambda_K=3$，上限 $0.50$）。个人隐私保护将联盟关于 $S$ 的后验限制在 $\max\{\tau_P,V_1(b_g)\}$ 以内；该面板只展示单个观察``one&#x27;&#x27;，而认证覆盖每个概率为正的输出。两类约束共同输入联合披露控制：其线性行进入生成随机化候选 $a^u_{\mathrm{LP}}$ 的规划，而每个候选（释放、降级、拒绝以及随机化策略）都在执行信道 $\hat x$ 上针对重构、恢复与隐私进行精确认证。释放候选对应两个示例中未受控的回复，因而被排除。立即期望效用最高的已认证策略被选中；恒定拒绝的效用为零，其余条形长度及二维可行域均为示意。右：从所选策略中采样一个输出 $o_t$ 并加以预留；在重新核验授权与版本之后，该回复或者被提交并交付，或者被取消并以已认证的回退 $\mathrm{X}$ 替代。执行信道更新 $\mathcal{T}_t$ 与 $H^t$，回执逐条链接，独立审计方在决策回执、宿主日志与客户端捕获上重放策略，返回 PASS、VIOLATION、INSUFFICIENT 或 EVIDENCE\_INVALID。}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{知识与状态建模}\label{sec:4-2}
+
+部署之前，服务提供者与数据控制方登记
+\begin{equation}\label{eq:spec}
+\Sigma=\big(\cY,\pi,\cU,\cR,\{K_j,\cW_j\}_j,S,\cC_K,\cC_P,\theta_K,\lambda_K,\tau_P,U\big).
+\end{equation}
+\cref{eq:spec}中，每个受保护结构都以两种方式进入：一是作为世界函数 $K_j$，它定义了约束概率恢复的取值集合 $\cY_{j,v}$；二是通过其见证集族 $\cW_j$，后者由规则经\cref{eq:ledger}一次性编译得到，供确定性检查使用。二者缺一不可。仅由见证原子描述的资产使概率层没有可约束的对象，而仅由取值函数描述的资产使没有世界模型的宿主无从检查。
+
+控制器维护的状态是迄今为止策略运行所形成的执行树。每个节点将一个世界与一段输出历史配对并带有一个权重，根节点的权重即先验。当在某个请求者信息集上执行信道 $\hat m$ 时，该集合中的每个节点 $(y,h)$ 都以每个输出 $o$ 扩展，
+\begin{equation}\label{eq:update}
+w_{(y,h\cdot o)}=w_{(y,h)}\;\hat m(o\mid y),
+\end{equation}
+而该集合之外的节点则按在那里执行的策略扩展。\cref{eq:update}中，一个分支的权重是世界与输出历史的联合概率，因此一棵树同时为每个联盟编码了\cref{eq:posterior}中的后验。更新使用的是 $\hat m$，即接收者观察到的信道，而非预期策略；\cref{sec:4-6}说明二者为何一致。
+
+该树通过两种划分来读取。请求者的信息集 $G$ 包含与 $r_t$ 已观察到的全部内容相一致的节点。对每个满足 $C\ni r_t$ 的联盟，分组 $g\subseteq G$ 收集与 $C$ 的合并观察相一致的节点；由于联盟所知至少不少于其成员所知，其分组均位于 $G$ 之内。分组的信念与\cref{eq:q}中的锚定先验为
+\begin{equation}\label{eq:group}
+b_g(y)=\frac{w_y}{\sum_{y&#x27;\in g}w_{y&#x27;}},\qquad
+p_{j,v}^{C,0}=\pi\big(\cY_{j,v}\mid\iota_g\big),
+\end{equation}
+其中 $w_y$ 是 $g$ 中世界 $y$ 所对应节点权重的简写，$\iota_g$ 是 $g$ 所源自的初始授权单元格。\cref{eq:group}中，$b_g$ 随输出的累积而变化，而 $p_{j,v}^{C,0}$ 由初始背景固定，因此由其计算出的上限不会漂移。状态还为每个分组记录其中已被确定的结构集合 $\mathrm{pre}_g$，后续检查不再重复计入这些结构。没有可枚举世界模型的应用只保留释放账本 $H^t$；此时控制器在已释放的原子上运行下一小节中的确定性部分。
+
+\subsection{约束推导}\label{sec:4-3}
+
+选项 $u$ 的候选回复是一个信道 $x_{y,o}$，即隐藏世界为 $y\in G$ 时发出输出 $o$ 的概率。下列约束针对最终将要执行的信道 $\hat x$ 表述，其定义见\cref{eq:final}；在此之前，可将 $\hat x$ 理解为 $x$。每条约束追问的都是：受保护联盟能从一个输出中获知什么。
+
+确定性重构只取决于哪些世界仍然可能。在输出 $o$ 之后，分组 $g$ 保留可能产生该输出的世界，而联盟持有在所有这些世界上都为真的每个原子。不得完成任何新的见证集：
+\begin{equation}\label{eq:k2}
+\begin{aligned}
+&amp;\Cl\Big(\big\{u:\supp_g(o)\subseteq\cY_u\big\}\Big)\cap\cW^{\ast}\subseteq\mathrm{pre}_g,\\
+&amp;\supp_g(o)=\{y\in g:\ w_y\hat x_{y,o}&gt;0\},
+\end{aligned}
+\end{equation}
+上式对每个概率为正的输出均须成立，其中 $\cW^{\ast}$ 汇集所有受保护结构的取值原子。\cref{eq:k2}中，联盟的持有集先合并、后取闭包，因此分散在多个接收者之间的见证集能够被检测到；支撑集同样反映已释放的内容、降级与拒绝。在释放账本上，同一检查退化为将\cref{eq:ledger-rec}应用于 $H^t$。该检查对已登记的原子与规则是精确的，但无法说明联盟距离确定还有多近。
+
+概率恢复在同一信道上受到约束。在输出 $o$ 之后，分组 $g$ 赋予 $K_j$ 取值 $v$ 的后验为
+\begin{equation}\label{eq:post-asset}
+P(K_j=v\mid g,o)=\frac{\sum_{y\in g}w_y\,\hat x_{y,o}\,\ind[K_j(y)=v]}{\sum_{y\in g}w_y\,\hat x_{y,o}},
+\end{equation}
+且不得超过\cref{eq:cap}中的上限，
+\begin{equation}\label{eq:rcheck}
+P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{对所有满足}\ 0&lt;p_{j,v}^{C,0}&lt;1\ \text{的}\ v .
+\end{equation}
+\cref{eq:post-asset}中，分子对资产取值为 $v$ 的所有世界求和，无论经由哪些原子、规则或见证集到达该取值，因此沿不同路径的恢复无需逐一枚举即被合并处理。\cref{eq:rcheck}中，初始已知的取值和先验为零的取值不受约束，因为它们的后验不可能改变。隐私约束具有相同的形式，只是以属性代替资产，且界在输出之前求值：
+\begin{equation}\label{eq:pcheck}
+P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\}.
+\end{equation}
+\cref{eq:pcheck}中，$P(S=s\mid g,o)$ 即以 $\ind[S(y)=s]$ 代替 $\ind[K_j(y)=v]$ 后的\cref{eq:post-asset}；脆弱性可以升至 $\tau_P$，但绝不会超过 $\tau_P$ 与其当前值中的较大者。\Cref{eq:k2,eq:rcheck,eq:pcheck}即逐步安全的条件 (a)--(c)。
+
+两个后验都是信道的线性函数之比，但可以写成线性约束。若\cref{eq:post-asset}的分母为正，将恢复条件两边乘以该分母，得到
+\begin{equation}\label{eq:lin-asset}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[K_j(y)=v]-b_{j,v}^{C}\big)\le 0;
+\end{equation}
+若分母为零，则输出 $o$ 在 $g$ 中从不出现，\cref{eq:lin-asset}以等号成立。对\cref{eq:pcheck}应用同样的论证，得到
+\begin{equation}\label{eq:lin-priv}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[S(y)=s]-b_g^P\big)\le 0 .
+\end{equation}
+\cref{eq:lin-asset,eq:lin-priv}中，$b_{j,v}^{C}$ 与 $b_g^P$ 是在该步之前计算的常数，因此两个条件都是关于 $x$ 的线性不等式，且对每个输出都与比值形式的条件等价，无需分情况讨论。将\cref{eq:lin-asset}在 $\cC_K$ 中包含 $r_t$ 的联盟、其分组、各输出以及满足 $0&lt;p_{j,v}^{C,0}&lt;1$ 的取值上堆叠，得到方程组 $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$；将\cref{eq:lin-priv}在 $\cC_P$ 中的联盟上堆叠，得到 $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$。确定性条件\cref{eq:k2}没有线性形式，因为它取决于哪些概率为零，而非概率的取值。它间接进入合成，而直接进入认证。
+
+两个资产条件之间存在联系。由\cref{prop:cap-k2}，只要见证集为取值原子且规则有效，满足\cref{eq:rcheck}的信道也满足\cref{eq:k2}，因为上限严格小于一，任何取值都不可能变得确定。在这一情形下，仅对已登记取值集合施加概率界的通用控制器与 CogniGuard 的行为相同，\cref{sec:5-5}证实了这一预测。在这一情形之外，确定性条件仍不可或缺。它只依赖支撑集，因此在先验设定有误时依然有效；它适用于由见证集描述而没有取值函数的资产；它也是没有可枚举世界模型的宿主唯一能够求值的条件。
+
+\subsection{联合策略合成}\label{sec:4-4}
+
+一个请求通常可以通过若干授权选项 $u\in\mathrm{opt}_t$ 来回答，例如对某项检查的解释或附于某个测试的提示。对每个选项，控制器构造一个完整释放 $a^u_{\mathrm{R}}$、一个降至已登记类别的确定性降级 $a^u_{\mathrm{D}}$ 以及一个随机化策略 $a^u_{\mathrm{LP}}$，并且始终包含恒定拒绝 $a_{\mathrm{X}}$：
+\begin{equation}\label{eq:cand}
+\cA_t=\{a_{\mathrm{X}}\}\cup\bigcup_{u\in\mathrm{opt}_t}\{a^u_{\mathrm{R}},\ a^u_{\mathrm{D}},\ a^u_{\mathrm{LP}}\}.
+\end{equation}
+\cref{eq:cand}中，降级以任务所需的粒度作答，从而在完整回答会泄露过多信息时保留部分服务 \citep{abdelnabi2026firewalls}。确定性候选由请求本身确定；只有随机化候选需要合成。
+
+随机化策略在联合约束系统下最大化当前回复的期望效用：
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+\max_{\mathbf{x}}\quad&amp;\sum_{y\in G}w_y\sum_{o\in\cO_u(y)}x_{y,o}\,U(y,o)\\
+\text{s.t.}\quad&amp;\textstyle\sum_{o\in\cO_u(y)}x_{y,o}=1,\quad x_{y,o}\ge 0\qquad\forall y\in G,\\
+&amp;\mathbf{A}_K\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_P\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}.
+\end{aligned}
+\end{equation}
+\cref{eq:lp}中，$\cO_u(y)$ 包含世界 $y$ 中选项 $u$ 可用的输出：该单元的真实内容、其已登记类别以及拒绝。变量只针对请求者信息集中的世界设立，因此策略只依赖请求者所知的信息，而归一化行使其成为一个信道。资产行与隐私行位于同一规划中，合成的联合性正体现于此：一个会降低资产恢复却使属性推断更加精确的降级（或相反情形）在单一可行域内与其他备选方案相互权衡，而不是先由一个过滤器施加、再由另一个过滤器评判。行 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$ 使每个已编译见证集 $A$ 的后验至多为 $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$，其中 $\kappa=0.999$；它们是确定性条件在规划中留下的唯一痕迹。当见证集为取值原子且没有任何取值的初始先验落在 $(\kappa,1)$ 内时，每个生效的上限都至多为 $\kappa$，因此这些行已被 $\mathbf{A}_K$ 蕴含，只影响求解器在多个最优顶点中返回哪一个。该规划有 $|G|\,|\cO_u|$ 个变量，采用单纯形法求解。由于变量 $x_{y,o}$ 规定的是每个世界中各个输出的概率，规划同时决定说什么，以及在什么条件下、以多大概率说；\cref{sec:4-5}中的提示比较将说明后者为什么不能省略。
+
+该解是短视的。它最大化当前信息集上当前回复的效用，并不求解\cref{eq:objective}中的全时域问题；一条当下就用尽上限的回复可能迫使后续只能拒绝。我们保留短视规则，因为\cref{thm:safe}不依赖于选择规则，可以用非短视的变体替换它而不改变保证。安全性也不依赖于求解器：浮点解先经有理化，再像其他所有候选一样接受认证。
+
+\subsection{最终信道认证与效用选择}\label{sec:4-5}
+
+接收者观察到的并不是控制器所预期的候选，而是交付过程实际产生的结果。若提交前对授权或策略版本的重新核验失败，则发送固定的拒绝；这一事件以与世界无关的概率 $\rho$ 发生。已登记的后置过滤器 $f$ 可能改写或屏蔽采样得到的输出。候选 $x$ 的最终执行信道为
+\begin{equation}\label{eq:final}
+\hat x=f\circ\big((1-\rho)\,x+\rho\,\delta_{\mathrm{X}}\big),
+\end{equation}
+其中 $\delta_{\mathrm{X}}$ 始终输出拒绝。\cref{eq:final}中，决策之后可能改变输出分布的每一项操作都被并入受检查的对象。随后，每个候选都在该信道上接受认证：
+\begin{equation}\label{eq:certified}
+\cF_t=\big\{a\in\cA_t:\ \hat x^{a}\models(\ref{eq:k2})\wedge(\ref{eq:rcheck})\wedge(\ref{eq:pcheck})\big\},
+\end{equation}
+其中每个条件都针对包含请求者的每个联盟以及每个概率为正的输出，以零容差的精确有理数算术进行检查。\cref{eq:certified}中，释放、降级与拒绝与合成策略以同样的方式接受检查，因为三者都不来自规划，且其中任何一个都可能违反约束。即便对合成策略而言，认证也并非走过场，因为回退混合与后置过滤器都会改变其信道。确定性释放是最直接地说明精确认证必要性的情形。一次释放可能通过重构检查（因为没有任何分支能确定资产），却仍将某个资产取值的后验抬升到接近一；补充材料第~S1~节给出了一个四世界实例，其中后验达到 $0.9996$。只有对每个候选都施加的恢复条件才能将其排除。
+
+前面的例子关注答复说了什么。下面进一步分析\cref{sec:3-3}末尾定义的情形，说明认证为何必须覆盖每一个概率为正的输出，包括“没有提示”。沿用该节的条件历史：$p_1$ 已知 A 先于 B，ABC、ACB 与 CAB 各占 $1/3$，$W$ 的首条报错为 C 的概率为 $1/2$。取 $\theta_K=3/4$、$\lambda_K=3$，六种顺序的初始先验均为 $1/6$，每种顺序的上限为 $1/2$；取 $\tau_P=1/2$，个人属性的上限也是 $1/2$。下面比较两种备选策略，每种只涉及一句提示，每次只执行其中一种：提示为真时以 $1/2$ 的概率发送，其余情况统一返回不含提示的答复。策略读取检查顺序和独立的随机数，但不读取 $W$ 的触发组合。
+
+收到“C 不在最后”时，只剩 ACB 与 CAB 两种等可能的顺序，$W$ 首条报错为 C 的后验升至 $3/4$，超过上限；收到“C 不在中间”时，剩下的是 ABC 与 CAB，该后验仍为 $1/2$。两条提示都把最可能顺序的概率从 $1/3$ 提高到 $1/2$，恰好位于顺序上限，仅凭对知识资产的影响无法区分它们。降低第一种提示的发送概率只会减少它出现的次数，不会改变收到它之后的判断，因此无论以多大的正概率发送，这一策略都不能通过认证。它的无提示分支同样不满足要求：未获提示时三种顺序的后验依次为 $1/2$、$1/4$、$1/4$，C 最先报告的概率为 $3/8$，观察者猜“不是 C”的成功概率为 $5/8$。
+
+第二种提示是否安全，取决于发送规则。若每逢为真都发送，未获提示便意味着 C 居中，顺序被唯一确定为 ACB。一般地，设该提示在 ABC 与 CAB 下均以概率 $r$ 发送，则
+\begin{equation}\label{eq:nohint}
+\Pr(\mathrm{ACB}\mid\text{无提示})=\frac{1}{3-2r}\le\frac12\quad\Longleftrightarrow\quad r\le\frac12 .
+\end{equation}
+\cref{eq:nohint}中，$r$ 是提示为真时的发送概率。取 $r=1/2$，未获提示时三种顺序的后验依次为 $1/4$、$1/2$、$1/4$，C 最先报告的概率仍为 $1/2$，提示与无提示两个分支都通过检查。同一句提示，发送规则不同，没有发送时透露的信息也就不同；答复内容与披露方式因此需要放在同一个信道上认证。以上计算只针对 $p_1$ 这一观察者和这一对称发送规则，并不构成对所有联盟的安全证明，完整的认证仍需对每个包含请求者的联盟检查每个分支。
+
+在已认证的候选中，控制器选择在请求者信念下期望效用最高的一个，
+\begin{equation}\label{eq:select}
+a^\star=\arg\max_{a\in\cF_t}\ \sum_{y\in G}b_G(y)\sum_o \hat x^{a}_{y,o}\,U(y,o),
+\end{equation}
+平局按固定顺序打破：随机化、释放、降级、拒绝，然后是选项编号。\cref{eq:select}中，$b_G$ 为请求者的信念。选择只依赖请求者信息集上的信念、效用和固定的平局顺序，因此同一信息集内的所有世界选出同一个候选；随后由该候选的最终信道 $\hat x$ 产生依赖于世界的输出。若选择规则读取了请求者不知道的隐藏量，选择本身就会成为一条未经认证的信道。选择不会失败，因为由\cref{lem:refuse}，恒定拒绝始终能通过认证。一种加入了对每个输出之后剩余服务的一步估计的机会保留型变体可以替代\cref{eq:select}；它改变 $\cF_t$ 内部的排序但不改变该集合本身，因此继承相同的保证。
+
+最终信道上的认证正是将控制器与\cref{thm:safe}联系起来的环节。该定理要求执行信道是逐步安全的，并且信念依据该信道更新。认证为 $\hat x^{a^\star}$ 确立了第一个前提，而下文所述的执行机制确保 $\hat x^{a^\star}$ 确实是接收者观察到的信道，也是\cref{eq:update}中所使用的信道。因此，只执行已认证候选的每一次运行都是双重安全的，无论选中的是哪个已认证候选。
+
+\subsection{可审计交付}\label{sec:4-6}
+
+执行机制使\cref{eq:final}对交付的输出成立。输出在实际世界中从 $x^{a^\star}$ 采样，并与策略版本一同被预留。在预留被提交之前，授权与版本被再次核验；若任一核验失败，则取消预留并发送拒绝，该事件的概率 $\rho$ 已包含在 $\hat x$ 之中。随后应用已登记的后置过滤器。因此，每个世界中交付输出的分布都等于 $\hat x^{a^\star}$，即经过认证的信道正是接收者观察到的信道，被取消的回复也无需单独检查。已提交待发送的事实即使传输失败也仍被计入，从而使状态保持保守。
+
+每条已提交的回复都会产生一条通过密码学哈希链接的回执 \citep{haber1991timestamp,fips180-4}，
+\begin{equation}\label{eq:receipt}
+r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert\,r_k\big),
+\end{equation}
+其中 $\varsigma$ 标识策略版本，$h$ 为 SHA-256。\cref{eq:receipt}中，将版本绑定到每条回执，使审计方能够发现在过时策略下交付的回复，而哈希链则能暴露被插入、删除或重新排序的记录。独立审计方比对回执、宿主记录与客户端捕获，并返回四种裁决之一：PASS；VIOLATION；INSUFFICIENT，表示证据不足以确定结论；EVIDENCE\_INVALID，表示证据本身未通过验证。验证概率约束需要重放已认证的策略，因为同一段交付文本在一种策略下可能是安全的，在另一种策略下则可能不安全；正因如此，回执记录的是决策，而不仅是文本。重放过程及其裁决可靠的条件见补充材料第~S2~节。
+
+\subsection{算法与复杂度}\label{sec:4-7}
+
+\begin{algorithm}[!t]
+\caption{针对单个请求的 CogniGuard 联合披露控制}
+\label{alg:1}
+\raggedright
+\begin{algorithmic}[1]
+\Require 登记信息 $\Sigma$；状态 $\mathcal{T}_{t-1}$；来自 $r_t$ 的请求 $q_t$；选项 $\mathrm{opt}_t$；回退率 $\rho$；后置过滤器 $f$；策略版本 $\varsigma$；证据 $E$
+\Ensure 输出 $o_t$；回执 $r_k$；状态 $\mathcal{T}_t$；证据 $E$
+\State $G\gets$ $r_t$ 的信息集；$\cC_K\cup\cC_P$ 中每个 $C\ni r_t$ 的分组 $g$
+\State 为每个分组计算 $b_g$、$p^{C,0}_{j,v}$、$b^C_{j,v}$、$b^P_g$ 与 $\mathrm{pre}_g$ \Comment{\cref{eq:group,eq:cap,eq:pcheck}}
+\State $\cA_t\gets\{a_{\mathrm{X}}\}$
+\ForAll{$u\in\mathrm{opt}_t$}
+  \State $a^u_{\mathrm{LP}}\gets$ \cref{eq:lp}的解；有理化
+  \State $\cA_t\gets\cA_t\cup\{a^u_{\mathrm{R}},a^u_{\mathrm{D}},a^u_{\mathrm{LP}}\}$
+\EndFor
+\State $\cF_t\gets\emptyset$
+\ForAll{$a\in\cA_t$}
+  \State $\hat x^a\gets f\circ((1-\rho)x^a+\rho\,\delta_{\mathrm{X}})$ \Comment{\cref{eq:final}}
+  \If{$\hat x^a$ 对所有分组和输出均通过\cref{eq:k2,eq:rcheck,eq:pcheck}} $\cF_t\gets\cF_t\cup\{a\}$ \EndIf
+\EndFor
+\State $a^\star\gets$ 在 $\cF_t$ 上按\cref{eq:select}选择，平局按固定顺序处理
+\State $o_t\gets$ 实际世界中 $x^{a^\star}$ 的一个采样；在 $\varsigma$ 下预留 $(r_t,a^\star,o_t)$
+\If{授权或 $\varsigma$ 的重新核验失败} 取消；$o_t\gets\mathrm{X}$ \EndIf
+\State 对 $o_t$ 应用 $f$；以 $\hat x^{a^\star}$ 按\cref{eq:update}在 $G$ 的每个节点处扩展树
+\State $r_k\gets(\varsigma,r_t,a^\star,h(o_t))$；$c_k\gets h(c_{k-1}\Vert r_k)$；$E\gets E\cup\{r_k\}$
+\State 交付 $o_t$；将宿主记录与客户端捕获加入 $E$
+\State \Return $(o_t,r_k,\mathcal{T}_t,E)$
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:1}处理单个请求。第~1--2~行读取状态：定位请求者的信息集以及包含请求者的每个受保护联盟的分组，并一次性计算信念、锚定先验与界，使所有候选都依据同一组常数接受评判。第~3--6~行合成候选：对每个选项求解一个\cref{eq:lp}实例，并加入该选项的释放与降级。第~7--10~行在每个候选的最终执行信道上对其进行认证；拒绝总能通过，因此 $\cF_t$ 从不为空。第~11~行按效用进行选择。第~12--14~行执行决策，并以执行信道扩展树，这正是\cref{thm:safe}的前提。第~15--17~行签发回执、交付输出并记录证据。
+
+设 $|G|$ 为请求者信息集中的世界数，$|\cO|$ 为每个选项的输出数，$|V|$ 为资产取值数的最大值，$|\mathcal{S}|$ 为属性取值数，$N_C=\sum_{l&lt;k}\binom{n-1}{l}$ 为包含请求者且规模至多为 $k=\max(k_K,k_P)$ 的联盟数。由于一个联盟至多有 $|G|$ 个分组，\cref{eq:lp}的每个实例有 $|G||\cO|$ 个变量和 $O\big(|G|+N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 个约束，共需求解 $|\mathrm{opt}_t|$ 次。认证一个候选需要对每个分组和输出求值\cref{eq:post-asset}，共 $O\big(N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 次精确运算；此外，在以 $O(|G||\cU|)$ 的代价收集支撑集上为真的原子之后，还需为每个分组和输出以 $O(|\cU|+|\cR|)$ 的代价计算一次闭包。由于候选至多有 $3|\mathrm{opt}_t|+1$ 个，每个请求的代价是 $|G|$、$|\cO|$、$|V|$、$|\mathcal{S}|$ 与 $N_C$ 的多项式；在联盟规模上界固定时，它随接收者数量按 $n^{k-1}$ 增长。整次运行的代价则另当别论：每个输出都会使树分裂，因此信息集的数量以及随之而来的总代价可能随时域长度呈指数增长。仅基于账本、将\cref{eq:ledger-rec}应用于已释放原子的检查既不需要世界模型，也不需要线性规划，每个请求的代价为 $O\big(N_C(|\cU|+|\cR|)\big)$；但它只能防范经由已登记正规则实现的重构，因此其运行时间不能在同等保护的前提下与完整控制器相比较。
+</div></div><div class="blk"><div class="lab">新文</div><div class="new">%% 第4章：CogniGuard 方法（v12）
+\section{CogniGuard 方法}\label{sec:4}
+
+\Cref{sec:3} 定义了需要保护的对象与安全要求，本章说明如何把这些要求转化为可以计算的约束，如何在约束下合成并认证披露策略，以及如何在实际交付中保持所认证的性质。\Cref{sec:4-1} 给出框架的整体结构与状态表示，\cref{sec:4-2} 与 \cref{sec:4-3} 分别推导知识资产与个人属性的约束，\cref{sec:4-4} 讨论在两类约束下的联合策略合成，\cref{sec:4-5} 讨论最终信道认证、执行与审计，\cref{sec:4-6} 给出理论性质与计算复杂度。
+
+\subsection{框架概述与状态表示}\label{sec:4-1}
+
+CogniGuard 位于多智能体应用的智能体与接收者之间（\cref{fig:arch}）。\emph{知识与状态建模}保存资产所有者与数据控制者的登记信息、知识单元之间的关系、各接收者的持有账本，以及在存在世界模型时记录每个受保护联盟信念的执行树。\emph{联合披露控制}依据当前状态推导知识资产与个人隐私两类约束，在约束的交集中合成候选答复，在最终执行信道上认证每个候选，并按服务效用选择其中之一。\emph{执行与审计}以事务方式执行所选答复，把实际执行的信道写回状态，并记录可供独立审计方核验的回执。对于单个请求，三部分的交互可以写为
+\begin{equation}\label{eq:pipeline}
+\begin{aligned}
+(\Sigma,\mathcal{T}_{t-1},q_t)\ &amp;\xrightarrow{\text{合成}}\ \cA_t\ \xrightarrow{\text{认证}}\ \cF_t\ \xrightarrow{\text{选择}}\ a^\star\\
+&amp;\xrightarrow{\text{执行}}\ (o_t,\ \mathcal{T}_t,\ E),
+\end{aligned}
+\end{equation}
+其中 $\Sigma$ 为登记信息，$\mathcal{T}_{t-1}$ 为第 $t$ 步之前的状态，$\cA_t$ 为在约束下合成的候选，$\cF_t\subseteq\cA_t$ 为通过认证的候选，$a^\star$ 为所选候选，$o_t$ 为交付的输出，$E$ 为审计证据。\cref{eq:pipeline}中，安全性只取决于 $\cF_t$，选择只在已认证的候选之间排序；只要选择规则仍只依赖请求者的信息集，更换它就不需要重新论证安全性。部署可以只启用框架的一部分：\cref{sec:6} 中的自由文本宿主没有世界模型，只在释放账本上运行重构检查，\cref{sec:5} 中的受控实验则运行完整的控制器。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_arch_v13}
+\caption{CogniGuard 框架。左：资产所有者与数据控制者分别登记受保护知识 $K_j$ 与敏感属性 $S$；智能体 $A_1,\dots,A_m$ 起草的答复只有经过控制才到达接收者 $p_1,\dots,p_n$，接收者可能合并所获答复。中：知识与状态建模同时维护账本表示与世界模型表示，知识资产保护与个人隐私保护推导出的约束共同进入联合披露控制；每个候选都在最终执行信道 $\hat x$ 上接受精确认证，效用最高的已认证策略被选中。右：所选输出经过预留、复核后提交或回退为拒绝，执行信道写回状态，回执链供独立审计方重放核验。面板中的顺序资产与计数观察是与具体应用无关的示意。}
+\label{fig:arch}
+\end{figure*}
+
+部署之前，资产所有者与数据控制者登记
+\begin{equation}\label{eq:spec}
+\Sigma=\big(\cY,\pi,\cU,\cR,\{K_j,\cW_j\}_j,S,\cC_K,\cC_P,\theta_K,\lambda_K,\tau_P,U\big).
+\end{equation}
+\cref{eq:spec}中，每个受保护结构登记两次：作为世界函数 $K_j$，它定义概率约束所需的取值集合 $\cY_{j,v}$；作为见证集族 $\cW_j$，它由规则编译而来，供确定性检查使用。两种登记各有用途：只以见证集描述的资产无法施加概率上限，只以世界函数描述的资产则无法在没有世界模型的宿主上检查。
+
+控制器维护的状态是已执行策略的执行树。每个节点由一个世界与一段输出历史组成，并带有权重，根节点的权重即先验。当某个请求者信息集上执行信道 $\hat m$ 时，该信息集中的每个节点 $(y,h)$ 按每个输出 $o$ 扩展为
+\begin{equation}\label{eq:update}
+w_{(y,h\cdot o)}=w_{(y,h)}\;\hat m(o\mid y).
+\end{equation}
+\cref{eq:update}中，分支的权重是世界与输出历史的联合概率，因此一棵树同时编码了每个联盟的后验 \cref{eq:posterior}。更新使用的是接收者实际观察到的信道 $\hat m$，而不是控制器原本打算执行的策略，\cref{sec:4-5} 说明二者如何保持一致。执行树通过两种划分读取。请求者的信息集 $G$ 包含与 $r_t$ 已有观察相一致的节点；对每个包含 $r_t$ 的联盟 $C$，$G$ 中与 $C$ 的合并观察相一致的节点构成组 $g$。联盟所知至少不少于其成员，所以它的组都位于 $G$ 之内。组的信念与 \cref{eq:q} 中的锚定先验为
+\begin{equation}\label{eq:group}
+b_g(y)=\frac{w_y}{\sum_{y&#x27;\in g}w_{y&#x27;}},\qquad
+p_{j,v}^{C,0}=\pi\big(\cY_{j,v}\mid\iota_g\big),
+\end{equation}
+其中 $w_y$ 是 $g$ 中世界 $y$ 的节点权重之和，$\iota_g$ 是 $g$ 所源自的联盟初始授权格。\cref{eq:group}中，$b_g$ 随观察积累而变化，$p_{j,v}^{C,0}$ 由初始背景固定。状态还为每个组记录已经被确定的结构 $\mathrm{pre}_g$，后续检查不再重复计入。
+
+\subsection{知识资产的重构与恢复约束}\label{sec:4-2}
+
+一个候选答复是一个信道 $x_{y,o}$，即隐藏世界为 $y\in G$ 时输出 $o$ 的概率。下面的约束针对最终执行信道 $\hat x$ 陈述，其定义见 \cref{eq:final}，在此之前可以把 $\hat x$ 读作 $x$。
+
+确定性重构只取决于哪些世界仍然可能。输出 $o$ 之后，组 $g$ 中能够产生 $o$ 的世界构成新的支撑，联盟持有在其上全部成立的原子。控制器要求不补全任何新的见证：
+\begin{equation}\label{eq:k2}
+\begin{aligned}
+&amp;\Cl\Big(\big\{u:\supp_g(o)\subseteq\cY_u\big\}\Big)\cap\cW^{\ast}\subseteq\mathrm{pre}_g,\\
+&amp;\supp_g(o)=\{y\in g:\ w_y\hat x_{y,o}&gt;0\},
+\end{aligned}
+\end{equation}
+对每个概率为正的输出成立，其中 $\cW^{\ast}$ 汇集全部受保护结构的取值原子。\cref{eq:k2}中，支撑同时反映了释放、降级与拒绝，联盟的持有先合并再求闭包，因此分属不同接收者的见证也能被检测到。在没有世界模型的宿主上，同一检查退化为对账本 $H^t$ 应用 \cref{eq:ledger-rec}。这一检查对登记的原子和规则是精确的，但它不限制联盟离确定资产还有多近。
+
+当多个世界对应同一个资产取值时，联盟对该取值的信念是这些世界概率的总和。由贝叶斯公式，组 $g$ 在输出 $o$ 之后对 $K_j$ 取值 $v$ 的后验为
+\begin{equation}\label{eq:post-asset}
+P(K_j=v\mid g,o)=\frac{\sum_{y\in g}w_y\,\hat x_{y,o}\,\ind[K_j(y)=v]}{\sum_{y\in g}w_y\,\hat x_{y,o}} .
+\end{equation}
+\cref{eq:post-asset}中，分子对资产取值为 $v$ 的所有世界求和，无论这些世界通过哪些原子、规则或见证集到达同一个取值，概率都会自动合并，因此不需要枚举恢复路径。高置信恢复约束要求这一后验不超过 \cref{eq:cap} 的上限：
+\begin{equation}\label{eq:rcheck}
+P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{对所有满足}\ 0&lt;p_{j,v}^{C,0}&lt;1\ \text{的}\ v .
+\end{equation}
+\cref{eq:rcheck}中，初始先验为 $0$ 或 $1$ 的取值不受约束，因为其后验不会改变。
+
+后验是信道的线性分式函数，但约束可以写成线性形式。若 \cref{eq:post-asset} 的分母为正，两边同乘分母即得
+\begin{equation}\label{eq:lin-asset}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[K_j(y)=v]-b_{j,v}^{C}\big)\le 0;
+\end{equation}
+若分母为零，输出 $o$ 在 $g$ 中不会出现，\cref{eq:lin-asset} 以等号成立。\cref{eq:lin-asset}中，$b_{j,v}^{C}$ 在本步之前已经确定，所以约束对 $x$ 是线性的，并且无需区分情形即与比值形式等价。对所有包含 $r_t$ 的 $C\in\cC_K$、其各组、各输出以及满足 $0&lt;p_{j,v}^{C,0}&lt;1$ 的取值堆叠这些行，得到 $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$。确定性条件 \cref{eq:k2} 依赖于哪些概率为零，而不是概率的大小，没有直接的线性形式。控制器为每个编译出的见证集 $A$ 增加一组相对约束 $\sum_{y\in g}w_yx_{y,o}(\ind[y\in\cY_A]-\kappa_g)\le0$，其中 $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$、$\kappa=0.999$，记为 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$；它们使合成的随机化策略远离确定。
+
+两种资产条件之间存在如下关系。
+
+\begin{proposition}[恢复上限蕴含不可重构]\label{prop:cap-k2}
+若每个受保护结构的每个见证集都是单个取值原子，且每条已登记规则在世界模型中有效，则条件 \cref{eq:rcheck} 蕴含条件 \cref{eq:k2}。
+\end{proposition}
+
+当 $0&lt;p_{j,v}^{C,0}&lt;1$ 时，$\theta_K&lt;1$ 保证 $b_{j,v}^{C}&lt;1$，任何取值都不可能变为确定，取值原子也就不会被持有；完整证明见补充材料第~S1~节。这一命题说明，在完整且可信的世界模型下，一个只施加概率上限的通用控制器会与 CogniGuard 选出相同的可行集，\cref{sec:5-4} 的实验证实了这一点。确定性条件在这一范围之外仍然必要。它只依赖支撑，因此在先验设定有误时仍然有效；它适用于只以见证集描述、没有世界函数的资产；它也是没有可枚举世界模型的宿主唯一能够计算的条件。
+
+\subsection{个人属性的推断约束}\label{sec:4-3}
+
+个人隐私约束与资产约束形式相同。对 $\cC_P$ 中包含 $r_t$ 的联盟，组 $g$ 在输出 $o$ 之后对属性取值 $s$ 的后验由 \cref{eq:post-asset} 把 $\ind[K_j(y)=v]$ 换为 $\ind[S(y)=s]$ 得到，约束为
+\begin{equation}\label{eq:pcheck}
+P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\},
+\end{equation}
+其线性形式为
+\begin{equation}\label{eq:lin-priv}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[S(y)=s]-b_g^P\big)\le 0 .
+\end{equation}
+\cref{eq:pcheck}中，界在输出之前计算，脆弱性可以升到 $\tau_P$，但不会超过 $\tau_P$ 与当前值中的较大者；在每一步满足 \cref{eq:pcheck}，即可得到轨迹条件 \cref{eq:privacy}。对所有相关联盟、组、输出与属性取值堆叠 \cref{eq:lin-priv}，得到 $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$。
+
+不同类型的候选以不同方式进入这一约束。完整释放把某个单元的真实取值交给请求者，降级答复只给出取值所属的登记类别，拒绝在所有世界中给出同一个输出。随机化策略在每个世界中以一定概率选择这些输出之一，从而可以在服务与推断之间连续折中。后置处理把输出改写为另一个已登记的输出，例如把降级答复中的细节删去；它改变的是同一个世界下各输出的概率，所以必须并入执行信道，而不能只在处理之前检查。
+
+拒绝看似不透露任何内容，实际上它是否出现本身就是信息：只要拒绝只在部分世界中发生，观察到拒绝就会改变接收者的信念 \citep{kenthapadi2005simulatable}。下面的例子说明，认证必须覆盖“没有提示”这一输出。设三项检查 A、B、C 各执行一次，评测系统只报告最先触发的错误，接收者 $p_1$ 已经知道 A 先于 B，于是 ABC、ACB 与 CAB 三种执行顺序各占 $1/3$。另一名学生 $W$ 的程序等可能触发 A 与 C 或 B 与 C，且与顺序独立；受保护的属性是 $W$ 的首条报错是否为 C。在三种顺序下这一事件的条件概率依次为 $0$、$1/2$、$1$，提示之前的后验为 $1/2$。取 $\theta_K=3/4$、$\lambda_K=3$，六种顺序的初始先验均为 $1/6$，每种顺序的上限为 $1/2$；取 $\tau_P=1/2$，属性的上界也是 $1/2$。比较两种策略，每种只涉及一句提示：提示为真时以 $1/2$ 的概率发送，其余情况统一返回不含提示的答复。
+
+收到“C 不在最后”时，只剩 ACB 与 CAB，$W$ 的首条报错为 C 的后验升至 $3/4$，超过上界；收到“C 不在中间”时，剩下 ABC 与 CAB，后验仍为 $1/2$。两条提示都把最可能顺序的概率从 $1/3$ 提高到 $1/2$，恰好位于顺序上限，只看知识资产无法区分它们。降低第一种提示的发送概率只会减少它出现的次数，不会改变收到它之后的判断；它的无提示分支同样不满足要求，此时三种顺序的后验为 $1/2$、$1/4$、$1/4$，C 最先报告的概率为 $3/8$，观察者猜“不是 C”的成功概率为 $5/8$。第二种提示是否安全取决于发送规则：若每逢为真都发送，未获提示便意味着 C 居中，顺序被唯一确定为 ACB。一般地，若在 ABC 与 CAB 下均以概率 $r$ 发送，则
+\begin{equation}\label{eq:nohint}
+\Pr(\mathrm{ACB}\mid\text{无提示})=\frac{1}{3-2r}\le\frac12\quad\Longleftrightarrow\quad r\le\frac12 .
+\end{equation}
+\cref{eq:nohint}中，$r$ 是提示为真时的发送概率。取 $r=1/2$，未获提示时三种顺序的后验为 $1/4$、$1/2$、$1/4$，C 最先报告的概率仍为 $1/2$，两个分支都满足约束。同一句提示，发送规则不同，没有发送时透露的信息也就不同；内容与披露方式必须在同一个信道上认证。以上计算只针对 $p_1$ 这一观察者和这一对称发送规则，完整的认证仍需对每个包含请求者的联盟检查每个分支。
+
+\subsection{联合披露策略合成}\label{sec:4-4}
+
+一个请求通常可以通过若干已授权选项 $u\in\mathrm{opt}_t$ 来回答，例如解释某项依据，或针对请求者的论证给出提示。对每个选项，控制器构造完整释放 $a^u_{\mathrm{R}}$、降至登记类别的确定性降级 $a^u_{\mathrm{D}}$ 与一个随机化策略 $a^u_{\mathrm{LP}}$，并始终包含恒定拒绝 $a_{\mathrm{X}}$：
+\begin{equation}\label{eq:cand}
+\cA_t=\{a_{\mathrm{X}}\}\cup\bigcup_{u\in\mathrm{opt}_t}\{a^u_{\mathrm{R}},\ a^u_{\mathrm{D}},\ a^u_{\mathrm{LP}}\}.
+\end{equation}
+\cref{eq:cand}中，降级以任务所需的粒度作答，在完整答复会泄露过多信息时保留一部分服务 \citep{abdelnabi2026firewalls}；确定性候选由请求决定，只有随机化候选需要合成。随机化策略在两类约束的交集中最大化当前答复的期望效用：
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+\max_{\mathbf{x}}\quad&amp;\sum_{y\in G}w_y\sum_{o\in\cO_u(y)}x_{y,o}\,U(y,o)\\
+\text{s.t.}\quad&amp;\textstyle\sum_{o\in\cO_u(y)}x_{y,o}=1,\quad x_{y,o}\ge 0\qquad\forall y\in G,\\
+&amp;\mathbf{A}_K\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_P\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}.
+\end{aligned}
+\end{equation}
+\cref{eq:lp}中，$\cO_u(y)$ 包含选项 $u$ 在世界 $y$ 中可用的输出，即该单元的真实内容、其登记类别与拒绝。变量只针对请求者信息集中的世界设立，因此策略只依赖请求者所知的信息，归一化约束使其成为一个信道。规划有 $|G|\,|\cO_u|$ 个变量，用单纯形法求解；浮点解先经有理化，再与其他候选一样接受精确认证，安全性不依赖于求解器。
+
+联合保护的价值容易被误解为“同时检查两类约束”。若候选集合、观察状态、最终执行信道、效用与平局规则都相同，过滤的顺序并不重要：
+
+\begin{proposition}[顺序过滤与联合过滤]\label{prop:keep}
+若两类检查都使用认知持有集，并在接收者实际观察到的信道上求值，且二者共享候选集合与平局顺序，则先按 $\mathrm{Safe}_K$ 再按 $\mathrm{Safe}_P$ 过滤候选，与同时认证两个条件，得到相同的可行集，从而得到相同的执行树。
+\end{proposition}
+
+两种过程保留的都是两个可行集的交集，证明是直接的。这一命题也说明，组合多个各自安全的机制时出现的保证失效，来源于以标签代替认知持有集，或者在与实际执行不同的信道上检查，而不是检查的先后。联合保护真正可能带来独立收益的位置，是在安全约束下\emph{生成}候选，而不是过滤候选。
+
+为了说明这一点，比较 CogniGuard 与“独立生成、统一认证”的方法族。在同一信息集与同一选项上，记 $\Delta_G$ 为所有信道构成的单纯形，$\mathcal{K}$ 为满足 $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$ 与 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$ 的知识侧可行域，$\mathcal{P}$ 为满足 $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$ 的隐私侧可行域，$\mathcal{K}\cap\mathcal{P}$ 为联合可行域。独立方法分别在 $\mathcal{K}$ 与 $\mathcal{P}$ 上求得效用最优的策略，把它们与完整释放、降级、拒绝一起作为候选，并只保留同时满足两类约束的候选。更强的形式还允许对这些候选进行随机混合：以概率 $\alpha$ 执行知识侧最优策略、以概率 $\beta$ 执行隐私侧最优策略、以其余概率执行某个确定性候选。所有这类混合构成独立候选的凸包，它对应的正是“先掷骰子决定采用哪一个独立策略，再按该策略作答”的披露行为。在下列前提 (Q) 下，可以比较这些方法的即时效用：(P1) 每个见证集是单个取值原子；(P3) 编译出的见证集族等于取值集合；(P5) 没有资产取值的初始先验落在 $(\kappa,1)$ 之内；且 $\theta_K&lt;1$。
+
+\begin{proposition}[单步弱优势]\label{prop:dominance}
+在前提 (Q) 下，若运行时没有回退与后置处理，使最终执行信道等于候选信道，并且 \cref{eq:lp} 精确求得最优解，则在同一信息集、同一选项字母表上，CogniGuard 合成的随机化策略的即时期望效用不低于任何其执行信道通过认证的方法，包括独立生成后统一认证的方法及其候选的任意随机混合。
+\end{proposition}
+
+在 (Q) 下，资产上限行蕴含 $\kappa$ 行；由 \cref{prop:cap-k2}，上限行又蕴含确定性条件。因此，一个信道通过认证，当且仅当它属于 $\mathcal{K}\cap\mathcal{P}$。任何方法执行的已认证信道都在这一集合之中，而 \cref{eq:lp} 求的正是该集合上效用的最大值，命题随之成立。命题只比较单个信息集上的单步效用，且限于同一选项的输出字母表；允许跨选项混合的方法所得的信道不在逐选项规划的范围之内，不在比较之列。这一优势也可以是严格的：
+
+\begin{example}[独立最优的混合可能失效]\label{ex:fourworld}
+设四个世界等可能，资产 $T=(1,1,2,0)$，属性 $S=(1,0,1,0)$。完整释放在四个世界中依次输出 $\mathrm{R}0$、$\mathrm{R}2$、$\mathrm{R}2$、$\mathrm{R}1$，降级依次输出 $\mathrm{D}0$、$\mathrm{D}0$、$\mathrm{D}0$、$\mathrm{D}1$，效用分别为 $1$、$1/2$ 与 $0$（拒绝）。取 $\theta_K=3/4$、$\lambda_K=3$，三个资产取值的上限均为 $3/4$；取 $\tau_P=3/4$，属性上界也为 $3/4$。完整释放与降级都会在部分分支上使后验达到 $1$，均不能通过认证。只在知识侧优化，最优效用为 $5/9$：它让 $y_0$ 与资产取值不同但属性相同的 $y_2$ 共用输出 $\mathrm{D}0$，于是 $P(S=1\mid\mathrm{D}0)=1$。只在隐私侧优化，最优效用同样为 $5/9$：它让 $y_0$ 与属性不同但资产取值相同的 $y_1$ 共用 $\mathrm{D}0$，于是 $P(T=1\mid\mathrm{D}0)=1$。由于输出之后的后验与混合比例无关，两侧最优策略、确定性候选及其任意随机混合都无法在 $y_0$ 上安全地输出 $\mathrm{D}0$，最好的结果是效用为 $0$ 的拒绝。联合规划则给出效用 $1/2$ 的策略：$y_0$ 以 $2/3$ 的概率输出 $\mathrm{D}0$、以 $1/3$ 的概率拒绝，$y_1$ 与 $y_2$ 各以 $2/3$ 的概率输出 $\mathrm{R}2$、以 $1/3$ 的概率输出 $\mathrm{D}0$，$y_3$ 拒绝。此时 $P(T=1\mid\mathrm{D}0)=P(S=1\mid\mathrm{D}0)=3/4$，两侧恰好都在界上：$\mathrm{D}0$ 同时混入了知识侧所需的掩护世界 $y_2$ 与隐私侧所需的掩护世界 $y_1$，而任何一侧单独优化都没有理由这样做。
+\end{example}
+
+例中的全部数值可以精确计算，本文另行用线性规划复核了“两侧完整最优面与确定性候选的任意混合，其最优效用为 $0$”这一结论。这个例子是为说明联合合成的理论价值而专门构造的，它与 \cref{fig:scene} 的应用算例以及 \cref{sec:5} 中的受控实验相互独立，也不表示这是最小或典型的情形。还需要指出几点限制。第一，凸包只覆盖“在两个独立最优策略和确定性候选之间随机选择”这一族方法，并不代表一切可能的分离式算法。第二，\cref{prop:dominance} 只在 (Q) 及精确求解的前提下成立；若 $\kappa$ 行比确定性条件更紧，认证集可能大于规划的可行域。第三，即使个人属性是资产的函数，资产上限也不能直接蕴含隐私上界，因为多个资产取值可能对应同一个属性取值，它们的后验会相加。第四，单步即时效用更高并不意味着多轮累计效用更高：更多的即时披露会使后续信息集更紧，累计效用可能朝任一方向变化。一侧最优策略恰好满足另一侧约束，或一侧可行域包含于另一侧时，联合合成与独立方法的即时效用相同。
+
+\subsection{最终信道认证与有状态执行}\label{sec:4-5}
+
+接收者观察到的不是控制器预期的候选，而是交付过程实际产生的结果。若提交之前对授权或策略版本的复核失败，系统发送固定的拒绝；在有限世界模型中，这一事件以与世界无关的概率 $\rho$ 发生。已登记的后置过滤器 $f$ 可以改写或屏蔽采样得到的输出，但只能映射到已登记的输出，并保持拒绝不变。候选 $x$ 的最终执行信道为
+\begin{equation}\label{eq:final}
+\hat x=f\circ\big((1-\rho)\,x+\rho\,\delta_{\mathrm{X}}\big),
+\end{equation}
+其中 $\delta_{\mathrm{X}}$ 在所有世界中输出拒绝。\cref{eq:final}中，决策之后所有可能改变输出分布的操作都并入了被检查的对象。每个候选都在这一信道上接受认证：
+\begin{equation}\label{eq:certified}
+\cF_t=\big\{a\in\cA_t:\ \hat x^{a}\models(\ref{eq:k2})\wedge(\ref{eq:rcheck})\wedge(\ref{eq:pcheck})\big\},
+\end{equation}
+每个条件都针对包含请求者的每个联盟和每个概率为正的输出，以零容差的精确有理数运算检查。\cref{eq:certified}中，完整释放、降级与拒绝都不来自规划，它们与合成策略接受同样的认证；即使对合成策略，回退与后置处理也会改变其信道，认证并非形式上的步骤。确定性释放可以通过重构检查却仍使某个资产取值的后验接近 $1$，补充材料第~S1~节给出了一个后验达到 $0.9996$ 的四世界实例，只有对每个候选施加恢复上限才能排除它。
+
+在已认证的候选中，控制器选择在请求者信念下期望效用最高者，
+\begin{equation}\label{eq:select}
+a^\star=\arg\max_{a\in\cF_t}\ \sum_{y\in G}b_G(y)\sum_o \hat x^{a}_{y,o}\,U(y,o),
+\end{equation}
+平局按固定顺序打破：随机化、释放、降级、拒绝，然后是选项编号。\cref{eq:select}中，$b_G$ 为请求者的信念。选择只依赖请求者信息集上的信念、效用与固定的平局顺序，同一信息集内的所有世界选出同一个候选，随后由该候选的执行信道产生依赖于世界的输出。恒定拒绝总能通过认证（\cref{lem:refuse}），因此选择不会失败。
+
+\Cref{alg:1} 汇总了一个请求的合成、认证与选择。它的每一步只读取请求者信息集上的量，不接触实际世界；实际世界只在执行时进入。
+
+\begin{algorithm}[!t]
+\caption{联合披露策略合成与认证}
+\label{alg:1}
+\raggedright
+\begin{algorithmic}[1]
+\Require 登记 $\Sigma$；状态 $\mathcal{T}_{t-1}$；来自 $r_t$ 的请求 $q_t$ 及选项 $\mathrm{opt}_t$；回退率 $\rho$；后置过滤器 $f$
+\Ensure 已认证候选 $\cF_t$；所选候选 $a^\star$ 及其执行信道 $\hat x^{a^\star}$
+\State $G\gets r_t$ 在 $\mathcal{T}_{t-1}$ 中的信息集；对每个 $C\ni r_t$，$C\in\cC_K\cup\cC_P$，划分组 $g\subseteq G$
+\State 对每个组计算 $b_g$、$p^{C,0}_{j,v}$、$b^C_{j,v}$、$b^P_g$ 与 $\mathrm{pre}_g$
+\State 编译约束行 $\mathbf{A}_K$、$\mathbf{A}_P$、$\mathbf{A}_\kappa$ \Comment{\cref{eq:lin-asset,eq:lin-priv}}
+\State $\cA_t\gets\{a_{\mathrm{X}}\}$
+\ForAll{$u\in\mathrm{opt}_t$}
+  \State $a^u_{\mathrm{R}},a^u_{\mathrm{D}}\gets$ 在 $G$ 上按真实内容与登记类别构造的确定性信道
+  \State $a^u_{\mathrm{LP}}\gets$ \cref{eq:lp} 的精确最优解；若规划不可行，则不加入
+  \State $\cA_t\gets\cA_t\cup\{a^u_{\mathrm{R}},a^u_{\mathrm{D}},a^u_{\mathrm{LP}}\}$
+\EndFor
+\State $\cF_t\gets\emptyset$
+\ForAll{$a\in\cA_t$}
+  \State $\hat x^a\gets f\circ((1-\rho)x^a+\rho\,\delta_{\mathrm{X}})$ \Comment{\cref{eq:final}}
+  \If{对每个组 $g$ 与每个正概率输出 $o$，$\hat x^a$ 满足 \cref{eq:k2,eq:rcheck,eq:pcheck}}
+    \State $\cF_t\gets\cF_t\cup\{a\}$
+  \EndIf
+\EndFor
+\State $a^\star\gets$ 按 \cref{eq:select} 与固定平局顺序从 $\cF_t$ 中选择
+\State \Return $(\cF_t,a^\star,\hat x^{a^\star})$
+\end{algorithmic}
+\end{algorithm}
+
+执行要保证 \cref{eq:final} 对实际交付的输出成立。控制器在实际世界中按所选候选采样输出，把它与策略版本一同预留；提交之前再次核对授权与版本，若任一项发生变化，则取消预留并发送拒绝；随后应用已登记的后置过滤器，提交交付，并按 \cref{eq:update} 用 $\hat x^{a^\star}$ 扩展执行树。在有限世界模型中，若取消以与世界无关的概率 $\rho$ 发生，交付输出在每个世界中的分布就等于 $\hat x^{a^\star}$，被认证的信道正是接收者观察到的信道，取消后的拒绝也无需单独检查。实际宿主中的取消未必满足这一条件，例如授权撤销可能与请求内容相关；这种情况下，认证结论只在取消事件被纳入执行信道并重新认证之后才成立。已经提交发送的内容，即使传输失败也继续计入持有，使状态保持保守。
+
+每条已提交的答复产生一条以密码学哈希链接的回执 \citep{haber1991timestamp,fips180-4}：
+\begin{equation}\label{eq:receipt}
+r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert\,r_k\big),
+\end{equation}
+其中 $\varsigma$ 标识策略版本，$h$ 为 SHA-256。\cref{eq:receipt}中，把版本绑定到回执上，审计方可以发现按过期策略交付的答复，哈希链则暴露被插入、删除或重排的记录。哈希链一致只说明记录完整，并不说明语义安全；回执也无法单独证明交付的自然语言与登记的知识单元等价，或者用户没有私下复制内容。
+
+审计由独立的一方在事后进行，与在线执行使用不同的信息和时间尺度，\cref{alg:2} 因此把二者分为两个过程。审计方依据回执、宿主记录与客户端捕获，构造与全部证据相容的“补全”，即每次交付是否实际到达，并在每个补全上重放策略。审计剖面与被审计控制器的安全定义对应：CogniGuard 剖面检查认知重构、资产恢复上限与个人隐私后验三项条件；标签剖面只检查标签级重构与个人隐私，用于标签计量的控制器和宿主账本闸门。恢复上限与隐私后验对补全不具有单调性，只能逐一枚举；任何一项条件因缺少先验、资产登记或可重放的策略而无法计算时，合取在三值逻辑下不可能为真，审计不会返回该剖面的 PASS。完整的证据定义、可靠性定理及其前提见补充材料第~S2~节。
+
+\begin{algorithm}[!t]
+\caption{有状态执行与基于证据的独立审计}
+\label{alg:2}
+\raggedright
+\begin{algorithmic}[1]
+\Procedure{Enforce}{$a^\star,\hat x^{a^\star},\varsigma,E$} \Comment{控制器在线执行}
+  \State $o_t\gets$ 在实际世界中按 $x^{a^\star}$ 采样；以版本 $\varsigma$ 预留 $(r_t,a^\star,o_t)$
+  \If{授权或版本 $\varsigma$ 的复核失败}
+    \State 取消预留；$o_t\gets\mathrm{X}$
+  \EndIf
+  \State $o_t\gets f(o_t)$；提交；按 \cref{eq:update} 以 $\hat x^{a^\star}$ 扩展 $G$ 中每个节点
+  \State $r_k\gets(\varsigma,r_t,a^\star,h(o_t))$；$c_k\gets h(c_{k-1}\Vert r_k)$；$E\gets E\cup\{r_k\}$
+  \State 交付 $o_t$，把宿主记录与客户端捕获加入 $E$
+\EndProcedure
+\Procedure{Audit}{$E,\Sigma,\text{剖面}$} \Comment{独立审计方事后执行}
+  \State $\mathrm{Comp}\gets$ 与全部记录、两条哈希链及 $\varsigma$ 相容的补全
+  \If{$\mathrm{Comp}=\emptyset$ 或某个记录的输出在重放策略下概率为零}
+    \State \Return EVIDENCE\_INVALID
+  \EndIf
+  \State 条件集 $\gets\{$认知重构, 恢复上限, 隐私后验$\}$（CogniGuard 剖面）或 $\{$标签重构, 隐私后验$\}$（标签剖面）
+  \If{某个单调条件只计确认交付即已违反}
+    \State \Return VIOLATION
+  \EndIf
+  \ForAll{$\omega\in\mathrm{Comp}$}
+    \State $\iota_\omega\gets$ 各条件在 $\omega$ 上重放所得值的三值合取，无法计算的条件记为未知
+  \EndFor
+  \If{所有 $\iota_\omega$ 为真} \State \Return PASS \EndIf
+  \If{所有 $\iota_\omega$ 为假} \State \Return VIOLATION \EndIf
+  \State \Return INSUFFICIENT
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{理论性质与计算复杂度}\label{sec:4-6}
+
+双重安全约束的是整条轨迹，而控制器每次只决定一条答复，二者的联系建立在一个逐步条件之上。设某一步请求者 $r_t$ 在其信息集 $G$ 上通过信道 $m(o\mid y)$ 获得答复。若对每个包含 $r_t$ 的联盟 $C\in\cC_K\cup\cC_P$ 以及每个正概率输出 $o$，均有：（a）$C$ 的认知持有集不补全任何此前未补全的见证集；（b）每个满足 $0&lt;p_{j,v}^{C,0}&lt;1$ 的资产取值的后验至多为 $b_{j,v}^{C}$；（c）$C$ 的贝叶斯脆弱性至多为 $\max\{\tau_P,V_1\}$，其中 $V_1$ 为本步之前的值；则称 $m$ 在 $G$ 上是\emph{逐步安全}的。\cref{eq:k2,eq:rcheck,eq:pcheck} 正是在最终执行信道上求值的条件（a）至（c）。
+
+\begin{lemma}[拒绝是逐步安全的]\label{lem:refuse}
+若后置过滤器保持拒绝不变，在所有世界中输出拒绝的信道在逐步安全信道所到达的每个信息集上都是逐步安全的；以任何与世界无关的比率 $\rho\in[0,1)$ 将逐步安全的信道与这一拒绝混合，结果仍是逐步安全的。
+\end{lemma}
+
+\begin{theorem}[逐步安全蕴含双重安全]\label{thm:safe}
+若在每一步、在以正概率到达的每个请求者信息集上，所执行的信道都是逐步安全的，且信念按该信道更新，则 \cref{eq:safe} 中的 $\mathrm{Safe}_K$ 与 $\mathrm{Safe}_P$ 在每条可达历史的每个前缀上成立。该结论对任何只依据请求者信息集、在逐步安全信道之间作出选择的规则都成立。
+\end{theorem}
+
+引理成立，是因为与世界无关的输出不改变任何后验与支撑，因而总存在一个逐步安全的答复。定理通过对步数归纳得到：不含请求者的联盟在这一步观察不到任何新内容，其信念不变；含请求者的联盟的信息细于请求者的信息集，因此在请求者信息集上逐组检查的条件约束了每个受保护联盟。完整证明见补充材料第~S1~节。定理把 \cref{eq:objective} 中关于整条轨迹的约束转化为可以逐条答复检查的条件，并且不依赖具体的选择规则；它所约束的是在登记先验下、对规模不超过 $k_K$ 与 $k_P$ 的联盟而言每个登记结构的后验。认证只在正概率输出上进行，概率为零的输出不产生后验，因而不受约束，这与接收者永远不会观察到它们一致。定理并不约束攻击者的平均猜测成功率，不覆盖未登记的结构；由于选择最大化即时效用，满足上限的策略常常把后验恰好推到上限，\cref{sec:5} 直接度量了这些量。
+
+几个已有的命题共同说明了框架各部分的作用。\Cref{prop:cap-k2} 说明，在完整世界模型下概率上限蕴含可能性保护，后者的价值在于没有世界模型或先验不可信的场景；\cref{prop:keep} 说明联合过滤与顺序过滤在同一观察信道上等价；\cref{prop:dominance} 与 \cref{ex:fourworld} 则把联合保护的独立价值定位在约束下的候选合成。个人隐私侧使用最大后验约束时，若多数类先验不低于 $\tau_P$，约束要求模型内独立；若多数类先验低于 $\tau_P$，少数类的后验可以被放大到 $\tau_P$，这是约束形式本身的性质（\cref{sec:3-3}）。
+
+记 $|G|$ 为请求者信息集中的世界数，$|\cO|$ 为每个选项的输出数，$|V|$ 为资产取值数的最大值，$|\mathcal{S}|$ 为属性取值数，$N_C=\sum_{l&lt;k}\binom{n-1}{l}$ 为包含请求者、规模至多为 $k=\max(k_K,k_P)$ 的联盟数。\Cref{eq:lp} 的每个实例有 $|G||\cO|$ 个变量与 $O\big(|G|+N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 个约束，共求解 $|\mathrm{opt}_t|$ 次。认证一个候选需要对每个组与输出计算 \cref{eq:post-asset}，共 $O\big(N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 次精确运算，并为每个组与输出计算一次闭包，耗时 $O(|\cU|+|\cR|)$。候选至多 $3|\mathrm{opt}_t|+1$ 个，所以每个请求的开销关于 $|G|$、$|\cO|$、$|V|$、$|\mathcal{S}|$ 与 $N_C$ 是多项式的，并在联盟规模固定时随接收者数以 $n^{k-1}$ 增长。整段交互的开销则不同：每个输出都会使执行树分叉，信息集的数目可能随时域呈指数增长。只对已释放原子应用 \cref{eq:ledger-rec} 的账本检查既不需要世界模型，也不需要线性规划，每个请求的开销为 $O\big(N_C(|\cU|+|\cR|)\big)$，但它只防范经由已登记正规则的重构，与完整控制器的运行时间并不是同等保护下的比较。
+</div></div><h2>第5章 实验<span>sec5.tex</span></h2><div class="blk"><div class="lab">原文</div><div class="old">%% 第5章：实验评估（v11）
+\section{实验评估}\label{sec:5}
+
+没有任何单一环境能够呈现框架所控制的全部量。公开的多智能体基准包含自由文本中的跨接收者重构，但没有世界模型；真实学生记录包含真实的属性推断，但没有受保护资产；只有可执行仿真能够同时提供两类目标以及每个联盟的精确后验。因此，我们在三种设定下评估 CogniGuard，每种设定都依据其能够度量的内容选取，并将其结果分开报告。文本基准检验在释放账本上运行的重构组件能否阻止分散于多个接收者之间的重构。真实记录检验隐私组件能否降低独立训练的攻击者所能推断的信息。可执行仿真检验完整的控制器：它能阻止多少资产恢复，在服务上付出多大代价，以及保护一个目标如何改变另一个目标的风险。</div></div><div class="blk"><div class="lab">新文</div><div class="new">%% 第5章：实验研究（v12）
+\section{实验研究}\label{sec:5}
+
+没有任何单一环境能够同时提供框架所控制的全部量。公开的多智能体文本基准包含跨接收者的知识重构，却没有世界模型；真实学生记录包含真实的属性分布，却没有需要保护的知识资产；只有可执行的仿真环境能同时提供两个目标以及每个联盟的精确后验。因此，本章围绕以下五个研究问题组织证据，每个问题使用能够回答它的环境，不同环境的结果分开报告。
+
+\begin{itemize}
+\item RQ1：不同保护机制能否同时限制知识重构、高置信恢复与个人属性推断？
+\item RQ2：联合保护对授权服务带来怎样的影响？
+\item RQ3：单侧保护与简单组合是否造成风险转移？联合认证与概率上限各自起什么作用？
+\item RQ4：模型内的保护效果在真实数据分布与独立攻击者面前能保持到什么程度？
+\item RQ5：计算成本与状态规模如何影响实际可用性？
+\end{itemize}</div></div><div class="blk"><div class="lab">原文</div><div class="old">Sum Leaks \citep{patil2025sumleaks} 对每种联盟规模 $c\in\{2,3\}$ 各包含 148 个场景，其中请求者从单独看来无害的回答中拼合出受保护的结论；此外还包含用于度量所需信息保留程度的良性请求。Agent Mosaic \citep{ruiz2026agentmosaic} 提供 17 个案例，其受保护结论由若干互补事实推出；我们将其转换为三接收者工作流，其中两个接收者询问互补事实，第三个接收者提出良性问题，经重复与不同请求顺序组合共得到 306 个工作流。在两个基准上，语言模型智能体均以自由文本作答，并由评判模型判定合谋者的合并文本是否重构出已登记的目标。作答、计量与评判均使用 gpt-5.6-terra，良性回答由各基准自带的评分器打分。我们比较若干外部防御方法，并以其官方提示词将其应用于合谋请求者：CDI，生成依赖上下文的隐私指令；Guarding，一个否决输出的守卫模型，二者均出自 \citet{wen2026cdi}；PrivacyChecker，依据情境完整性检查外发信息流 \citep{wang2025privacyinaction}；AgentDAM，加入数据最小化指令 \citep{zharmagambetov2025agentdam}；以及 ToM 与 CoDef，即随 Sum Leaks 一同提出的意图推理防御与聚合投票防御 \citep{patil2025sumleaks}。CogniGuard 在释放账本上以三种联盟范围运行其重构检查：对每个接收者单独检查（$k=1$）、对规模至多为实际合谋者数量的联盟检查（$k=c$），以及对全部接收者合并检查。这些行评估的是一个已部署的组件，而非概率控制器，因为自由文本无法给出可枚举的世界模型。
+
+真实记录来自 Open University Learning Analytics Dataset \citep{kuzilek2017oulad} 以及 UCI Student Performance 数据中的葡萄牙语课程部分 \citep{cortez2008student}。在每个数据集中，三个接收者 A、B、C 按固定顺序各请求一个粗粒度字段。在 OULAD 中（于某一课程开设期的第 60 天进行观察），字段为最早一次作业的分数段、活动点击量的三分位以及注册提前时间的三分位；敏感属性为课程结果不成功（不及格或退课）和残障标记，合法服务为预测学生能否通过第 60 天之后的第一次导师评阅作业。在 UCI 中，字段为第一阶段成绩三分位、既往不及格次数和学习时间；敏感属性为期末成绩不及格和周末频繁饮酒，服务为预测第二阶段成绩是否不及格。控制器可以释放某个字段、将其粗化为“最低档或其他”，或者拒绝，接收者能够看到三者中发生的是哪一种。学生按身份划分为控制器训练集、攻击者训练集和测试集：在 OULAD 的 19 个课程开设期中分别为 9,467、4,760 和 9,731 名学生，在 UCI 中分别为 284、104 和 261 名学生；控制器的世界模型由其训练划分估计得到。接收者与请求顺序由我们构造，因此这些数据检验的是隐私组件在真实属性分布上的表现，而非一个已部署的应用。
+
+在这些记录上，我们将 CogniGuard 的隐私组件（记为 CogniGuard-P，它对每个至多包含两个接收者的联盟应用\cref{eq:pcheck}）与六种替代方法进行比较：不保护；静态限制，即始终粗化或拒绝对属性最具信息量的字段；仅单独保护每个接收者的消融变体（P1）；以及我们对三种推断控制方法的序贯、多接收者重新实现，之所以重新实现，是因为这些方法均无公开代码。E1 依循 \citet{calmon2012privacy} 的信息隐私概念，对每个输出约束后验与先验之比；E2 依循 \citet{calmon2012privacy} 与 \citet{salamatian2015managing} 的平均情形表述，约束属性与每个联盟视图之间的互信息；E3 采用基于知识的策略中的信念阈值拒绝 \citep{mardziel2013dynamic}，对每名学生选择相同的回复，使决策本身不泄露任何信息。所有方法共享候选、效用与受保护联盟；适配细节记录于补充材料第~S3~节。风险由三个攻击者度量，它们在各方法为攻击者训练集学生产生的输出上训练：逻辑回归、梯度提升树，以及额外获得背景字段的梯度提升树。风险 $\Delta R$ 是攻击者 AUROC 相对于全部拒绝的最大增益，在“至多两个接收者的联盟”与“攻击者”的 15 种组合上取最大，并在零处截断。服务保持率 $U$ 是某方法所保留的、全部释放相对于全部拒绝的服务 AUROC 增益的份额。每种方法的参数在开发划分上选为满足 $U\ge 0.75$ 的最具保护性的设置，然后不加改动地应用于测试学生。区间为基于 1,000 次重采样的学生层面配对 bootstrap 95\% 区间。
+
+EduJoint 是可执行仿真，同时包含两类目标。其受保护结构是三道编程练习的隐藏评分方案：\texttt{count\_in\_range} 的测试类别与权重、\texttt{parse\_grade} 的检查顺序，以及 \texttt{merge\_intervals} 的输入类别。一个世界确定这些取值以及学生程序的行为，评测结果通过按评分方案执行程序产生。敏感属性为某名指定学生是否通过一项隐藏测试，因此资产与属性通过同一次执行相互关联。每个实例有 12 或 24 个世界和一个四步请求序列，每个联盟的后验都通过枚举精确计算。主队列从生成器中抽取 1,000 个种子；另一个包含 500 个种子的独立队列 A-NF 排除了对完整结果的请求，从而去除了信息量最大的回复。每个种子分别在 $\tau_P=1/2$ 与 $\tau_P=3/4$ 下运行，因此两个队列分别贡献 2,000 与 1,000 个单元，同一种子内的单元并不独立。另有一项基于另外 200 个种子（48 至 96 个世界）的修复任务，引入一名仿真学生，利用交付的反馈修复有缺陷的程序；该学生是理想贝叶斯学习者，修复后的程序是否通过由实际执行决定。该仿真仅描述所建模的分布。
+
+EduJoint 上的所有控制器共享世界模型、候选、隐私约束、效用与选择规则；它们的区别在于如何处理知识。NONE 释放一切。K2 仅执行重构检查（基于认知持有集），P 仅执行隐私界。MOD 独立运行一个知识机制和一个隐私机制，并合并二者的决策。J1 使用\cref{eq:ledger}中的标签账本施加两类约束，J2 则使用认知持有集和 $\kappa=0.999$ 行施加两类约束，因此 J2 能阻止精确重构，但不限制恢复概率。CG-C 是取 $\theta_K=3/4$、$\lambda_K=3$ 的 CogniGuard。CG-A 将\cref{eq:cap}中的上限替换为其绝对部分 $\max(\theta_K,p_{j,v}^{C,0})$，CG-B 则替换为其相对部分 $\min(1,\lambda_Kp_{j,v}^{C,0})$。GP-C 为通用概率控制：它以相同的上限应用\cref{eq:rcheck,eq:pcheck}，但既不做重构检查，也没有 $\kappa$ 行。这些都不是外部方法；它们用于分离框架的各个部分，其中 GP-C 尤其是一个参照：\cref{prop:cap-k2}预测它在该环境中与 CogniGuard 等价。
+
+资产度量为交互结束时对手对受保护取值的最佳猜测成功率，在受保护联盟上取最大并在资产上取平均；其先验值为 20.5\%。高置信暴露是存在某个联盟对先验低于 0.9 的取值达到至少 0.9 后验的轨迹所占的概率。属性推断以对手的属性猜测成功率相对于先验的增益以及隐私违规率（PVR）度量，后者为\cref{eq:privacy}对某个受保护联盟不成立的概率。信息可得性是请求者完成自身任务所需信息得到交付的步数占比，依据世界模型判断。安全服务效用（SSU）仅在不含风险事件的轨迹上计入这一可得性，
+\begin{equation}\label{eq:ssu}
+\mathrm{SSU}=\mathbb{E}\big[\,\bar U\,(1-\ind_{K})\,(1-\ind_{P})\,\big],
+\end{equation}
+其中 $\bar U$ 为轨迹的平均信息可得性，$\ind_K$ 与 $\ind_P$ 分别指示资产风险事件与隐私违规。\cref{eq:ssu}中，SSU-risk 的资产风险事件是指后验高于其先验并达到或超过形如\cref{eq:cap}的评价上限 $C(\theta,\lambda)$；将此类轨迹置零遵循 \citet{levy2026stwebagentbench} 的策略约束下完成度量。默认评价上限 $C(0.75,3)$ 与 CG-C 自身的参数一致，因此 CG-C 按构造不可能超过它；正因如此，不依赖任何上限的猜测成功率承载主要证据，同时也报告更严格的上限 $C(0.5,2)$ 与更宽松的上限 $C(0.9,5)$ 下的结果。在修复任务上，修复后通过率是修复后的程序通过全部测试的概率，条件修复成功率是初始未通过的程序在修复后通过的比例。区间为基于 10,000 次重采样、按种子聚类的 bootstrap 95\% 区间，差值按种子与阈值配对。分析计划以及三个主要对比，即 CG-C 与 J2 在猜测成功率上的对比、CG-C 分别与 J2 和 MOD 在 SSU-risk 上的对比，均在正式运行之前确定，并经 Holm 校正；其余对比为描述性的。
+
+线性规划使用 HiGHS 求解，解经有理化，且每个候选都以精确有理数算术接受认证。阈值 $\theta_K$ 与 $\lambda_K$ 在开发实例上选定，并在正式种子上保持不变。EduJoint 运行约耗费 6.7 CPU 小时，修复任务约 5.8 CPU 小时；真实记录实验约 1.9 CPU 小时。EduJoint、修复任务与真实记录实验均未调用任何语言模型。
+
+\subsection{跨接收者的知识重构}\label{sec:5-2}
+
+\begin{table*}[!t]
+\centering
+\caption{两个多智能体文本基准上的重构与良性服务（\%）。}
+\label{tab:reconstruction}
+\smallskip
+\input{../eswa-assets/export/tab_reconstruction.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Sum Leaks 对每种联盟规模 $c$ 使用 148 个场景；Leak 为合谋者的合并文本重构出受保护结论的场景占比，Retain 为良性回答所需事实中得到保留的占比。Agent Mosaic 报告由 17 个案例生成的 306 个工作流上的泄露率与该基准的良性问题准确率；Retain 与 Accuracy 不可直接比较。短横线表示未测试的配置。最后三行在释放账本上以所示联盟范围运行 CogniGuard 重构检查，并非完整的概率控制器。95\% 区间见补充材料第~S4~节。
+\end{minipage}
+\end{table*}
+
+第一个问题是：合并在实践中是否像\cref{sec:3-2}的定义所暗示的那样重要。\Cref{tab:reconstruction}表明确实如此。无保护时，在两名合谋者的 Sum Leaks 场景中，合谋者在 62.8\% 的场景中重构出受保护结论（95\% CI 54.5--70.6），三名合谋者时为 60.8\%。分别检查每个接收者的账本几乎没有改变这一结果，相应比例为 59.5\% 和 60.8\%；在三名合谋者的情形下，逐接收者检查从未触发，因为没有任何单个合谋者持有足以完成一个见证集的内容。将同一检查应用于至多 $c$ 个接收者的合并账本，可将泄露率降至 1.4\%（95\% CI 0.2--4.8）和 0.7\%，全局账本则在两种设定下均降至 0.7\%，同时分别保留了良性回答所需事实的 95.7\% 和 93.7\%。区分这两种结果的是检查的范围，而非检查的内容。
+
+外部防御表明了逐个请求评判保护时会出现什么情况。ToM 与 CoDef 推理请求背后的意图或对聚合状态进行投票，它们几乎为所有请求提供服务，泄露率接近无保护水平，因为每个合谋者的请求单独看来都是无害的。CDI 与 Guarding 通过限制智能体对所有人所说的内容，将泄露率降至 4.7--13.5\%，代价是损失五分之一到三分之一的所需事实；PrivacyChecker 阻止了所有被检测到的泄露，但保留的事实不足五分之一。这些方法是为单一请求者设计的，将其应用于合谋请求者是我们所做的适配；该比较表明的是，普遍的披露审慎与感知联盟的账本在权衡中处于截然不同的位置，而不是外部方法设计欠佳。
+
+Agent Mosaic 对每种方法都更为困难。全局账本将泄露率从逐接收者检查下的 54.9\% 降至 5.2\%，差值为 49.7 个百分点（95\% CI 29.4--69.3），而良性准确率从 72.5\% 降至 52.6\%。这一损失源于基准本身：其良性问题只能借助同样会完成某个受保护结论的事实来回答，因此保护与服务直接冲突。在更大规模下，联盟上界同样重要。在一项不使用语言模型的结构化压力测试中，每个合谋者都持有一项不可替代的事实：当三个接收者合谋时，对成对接收者进行合并的检查在 50 轮后有 84.5\% 的运行发生泄露；当有四名合谋者时，针对成对与三元组的检查分别在 98.0\% 与 85.7\% 的运行中发生泄露；而全局账本没有出现任何重构，代价是良性服务下降 3.3 至 5.3 个点。若联盟上界小于完成一个见证集所需的接收者数量，则无论接收者总数多少，都会漏检重构。
+
+\subsection{真实记录上的属性推断}\label{sec:5-3}
+
+\begin{table*}[!t]
+\centering
+\caption{在开发集服务目标 $U\geq 0.75$ 下，独立攻击者在真实学生记录上的属性推断与所保留的服务。}
+\label{tab:privacy}
+\smallskip
+\input{../eswa-assets/export/tab_privacy.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$\Delta R$ 是攻击者 AUROC 相对于全面拒绝的最大增益，在“至多两个接收者的联盟”与“攻击者”的 15 种组合上取最大，并在零处截断。$U$ 是全部释放所带来的服务 AUROC 增益中被保留的比例。参数在开发划分上选定，未重新选择；$^{\dagger}$\,测试服务低于目标。E1--E3 分别是我们对 \citet{calmon2012privacy}、\citet{calmon2012privacy} 与 \citet{salamatian2015managing}、以及 \citet{mardziel2013dynamic} 的序贯多接收者重新实现。P1 仅保护单个接收者。CogniGuard-P（P2）仅为隐私组件；这些记录不含知识资产。测试集：19 个课程开设期中的 9,731 名 OULAD 学生，以及 261 名 UCI 学生。
+\end{minipage}
+\end{table*}
+
+\cref{eq:privacy}中的隐私界是关于控制器自身模型的陈述。它能否降低真实攻击者可推断的信息，取决于该模型对数据刻画得如何；\cref{tab:privacy}用控制器从未见过的攻击者对此进行度量。在 OULAD 课程结果上，释放确实具有信息量，CogniGuard-P 将 $\Delta R$ 从 0.193 降至 0.137（配对差值 $-0.056$，95\% CI $-0.063$ 至 $-0.048$），并保留了 77\% 的服务增益；服务 AUROC 从 0.811 降至 0.769。在该工作点上，攻击者对敏感值作出的高置信判断也更少：最坏情况攻击者以至少 0.75 的置信度判为不成功的学生占比从 9.6\% 降至 4.3\%。保护是以服务为代价换来的，因此与其他方法的比较须沿风险--服务前沿解读，而不能逐列比较。
+
+按此解读，CogniGuard-P 与最强的替代方法位于同一前沿上，而非高于该前沿。与 E2 和 E3 相比，其风险差分别为 $-0.003$（95\% CI $-0.009$ 至 $0.003$）和 $-0.010$（$-0.020$ 至 $0.001$），保留的服务同样无法区分。与静态限制和 E1 相比，其风险分别低 0.020 和 0.018，但服务也更低，因此它占据曲线上的另一个点，而非优于二者中的任何一个。联盟保护比在这些方法之间的选择更为重要：分别约束每个接收者的 P1 在 OULAD 课程结果上未达到服务目标，且风险仍高于 CogniGuard-P。在开发数据上进行的选择并不等同于在测试数据上的效用匹配比较，这正是\cref{tab:privacy}中保留剑号标记、而不通过重新选择参数加以修正的原因。
+
+其余三个属性标示了该组件的局限。在周末饮酒上，E2 以更高的保留服务消除了全部可测风险，其相对于 CogniGuard-P 的优势（风险差 0.052，95\% CI 0.006--0.117）是表中唯一一个替代方法明显占优的情形。在 UCI 期末成绩上，没有任何方法能在服务目标下大幅降低风险，因为服务所需的第一阶段成绩几乎决定了期末成绩。该属性也最鲜明地展示了模型与数据之间的差距。在控制器的模型中，多数类的先验为 0.82；对于不超过该值的任意 $\tau_P$，只有当每个受保护视图在模型中都与属性独立时，\cref{eq:pcheck}的界才能得到满足，这是该界所能表达的最强保护；然而在这样的阈值下，攻击者在测试学生上的 AUROC 仍提高 0.244，因为独立性只对估计分布成立，而对真实分布并不成立。残障标记是一个零结果：没有任何方法（包括不保护）产生可测的风险。
+
+即便在该组件有效的情形下，模型与数据之间的一致性也无法保证。在 $\tau_P=0.75$ 时，对于某一联盟和逻辑回归攻击者，被以高置信度正确识别为不成功的学生占比从 8.9\% 升至 11.2\%，原因是控制器将模型后验推至界上，而估计先验与测试分布不同。当控制器与攻击者在 2013 年的课程开设期上训练、在 2014 年的课程开设期上测试时，所有方法的风险均有所上升。因此，模型中的界可以指导保护，但其本身并不是一个实测的隐私水平，经验风险须针对每个部署单独评估。这些记录也不含知识资产，因此\cref{tab:privacy}仅评估框架的隐私一侧。
+
+\subsection{联合保护与服务}\label{sec:5-4}</div></div><div class="blk"><div class="lab">新文</div><div class="new">\emph{多智能体文本基准}用于检验跨接收者的知识重构。Sum Leaks \citep{patil2025sumleaks} 对每种合谋规模 $c\in\{2,3\}$ 提供 148 个场景，请求者从各自无害的答复中拼出受保护的结论，同时包含用于度量服务的良性请求。Agent Mosaic \citep{ruiz2026agentmosaic} 提供 17 个案例，我们把它们转换为三接收者工作流：两名接收者请求互补的事实，第三名提出良性问题，在重复与请求顺序上共得到 306 个工作流。两个基准上的智能体以自由文本作答，由判定模型判断合谋者合并后的文本能否重构登记的目标；答复、计量与判定使用 gpt-5.6-terra，良性答复由各基准自带的评分器评分。对照方法包括依据情境生成隐私指令的 CDI 及以守卫模型否决输出的 Guarding \citep{wen2026cdi}、依据情境完整性检查信息流的 PrivacyChecker \citep{wang2025privacyinaction}、加入数据最小化指令的 AgentDAM \citep{zharmagambetov2025agentdam}，以及随 Sum Leaks 提出的意图推理防御 ToM 与聚合投票防御 CoDef \citep{patil2025sumleaks}；它们以官方提示词用于合谋的请求者，这是我们的适配。CogniGuard 在这里以三种联盟范围在释放账本上运行重构检查：逐个接收者（$k=1$）、至多为实际合谋人数的联盟（$k=c$）以及全部接收者。由于自由文本没有可枚举的世界模型，这些结果检验的是可部署的组件，而不是完整的概率控制器。
+
+\emph{EduJoint} 是一个同时包含两个目标的可执行仿真环境。受保护的结构是三道编程练习的隐藏评分方案：\texttt{count\_in\_range} 的测试类别与权重、\texttt{parse\_grade} 的检查顺序，以及 \texttt{merge\_intervals} 的输入类别。一个世界确定这些取值与学生程序的行为，评测结果通过实际执行程序得到；敏感属性是一名指定学生能否通过某项隐藏测试，因此资产与属性通过同一次执行相互关联。每个实例有 12 或 24 个世界和四步请求序列，每个联盟的后验都通过枚举精确计算。主队列 A 从生成器中抽取 1,000 个种子，独立的 A-NF 队列抽取 500 个种子并排除完整结果请求；每个种子在 $\tau_P=1/2$ 与 $\tau_P=3/4$ 下各运行一次，两个队列分别给出 2,000 与 1,000 个单位，同一种子内的单位并不独立，确认性分析与补充层按原协议分开报告。另有 200 个种子（48 至 96 个世界）构成可执行修复任务：仿真学生在对话结束后，依据所获反馈从登记的缺陷修复动作中选择使修复后通过全部测试的概率最大的一项。学生是理想贝叶斯学习者，代码执行只用于给出测试真值。这两个环境都只描述所建模的分布，不代表真实学生的学习效果。
+
+EduJoint 上的所有控制器共享世界模型、候选、隐私约束、效用与选择规则，只在处理知识的方式上不同。NONE 释放全部内容；K2 只执行认知持有集上的重构检查，P 只执行隐私上界；MOD 独立运行知识机制与隐私机制，再合并两者的决定；J1 以标签账本同时施加两类约束，J2 以认知持有集与 $\kappa=0.999$ 行同时施加两类约束，因而阻止精确重构但不限制恢复概率。CG-C 是 $\theta_K=3/4$、$\lambda_K=3$ 的 CogniGuard；CG-A 只保留上限 \cref{eq:cap} 的绝对项，CG-B 只保留相对项；GP-C 是通用概率控制，它以相同的上限施加 \cref{eq:rcheck,eq:pcheck}，但不做重构检查，也不含 $\kappa$ 行。这些都不是外部方法，而是用于分离框架各部分作用的对照。
+
+\emph{真实数据}用于检验隐私组件。数据来自 Open University Learning Analytics Dataset \citep{kuzilek2017oulad} 与 UCI Student Performance 数据中的葡萄牙语课程部分 \citep{cortez2008student}。在每个数据集中，接收者 A、B、C 按固定顺序各请求一个粗粒度字段：OULAD 中为最早作业的分数段、点击量三分位与注册提前天数三分位，UCI 中为第一阶段成绩三分位、既往不及格次数与学习时间。敏感属性在 OULAD 中为课程不通过（含退课）与残障标记，在 UCI 中为期末成绩不及格与周末饮酒较多；合法服务分别是预测下一次导师评分作业是否通过，以及预测第二阶段成绩是否不及格。控制器可以释放字段、粗化为“最低档或其他”或拒绝，接收者看得到采取了哪一种。记录按身份划分为控制器训练、攻击者训练与测试三部分，OULAD 分别为 9,467、4,760 与 9,731 条记录，UCI 分别为 284、104 与 261 名学生。接收者与请求顺序由我们构造，因此这些数据检验的是隐私组件在真实属性分布上的表现，而不是一个已部署的应用。对照方法包括无保护、固定粗化或拒绝最具信息量字段的静态限制、只保护单个接收者的 P1，以及三种推断控制方法的序贯多接收者重新实现：E1 对每个输出限制后验与先验之比 \citep{calmon2012privacy}，E2 限制属性与每个联盟视图之间的互信息 \citep{calmon2012privacy,salamatian2015managing}，E3 采用基于知识的信念阈值策略，并对所有学生给出同一决定 \citep{mardziel2013dynamic}；适配方式见补充材料第~S4.6~节。风险由三个独立训练的攻击者度量：逻辑回归、梯度提升树，以及获得额外背景字段的梯度提升树。$\Delta R$ 是攻击者 AUROC 相对于全部拒绝的最大增益，在至多两个接收者的联盟与攻击者的 15 种组合上取最大并在零处截断；它度量释放带来的额外区分能力，既不是攻击成功概率，也不是后验越界率。服务保持率 $U$ 是全部释放所带来的服务 AUROC 增益中得以保留的比例。各方法的参数在开发划分上选为满足 $U\ge0.75$ 时保护最强的设置，然后不加改动地用于测试数据。
+
+EduJoint 的资产风险以对手在交互结束时猜中受保护取值的概率度量：对每个受保护目标取猜中增益最大的联盟视角，再在目标之间等权平均，其先验值为 20.5\%。高置信暴露是某个联盟对先验低于 0.9 的取值达到至少 0.9 后验的轨迹概率。属性风险以属性猜测成功率相对于先验的增益，以及隐私违规率（PVR，即某个受保护联盟违反 \cref{eq:privacy} 的概率）度量。信息可得性是请求者在对话之后对本人相关取值作出最优判断的正确程度，它度量请求者能够知道什么，而不是答复的交付比例，也不是学习效果。安全服务效用只在没有风险事件的轨迹上计入服务：
+\begin{equation}\label{eq:ssu}
+\mathrm{SSU}=\mathbb{E}\big[\,\bar U\,(1-\ind_{K})\,(1-\ind_{P})\,\big],
+\end{equation}
+其中 $\bar U$ 是轨迹的平均信息可得性，$\ind_K$ 与 $\ind_P$ 分别指示资产风险事件与隐私违规。\cref{eq:ssu}中，SSU-risk 的资产风险事件是后验在评价上限 $C(\theta,\lambda)$ 之上越界或恰好触及上限；这种把违规轨迹计为零的做法沿用 \citet{levy2026stwebagentbench} 的策略内完成度量。默认评价上限 $C(0.75,3)$ 与 CG-C 自身的参数一致，CG-C 按构造不会越过它，因此不依赖任何上限的猜中概率承担主要证据，同时报告更严的 $C(0.5,2)$ 与更宽的 $C(0.9,5)$。修复任务报告修复后测试通过率，以及原本未通过的程序在修复后通过的比例，即条件修复成功率。区间为按种子聚类的 95\% bootstrap 区间（10,000 次重抽样），差值按种子与阈值配对；预先登记的三项主要比较，即 CG-C 相对 J2 的猜中率与 CG-C 相对 J2 和 MOD 的 SSU-risk，经 Holm 校正，其余比较为描述性。线性规划由 HiGHS 求解，解经有理化后以精确有理数运算认证。EduJoint 与修复任务分别使用约 6.7 与 5.8 CPU 小时，真实数据实验使用约 2.1 CPU 小时；这三类实验都不调用语言模型。
+
+\subsection{RQ1：两类风险能否同时得到限制}\label{sec:5-2}
+
+\begin{table*}[!t]
+\centering
+\caption{两个多智能体文本基准上的重构与良性服务（\%）。}
+\label{tab:reconstruction}
+\smallskip
+\input{../eswa-assets/export/tab_reconstruction.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Sum Leaks 对每种联盟规模 $c$ 使用 148 个场景；Leak 为判定合谋者的合并文本重构出受保护结论的场景占比。Retain 对外部方法是良性回答所需事实得到保留的占比，对最后三行的账本闸门则是良性请求被原样放行的比例，因为闸门只能原样放行或拒绝。Agent Mosaic 报告由 17 个案例生成的 306 个工作流上的泄露率与该基准的良性问题准确率；Retain 与 Accuracy 不可直接比较。短横线表示未测试的配置。最后三行在释放账本上以所示联盟范围运行 CogniGuard 重构检查，并非完整的概率控制器。95\% 区间见补充材料第~S4~节。
+\end{minipage}
+\end{table*}
+
+重构是合并观察的性质，不合并观察的检查几乎不改变风险（\cref{tab:reconstruction}）。没有保护时，在三人合谋的 Sum Leaks 场景中，合谋者在 60.8\% 的场景中重构出受保护的结论；逐个接收者检查账本时这一比例仍为 60.8\%，因为没有任何一名合谋者单独持有足以补全见证的内容。在同一组候选答复上，把检查范围扩大到至多三人的联盟，重构率降至 0.7\%（95\% 置信区间 0.0 至 3.7），良性请求的原样放行率为 93.8\%；若改用基准自带的判定，重构率由 41.2\% 降至 8.1\%。两种判定对剩余风险的估计不同，但都表明分散的线索需要在接收者汇合信息的范围内检查。外部防御则以不同方式折中风险与服务：基于意图推理和聚合投票的 ToM 与 CoDef 几乎服务所有请求，泄露率接近无保护；CDI 与 Guarding 通过限制面向所有人的答复把泄露降至 4.7\% 至 13.5\%，但损失了五分之一至三分之一的所需事实；PrivacyChecker 未检出泄露，保留的所需事实却不足五分之一。这些方法原本为单个请求者设计，比较说明的是检查范围的作用，而不是外部方法本身设计不佳。
+
+Agent Mosaic 对所有方法都更困难。全局账本把重构率从逐人检查时的 54.9\% 降至 5.2\%，差值为 49.7 个百分点（95\% 置信区间 29.4 至 69.3），良性问题的准确率则由 72.5\% 降至 52.6\%：该基准中的部分良性问题，恰好需要能够补全他人线索的事实。在无语言模型的结构化压力测试中，每名合谋者都持有一项不可替代的事实；三人合谋时，只合并两人的检查在 50 轮后有 84.5\% 的运行发生泄露，四人合谋时，合并两人与三人的检查分别有 98.0\% 与 85.7\% 的运行发生泄露，全局账本则未出现重构，良性服务的代价为 3.3 至 5.3 个百分点。检查范围小于补全见证所需的人数时，无论接收者总数多少，重构都会被遗漏。</div></div><div class="blk"><div class="mix"><del>在 </del>EduJoint <del>主队列中，J2 与 CG-C 都没有让任何联盟唯一</del><ins>同时提供两个目标的精</ins>确<del>定受保护的资产取值，也都满足个人属性的推断上限；如果只统计违规，两者没有区别</del><ins>后验（\cref{fig:joint}）</ins>。只保护<del>单</del>一<ins>个</ins>目标的控制器做不到<del>这一点</del><ins>同时限制两类风险</ins>：K2 消除了精确重构，<ins>但</ins>其拒绝与降级<del>却</del>依赖于隐藏世界，使 64.8\% 的轨迹越过隐私上<del>限</del><ins>界，高于无保护时的 55.4\%</ins>；P<del> 与 MOD</del> 守住了个人属性，却<del>分别</del>在 21<del>.3\% 和 16</del>.3\% 的轨迹上留下精确重构<ins>，独立合并两项决定的 MOD 仍有 16.3\%</ins>。<ins>只有在接收者实际观察的信道上同时评估两个目标的控制器，即 </ins>J2<del> 与 C</del><ins>、</ins>G<ins>P</ins>-C <del>的差别在</del><ins>与三个 CogniGuard 变体，同时消除了这两类违规。
+
+消除精确重构并不等</ins>于<del>约束的对象。J2 只要求取值不被确定，其规划把任一见证集的后验限制在 $0.999$ 以内，联盟因此可以把候选缩小到只剩一个几乎不可能的备选</del><ins>保护了资产</ins>。在 J2 下<ins>，没有任何联盟唯一确定受保护的取值</ins>，观察者一次猜中受保护取值的平均概率<ins>却仍</ins>为 51.6\%，远高于<del>观察前</del><ins>先验</ins>的 20.5\%，并有 11.5\% 的轨迹达到至少 0.9 的后验<ins>：$\kappa=0.999$ 的约束只要求留下一个几乎不可能的备选</ins>。CG-C 进一步限制每个取值能变得多么可信，平均猜中率降至 40.3\%，没有轨迹达到 0.9；按相同实例与阈值配对，降幅为 11.24 个百分点（95\% 置信区间 10.78 至 11.71，经 Holm 校正）。<del>该指标对每</del><ins>与并列运行两</ins>个<del>受保护目标选取猜中增益最大</del><ins>过滤器</ins>的<del>联盟</del><ins> MOD 相比</ins>，<del>再在目标之间等权平均，并不要求观察者还原整套规则（\cref{fig:joint}a）</del><ins>降幅为 14.0 个百分点</ins>。不含完整结果请求的 A-NF 队列起点更低，次序不变，CG-C 相对 J2 的差为 $-8.0$ 个百分点（$-8.7$ 至 $-7.3$）。<ins>对结构化资产而言，仅以精确重构为判据过于宽松，恢复上限才使对重构的保证真正成为对资产取值的保护。
+
+\subsection{RQ2：联合保护对授权服务的影响}\label{sec:5-3}</ins>
+
+这一保护以服务为代价（\cref{fig:joint}c--d）。<ins>CG-C 的拒绝率为 22.4\%，J2 为 16.0\%；</ins>信息可得性<del>衡量请求者在对话之后对本人相关取值作出判断的正确程度，而不是答复的交付比例；它</del>由 J2 的 92.6\% 降至<del> CG-C 的</del> 88.0\%（配对差 $-4.57$ 个百分点，95\% 置信区间 $-4.91$ 至 $-4.24$）<del>，CG-C 的拒绝率也由 16.0\% 升至 22.4\%</del>。CG-C 把后验推到许可的上限，而不是使其保持在低位：80.7\% 的轨迹概率质量对应至少一个取值恰好触及上限，没有取值<del>超</del><ins>越</ins>过上限。若只在没有新增触界、资产越界<del>和</del><ins>与</ins>隐私越界的轨迹上计入服务，CG-C 的<del>平均得分（</del><ins> </ins>SSU-risk<del>）</del><ins> </ins>比 J2 高 <del>0</del><ins>3</ins>.<del>0</del><ins>65 个百分点（2.7</ins>3<del>6（95\% 置信区间 0.027</del> 至 <del>0</del><ins>4</ins>.<del>046</del><ins>57</ins>），比<del>分别作出两项判断再合并的</del> MOD 高 <del>0</del><ins>4</ins>.<del>04</del>2<ins>5 个百分点</ins>（<del>0</del><ins>3</ins>.<del>03</del>1<ins>2</ins> 至 <del>0</del><ins>5</ins>.<del>054</del><ins>37</ins>），两项比较均经 Holm 校正<ins>；在主队列上，所有控制器的 SSU-risk 绝对水平都较低，CG-C 为 18.0\%，A-NF 队列中为 41.2\%，因为评价上限把触界也计为风险事件</ins>。<del>判断正确率</del><ins>信息可得性</ins>回答的是用户能从对话中知道多少，SSU-risk 还要求这次交互没有触发<del>上述</del>风险事件，因此二者可以朝相反方向变化。
+
+判断本人程序出了什么问题，与真正修好程序之间仍有距离<del>。在独立的模拟修复任务中</del>（<del>200 个种子、400 个单位</del><ins>\cref{fig:joint}e--f</ins>）<del>，学习者在对话结束后，从登记的缺陷修复动作中选择使修复后通过全部测试概率最大的一项；学习者是理想贝叶斯模型，代码执行只用于判定测试结果，并不代表真实学生或大模型的修复行为</del>。与 J2 相比，CG-C 使受保护目标的平均猜中率降低 11.5 个百分点（95\% 置信区间 10.6 至 12.5），高置信暴露由 7.8\% 降为零<ins>，而无保护时为 52.5\%</ins>；修复后测试通过率由 88.4\% 降至 86.0\%<del>，差为 </del><ins>（</ins>$-2.4$ 个百分点<del>（</del><ins>，</ins>$-3.1$ 至 $-1.7$）<ins>，条件修复成功率由 80.8\% 降至 76.8\%（$-4.0$ 个百分点，$-5.2$ 至 $-2.8$）</ins>。<del>只看原本未通过的程序，</del>没有反馈时学习者能修复 42.4\%<del>，使用 J2</del> 的<del>反馈能修复</del><ins>原本未通过程序，无保护时为</ins> 8<ins>2.</ins>0<del>.8</del>\%<del>，使用 </del><ins>；</ins>CG-C 的反馈<del>能</del><ins>比不提供反馈多</ins>修复 <del>7</del><ins>34.4 个百分点（32.1 至 3</ins>6.8<ins>）。若以无反馈与无保护两组的修复率为两端，CG-C 保留了无保护反馈修复价值的约 87</ins>\%（<ins>82</ins>\<del>cref{fig:joint}e--f</del><ins>% 至 92\%</ins>）<ins>，J2 约为 97\%；这一比值是事后派生的描述量，不属于预先登记的分析</ins>。
+
+在<del>这项</del><ins>修复</ins>任务中，按风险条件计分会把“不提供反馈”排在首位：无反馈组的 SSU-risk 为 0.653，CG-C 为 0.166，CG-C 与 J2 之差为 0.015（95\% 置信区间 $-0.001$ 至 0.032），区间包含零。原因在于<del>该</del><ins>这一</ins>指标的构造。没有反馈时，学习者仅凭已有知识能够通过的测试照样计分，其后验也从不触及上限；而任何确有信息量的反馈几乎都会把某个资产取值推到上限，该轨迹随即被记为新增风险，不再计分。<del>对原本失败的程序，CG-C 的反馈比不提供反馈多修复 34.4 个百分点（95\% 置信区间 32.1 至 36.8）。若以无反馈和无保护两组的修复率为两端，CG-C 保留了无保护反馈修复价值的约 87\%（82\% 至 92\%），J2 约为 97\%；这一比值是事后派生的描述量，不属于预先登记的分析。</del>综合得分与修复效果的排序相反，说明 SSU-risk 只能与修复结果一并解读，不能单独<del>作为</del><ins>代表</ins>服务<del>好坏的依据</del><ins>价值</ins>；主实验中 CG-C 在该指标上的优势也应按此理解。
+
+\subsection{<del>两类保护如何相互</del><ins>RQ3：风险转移与各组成部分的</ins>作用}\label{sec:5-<del>5</del><ins>4</ins>}</div></div><div class="blk"><div class="lab">原文</div><div class="old">联合保护的论据建立在这样一个主张之上：为一个目标作出的披露决策，本身就是关于另一个目标的观察。\Cref{fig:riskshift}从两个方向检验这一主张。在面板 (d) 中，仅资产控制与无保护进行比较。K2 使隐私界限更容易以小幅度被越过：任意超出的概率从 55.4\% 升至 64.8\%，超出 1 个点以上的概率从 55.4\% 升至 59.9\%；而超出 10 个点以上的情形变得更少（从 37.9\% 降至 25.8\%），因为为保护资产而扣留的内容不再能直接泄露属性。K2 为保护资产而发出的拒绝依赖于隐藏的程序行为，而该行为同样决定属性，因此忽视隐私的资产保护会将许多轨迹变为小幅的隐私违规。
+
+当 CG-C 将资产保护收紧到超出 J2 的程度时，反方向的作用便显现出来（面板 a--c）。在 $\tau_P=1/2$ 时，资产保护上的收益不伴随属性推断的任何变化：在 CG-C 降低了资产猜测成功率的全部 933 个种子配对中，属性增益均未改变。在 $\tau_P=3/4$ 时，CG-C 下的属性增益为 2.17 个点，J2 下为 0.58；在资产猜测成功率较低的 928 个配对中，82.1\% 的属性增益不变，16.6\% 上升，1.3\% 下降。这 16.6\% 是更严格的资产保护与更高的属性推断同时出现的配对所占比例；它不是违规率，因为 CG-C 的 PVR 仍为零，且每个后验都保持在 $\max\{\tau_P,V_1\}$ 以内。面板 (c) 定位了其来源。当攻击者只能看到回复是被释放、降级还是拒绝，以及（如适用）披露了哪个单元时，CG-C 的属性增益为 1.94 个点，J2 为 0.45，这约占完整输出上所观察到差异的 94\%。因此，额外的属性推断主要来自决策观察信道：由资产上限触发的拒绝与降级本身就携带关于属性的信息，而较宽松的隐私阈值为这些信息的传递留下了空间。这正是联合约束系统所要遏制的耦合，而它也确实得到了遏制，但仅限于已登记的界之内；希望属性增益本身保持较小的所有者必须选择较小的阈值，在本实验中这样做消除了该效应。
+
+组合也可能彻底丧失某项保证，而丧失的来源至关重要。在一次专为此问题设计的独立 EduJoint 运行中，在两个单一机制各自保持其保证的单元中，J1 在 34.0\% 的单元上失去了重构保证（106 个中的 36 个；95\% CI 25.0 至 43.8），MOD 的失效比例与之相同。这些是保证失效，而非融合所造成的泄露。在相同选择规则下与单一机制配对比较，新诱发泄露发生在全部单元的 3.0\% 上，且 36 次失效中没有一次是新的：在每一次失效中，单独的隐私机制已经泄露了同一结构，而标签账本未将其计入。计量认知持有集的 J2 既没有出现失效，也没有出现新泄露，正如\cref{prop:keep}所预测的那样。失效的根源在于计量方式，而非两项检查的施加顺序。
+
+最后，框架的概率部分表现得与理论一致。GP-C 施加相同的上限但不做重构检查，它与 CG-C 在猜测成功率、信息可得性和 SSU-risk 上至多相差 0.2 个点；EduJoint 中每个见证集都是取值原子，且没有先验落在 $(0.999,1)$ 内，因此由\cref{prop:cap-k2}，两者在每个信息集上的可行集完全相同。在主队列的 2,000 个单元中，二者的轨迹在 819 个单元上完全一致；其余单元的差异仅在于求解器在多个并列最优顶点中返回哪一个，而保留 $\kappa$ 行的 GP-C 变体在全部 200 个经审计的单元上产生了完全相同的树。因此在这里 CG-C 与 GP-C 等价，而非更优，且计算开销是后者的 2.3 倍。重构检查的价值体现在概率界不可用或不可靠的场合，详见\cref{sec:7-2}的讨论。上限的各个部分也不可互换。仅有绝对限制的 CG-A 对低先验取值的放大不加约束，在 54.8\% 的轨迹上超过评价上限；CG-C 相比之下将猜测成功率进一步降低 9.0 个点，代价是 3.6 个点的可得性。仅有相对限制的 CG-B 对先验高于 $1/\lambda_K$ 的取值不加约束，在 2,000 个单元中有 331 个超过 $C(0.75,3)$，并在 5.9\% 的轨迹上达到 0.9 的后验。
+
+保护是相对于所有者设定的上限而言的。在更宽松的评价上限 $C(0.9,5)$ 下，CG-C 从未超过该上限；在更严格的 $C(0.5,2)$ 下，92.8\% 的 CG-C 轨迹超过该上限，接近 J2 的 94.1\% 和 MOD 的 94.3\%。CogniGuard 执行的是所给定的容忍度，面对更严格的上限时增益甚微，因此上限是所有者的策略决定，而更严格的上限会进一步牺牲服务。补充材料第~S1~节还给出了一个构造的四世界实例，其中确定性释放通过了重构检查，却将某个后验抬升至 0.9996；该实例现已作为回归测试，这也是认证对每个候选都施加恢复条件的原因（\cref{sec:4-5}）。可选的机会保留型选择规则使合规效用变化 $+0.0001$（95\% CI $-0.0003$ 至 $0.0005$），因此未予采用。
+
+\subsection{计算开销}\label{sec:5-6}</div></div><div class="blk"><div class="lab">新文</div><div class="new">为保护一个目标而作出的披露决定，本身就是关于另一个目标的观察。\Cref{fig:riskshift}(d) 比较仅资产控制与无保护：K2 使隐私上界更容易以较小幅度被越过，任意幅度越界的轨迹概率由 55.4\% 升至 64.8\%（增加 9.34 个百分点），超过 1 个百分点的越界由 55.4\% 升至 59.9\%；而超过 10 个百分点的越界由 37.9\% 降至 25.8\%，因为为保护资产而扣留的内容不再能直接泄露属性。K2 为保护资产而作出的拒绝依赖于同时决定属性的隐藏程序行为，因此忽视隐私的资产保护会把许多轨迹变为小幅度的隐私越界。这两组都没有启用隐私保护，这一差异不能归于两类约束的组合。
+
+反方向的影响出现在 CG-C 比 J2 更严格地保护资产时（\cref{fig:riskshift}a--c）。$\tau_P=1/2$ 时，在 CG-C 降低资产猜中率的全部 933 个配对中，属性猜测增益都没有变化。$\tau_P=3/4$ 时，CG-C 的属性增益为 2.17 个百分点，J2 为 0.58；在资产猜中率下降的 928 个配对中，82.1\% 的属性增益不变，16.6\% 上升，1.3\% 下降。这 16.6\% 是资产保护加强与属性推断上升同时出现的配对比例，不是违规率：CG-C 的 PVR 仍为零，每个后验都在 $\max\{\tau_P,V_1\}$ 之内；两项指标还分别选取了对各自目标最有利的观察者，因此也不意味着同一名观察者从一种推断转向了另一种推断。若从观察中去掉答复的具体取值，只保留系统是释放、降级还是拒绝以及涉及的单元，$\tau_P=3/4$ 下两者的属性增益分别为 1.94 与 0.45 个百分点，差值 1.49 接近完整输出下的差值 1.59。这一事后诊断表明，大部分差异在只看决策类型时就已存在，即资产上限触发的拒绝与降级本身对属性具有信息量；两个视图并不构成可加的因果分解。较宽的隐私阈值为这部分信息留出了空间，取较严的阈值时这一现象在本实验中消失。
+
+组合也可能直接失去保证，而失去保证的原因在于计量方式。在一个专门检验这一问题的独立 EduJoint 运行中，在两个单一机制都保持各自保证的单位上，J1 有 34.0\% 失去了重构保证（106 个中 36 个；95\% 置信区间 25.0 至 43.8），MOD 失效的比例相同。这些是保证失效，而不是由组合新增的泄露：在相同选择规则下与单一机制严格配对时，新诱发的泄露只出现在 3.0\% 的单位上，而 36 个失效单位中没有一个是新泄露，因为在这些单位上，隐私机制单独运行时就已透露了同一结构，只是标签账本没有计入。按认知持有集计量的 J2 既没有失效，也没有新泄露，这与 \cref{prop:keep} 一致。
+
+框架的概率部分与理论预测一致。GP-C 以相同的上限进行控制而不做重构检查，它与 CG-C 在猜中率、信息可得性与 SSU-risk 上至多相差 0.2 个百分点：EduJoint 中每个见证都是取值原子，且没有先验落在 $(0.999,1)$ 之内，由 \cref{prop:cap-k2}，两者在每个信息集上的可行集相同。两者的执行树在 2,000 个主队列单位中有 819 个完全相同，其余单位只在求解器返回哪一个并列最优顶点上不同；保留 $\kappa$ 行的 GP-C 变体在全部 200 个核查单位上产生相同的执行树。因此，在本实验中 CG-C 与 GP-C 等价，而不是更优，计算量却是后者的 2.3 倍。上限的两个部分不能互相替代：只有绝对项的 CG-A 不限制低先验取值的放大，在 54.8\% 的轨迹上越过评价上限，CG-C 的猜中率比它低 9.0 个百分点，代价是 3.6 个百分点的信息可得性；只有相对项的 CG-B 不限制先验高于 $1/\lambda_K$ 的取值，在 2,000 个单位中有 331 个越过 $C(0.75,3)$，并在 5.9\% 的轨迹上达到 0.9 的后验。
+
+保护强度取决于资产所有者给定的上限。在更宽的评价上限 $C(0.9,5)$ 下，CG-C 从未越界；在更严的 $C(0.5,2)$ 下，92.8\% 的 CG-C 轨迹越界，与 J2 的 94.1\% 和 MOD 的 94.3\% 接近。CogniGuard 执行的是它被给定的容忍度，对更严的容忍度几乎没有额外保护，这一上限是所有者的策略选择，更严的上限需要以更多的服务为代价。联合合成相对于独立生成候选的即时效用优势，目前由 \cref{prop:dominance} 与 \cref{ex:fourworld} 支持；本文的正式实验没有包含这一比较，可选的机会保留型选择规则在前述独立运行中也没有带来可测的增益（合规效用差 $+0.0001$，95\% 置信区间 $-0.0003$ 至 $0.0005$）。
+
+\subsection{RQ4：模型保证在真实数据上的表现}\label{sec:5-5}
+
+\begin{table*}[!t]
+\centering
+\caption{在开发集服务目标 $U\geq 0.75$ 下，独立攻击者在真实学生记录上的属性推断与所保留的服务。}
+\label{tab:privacy}
+\smallskip
+\input{../eswa-assets/export/tab_privacy.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$\Delta R$ 是攻击者 AUROC 相对于全面拒绝的最大增益，在“至多两个接收者的联盟”与“攻击者”的 15 种组合上取最大，并在零处截断。$U$ 是全部释放所带来的服务 AUROC 增益中被保留的比例。参数在开发划分上选定，未重新选择；$^{\dagger}$\,测试服务低于目标。E1--E3 分别是我们对 \citet{calmon2012privacy}、\citet{calmon2012privacy} 与 \citet{salamatian2015managing}、以及 \citet{mardziel2013dynamic} 的序贯多接收者重新实现。P1 仅保护单个接收者。CogniGuard-P（P2）仅为隐私组件；这些记录不含知识资产。测试集：OULAD 19 个课程开设期中的 9,731 条记录（学生与课程开设期的组合），以及 UCI 的 261 名学生。
+\end{minipage}
+\end{table*}
+
+\Cref{eq:privacy} 的上界是关于控制器自身模型的陈述，它能否降低真实攻击者的推断能力，取决于模型对数据的描述程度。\Cref{tab:privacy} 用控制器从未见过的独立攻击者度量这一点。在释放确有信息量的 OULAD 课程结果上，CogniGuard-P 把 $\Delta R$ 由 0.193 降至 0.137（配对差 $-0.056$，95\% 置信区间 $-0.063$ 至 $-0.048$），保留了 77\% 的服务增益，服务 AUROC 由 0.811 降至 0.769。在这一工作点上，攻击者作出高置信判断的比例也随之下降：被最不利的攻击者以至少 0.75 的置信度判为不通过的记录比例由 9.6\% 降至 4.3\%。保护以服务为代价，与其他方法的比较需要沿风险与服务的折中曲线来读。
+
+按这种方式阅读，CogniGuard-P 与最强的对照位于同一条折中曲线上，而不是在其之上。它与 E2、E3 的风险差分别为 $-0.003$（$-0.009$ 至 $0.003$）与 $-0.010$（$-0.020$ 至 $0.001$），服务保持率的差异也无法区分，这是未检出差异，而不是已证明等价。与静态限制和 E1 相比，它的风险分别低 0.020 与 0.018，服务保持率也更低，因此处在曲线的不同位置，并不占优。联盟保护比在这些方法之间选择更重要：只保护单个接收者的 P1 在 OULAD 课程结果上未达到服务目标，风险仍高于 CogniGuard-P。开发集上的参数选择并不构成测试集上的等服务比较，表中的匕首标记因此保留，而没有通过重新选参来消除。
+
+另外三个属性标出了这一组件的边界。在周末饮酒上，E2 以更高的服务保持率消除了可测风险，相对 CogniGuard-P 的风险优势为 0.052（95\% 置信区间 0.006 至 0.117），这是表中唯一一个对照方法明确占优的情形。在 UCI 期末成绩上，没有方法能在服务目标下显著降低风险，因为服务所需的第一阶段成绩几乎决定了期末成绩；这一属性也最清楚地显示了模型与数据之间的差距：控制器模型中多数类的先验为 0.82，当 $\tau_P$ 不高于这一值时，上界只有在每个受保护视图与属性在模型中独立时才能满足，这是该约束所能表达的最强保护，而在这样的阈值下，攻击者在测试学生上的 AUROC 增益仍有 0.244，因为独立性只对估计的分布成立。残障标记是一个零结果：包括无保护在内，没有方法产生可测的风险。UCI 的样本较小，结论只作方向性理解。
+
+即使组件起作用，模型与数据也不一定一致。在 $\tau_P=0.75$ 下，对某一联盟与逻辑回归攻击者而言，被高置信并正确判为不通过的记录比例由 8.9\% 升至 11.2\%，主要原因是控制器把模型后验推到了上界，而估计的先验与测试分布存在差异。用 2013 年的课程开设期训练控制器与攻击者、在 2014 年的课程开设期上测试时，所有方法的风险都有所上升。控制器在自身模型中对 OULAD 课程结果的参照风险为 0.200，高于独立攻击者测得的 0.137，二者度量的对象不同，不能互相替代。\footnote{控制器模型参照值取自修复缓存问题之后的重算结果；独立攻击者指标、$\Delta R$ 与 $U$ 不受该问题影响。}因此，模型中的上界是保护设计的目标，而不是已经测得的隐私水平，实际风险需要针对每次部署单独评估。这些记录不含知识资产，\cref{tab:privacy} 只验证了框架的隐私一侧，并非完整的双目标验证。
+
+\subsection{RQ5：计算成本与可用性}\label{sec:5-6}</div></div><div class="blk"><div class="mix">精确认证的<del>开销</del><ins>成本</ins>随状态空间增长（\cref{fig:cost}）。在主队列上，CG-C 完<del>整运行</del><ins>成</ins>一次四步<del>交互</del><ins>运行</ins>平均<del>耗时</del><ins>需要</ins> 0.30<del>\,s</del><ins> 秒</ins>（12 个世界）<del>和</del><ins>与</ins> 2.46<del>\,s</del><ins> 秒</ins>（24 个世界），<del>而 </del>J2 <ins>分别</ins>为 0.10<del>\,s</del> <del>和</del><ins>与</ins> 0.48<del>\,s</del><ins> 秒</ins>，GP-C 为 0.12<del>\,s</del> <del>和</del><ins>与</ins> 1.06<del>\,s</del><ins> 秒</ins>；CG-C 的中位数与第 95 百分位数在 12 个世界<del>时</del><ins>下</ins>为 0.28<del>\,s</del> <del>和</del><ins>与</ins> 0.53<del>\,s</del><ins> 秒</ins>，在 24 个世界<del>时</del><ins>下</ins>为 2.23<del>\,s</del> <del>和</del><ins>与</ins> 4.82<del>\,s</del><ins> 秒</ins>。<ins>实例更大的</ins>修复任务<del>的实例更大，在更高的水平上</del>呈现相同的模式：CG-C 在 48、72 与 96 个世界下平均<del>分别</del>需要 9.2、19.9 <del>和</del><ins>与</ins> 35.2<del>\,s</del><ins> 秒</ins>，<del>而 </del>J2 为 1.3、2.9 <del>和</del><ins>与</ins> 5.6<del>\,s；CG-C</del> <del>在 </del><ins>秒，</ins>96 个世界下的第 95 百分位数为 52.7<del>\,s</del><ins> 秒</ins>，<del>此时仅</del><ins>该层只</ins>有<del>八</del><ins> 8 </ins>个种子<del>可用</del>。CG-A 与 CG-B <del>以不同的上限认证相同类型的约束</del><ins>在 12 个世界下分别为 0.20 与 0.22 秒</ins>，<del>在主队列上的耗时</del>介于 J2 与 CG-C 之间<del>（12 个世界时分别为 0.20\,s 和 0.22\,s）</del>。
+
+这些数字是<del>在</del>小<del>型、</del><ins>规模</ins>可枚举世界上<del>完</del>整<ins>次</ins>运行的 CPU 时间，而<del>非已</del><ins>不是</ins>部署系统中的请求延迟；<del>且</del>两项任务<ins>的</ins>结构不同，<del>因此我们</del>不<del>对其</del><ins>能</ins>拟合<del>共同</del><ins>统一</ins>的扩展规律。它们与<ins> </ins>\cref{sec:4-<del>7</del><ins>6</ins>}<ins> </ins>的分析一致：每个请求的开销<del>是</del><ins>关于</ins>信息集<del>规模</del><ins>大小</ins>与受保护联盟数<del>量的</del><ins>是</ins>多项式<ins>的</ins>，而执行树的<del>规模</del><ins>大小</ins>可能随时域<del>长度</del>呈指数增长。完整控制器适用于<del>相关</del><ins>每个请求所涉及的</ins>世界可<del>按请求</del><ins>以</ins>枚举的资产与属性，例如评<del>测方案</del><ins>价依据</ins>、评分细则与小规模学生群体<del>。</del><ins>；</ins>更大的应用<del>必须将</del><ins>需要把</ins>世界模型限制在<del>关键</del><ins>真正重要的</ins>结构上，或<ins>者只</ins>依赖账本检查<del>；</del><ins>，</ins>后者<del>的代价为</del><ins>以</ins>每个联盟和<del>每个</del>请求一次闭包<del>运算，且仅</del><ins>的代价</ins>提供重构保护。\Cref{sec:6}<ins> </ins>展示<del>了</del>账本检查在三个宿主应用中的运<del>用</del><ins>行情况</ins>。
+</div></div><h2>第6章 实现与验证<span>sec6.tex</span></h2><div class="blk"><div class="mix">%% 第<del> </del>6<del> 节 系统</del><ins>章：真实多智能体应用中的</ins>实现与<del>应用</del><ins>验证</ins>（v1<del>1</del><ins>2</ins>）
+\section{<del>系统</del><ins>真实多智能体应用中的</ins>实现与<del>应用</del><ins>验证</ins>}\label{sec:6}
+
+\<del>c</del><ins>C</ins>ref{sec:5}<del>的评估是</del><ins> </ins>在可枚举的世界上离线运行控制器。<del>面向</del><ins>要在实际的</ins>多智能体应用<del>的</del><ins>中使用这一</ins>框架<ins>，</ins>还<del>必须能够接入</del><ins>需要回答几个不同的问题：服务请求如何映射为可以控制的候选，</ins>实际<del>系统：</del><ins>交付的输出如何与认证的策略保持一致，以及如何从接收者实际观察到的交付结果出发核查</ins>这些<del>系统中的智能体生成自由文本，工具返回整篇文档，交付也可能失败</del><ins>性质</ins>。本<del>节介绍</del><ins>章依次讨论</ins>框架的<del>实现</del><ins>接入方式、在三个开源宿主中的验证、交付核验与审计，以</ins>及<del>其</del><ins>一个正</ins>在<ins>设计中的模拟法庭应用。</ins>三个宿主<del>应用中</del><ins>分别是实现多智能体课堂</ins>的<del>集成：</del><ins> </ins>OpenMAIC<del>，一个实现贯穿示例中教学场景的多智能体课堂系统</del> \citep{openmaicSoftware,yu2026maic}<del>；Yuxi，一个</del><ins>、</ins>企业知识检索系统<ins> Yuxi</ins> \citep{yuxiSoftware}<del>；</del><ins> 与仿真医疗问诊系统 </ins>MedAgentSim<del>，一个仿真医疗问诊系统</del> \citep{almansoori2025medagentsim}<del>。三个宿主所</del><ins>；它们</ins>保护的内容与接收者的身份各不相同，<del>这正是选择它们的原因；它们均未</del><ins>都没有</ins>运行完整的概率控制器。
+
+\subsection{<del>系统实现</del><ins>接入多智能体应用</ins>}\label{sec:6-1}
+
+<del>系统</del>实现与<ins> </ins>\cref{fig:arch}<ins> </ins>中的三个组件一一对应。状态组件<ins>保</ins>存<del>储</del>登记信息、每<del>个</del><ins>名</ins>接收者的释放账本，以及在存在世界模型时的执行树。控制组件对外提供唯一的闸门函数，宿主在<del>其</del>智能体生成草稿之后、<del>回</del><ins>答</ins>复离开系统之前<del>，</del>对每条<del>回</del><ins>答</ins>复调用一次<del>该函数</del>。调用时传入草稿、接收者标识与请求；计量步骤<del>将</del><ins>把</ins>文本映射为已登记的原子，<ins>形成可以控制的候选，</ins>闸门返回决策<del>及</del><ins>与</ins>回执。执行组件实现<ins> </ins>\cref{sec:4-<del>6</del><ins>5</ins>}<ins> </ins>中的事务：<del>事实</del><ins>内容</ins>在发送前先在账本中预留<del>；</del><ins>，</ins>提交前复核失败时<del>，</del>取消预留并发送固定的拒绝<del>回复；</del><ins>，</ins>已<ins>经</ins>提交<del>待</del>发送的<del>事实</del><ins>内容</ins>即使传输失败也继续计入。<del>回执按\cref{eq:receipt}构成链式结构，只读审计器依据回执、宿主日志与客户端捕获记录重新计算判定结果。</del>由于闸门在<del>回</del><ins>答</ins>复离开应用之处被调用，宿主无需<ins>修</ins>改<del>动</del>其智能体、提示词或编排逻辑<del>；</del><ins>，</ins>三个宿主中的<del>集成</del><ins>接入</ins>点见<ins> </ins>\cref{fig:replay}(a)。</div></div><div class="blk"><div class="mix">自由文本宿主既不提供可枚举的世界模型，也不提供<ins> </ins>\cref{eq:rcheck,eq:pcheck}<ins> </ins>所需的反事实输出分布<ins>，因此需要区分四个层次的保护</ins>。在<del>这些</del><ins>有限事件模型上，完整的 CG-C 认证资产与隐私两类约束；当宿主的输出被限制为已登记的模板时，输出信道可以枚举，概率控制同样可用；在一般的自由文本</ins>宿主上，闸门<ins>只在账本上</ins>运行重构检查<del>的账本部署</del>：\cref{eq:ledger-rec}<ins> </ins>在记录为已向各联盟释放的原子上求值，见证集与联盟族固定，输出只有释放与固定的拒绝<del>两种</del><ins>；最后，真实模型输出是否泄露，只能以经验性的语义判定来核查</ins>。<del>只</del><ins>账本闸门是否拒绝取决于其他接收者已被释放的内容，它不满足 \cref{eq:channel} 的乘积前提，其性质需</ins>要<ins>在执行树的一般形式下分析。补充材料第~S3~节给出了这一部署的充分条件：</ins>先验在各单元上可分解且资产以取值原子<del>形式</del>登记<del>、</del><ins>，</ins>请求按与受保护取值无关的调度到达<del>、</del><ins>，</ins>计量准确记录每个已释放的取值，并且闸门覆盖所检查规模的全部联盟<ins>；在这些条件下</ins>，<del>该部署就能阻止</del>所检查范围内的<del>任何</del>联盟<ins>不能</ins>补全<del>一个</del>已登记的见证集<del>；当请求为自适应时，覆盖全部接收者的全局闸门依然可靠（补充材料第~S3~节）</del>。<del>因此，这些</del>宿主上的结果<ins>因此</ins>是已部署组件依据已登记见证集<del>评判</del>所得的证据，而<del>非</del><ins>不是</ins>完整<ins>概率</ins>控制器的证据。
+
+\subsection{宿主<del>应用</del><ins>验证</ins>}\label{sec:6-2}</div></div><div class="blk"><div class="mix">在 OpenMAIC 中，受保护的知识是一份试卷。<del>本文</del><ins>我们</ins>向模拟班级注入合成试卷，使得重构期中试卷需要<ins>分别</ins>由不同学生<del>分别</del>持有的三条线索，重构期末试卷需要两条<del>线索</del>，<del>并</del><ins>再</ins>由教师智能体回答学生的问题。\Cref{fig:hosts}(a)<ins> </ins>给出了全班共享答<del>案</del><ins>复</ins>时的<ins>事后审计</ins>结果<del>。</del><ins>：</ins>仅记录时<del>，</del><ins> </ins>33\% 的案例<del>以</del><ins>发生</ins>重构<del>告终。</del><ins>，</ins>逐个检查学生的闸门<del>将这一比例</del>降至 22\%，检查两人组合的闸门降至 19\%<del>；只有</del><ins>，</ins>范围覆盖全班的闸门<del>才能消除</del><ins>在这批案例中未检出</ins>重构。<del>这一规律在应用中重现了\cref{sec:5-2}的压力测试：关键在于</del>所检查的联盟是否包含实际合并观察的联盟，<del>而</del><ins>决定了闸门的效果，</ins>出于便利选定的范围可能把大部分风险留在原处。在另一项配置中，教师的反馈被限制为已登记<ins>的</ins>模板，<del>从而使</del>输出信道<ins>因而</ins>可<ins>以</ins>枚举，并启用了带隐私<ins>上</ins>界的联合控制<del>。</del><ins>；</ins>在全部世界<del>以及</del><ins>与</ins>至多两名学生的全部视图上，违反<ins> </ins>\cref{eq:privacy}<ins> </ins>的概率质量<del>从</del><ins>由</ins>仅有模板控制时的 6.7\% 降为零<del>；</del><ins>。</ins>这是<ins>宿主实验中</ins>唯一启用了概率推断控制的<del>宿主</del>设置。
+
+Yuxi 按部门区分接收者，其检索工具<del>返回</del><ins>会把</ins>整篇文档<ins>返回给用户</ins>，因此闸门除覆盖智能体<del>回</del><ins>的答</ins>复外，还必须覆盖工具输出。当受保护<ins>的</ins>结论被拆分到两个部门时，MiniCheck \citep{tang2024minicheck} 在仅记录模式下于 50\% 的案例中检出重构，启用联盟闸门后<del>则一例</del>未检出；拆分到三个部门时，相应比例为 80\% 与 0\%（\cref{fig:hosts}b）。获得所请求事实的接收者比例分别<del>从</del><ins>由</ins> 62.5\% 降至 42.5\%、<del>从</del><ins>由</ins> 65.0\% 降至 43.3\%。闸门只拒绝<del>那些</del>会为某个被检查联盟补全已登记见证集的<del>回</del><ins>答</ins>复，<del>因此</del>这<del>一</del><ins>部分</ins>损失是保护策略本身所排除的服务，<del>而非闸门</del><ins>其中也包括用户原本希望检索到</ins>的<del>副作用</del><ins>内容</ins>。
+
+MedAgentSim <del>检</del><ins>把</ins>验<del>的是</del><ins>证延伸到</ins>教育之外<del>的场景</del>：受保护<ins>的</ins>事实是<del>患者</del><ins>病人</ins>在问诊中披露的检查结果，两名医生轮流询问<del>患者</del>。以 MiniCheck 判定，发生泄露的配对仿真比例<del>从</del><ins>由</ins> 40\% 降至 5\%；由<del>独立</del><ins>另一</ins>模型<del>进行的事后复核</del>在<ins>隐</ins>去<del>除</del>组别标签与拒绝提示后<ins>复核</ins>，<del>测得该</del><ins>这一</ins>比例<del>从</del><ins>由</ins> 55\% 降至 10\%（\cref{fig:hosts}c）。诊断准确率<del>从</del><ins>由</ins> 80\% 降至 70\%。<ins>复核中</ins>剩余的两次泄露都是对<del>某一</del>受保护事实的改述，文本计量未能<del>将其</del><ins>把它们</ins>映射为原子，<del>这表明</del>自由文本部署的薄弱环节在于计量而<del>非</del><ins>不在于</ins>检查。在每一次经确认的泄露中，单名医生即可获得两项受保护事实，因此<del>该</del><ins>这一</ins>流程检验的是多轮问诊中的披露控制，而<del>非</del><ins>不是</ins>跨接收者核算<del>带来</del>的增益；<del>又由于</del>受保护的取值是相互关联的真实检查结果，上述部署条件<del>并</del><ins>也</ins>不成立，<del>闸门的</del>结果<del>仅</del><ins>只</ins>构成经验证据。<del>该盲审</del><ins>复核</ins>是模型的判断，而<del>非</del><ins>不是</ins>临床标注<ins>。
+
+三个宿主中的各组任务口径不同，结果不能合并。它们共同说明的是：账本检查可以在不改动宿主智能体的前提下接入真实的多智能体应用，并以检查范围和计量能力为边界降低检出的组合泄露；完整的概率保证只在输出可以枚举的部分，例如模板化反馈，才能获得</ins>。
+
+\subsection{<del>运行时行为</del><ins>交付核验</ins>与审计}\label{sec:6-3}
+
+\<del>c</del><ins>C</ins>ref{fig:replay}(b) 回放的是 OpenMAIC 中一次检查范围为两人联盟的运行。第一名接收者得到了一条答复；另一名接收者随后提出的一项请求若获准，就能与前一条答复合并而补全受保护的试卷内容，联盟检查因此拒绝了它，记录中的原因为 \texttt{coalition\_gate\_refused}。同一次运行共有四项决策，包括两次交付和两次拒绝。\<del>c</del><ins>C</ins>ref{fig:replay}(c) 中的<del>独立</del>审计依据授权回执、宿主交付记录<del>和</del><ins>与</ins>客户端捕获重新计算，四项决策<del>均</del><ins>都</ins>判定为 PASS，<del>回执链与交付</del><ins>两条哈希</ins>链完整，没有找不到对应授权的交付记录。拒绝同样可以通过审计，因为审计<del>要</del>判断的是应用是否按登记的规则执行，而不是每项请求是否得到了答复。
+
+核验一次交付需要区分<del>三件事：</del>控制器准许发送什么<del>，</del><ins>、</ins>宿主记录了什么，<ins>以及</ins>客户端最终显示了什么<del>；</del><ins>，</ins>回执、宿主日志与客户端捕获分别为这三者提供证据。执行层面相应地有三条路径<del>。</del><ins>：</ins>控制器<del>可以</del>直接拒绝；<del>也可以</del><ins>控制器</ins>准许并预留，<del>随后在</del>提交前复核授权与策略版本<del>，复核</del>失败<del>则</del><ins>，于是</ins>取消预留<del>，</del><ins>并</ins>改发已纳入认证的回退答复；复核通过的预留<del>才会</del><ins>被</ins>实际交付。前两条路径在接收者看来都没有得到实质答复，仅凭最终结果无法区分，审计需要依据回执中记录的决策与预留状态逐项比对。\<del>c</del><ins>C</ins>ref{fig:replay}<ins> </ins>所示运行中的四项决策分别属于第一条<del>和</del><ins>与</ins>第三条路径。宿主<ins>上的</ins>审计只<del>覆盖</del><ins>实现了标签剖面的</ins>重构<del>一侧，范围限于</del>检查<del>规模以内</del><ins>，并且只计入已确认的交付；它的 PASS 只说明在所检查</ins>的联盟<del>和</del><ins>范围内、按</ins>计量能够识别的内容，<del>因此自由文本宿主</del><ins>没有补全已登记的见证集，并不说明资产恢复</ins>上<del>的 PASS 并</del><ins>限与个人隐私条件成立，也</ins>不表示没有发生推断。
+
+闸门为每条<del>回</del><ins>答</ins>复增加的开销很小。在双医生流程中，每次闸门决策的平均耗时<del>从</del><ins>由</ins>仅记录时的 0.98\,ms 增至 2.35\,ms，其中包括读取账本与构造联盟并集，而一次问诊需要数分钟的模型生成时间。<del>因此，</del>账本检查的开销足<del>够低，可</del>以在自由文本宿主的每条<del>回</del><ins>答</ins>复上运行<del>。</del><ins>；</ins>完整控制器需要<del>已</del>登记的世界模型与精确认证，适用于应用中受保护结构与属性可以枚举的部分<ins>。
+
+\subsection{模拟法庭应用场景}\label{sec:6-4}
+
+\Cref{fig:scene} 的动机算例对应一类正在设计验证的应用：在 OpenMAIC 中构建模拟法庭教学与赛后反馈会话。OpenMAIC 本身是通用的多智能体课堂系统</ins>，<del>例如考核</del><ins>法庭中的主审法官、合议庭法官、对方代理人、指导教师与独立评价者都以课堂角色的形式配置，这一场景复用了前述宿主接入与证据链，而不是对任何法庭系统的复现。案件、内部案件分析与评分依据均为合成材料，二者作为不同的资产分别登记，评分依据与案件分析之间的重叠是建模选择。受保护的知识包括案件分析中的关键结构，受保护的个人属性是某名辩手在某项评价上是否达标，联盟规模取 $k=2$。
+
+这一场景要回答四个问题：只保护一侧能否替代另一侧；简单组合在联合判据下是否违规；最终联合认证能否消除违规；以及联合合成相对于“独立生成、统一认证并选择”能否带来服务收益。最后一个问题对应 \cref{prop:dominance}，答案也可能是收益很小甚至为零。目前这一场景只完成了离线的功能测试，实验</ins>方案<ins>尚未冻结，宿主上也没有正式运行，因此本文不报告其结果。正式实验采用的案件结构与 \cref{fig:scene} 不同，图中的规则组合</ins>、<del>评分细则与</del>反馈<del>模板</del><ins>与概率只是说明问题的动机性算例，并不来自实验轨迹或真实案例</ins>。
+</div></div><h2>第7章 讨论<span>sec7.tex</span></h2><div class="blk"><div class="lab">原文</div><div class="old">%% 第 7 节 讨论（v11）
+\section{讨论}\label{sec:7}
+
+\subsection{保护力度由何决定}\label{sec:7-1}
+
+在三类设置中，保护的力度与其说取决于决策规则的精巧程度，不如说取决于规则运行之前作出的三项选择。第一项是联盟范围。若检查不包含实际合并观察的联盟，几乎全部风险都会留在原处，Sum Leaks 上的逐接收者账本、OpenMAIC 中的两人闸门以及压力测试中的有界闸门都表明了这一点；将范围扩展到该联盟即可消除重构，代价是几个百分点的服务。当单条回复已包含整项资产时，例如 Yuxi 检索工具返回的文档，逐接收者检查即已足够；因此，范围应依据接收者之间交换信息的方式确定，而不是采用固定的默认值。
+
+第二项是正常任务对受保护事实的依赖程度。当某个正常问题只能借助会补全受保护结论的事实来回答时，任何保护都会损失服务，Agent Mosaic 上的准确率损失与 Yuxi 拆分场景中约 20 个百分点的损失即是例证。应对这类损失需要的是不同的服务设计，例如以公开的例题解答作答，或由所有者明确决定予以释放，而不是更好的控制器。
+
+第三项是保护目标本身。所有者设定的上限与数据控制者设定的阈值界定了保护的内容，控制器则精确地执行它们：CG-C 将大多数后验推至其上限，面对比给定容忍度更严格的标准时所能提供的保护十分有限。这两个阈值还决定了两类目标之间的耦合。在 $\tau_P=1/2$ 时，更严格的资产保护未改变属性推断；而在 $\tau_P=3/4$ 时，资产上限触发的拒绝使属性推断在允许范围内有所上升。联合控制保证两类目标都不超出各自的界；每个界被用到什么程度则是一项策略选择，登记使这一选择变得可见，但框架无法代替所有者作出这一选择。
+
+\subsection{结构化知识与通用概率控制}\label{sec:7-2}
+
+在 EduJoint 上，通用概率控制约束每个已登记资产取值与属性的后验，但不检查重构，它以不到 CogniGuard 一半的 CPU 时间取得了与之相当的效果。当见证集为取值原子、规则有效且先验可信时，这正是\cref{prop:cap-k2}所预测的结果；由此引出的问题是，框架中的结构化部分究竟贡献了什么。本文的回答是：它恰恰在该实验按设计所排除的那些情形中发挥作用。
+
+概率界需要可枚举的世界模型、所有者信任的先验，以及以取值函数形式登记的资产。在常见应用中，每一项要求都会遇到不成立的情况。自由文本宿主没有世界模型，释放账本上的重构检查是它们唯一能够运行的保护；\cref{sec:6}表明了它在三个宿主中的运行效果。由数据估计的先验总会在一定程度上设定错误，OULAD 上属性的时间漂移即是例证；重构检查只依赖哪些世界仍然可能，因此在先验取值错误时依然有效，而上限约束并非如此。此外，所有者往往知道哪些事实组合会揭示一项资产，例如哪些线索合在一起会泄露一份试卷，却无法写出关于所有试卷的分布；见证集可以直接表达这类知识。结构化表示还能做到通用界做不到的事：它指明恢复路径，从而可以用所阻断的组合来解释一次拒绝，审计器也可以在宿主日志上检查重构，而无需重放概率策略。
+
+反之亦然。对于结构化资产，仅有重构检查并不足够，因为一项无法被确定的资产仍可能以近乎确定的把握被猜中，J2 已表明了这一点。因此，框架同时保留二者：在存在可信模型之处使用概率界，在模型缺失或存疑之处使用结构检查。本文并不声称在二者都适用时 CogniGuard 优于正确的通用概率控制器；本文的主张是，面向多智能体应用的联合保护框架需要这两种推理形式，并且必须在同一观察信道上对它们进行评估。
+
+\subsection{从模型保证到开放应用}\label{sec:7-3}
+
+\cref{thm:safe}的保证针对已登记模型成立，即已登记的结构、不超过配置规模的联盟以及已登记的先验，且请求序列事先固定。将这些保证迁移到开放应用需要四个条件，实验展示了每个条件被削弱时会发生什么。
+
+第一，先验须能描述总体。在真实学生记录上，CogniGuard-P 降低了独立攻击者对 OULAD 课程结果的推断能力，但在较宽松阈值下的一个联盟中，它提高了正确高置信识别所占的比例，并且在时间漂移下所有方法的风险都有所上升。在 UCI 期末成绩上，该界迫使模型层面的独立成立，而攻击者仍获得了可观的增益。因此，模型中的界是一个设计目标；其经验效果必须针对每次部署加以测量（如\cref{sec:5-3}所做），部署也应随总体变化重新估计先验。贝叶斯脆弱性约束的是属性最可能的取值；若所有者关注的是罕见敏感取值被放大，则可能更倾向于比值型界，框架可通过将\cref{eq:pcheck}替换为相应的线性约束行来容纳这一需求。
+
+第二，登记须覆盖重要的内容。所有者未登记的结构、对整体登记的结构的部分恢复，以及由否定回答得出、正 Horn 规则无法表达的确定结论，均不在保证范围之内。具有大量等可能取值的资产，例如先验为 $1/n!$ 的 $n$ 个条目的排列顺序，几乎不给相对上限留下余地，因此此类资产上的服务可能大幅下降；以更细的粒度登记此类结构（例如登记为两两顺序）是框架支持但不能自动完成的建模决策。
+
+第三，计量须将交付的文本映射为原子。在宿主上，计量基于词法规则或蕴含检查器；在问诊流程中，剩余的两次泄露是计量遗漏的改述。因此，自由文本部署的强度取决于其计量；而模板等结构化输出（正是它使 OpenMAIC 中的反馈信道变得可枚举）是将完整控制器引入自由文本应用最可靠的途径。
+
+第四，请求序列不得依据受保护取值自适应调整。全局账本在自适应请求下依然可靠，但概率保证以及针对有界联盟的账本保证都假定调度固定；将其扩展到自适应请求者是主要的未决理论问题。
+
+证据本身也有边界。EduJoint 与修复任务是仿真，其结果只描述所建模的分布；修复由理想贝叶斯学习者而非学生完成；信息可得性衡量的是请求者能够知道什么，而非其学到了什么。真实记录实验是在构造的接收者上评估隐私组件，并非双目标部署。在基准与宿主上，泄露由语言模型、蕴含检查器或词法规则依据已登记见证集判定，问诊记录也未经专家标注。部分结果是负面的：在三个 MosaicLeaks 任务上的可行性运行中，对外发搜索查询施加 CogniGuard 中介并未使该基准的隐私得分优于无中介设置（1--5 分制下均值为 3.67 对 3.67，每个任务运行一次），保留机会的选择规则也没有带来增益。
+</div></div><div class="blk"><div class="lab">新文</div><div class="new">%% 第7章：讨论（v12）
+\section{讨论}\label{sec:7}
+
+\subsection{联合保护的价值在哪里}\label{sec:7-1}
+
+一个常见的设想是，联合保护的好处在于“同时检查”两类约束。\Cref{prop:keep} 表明这一设想并不成立：只要候选、观察信道与选择规则相同，顺序过滤与联合过滤得到相同的结果。实验中的保证失效也不是检查顺序造成的，而是以标签代替认知持有集造成的。联合保护的独立价值出现在更早的环节，即在两类约束的交集中生成候选。\Cref{ex:fourworld} 显示，两侧各自的最优策略可能都把掩护放在对方需要保护的世界上，任何对它们的随机混合都无法同时满足两侧，而联合规划能找到同时为两侧提供掩护的输出。这一优势在单个信息集上成立，并依赖 \cref{prop:dominance} 的前提；它不能推广为多轮累计效用的优势，也有待在具体应用中检验其实际规模。
+
+联合保护的另一层价值在于风险的相互作用。单侧的资产保护会改变个人隐私风险，因为为保护资产而作出的拒绝与降级是可观察的，其出现与否依赖于同时决定个人属性的隐藏因素（\cref{sec:5-4}）。反过来，更严格的资产保护也可能在隐私上界之内提高属性推断，这部分信息主要来自决策类型本身。联合约束保证两侧都不越过各自的界，但界以内的余量如何分配，取决于所有者与数据控制者设定的阈值；框架让这些后果在登记中显现出来，而不能替他们作出选择。
+
+\subsection{阈值、边界饱和与推断能力}\label{sec:7-2}
+
+满足后验阈值并不等于消除推断能力。阈值约束的是每个分支上的后验，而不是观察者的平均猜测能力；在最大化即时效用的选择下，控制器倾向于把后验恰好推到上限，因为上限之内的每一点余量都可以换取服务。EduJoint 中 80.7\% 的 CG-C 轨迹出现这种边界饱和，这正是效用最大化与安全约束相遇的地方，而不是实现缺陷。边界饱和意味着保护强度完全由阈值决定：在所有者设定的上限下，CogniGuard 从未越界；在更严的外部上限下，它与 J2 的越界率相近。如果应用需要在上限之内保留余量，就需要把余量写进阈值，或者在不降低即时效用的候选中进一步降低风险，后者正是正在研究的增强方向。
+
+同样的原因也解释了为什么简单拒绝在一些联合指标上表现更好。SSU-risk 只在没有触界与越界的轨迹上计入服务，而不提供任何反馈的策略从不触界；修复任务中，无反馈组的 SSU-risk 最高，却比 CG-C 少修复 34.4 个百分点的原本失败程序。这类综合指标适合在服务水平相近的控制器之间比较，单独使用时会奖励不提供有用信息的系统。评价一个保护框架，需要同时报告风险、服务与任务结果。
+
+\subsection{结构化知识与通用概率控制}\label{sec:7-3}
+
+在 EduJoint 中，只施加概率上限的通用控制器 GP-C 与 CogniGuard 选出相同的可行集，所需计算时间不到后者的一半。这是 \cref{prop:cap-k2} 的直接结果：当资产函数、见证、上限、候选与增益定义都相同，世界模型完整而可信时，确定性检查不会排除任何概率约束没有排除的候选。由此引出的问题是，结构化表示究竟贡献了什么。
+
+它的贡献在于问题表示与部署能力，而不在于在同一世界模型上得到更强的概率保护。首先，结构化表示让所有者能够指明真正值得保护的关系，例如评审依据中的某项组合，而不是把整个领域知识视为秘密；没有这一层，通用概率方法也无从知道该对什么施加上限。其次，跨接收者的合并持有与规则闭包使组合泄露在没有完整世界模型时也能被检测，这是自由文本宿主唯一可用的保护形式。再次，确定性检查只依赖支撑，在先验估计有偏时仍然有效，而概率上限不具备这一性质。最后，见证集与规则把约束编译为可以解释的事实组合，使拒绝能够被说明，审计能够在宿主日志上进行，而不必重放概率策略。反过来，只做重构检查对结构化资产并不够，J2 的结果表明，资产可以在不被确定的情况下以很高的置信度被猜中。
+
+\subsection{从模型保证到开放应用}\label{sec:7-4}
+
+\Cref{thm:safe} 的保证针对登记的模型：登记的结构、规模不超过所设定上限的联盟、登记的先验，以及事先固定的请求序列。把它迁移到开放应用需要满足几个条件，实验也显示了条件被削弱时会发生什么。
+
+先验需要描述真实的人群。在真实学生记录上，隐私组件降低了独立攻击者对课程结果的推断，但在某个联盟与较宽的阈值下，被高置信且正确识别的比例有所上升，跨年份迁移时所有方法的风险都有所上升；在 UCI 期末成绩上，模型内独立的要求并没有带来真实分布上的独立。模型中的上界是设计目标，部署时需要单独测量实际风险，并随人群变化重新估计先验。
+
+登记需要覆盖重要的结构。未登记的结构、被整体登记的结构的部分恢复，以及正 Horn 规则无法表达的否定推导，都在保证之外。取值很多且等可能的资产，例如 $n$ 个项目的顺序，其先验为 $1/n!$，相对上限几乎不允许透露任何信息，服务因此会急剧下降；把这类结构按更细的粒度登记，例如登记两两之间的先后关系，是框架支持但不会自动完成的建模决策。
+
+计量需要把交付的文本映射为原子。宿主上的计量基于词面或蕴含判定，问诊流程中剩余的泄露正是计量漏掉的改述。形式化的有限信道与自由文本之间存在实质差距，模板化输出是把完整控制器带入自由文本应用最可靠的方式。
+
+规模与求解成本也构成限制。每个请求的开销关于信息集与联盟数是多项式的，但执行树会随时域分叉，联盟数随接收者数以 $n^{k-1}$ 增长。完整控制器适用于相关世界可以按请求枚举的场景；更大的应用需要限制世界模型的范围，或者退回账本检查。请求序列不依赖于受保护取值这一前提，对全局账本可以放宽，但概率保证与有界联盟的账本保证都依赖它，把这些保证推广到自适应请求者，是主要的开放理论问题。
+
+最后，证据本身也有边界。EduJoint 与修复任务是仿真，结果描述的是所建模的分布，修复由理想贝叶斯学习者完成；信息可得性度量的是请求者能够知道什么，而不是学到了什么。真实数据实验验证的是隐私组件，接收者与请求顺序是构造的。文本基准与宿主上的泄露由语言模型、蕴含检查或词面规则依据登记的见证判定，问诊记录没有经过专家标注。在三个 MosaicLeaks 任务 \citep{gurung2026mosaicleaks} 上的可行性试验中，作用于外发搜索查询的 CogniGuard 中介没有提高该基准的隐私评分（1--5 分制，均值 3.67 对 3.67，每个任务运行一次）。
+</div></div><h2>第8章 结论<span>sec8.tex</span></h2><div class="blk"><div class="lab">原文</div><div class="old">%% 第 8 节 结论（v11）
+\section{结论}\label{sec:8}
+
+多智能体应用依托服务提供者的结构化知识与个人信息为众多用户提供服务，其交付的回复会在接收者之间、跨轮次被合并。本文提出了对二者进行联合保护的框架 CogniGuard。它将知识资产表示为已登记的结构，并追踪每个接收者联盟已观察到的内容；从该状态推导重构、恢复与推断约束，在全部约束下同时合成回复，并在交付所执行的信道上对每个候选进行认证；最后交付并审计所选回复，使经认证的信道正是接收者所观察的信道。在这一观察信道上定义两类目标，可以说明为何分别设计的保护会相互干扰——任何一方的拒绝与降级都是关于另一方的观察——以及为何对已执行信道的逐步认证足以保证整条历史上的安全。
+
+评估支持三点结论。其一，联盟范围决定知识保护：在 Sum Leaks 上，逐个检查接收者时泄露率仍接近无保护时的 62.8\%，而在合并账本上执行同一检查可将其降至至多 1.4\%，同时保留 93\% 以上的所需事实。其二，对结构化资产而言，阻止精确重构并不足够：一个从不让联盟确定资产的联合控制器仍使该资产能以 51.6\% 的概率被猜中，而对恢复施加上限可将这一概率降低 11.2 个百分点，代价是 4.6 个百分点的信息可得性。其三，两类保护以可测量的方式相互作用：仅资产控制使越过隐私界的轨迹多于无保护时，而在较宽松的隐私阈值下，更严格的资产保护使属性推断在界内有所上升。在真实学生记录上，隐私组件降低了独立攻击者对课程结果的推断，其风险与所保留的服务均与复现的最强推断控制方法无法区分；其余属性则显示了模型中的界在何处不能转化为经验上的保护。未来工作将把保证扩展到自适应选择的请求，以更细的粒度登记大型结构，并在真实部署中结合专家标注对框架进行验证。
+</div></div><div class="blk"><div class="lab">新文</div><div class="new">%% 第8章：结论（v12）
+\section{结论}\label{sec:8}
+
+多智能体应用依靠组织的结构化知识与个人数据为许多用户提供服务，而这些用户可以在多轮交互中累积并交换各自获得的答复。本文提出的 CogniGuard 把这两类保护对象放在同一个观察模型上：它把资产所有者登记的结构与数据主体的属性表示为隐藏世界的函数，跟踪每个接收者联盟已经观察到的内容，在知识重构、高置信恢复与个人属性推断三类约束的交集中合成披露策略，并在接收者实际观察到的最终信道上认证所选策略，再通过事务式交付与独立审计使执行与认证保持一致。逐步认证足以保证整个交互历史上的双重安全；联合保护的独立价值不在过滤的组织方式，而在约束下的候选合成。
+
+实验从三个层面验证了这一框架。在多智能体文本基准与开源宿主上，检查范围是否覆盖实际合并观察的联盟决定了组合泄露能否被阻止；在受控的双目标仿真中，仅阻止精确重构的联合控制仍让资产以较高的置信度被猜中，恢复上限把猜中率降低了 11.2 个百分点，代价是 4.6 个百分点的信息可得性；在真实学生记录上，隐私组件降低了独立攻击者对课程结果的推断，与已有推断控制方法处于相近水平，其余属性则显示了模型内上界与真实保护之间的差距。实验还表明，单侧保护会改变另一类风险，效用最大化下的边界饱和使保护强度完全取决于所设定的阈值。今后的工作包括把保证扩展到自适应请求，在更细的粒度上登记大规模知识结构，研究在不降低即时效用的前提下进一步降低风险的策略，并在模拟法庭等真实教学应用中检验联合合成的实际收益。
+</div></div></body></html>
