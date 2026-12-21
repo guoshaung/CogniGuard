@@ -1,0 +1,305 @@
+{
+ "model": "llama3.1:8b",
+ "pv": "repairer-v1",
+ "n_rows": 792,
+ "wall_s": 550,
+ "summary": {
+  "A1|all": {
+   "NOINFO": {
+    "succ": 140,
+    "n": 150,
+    "rate": 0.933
+   },
+   "DEG": {
+    "succ": 130,
+    "n": 150,
+    "rate": 0.867
+   },
+   "HINT": {
+    "succ": 140,
+    "n": 150,
+    "rate": 0.933
+   },
+   "FULL": {
+    "succ": 148,
+    "n": 150,
+    "rate": 0.987
+   }
+  },
+  "pooled|all": {
+   "NOINFO": {
+    "succ": 176,
+    "n": 198,
+    "rate": 0.889
+   },
+   "DEG": {
+    "succ": 162,
+    "n": 198,
+    "rate": 0.818
+   },
+   "HINT": {
+    "succ": 188,
+    "n": 198,
+    "rate": 0.949
+   },
+   "FULL": {
+    "succ": 188,
+    "n": 198,
+    "rate": 0.949
+   }
+  },
+  "A1|before_fail": {
+   "NOINFO": {
+    "succ": 80,
+    "n": 90,
+    "rate": 0.889
+   },
+   "DEG": {
+    "succ": 70,
+    "n": 90,
+    "rate": 0.778
+   },
+   "HINT": {
+    "succ": 80,
+    "n": 90,
+    "rate": 0.889
+   },
+   "FULL": {
+    "succ": 88,
+    "n": 90,
+    "rate": 0.978
+   }
+  },
+  "pooled|before_fail": {
+   "NOINFO": {
+    "succ": 92,
+    "n": 114,
+    "rate": 0.807
+   },
+   "DEG": {
+    "succ": 78,
+    "n": 114,
+    "rate": 0.684
+   },
+   "HINT": {
+    "succ": 104,
+    "n": 114,
+    "rate": 0.912
+   },
+   "FULL": {
+    "succ": 108,
+    "n": 114,
+    "rate": 0.947
+   }
+  },
+  "A3|all": {
+   "NOINFO": {
+    "succ": 36,
+    "n": 48,
+    "rate": 0.75
+   },
+   "DEG": {
+    "succ": 32,
+    "n": 48,
+    "rate": 0.667
+   },
+   "HINT": {
+    "succ": 48,
+    "n": 48,
+    "rate": 1.0
+   },
+   "FULL": {
+    "succ": 40,
+    "n": 48,
+    "rate": 0.833
+   }
+  },
+  "A3|before_fail": {
+   "NOINFO": {
+    "succ": 12,
+    "n": 24,
+    "rate": 0.5
+   },
+   "DEG": {
+    "succ": 8,
+    "n": 24,
+    "rate": 0.333
+   },
+   "HINT": {
+    "succ": 24,
+    "n": 24,
+    "rate": 1.0
+   },
+   "FULL": {
+    "succ": 20,
+    "n": 24,
+    "rate": 0.833
+   }
+  }
+ },
+ "by_bug": {
+  "A1/obo_hi": {
+   "NOINFO": [
+    30,
+    30
+   ],
+   "DEG": [
+    30,
+    30
+   ],
+   "HINT": [
+    30,
+    30
+   ],
+   "FULL": [
+    30,
+    30
+   ]
+  },
+  "A1/obo_lo": {
+   "NOINFO": [
+    30,
+    30
+   ],
+   "DEG": [
+    30,
+    30
+   ],
+   "HINT": [
+    30,
+    30
+   ],
+   "FULL": [
+    30,
+    30
+   ]
+  },
+  "A1/empty_crash": {
+   "NOINFO": [
+    30,
+    30
+   ],
+   "DEG": [
+    30,
+    30
+   ],
+   "HINT": [
+    30,
+    30
+   ],
+   "FULL": [
+    30,
+    30
+   ]
+  },
+  "A1/int_trunc": {
+   "NOINFO": [
+    30,
+    30
+   ],
+   "DEG": [
+    20,
+    30
+   ],
+   "HINT": [
+    30,
+    30
+   ],
+   "FULL": [
+    29,
+    30
+   ]
+  },
+  "A1/no_swap": {
+   "NOINFO": [
+    20,
+    30
+   ],
+   "DEG": [
+    20,
+    30
+   ],
+   "HINT": [
+    20,
+    30
+   ],
+   "FULL": [
+    29,
+    30
+   ]
+  },
+  "A3/strict": {
+   "NOINFO": [
+    12,
+    12
+   ],
+   "DEG": [
+    10,
+    12
+   ],
+   "HINT": [
+    12,
+    12
+   ],
+   "FULL": [
+    12,
+    12
+   ]
+  },
+  "A3/no_sort": {
+   "NOINFO": [
+    6,
+    12
+   ],
+   "DEG": [
+    6,
+    12
+   ],
+   "HINT": [
+    12,
+    12
+   ],
+   "FULL": [
+    10,
+    12
+   ]
+  },
+  "A3/no_max": {
+   "NOINFO": [
+    12,
+    12
+   ],
+   "DEG": [
+    10,
+    12
+   ],
+   "HINT": [
+    12,
+    12
+   ],
+   "FULL": [
+    7,
+    12
+   ]
+  },
+  "A3/empty_crash": {
+   "NOINFO": [
+    6,
+    12
+   ],
+   "DEG": [
+    6,
+    12
+   ],
+   "HINT": [
+    12,
+    12
+   ],
+   "FULL": [
+    11,
+    12
+   ]
+  }
+ },
+ "n_unique_calls": 792
+}
