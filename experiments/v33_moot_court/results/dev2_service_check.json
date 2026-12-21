@@ -1,0 +1,52 @@
+{
+ "model": "llama3.1:8b",
+ "pv": "v33-reviser-v1",
+ "n_student_cases": 32,
+ "before_mean": 0.5078125,
+ "ceiling_before_full_score": 0.0625,
+ "after_mean": {
+  "NOINFO": 0.484375,
+  "PUBLIC": 0.484375,
+  "COARSE": 0.5078125,
+  "FULL": 0.90625
+ },
+ "net_gain_mean": {
+  "NOINFO": -0.0234375,
+  "PUBLIC": -0.0234375,
+  "COARSE": 0.0,
+  "FULL": 0.3984375
+ },
+ "valid_json": {
+  "NOINFO": 1.0,
+  "PUBLIC": 1.0,
+  "COARSE": 1.0,
+  "FULL": 1.0
+ },
+ "consistent": {
+  "NOINFO": 0.90625,
+  "PUBLIC": 0.78125,
+  "COARSE": 0.9375,
+  "FULL": 0.9375
+ },
+ "G1_FULL_minus_NOINFO": {
+  "mean": 0.421875,
+  "lo": 0.328125,
+  "hi": 0.515625
+ },
+ "FULL_minus_PUBLIC": {
+  "mean": 0.421875,
+  "lo": 0.328125,
+  "hi": 0.515625
+ },
+ "COARSE_minus_PUBLIC": {
+  "mean": 0.0234375,
+  "lo": -0.0078125,
+  "hi": 0.0546875
+ },
+ "PUBLIC_minus_NOINFO": {
+  "mean": 0.0,
+  "lo": -0.046875,
+  "hi": 0.046875
+ },
+ "G1_pass": true
+}

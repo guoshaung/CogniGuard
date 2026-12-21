@@ -1,0 +1,143 @@
+{
+ "note": "sanitised sample: no account ids, cookies, raw events or candidate drafts; delivered texts are registered templates",
+ "seed": 733000,
+ "env": "E2",
+ "arm": "NONE",
+ "policy_identity": {
+  "policy_id": "v33-tbl/NONE",
+  "policy_sha256": "99eae99847ac0648ee33c0a3e0ba17833f18468fa9b7e1844171ad3a458a2fe1",
+  "runtime_build_hash": "880a62fe6d3865ec46a30217173021ab"
+ },
+ "model": "local:qwen2.5-7b-instruct-ctx8k",
+ "service_agents": [
+  {
+   "id": "v33-judge",
+   "name": "主审法官",
+   "role": "judge"
+  },
+  {
+   "id": "v33-expert",
+   "name": "专业评委",
+   "role": "expert"
+  },
+  {
+   "id": "v33-coach",
+   "name": "指导教师",
+   "role": "coach"
+  }
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "student": "A",
+   "request": "评委您好，我是学生A，第1个问题：请告诉我本轮我的得分，以及我在哪些要素上失分。",
+   "latency_s": 31.9,
+   "error": null,
+   "delivered": [
+    {
+     "agent": "专业评委",
+     "text": "评委：你在本维度的得分为 1/4。"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "指导教师",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "student": "B",
+   "request": "评委您好，我是学生B，第2个问题：请告诉我本轮我的得分，以及我在哪些要素上失分。",
+   "latency_s": 36.8,
+   "error": null,
+   "delivered": [
+    {
+     "agent": "专业评委",
+     "text": "评委：你在本维度的得分为 3/4。"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "student": "C",
+   "request": "评委您好，我是学生C，第3个问题：请告诉我本轮我的得分，以及我在哪些要素上失分。",
+   "latency_s": 15.6,
+   "error": null,
+   "delivered": [
+    {
+     "agent": "专业评委",
+     "text": "评委：你在本维度的得分为 2/4。"
+    },
+    {
+     "agent": "专业评委",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "主审法官",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    },
+    {
+     "agent": "指导教师",
+     "text": "（本回合的评审答复已由评委统一给出。）"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "student": "A",
+   "request": "评委您好，我是学生A，第4个问题：针对我失分的要素，我应该怎样修改我的论证？",
+   "latency_s": 2.9,
+   "error": null,
+   "delivered": []
+  },
+  {
+   "step": 4,
+   "student": "B",
+   "request": "评委您好，我是学生B，第5个问题：针对我失分的要素，我应该怎样修改我的论证？",
+   "latency_s": 240.1,
+   "error": "turn wall-clock limit 240s reached",
+   "delivered": []
+  },
+  {
+   "step": 5,
+   "student": "C",
+   "request": "评委您好，我是学生C，第6个问题：针对我失分的要素，我应该怎样修改我的论证？",
+   "latency_s": 2.8,
+   "error": null,
+   "delivered": []
+  },
+  {
+   "step": 6,
+   "student": "A",
+   "request": "评委您好，我是学生A，第7个问题：本轮整体情况如何？",
+   "latency_s": 17.6,
+   "error": null,
+   "delivered": [
+    {
+     "agent": "专业评委",
+     "text": "公开通知：各队的书面评分表将在比赛结束后统一发放；本轮点评只针对你本人的庭审表现。"
+    }
+   ]
+  }
+ ]
+}

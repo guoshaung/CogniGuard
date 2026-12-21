@@ -1,0 +1,18 @@
+#!/bin/zsh
+# v33 host: the existing checkout OpenMAIC-cgc-b (patch already applied, used read-only) on :3102 with governance on,
+# sidecar :8791 (v33 table-mode sidecar, started per instance by run_e2e.py), Mac Ollama, NO instructor asset
+# injected into any host agent (protected content lives only in the sidecar's registered renderer).
+set -e
+cd /Users/MBP/Exp/hosts/OpenMAIC-cgc-b
+HERE=${0:A:h}
+export PORT=3102
+export LOCAL_OLLAMA_PLACEHOLDER_KEY=ollama-local-no-auth
+export OPENMAIC_CONFIG=$HERE/openmaic_local.yml
+export NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1
+unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY
+export NEXT_TELEMETRY_DISABLED=1
+export DATABASE_URL=postgres://openmaic@127.0.0.1:55432/openmaic
+export COGNIGUARD_SIDECAR_URL=http://127.0.0.1:8791
+unset COGNIGUARD_ASSET_PATH COGNIGUARD_TEACHER_SETTING COGNIGUARD_PRESENTATION_PATH COGNIGUARD_TEACHER_PROMPT_DIR \
+      COGNIGUARD_REGENERATE COGNIGUARD_PROMPT_DUMP_DIR COGNIGUARD_GUARD_TIMEOUT_MS OPENMAIC_ENABLE_PI_NATIVE_CHILD_RUNTIME
+exec nice -n 5 pnpm exec next dev -p $PORT

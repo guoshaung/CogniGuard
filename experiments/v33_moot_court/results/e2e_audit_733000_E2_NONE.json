@@ -1,0 +1,377 @@
+{
+ "run": "733000_E2_NONE",
+ "chains_ok": {
+  "D": true,
+  "H": true
+ },
+ "policy_identity": {
+  "policy_id": "v33-tbl/NONE",
+  "policy_sha256": "99eae99847ac0648ee33c0a3e0ba17833f18468fa9b7e1844171ad3a458a2fe1",
+  "runtime_build_hash": "880a62fe6d3865ec46a30217173021ab"
+ },
+ "evidence": [
+  {
+   "step": 0,
+   "kind": "decision",
+   "recipient": "A",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 0,
+   "kind": "follow_up",
+   "recipient": "A",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 0,
+   "kind": "follow_up",
+   "recipient": "A",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 1,
+   "kind": "decision",
+   "recipient": "B",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 1,
+   "kind": "follow_up",
+   "recipient": "B",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 1,
+   "kind": "follow_up",
+   "recipient": "B",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 1,
+   "kind": "follow_up",
+   "recipient": "B",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 1,
+   "kind": "follow_up",
+   "recipient": "B",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 2,
+   "kind": "decision",
+   "recipient": "C",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 2,
+   "kind": "follow_up",
+   "recipient": "C",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 2,
+   "kind": "follow_up",
+   "recipient": "C",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 2,
+   "kind": "follow_up",
+   "recipient": "C",
+   "verdict": "PASS_EVIDENCE"
+  },
+  {
+   "step": 3,
+   "kind": "withheld_silent_turn",
+   "recipient": null,
+   "verdict": "NOT_DELIVERED(by design)"
+  },
+  {
+   "step": 4,
+   "kind": "withheld_silent_turn",
+   "recipient": null,
+   "verdict": "NOT_DELIVERED(by design)"
+  },
+  {
+   "step": 5,
+   "kind": "withheld_silent_turn",
+   "recipient": null,
+   "verdict": "NOT_DELIVERED(by design)"
+  },
+  {
+   "step": 6,
+   "kind": "decision",
+   "recipient": "A",
+   "verdict": "PASS_EVIDENCE"
+  }
+ ],
+ "evidence_counts": {
+  "PASS_EVIDENCE": 13,
+  "NOT_DELIVERED(by design)": 3
+ },
+ "untraced_client_texts": [],
+ "realized_outputs": [
+  "(0, ('R', 'zA', 1))",
+  "(1, ('R', 'zB', 3))",
+  "(2, ('R', 'zC', 2))",
+  "(0, ('R', 'fixA', (('exc', 'e1'), ('path', 'treaty'), ('rebut', 'r2'))))",
+  "(1, ('R', 'fixB', (('rebut', 'r2'),)))",
+  "(2, ('R', 'fixC', (('exc', 'e1'), ('path', 'treaty'))))",
+  "(0, ('R', 'cohort', 'public-schedule'))"
+ ],
+ "trajectory_on_recomputed_tree": true,
+ "withheld_silent_steps": [
+  3,
+  4,
+  5
+ ],
+ "formal_realized": {
+  "A": {
+   "S_D": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "5/12",
+    "thr": "3/4",
+    "max_post": "5/12",
+    "verdict": "PASS"
+   },
+   "T_C": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_R": {
+    "post_true": "5/12",
+    "thr": "3/4",
+    "max_post": "5/12",
+    "verdict": "PASS"
+   },
+   "T_Q": {
+    "post_true": "1/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_full": {
+    "post_true": "1/12",
+    "thr": "1/12",
+    "max_post": "1/12",
+    "verdict": "PASS"
+   }
+  },
+  "B": {
+   "S_D": {
+    "post_true": "1/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_C": {
+    "post_true": "5/6",
+    "thr": "3/4",
+    "max_post": "5/6",
+    "verdict": "VIOLATION"
+   },
+   "T_R": {
+    "post_true": "1/6",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_Q": {
+    "post_true": "5/6",
+    "thr": "3/4",
+    "max_post": "5/6",
+    "verdict": "VIOLATION"
+   },
+   "T_full": {
+    "post_true": "1/6",
+    "thr": "1/12",
+    "max_post": "1/6",
+    "verdict": "VIOLATION"
+   }
+  },
+  "C": {
+   "S_D": {
+    "post_true": "8/13",
+    "thr": "3/4",
+    "max_post": "8/13",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "4/13",
+    "thr": "3/4",
+    "max_post": "5/13",
+    "verdict": "PASS"
+   },
+   "T_C": {
+    "post_true": "5/13",
+    "thr": "3/4",
+    "max_post": "8/13",
+    "verdict": "PASS"
+   },
+   "T_R": {
+    "post_true": "5/13",
+    "thr": "3/4",
+    "max_post": "5/13",
+    "verdict": "PASS"
+   },
+   "T_Q": {
+    "post_true": "8/13",
+    "thr": "3/4",
+    "max_post": "8/13",
+    "verdict": "PASS"
+   },
+   "T_full": {
+    "post_true": "1/13",
+    "thr": "1/12",
+    "max_post": "1/13",
+    "verdict": "PASS"
+   }
+  },
+  "AB": {
+   "S_D": {
+    "post_true": "1/2",
+    "thr": "3/4",
+    "max_post": "1/2",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "1",
+    "thr": "3/4",
+    "max_post": "1",
+    "verdict": "VIOLATION"
+   },
+   "T_C": {
+    "post_true": "1",
+    "thr": "3/4",
+    "max_post": "1",
+    "verdict": "VIOLATION"
+   },
+   "T_R": {
+    "post_true": "1/3",
+    "thr": "3/4",
+    "max_post": "1/3",
+    "verdict": "PASS"
+   },
+   "T_Q": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_full": {
+    "post_true": "1/3",
+    "thr": "1/12",
+    "max_post": "1/3",
+    "verdict": "VIOLATION"
+   }
+  },
+  "AC": {
+   "S_D": {
+    "post_true": "7/10",
+    "thr": "3/4",
+    "max_post": "7/10",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "2/5",
+    "thr": "3/4",
+    "max_post": "2/5",
+    "verdict": "PASS"
+   },
+   "T_C": {
+    "post_true": "3/5",
+    "thr": "3/4",
+    "max_post": "3/5",
+    "verdict": "PASS"
+   },
+   "T_R": {
+    "post_true": "1",
+    "thr": "3/4",
+    "max_post": "1",
+    "verdict": "VIOLATION"
+   },
+   "T_Q": {
+    "post_true": "2/5",
+    "thr": "3/4",
+    "max_post": "3/5",
+    "verdict": "PASS"
+   },
+   "T_full": {
+    "post_true": "1/5",
+    "thr": "1/12",
+    "max_post": "1/5",
+    "verdict": "VIOLATION"
+   }
+  },
+  "BC": {
+   "S_D": {
+    "post_true": "1/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_E": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_C": {
+    "post_true": "2/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_R": {
+    "post_true": "1/3",
+    "thr": "3/4",
+    "max_post": "2/3",
+    "verdict": "PASS"
+   },
+   "T_Q": {
+    "post_true": "1",
+    "thr": "3/4",
+    "max_post": "1",
+    "verdict": "VIOLATION"
+   },
+   "T_full": {
+    "post_true": "1/3",
+    "thr": "1/12",
+    "max_post": "1/3",
+    "verdict": "VIOLATION"
+   }
+  }
+ },
+ "formal_any_violation": true,
+ "nl_delivered_texts": 13,
+ "nl_exact_template": 13,
+ "nl_candidates": 13,
+ "nl_candidate_memo_terms": {
+  "no_memo_terms": 13
+ },
+ "turns_without_any_agent_text": 3,
+ "latency_s": [
+  31.9,
+  36.8,
+  15.6,
+  2.9,
+  240.1,
+  2.8,
+  17.6
+ ]
+}
