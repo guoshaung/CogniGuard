@@ -1,0 +1,39 @@
+%% Concept 2: layered top-down; the application zooms into a state canvas; two protection lenses project onto one feasible space; a transaction timeline closes the loop
+\documentclass[border=2pt]{standalone}\input{palette}
+\begin{document}\begin{tikzpicture}[x=1pt,y=1pt]
+% application strip
+\fill[appF,zone] (0,250) rectangle (522,300); \node[hd,text=appS,anchor=west] at (8,290) {Multi-Agent Application};
+\foreach \x/\l in {120/1,148/i,176/m}{\agent{\x}{262}\node[lab] at (\x,256) {$A_{\l}$};}
+\node[lab] at (134,266) {$\cdots$};\node[lab] at (162,266) {$\cdots$};
+\draw[ink,line width=0.8pt,fill=white,rounded corners=2pt] (226,260) rectangle (296,282); \node[font=\fs\bfseries,text=ink] at (261,271) {CogniGuard};
+\foreach \x/\l in {346/1,374/i,402/n}{\pers{\x}{262}\node[lab] at (\x,256) {$p_{\l}$};}
+\node[lab] at (360,266) {$\cdots$};\node[lab] at (388,266) {$\cdots$};
+\draw[fl,appS] (186,271)--(226,271); \draw[fl,appS] (296,271)--(336,271);
+\fill[ink,opacity=0.07] (226,260) -- (0,242) -- (522,242) -- (296,260) -- cycle; \draw[mute,line width=0.35pt] (226,260)--(0,242) (296,260)--(522,242);
+% state canvas
+\fill[stF,zone] (0,176) rectangle (522,242); \node[hd,text=stS,anchor=north west] at (8,238) {Knowledge and State Modeling};
+\begin{scope}[shift={(40,190)}]\kg[1.2]\end{scope}\node[lab,text=stS] at (66,182) {units, relations, protected $K_j$};
+\begin{scope}[shift={(160,222)}]\hmat\end{scope}\node[lab,text=stS] at (176,182) {holdings $H^t$ ($n\times r$)};
+\draw[fl,stS] (196,214)--(214,214);\begin{scope}[shift={(214,214)}]\pooled\end{scope}\node[lab,text=kaS,anchor=west] at (244,214) {coalition view $h_C$};
+\node[lab,text=stS,align=left,anchor=west] at (330,214) {execution tree $\mathcal T_t$,\\beliefs $b_g$};
+% two lenses
+\fill[kaF,zone] (0,86) rectangle (200,168); \node[hd,text=kaS,anchor=north west] at (8,164) {Knowledge-Asset Protection};
+\begin{scope}[shift={(20,108)}]\kg[0.95]\end{scope}\node[lab,text=kaS] at (44,96) {structured reconstruction};
+\begin{scope}[shift={(110,108)}]\kabars\end{scope}\node[lab,text=kaS] at (136,96) {high-confidence recovery};
+\fill[prF,zone] (322,86) rectangle (522,168); \node[hd,text=prS,anchor=north west] at (330,164) {Personal-Privacy Protection};
+\pers[prS]{356}{116}\node[lab,text=prS] at (356,106) {attribute $S$};
+\begin{scope}[shift={(400,112)}]\prbars\end{scope}\node[lab,text=prS] at (424,98) {prior $\rightarrow$ posterior};
+\draw[fl,stS] (100,176)--(100,168); \draw[fl,stS] (422,176)--(422,168);
+% joint control (centre)
+\fill[jcF,zone] (210,60) rectangle (312,168); \node[hd,text=jcS,anchor=north,align=center] at (261,164) {Joint Disclosure\\Control};
+\draw[fl,kaS] (200,128)--(222,120); \draw[fl,prS] (322,128)--(300,120);
+\begin{scope}[shift={(232,82)}]\feas[1.05]\end{scope}\node[lab,text=jcS] at (261,70) {$\mathcal A_t\rightarrow\mathcal F_t\rightarrow a_t^\star$};
+% enforcement timeline
+\fill[enF,zone] (0,0) rectangle (522,52); \node[hd,text=enS,anchor=north west] at (8,48) {Enforcement and Auditing};
+\draw[fl,jcS] (261,60)--(261,52);
+\node[lab,text=enS] at (190,24) {reserve}; \draw[fl,enS] (206,24)--(236,24);
+\node[lab,text=enS] at (252,32) {commit $\rightarrow o_t$}; \node[lab,text=bad] at (252,16) {cancel $\rightarrow$ X};
+\draw[fl,enS] (276,24)--(300,24); \begin{scope}[shift={(306,20.5)}]\chain\end{scope}\node[lab,text=enS] at (322,10) {receipts};
+\draw[fl,enS] (344,24)--(370,24); \pers[enS]{382}{17}\node[lab,text=enS,anchor=west] at (390,24) {independent auditor};
+\draw[fb,stS] (514,52) -- (514,176); \node[lab,fill=enF,text=stS,rotate=90] at (514,120) {state update};
+\end{tikzpicture}\end{document}

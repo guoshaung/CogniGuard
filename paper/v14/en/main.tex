@@ -1,0 +1,42 @@
+%% CogniGuard v11 English manuscript (ESWA).
+%% Build: cd paper/v11/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% Red bracketed notes (\pend) mark items the authors must supply before submission.
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: A Framework for Jointly Protecting Knowledge Assets and Personal Privacy in Multi-Agent Applications}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author. Email: \textcolor{red}{[to be added]}}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+Multi-agent applications serve many users from a provider's knowledge and from personal information. The provider's knowledge is often valuable for its structure, such as the order, dependencies and combinations of the checks in a grading pipeline, which replies to different recipients can reveal in combination although none reveals it alone. Replies can also reveal personal attributes, and because every refusal or degraded answer issued to protect one target is an observation about the other, the two protections cannot be designed separately. We present CogniGuard, a framework that protects knowledge assets and privacy jointly. It registers knowledge assets as structures with rules and witnesses, tracks what every coalition of recipients has observed, derives reconstruction, recovery and attribute-inference constraints from this state, synthesises candidate replies under all constraints together, certifies each candidate on the channel that delivery executes, and delivers the most useful certified reply through an auditable transaction. This per-step certification keeps both protections within their bounds on every reachable history of the registered model. On two multi-agent text benchmarks, coalition-aware checking lowers cross-recipient reconstruction from 62.8\% to at most 1.4\% while retaining over 93\% of the facts that benign answers need. In an executable educational simulation, bounding recovery lowers the adversary's asset-guessing probability by 11.2 percentage points relative to a joint controller that only prevents exact reconstruction, at a cost of 4.6 points of information availability. On real student records, the privacy component reduces independent attackers' inference of course outcomes, and the deployable components run in three applications at millisecond cost.
+\end{abstract}
+
+\begin{keyword}
+Multi-agent applications \sep Knowledge asset protection \sep Personal privacy \sep Inference control \sep Disclosure control \sep Auditable delivery
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

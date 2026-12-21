@@ -1,0 +1,42 @@
+%% Concept 1: two protection lanes converging (left-to-right)
+\documentclass[border=2pt]{standalone}\input{palette}
+\begin{document}\begin{tikzpicture}[x=1pt,y=1pt]
+% application
+\fill[appF,zone] (0,0) rectangle (66,210); \node[hd,text=appS,align=center] at (33,200) {Multi-Agent\\Application};
+\foreach \x/\l in {12/1,33/i,54/m}{\agent{\x}{160}\node[lab] at (\x,154) {$A_{\l}$};}
+\foreach \x/\l in {12/1,33/i,54/n}{\pers{\x}{30}\node[lab] at (\x,24) {$p_{\l}$};}
+\draw[ink,line width=0.8pt,fill=white,rounded corners=2pt] (6,94) rectangle (60,114); \node[font=\fs\bfseries,text=ink] at (33,104) {CogniGuard};
+\draw[fl,appS] (33,148)--(33,114); \draw[fl,appS] (33,94)--(33,58);
+\fill[ink,opacity=0.07] (60,114) -- (74,210) -- (74,0) -- (60,94) -- cycle; \draw[mute,line width=0.35pt] (60,114)--(74,210) (60,94)--(74,0);
+% state
+\fill[stF,zone] (74,0) rectangle (170,210); \node[hd,text=stS,align=left,anchor=north west] at (80,206) {Knowledge and\\State Modeling};
+\begin{scope}[shift={(90,140)}]\kg[1.15]\end{scope}
+\node[lab,text=stS] at (122,128) {units, relations, protected $K_j$};
+\begin{scope}[shift={(100,104)}]\hmat\end{scope}
+\node[lab,text=stS] at (122,70) {holdings $H^t$ ($n\times r$)};
+\begin{scope}[shift={(100,52)}]\pooled\end{scope}\node[lab,anchor=west,text=kaS] at (130,52) {$h_C$};
+\node[lab,text=stS] at (122,40) {coalition view, beliefs $b_g$};
+% two lanes
+\fill[kaF,zone] (184,108) rectangle (316,210); \node[hd,text=kaS,anchor=north west] at (190,206) {Knowledge-Asset Protection};
+\begin{scope}[shift={(194,140)}]\kg[0.9]\end{scope}\node[lab,text=kaS,align=center] at (214,122) {structured\\reconstruction};
+\begin{scope}[shift={(256,138)}]\kabars\end{scope}\node[lab,text=kaS,align=center] at (280,122) {high-confidence\\recovery};
+\fill[prF,zone] (184,0) rectangle (316,100); \node[hd,text=prS,anchor=north west] at (190,96) {Personal-Privacy Protection};
+\pers[prS]{208}{46}\node[lab,text=prS] at (208,38) {attribute $S$};
+\begin{scope}[shift={(240,42)}]\prbars\end{scope}\node[lab,text=prS] at (262,30) {prior $\rightarrow$ posterior};
+\draw[fl,stS] (170,160)--(184,160); \draw[fl,stS] (170,50)--(184,50);
+% joint control
+\fill[jcF,zone] (330,0) rectangle (428,210); \node[hd,text=jcS,align=left,anchor=north west] at (336,206) {Joint Disclosure\\Control};
+\draw[fl,kaS] (316,160) to[out=0,in=150] (352,128); \draw[fl,prS] (316,50) to[out=0,in=210] (352,82);
+\begin{scope}[shift={(352,84)}]\feas[1.2]\end{scope}
+\node[lab,text=jcS,align=center] at (380,66) {feasible policies,\\exact certification};
+\node[lab,text=jcS] at (380,40) {$\mathcal A_t\rightarrow\mathcal F_t\rightarrow a_t^\star$};
+% enforcement
+\fill[enF,zone] (442,0) rectangle (522,210); \node[hd,text=enS,align=left,anchor=north west] at (448,206) {Enforcement\\and Auditing};
+\draw[fl,jcS] (428,105)--(442,105);
+\node[lab,text=enS] at (482,170) {reserve};\draw[fl,enS] (482,164)--(482,150);
+\draw[fl,enS] (482,150)--(462,130); \draw[fl,bad] (482,150)--(502,130);
+\node[lab,text=enS] at (462,124) {commit};\node[lab,text=bad] at (502,124) {cancel};
+\begin{scope}[shift={(463,90)}]\chain\end{scope}\node[lab,text=enS] at (482,82) {receipt chain};
+\pers[enS]{470}{40}\node[lab,text=enS,anchor=west] at (478,46) {auditor};
+\draw[fb,stS] (482,0) -- (482,-8) -- (122,-8) -- (122,0); \node[lab,fill=white,text=stS] at (300,-8) {executed channel updates the state};
+\end{tikzpicture}\end{document}
