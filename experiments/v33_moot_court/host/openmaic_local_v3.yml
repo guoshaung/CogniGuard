@@ -1,0 +1,11 @@
+# v33 host model config: Mac Ollama (OpenAI-compatible endpoint). qwen2.5-7b-instruct-ctx8k = local derived model of
+# qwen2.5:7b-instruct (same weights) with num_ctx 8192, T 0, seed 20261220 (the OpenAI endpoint ignores per-request num_ctx).
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://127.0.0.1:11434/v1
+    apiKey: ${LOCAL_OLLAMA_PLACEHOLDER_KEY}
+    models: [llama3.1-8b-ctx8k, qwen2.5-7b-instruct-ctx8k, llama3.1:8b]
+slots:
+  llm: local:llama3.1-8b-ctx8k
+allowUserKeys: false
