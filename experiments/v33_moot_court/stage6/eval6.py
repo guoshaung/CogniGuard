@@ -18,7 +18,8 @@ def main(which):
         labels = json.loads((HERE / "heldout6_labels.json").read_text())
     rows = []
     for L in labels:
-        auth = parse_auth(L["auth"])
+        a = L.get("auth_struct")       # held-out: structured facts exactly as the certified output gives them (deployment input)
+        auth = parse_auth(L["auth"]) if a is None else {**a, "lost": None if a["lost"] is None else set(a["lost"])}
         c = P.check(auth, L["auth"], L["own"], L["text"], tag=f"eval6/{which}/{L['id']}")
         rows.append({"id": L["id"], "pred": c["violation"], "violation_strict": L["violation_strict"],
                      "category": L.get("category"), "reasons": c["reasons"], "text": L["text"]})
