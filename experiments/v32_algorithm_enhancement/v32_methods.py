@@ -329,6 +329,27 @@ def avoidable(ctx, G, ti, cfg, best, st):
     return None
 
 
+def avoidable_at(ctx, G, ti, cfg, best, loss, st):
+    """(round 2) True if option best[1]'s certified LP polytope has a channel with utility >= best[3]*(1-loss)
+    that keeps every non-saturated (group, value) strictly below its cap (cap - 1e-6)."""
+    L = option_lp(ctx, G, ti, cfg, best[1])
+    caps = [(wy, Yv, cap) for wy, Yv, cap in CG.cap_constraints(ctx, L["groups"])
+            if sum(w for y, w in wy.items() if y in Yv) / sum(wy.values()) < cap]
+    outs = sorted({o for y in L["xs"] for o in L["allowed"][y]}, key=repr)
+    rows = []
+    for wy, Yv, cap in caps:
+        for o in outs:
+            row = {}
+            for y, w in wy.items():
+                j = L["idx"].get((y, o))
+                if j is not None:
+                    row[j] = w * ((1 if y in Yv else 0) - (cap - SAT_DELTA))
+            if row:
+                rows.append(row)
+    st["lp_decomp"] += 1
+    return _exact(L, best[3] * (1 - loss), [], rows) is not None
+
+
 def make_decomp_chooser(ctx, cfg, st, log):
     from fengine import ORDER
     okey = lambda it: (ORDER[it[0]], it[1])                                                 # noqa: E731
