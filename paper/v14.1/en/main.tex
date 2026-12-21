@@ -1,0 +1,42 @@
+%% CogniGuard v14.1 English manuscript (ESWA), translated from cn/. Build: cd paper/v14.1/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\raggedbottom
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: A Joint Protection Framework for Knowledge Assets and Personal Privacy in Multi-Agent Applications}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author.}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+Multi-agent systems are widely used in education, healthcare and enterprise services. These applications rely on an organisation's domain knowledge and on users' personal data to provide their services, and they therefore face two kinds of risk, the leakage of knowledge assets and the leakage of personal privacy: users who accumulate and exchange the replies they receive over several rounds may recover a protected knowledge structure or infer an undisclosed attribute of another person. Existing content inspection, access control and inference control methods mostly address one of the two risks, or take a single reply or a single recipient as the unit of judgement. This paper proposes CogniGuard, a joint protection framework for knowledge assets and personal privacy in multi-agent applications. The framework represents the observations accumulated by a coalition of recipients as an observation channel, through which the content of the replies and the information carried by degradation and refusal all enter the inference about knowledge and personal attributes. On this model, CogniGuard synthesises a randomised disclosure policy directly in the feasible region determined by both kinds of protection constraint, certifies exactly the channel that recipients finally observe, and keeps actual execution consistent with certification through transactional delivery and independent audit. The theoretical analysis shows that step-wise certification implies dual safety over the whole interaction history; when assets are registered as value atoms and the executed channel coincides with the candidate channel, for the same information set and the same answer option the immediate expected utility of joint synthesis is no lower than that of designing the two protections separately and certifying them together. In a controlled dual-objective experiment, compared with a joint controller that only prevents the knowledge from being uniquely determined, CogniGuard lowers the probability that an observer guesses the value of the protected knowledge by 11.2 percentage points, and the accuracy of requesters' judgements about their own results falls by 4.6 percentage points. On the public student-record dataset OULAD, the privacy component reduces an independent attacker's inference gain on the course outcome from 0.193 to 0.137 (in AUROC) and retains 77\% of the service prediction gain. In three open-source multi-agent applications, the cross-recipient ledger check reduces the detected compositional leakage, and some replies that would otherwise have been available are refused as a result. The experiments also show that single-side protection changes the other kind of risk and that an in-model posterior bound is not the same as protection on the real distribution.
+\end{abstract}
+
+\begin{keyword}
+Multi-agent applications \sep Knowledge asset protection \sep Personal privacy \sep Inference control \sep Disclosure policy synthesis \sep Auditable enforcement
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+%% Declarations are not typeset in the advisor review copy; drafts remain in backmatter.tex.
+%\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

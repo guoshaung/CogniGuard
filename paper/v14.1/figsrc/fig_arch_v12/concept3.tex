@@ -1,0 +1,39 @@
+%% Concept 3: hub; the joint control is a central disc; the two protection objectives wrap around it as wings; state on the left, enforcement as a ring segment on the right, feedback as an outer arc
+\documentclass[border=2pt]{standalone}\input{palette}
+\begin{document}\begin{tikzpicture}[x=1pt,y=1pt]
+% application
+\fill[appF,zone] (0,0) rectangle (70,220); \node[hd,text=appS,align=center] at (35,208) {Multi-Agent\\Application};
+\foreach \x/\l in {14/1,35/i,56/m}{\agent{\x}{168}\node[lab] at (\x,162) {$A_{\l}$};}
+\foreach \x/\l in {14/1,35/i,56/n}{\pers{\x}{34}\node[lab] at (\x,28) {$p_{\l}$};}
+\draw[ink,line width=0.8pt,fill=white,rounded corners=2pt] (6,100) rectangle (64,120); \node[font=\fs\bfseries,text=ink] at (35,110) {CogniGuard};
+\draw[fl,appS] (35,156)--(35,120); \draw[fl,appS] (35,100)--(35,62);
+\fill[ink,opacity=0.07] (64,120) -- (80,220) -- (80,0) -- (64,100) -- cycle; \draw[mute,line width=0.35pt] (64,120)--(80,220) (64,100)--(80,0);
+% state column
+\fill[stF,zone] (80,0) rectangle (168,220); \node[hd,text=stS,align=left,anchor=north west] at (86,216) {Knowledge and\\State Modeling};
+\begin{scope}[shift={(96,150)}]\kg[1.05]\end{scope}
+\begin{scope}[shift={(104,112)}]\hmat\end{scope}
+\begin{scope}[shift={(104,62)}]\pooled\end{scope}\node[lab,anchor=west,text=kaS] at (134,62) {$h_C$};
+\node[lab,text=stS,align=center] at (124,36) {holdings $H^t$, coalition\\views, beliefs $b_g$};
+% wings and hub
+\fill[kaF] (300,110) ++(180:96) arc[start angle=180,end angle=0,radius=96] -- cycle;
+\fill[prF] (300,110) ++(180:96) arc[start angle=180,end angle=360,radius=96] -- cycle;
+\node[hd,text=kaS] at (300,196) {Knowledge-Asset Protection}; \node[hd,text=prS] at (300,24) {Personal-Privacy Protection};
+\begin{scope}[shift={(218,150)}]\kg[0.85]\end{scope}\node[lab,text=kaS] at (236,140) {reconstruction};
+\begin{scope}[shift={(338,152)}]\kabars\end{scope}\node[lab,text=kaS] at (360,142) {recovery cap};
+\pers[prS]{232}{50}\node[lab,text=prS] at (232,42) {attribute $S$};
+\begin{scope}[shift={(336,50)}]\prbars\end{scope}\node[lab,text=prS] at (356,40) {posterior bound};
+\fill[jcF] (300,110) circle (50); \draw[jcS,line width=0.7pt] (300,110) circle (50);
+\node[hd,text=jcS,align=center] at (300,146) {Joint Disclosure\\Control};
+\begin{scope}[shift={(276,86)}]\feas[0.95]\end{scope}\node[lab,text=jcS] at (300,76) {$\mathcal A_t\rightarrow\mathcal F_t\rightarrow a_t^\star$};
+\draw[fl,kaS] (250,154)--(263,143); \draw[fl,prS] (250,66)--(263,77);
+\draw[fl,stS] (168,150)--(206,150); \draw[fl,stS] (168,70)--(206,70);
+% enforcement
+\fill[enF,zone] (412,0) rectangle (522,220); \node[hd,text=enS,align=left,anchor=north west] at (418,216) {Enforcement\\and Auditing};
+\draw[fl,jcS] (350,110)--(412,110);
+\node[lab,text=enS] at (466,170) {reserve};\draw[fl,enS] (466,164)--(466,150);
+\draw[fl,enS] (466,150)--(446,130); \draw[fl,bad] (466,150)--(486,130);
+\node[lab,text=enS] at (446,124) {commit};\node[lab,text=bad] at (486,124) {cancel};
+\begin{scope}[shift={(447,92)}]\chain\end{scope}\node[lab,text=enS] at (466,84) {receipt chain};
+\pers[enS]{452}{40}\node[lab,text=enS,anchor=west] at (460,46) {auditor};
+\draw[fb,stS] (466,0) -- (466,-8) -- (124,-8) -- (124,0); \node[lab,fill=white,text=stS] at (300,-8) {executed channel updates the state};
+\end{tikzpicture}\end{document}

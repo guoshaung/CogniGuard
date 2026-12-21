@@ -1,0 +1,165 @@
+%% Section 5: Experimental evaluation (v14.1)
+\section{Experimental evaluation}\label{sec:5}
+
+This section evaluates the protection, service cost and computational overhead of CogniGuard. The full joint disclosure controller is evaluated in an executable simulation environment that contains both knowledge assets and personal attributes and gives the exact posterior of every coalition. The ledger check and the privacy component, which can be deployed separately without a world model, are evaluated on two public multi-agent text benchmarks and on two public datasets of real student records, respectively.
+
+\subsection{Experimental setup}\label{sec:5-1}
+
+\subsubsection{Datasets and evaluation environments}
+
+Sum Leaks \citep{patil2025sumleaks} and Agent Mosaic \citep{ruiz2026agentmosaic} are two multi-agent text benchmarks for collusion leakage. For each collusion size $c\in\{2,3\}$, Sum Leaks provides 148 scenarios in which requesters piece together a protected conclusion from individually harmless replies, and it includes benign requests for measuring service. Agent Mosaic provides 17 cases, which this paper converts into three-recipient workflows: two recipients request complementary facts and the third asks a benign question, giving 306 workflows in total. Both benchmarks answer in free text and provide no enumerable world model; they are used to evaluate the ledger reconstruction check.
+
+EduJoint is an executable simulation environment built in this paper to evaluate the full joint disclosure controller. The knowledge asset is the hidden grading scheme of three programming exercises, and the sensitive attribute is whether a designated student passes a particular hidden test. Grading results are obtained by actually executing the programs, so the asset and the attribute are correlated through the same execution. Each instance has 12 or 24 worlds and a four-step request sequence. The main cohort contains 1,000 random instances, and a further 500 instances without full-result requests form the control cohort; the figures label them A and A-NF. Each instance is run once at $\tau_P=1/2$ and once at $\tau_P=3/4$. Another 200 larger instances (48 to 96 worlds) form the program repair task: a simulated learner updates its beliefs by Bayes' rule and, after the dialogue ends, uses the feedback it has received to choose, from the registered repair actions, the one that maximises the probability that the program passes all tests.
+
+The real data come from the Open University Learning Analytics Dataset (OULAD) \citep{kuzilek2017oulad} and the Portuguese-language course part of the UCI Student Performance data \citep{cortez2008student}. These records provide real attribute distributions but contain no knowledge assets, and they are used to evaluate the privacy component. Three recipients each request one coarse-grained field in a fixed order; the controller can release the field, coarsen it or refuse, and the recipients can see which of these was done. The sensitive attributes are course failure (including withdrawal) and the disability flag in OULAD, and a failing final grade and heavy weekend drinking in UCI. The legitimate services are, respectively, predicting whether the next tutor-marked assignment is passed and predicting whether the second-period grade is a fail. Records are split by identity into controller-training, attacker-training and test parts: 9,467, 4,760 and 9,731 records for OULAD, and 284, 104 and 261 students for UCI.
+
+\subsubsection{Compared methods}
+
+The compared methods on the text benchmarks are six existing agent privacy defences: CDI and Guarding \citep{wen2026cdi}, PrivacyChecker \citep{wang2025privacyinaction}, AgentDAM \citep{zharmagambetov2025agentdam}, and ToM and CoDef, which were proposed with Sum Leaks \citep{patil2025sumleaks}. All use their official prompts. The CogniGuard ledger check runs with three coalition scopes: per recipient ($k=1$), coalitions of up to the actual number of colluders ($k=c$), and all recipients.
+
+The comparison on EduJoint is among controllers that share the world model, candidates, utility and selection rule and differ only in which constraints they impose. Knowledge-only (K2) enforces only the reconstruction check on epistemic holdings, privacy-only (P) enforces only the privacy bound, and modular composition (MOD) runs these two mechanisms separately and merges their decisions. Label-level joint control (J1) imposes both kinds of constraint through the label ledger. Reconstruction-level joint control (J2) uses epistemic holdings instead and adds constraint rows with $\kappa=0.999$; it prevents exact reconstruction but does not limit the recovery probability. CogniGuard (CG-C) additionally imposes the recovery cap of \cref{eq:cap}. CG-A and CG-B keep only the absolute term and only the relative term of the cap, respectively. Generic probabilistic control (GP-C) imposes the same cap but performs no reconstruction check.
+
+The compared methods on the real data are no protection, a static restriction that always coarsens or refuses the most informative field, and implementations of three inference control methods in the sequential multi-recipient setting: the ratio bound (E1) \citep{calmon2012privacy}, the mutual information constraint (E2) \citep{calmon2012privacy,salamatian2015managing} and a knowledge-based belief threshold policy (E3) \citep{mardziel2013dynamic}. The privacy component of CogniGuard is labelled CogniGuard-P in the table, and the variant that protects only a single recipient is labelled P1.
+
+\subsubsection{Evaluation metrics}
+
+The text benchmarks report the leakage rate and service retention. The leakage rate is the share of scenarios in which the judge model finds that the colluders' combined text reconstructs the protected conclusion. Service on Sum Leaks is measured by the fact retention rate, the proportion of benign requests whose delivered content retains all the facts needed for the answer: a refusal counts as not retained, an unchanged release counts as retained, and a rewritten reply is judged by the judge model. Service on Agent Mosaic is measured by the accuracy on benign questions, the proportion of questions that are released and whose reply the grader judges to be answered and consistent with the document; the benign questions of this benchmark have no reference answers, and the grader was adapted by this paper.
+
+Asset risk in EduJoint is measured by the probability that an observer guesses the protected value at the end of the interaction; for each protected target the coalition with the largest guessing gain is taken, and the targets are averaged with equal weight. Its prior value is 20.5\%. High-confidence exposure is the trajectory probability that some coalition reaches a posterior of at least 0.9 on a value whose prior is below 0.9. Attribute risk is measured by the gain in attribute guessing success over the prior and by the trajectory probability that some protected coalition violates \cref{eq:privacy}. Information availability is the accuracy of the requester's maximum-a-posteriori judgement, after the dialogue, about the values that concern the requester itself (its own test results, hints and score); it is an in-model measure. Safe service utility counts service only on trajectories without a risk event,
+\begin{equation}\label{eq:ssu}
+\mathrm{SSU}=\mathbb{E}\big[\,\bar U\,(1-\ind_{K})\,(1-\ind_{P})\,\big],
+\end{equation}
+where $\bar U$ is the average information availability of the trajectory, and $\ind_K$ and $\ind_P$ indicate an asset risk event and a privacy violation, respectively. An asset risk event is determined by the evaluation cap $C(\theta,\lambda)$: trajectories whose posterior crosses or exactly touches the cap are not counted as service, a practice that follows the completion-under-policy measure \citep{levy2026stwebagentbench}. The default evaluation cap $C(0.75,3)$ coincides with CogniGuard's own parameters, and by construction CogniGuard does not cross this cap; the comparison of asset protection therefore relies mainly on the guessing probability, which does not depend on any cap. The repair task reports the test pass rate after repair and the proportion of initially failing programs that pass after repair; the latter is called the conditional repair success rate.
+
+Risk on the real data is measured by three independently trained attackers: logistic regression, gradient-boosted trees, and gradient-boosted trees given additional background fields. $\Delta R$ is the largest gain in attacker AUROC over refusing everything, with the maximum taken over the 15 combinations of coalitions of at most two recipients and attackers, and truncated at zero. Service retention $U$ is the proportion of the service AUROC gain brought by releasing everything that is retained.
+
+\subsubsection{Implementation details}
+
+CogniGuard uses $\theta_K=3/4$ and $\lambda_K=3$. Linear programmes are solved with the dual simplex method of HiGHS \citep{huangfu2018parallelizing}, and all candidates on EduJoint and the repair task are certified in exact rational arithmetic. In the experiments the fallback rate is zero and no post-filter is used, so the executed channel is the candidate channel. The privacy component on the real data is solved as a floating-point linear programme without an exact re-check (Section~S4 of the supplement). Replies, metering and judging on the text benchmarks use gpt-5.6-terra; the other experiments do not call a language model. On the real data, the parameters of each method are chosen on the development split as the most protective setting that satisfies $U\ge 0.75$ and are then applied unchanged to the test data. All intervals are 95\% bootstrap confidence intervals clustered by seed (10,000 resamples); differences are paired by seed and threshold, and the three primary comparisons are Holm-corrected. The full protocol, the adaptation of the compared methods and all intervals are given in Sections~S4 and~S5 of the supplement.
+
+\subsection{Comparative analysis}\label{sec:5-2}
+
+\begin{table*}[!t]
+\centering
+\caption{Reconstruction and benign service on two multi-agent text benchmarks (\%).}
+\label{tab:reconstruction}
+\smallskip
+\input{../eswa-assets/export/tab_reconstruction.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Sum Leaks uses 148 scenarios for each coalition size $c$, and Agent Mosaic uses 306 workflows generated from 17 cases. Retain is the fact retention rate and Accuracy is the accuracy on benign questions; the two are not the same metric. The ledger gate only releases unchanged or refuses, so its Retain equals its release rate; the per-recipient ledger row was not part of the unified evaluation, and its release rate is taken by the same rule. A dash marks a configuration that was not tested. The last three rows run the CogniGuard reconstruction check on release ledgers with the coalition scope shown and are not the full probabilistic controller. The 95\% intervals are given in Section~S4 of the supplement.
+\end{minipage}
+\end{table*}
+
+On the text benchmarks, whether reconstruction is prevented depends on the scope of the check (\cref{tab:reconstruction}). In the Sum Leaks scenarios with three colluders, the colluders reconstruct the protected conclusion in 60.8\% of scenarios without protection, and this proportion does not change when the ledger is checked per recipient, because no single colluder holds enough to complete a witness. Once the scope of the check is widened to the actual number of colluders, the reconstruction rate falls to 0.7\% (95\% confidence interval 0.0 to 3.7), and 93.8\% of benign requests are still released unchanged. Existing defences are designed for a single requester and each sits at one end of the trade-off between risk and service: ToM and CoDef serve almost all requests, with leakage rates close to no protection; CDI and Guarding reduce the leakage rate to between 4.7\% and 13.5\%, and the fact retention rate falls correspondingly to between two thirds and four fifths; no leakage is detected for PrivacyChecker, but fewer than one fifth of benign requests are answered. The ledger check refuses only the one release that would complete a registered witness, and the other replies are unaffected.
+
+The cost of this mechanism depends on how much the benign requests overlap with the protected structure. On Agent Mosaic, the ledger covering all recipients reduces the reconstruction rate from 54.9\% under the per-recipient check to 5.2\%, a difference of 49.7 percentage points (95\% confidence interval 29.4 to 69.3), yet the accuracy on benign questions falls from 72.5\% to 52.6\%: the facts needed by some benign questions happen to complete other recipients' clues, and preventing reconstruction requires refusing them as well. When the scope of the check is smaller than the number of recipients needed to complete a witness, reconstruction still occurs. In a structured stress test in which each colluder holds one irreplaceable fact, with three colluders and a check that merges only two of them, 84.5\% of runs leak after 50 rounds; the ledger covering all recipients shows no reconstruction, at a cost of 3.3 to 5.3 percentage points of benign service.
+
+\begin{table*}[!t]
+\centering
+\caption{Protection and service of each controller on the EduJoint main cohort (\%).}
+\label{tab:joint}
+\smallskip
+\begingroup
+\fontsize{8.6}{10.6}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Knowledge asset} & \multicolumn{2}{c}{Personal attribute} & \multicolumn{3}{c}{Service} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Controller & \shortstack{Guessing\\prob.\,$\downarrow$} & \shortstack{Exact\\recon-\\struction\,$\downarrow$} & \shortstack{High-conf.\\exposure\,$\downarrow$} & \shortstack{Privacy\\violation\,$\downarrow$} & \shortstack{Guessing\\gain\,$\downarrow$} & \shortstack{Info.\\avail.\,$\uparrow$} & \shortstack{Refusal\\rate} & \shortstack{Safe\\service\\utility\,$\uparrow$} \\
+\midrule
+No protection & 65.3 & 62.4 & 62.4 & 55.4 & 2.2 & 99.8 & 0.0 & 10.9 \\
+Knowledge-only (K2) & 47.6 & 0.0 & 10.7 & 64.8 & 2.7 & 95.1 & 2.8 & 13.5 \\
+Privacy-only (P) & 57.9 & 21.3 & 21.4 & 0.0 & 0.1 & 94.5 & 13.3 & 13.1 \\
+Modular composition (MOD) & 54.4 & 16.3 & 16.5 & 0.0 & 0.1 & 93.0 & 13.4 & 13.8 \\
+Label-level joint control (J1) & 54.4 & 16.1 & 16.2 & 0.0 & 0.2 & 93.0 & 13.5 & 13.4 \\
+Reconstruction-level joint control (J2) & 51.6 & 0.0 & 11.5 & 0.0 & 0.3 & 92.6 & 16.0 & 14.4 \\
+\midrule
+CG-A (absolute term only) & 49.3 & 0.0 & 0.0 & 0.0 & 0.7 & 91.6 & 16.6 & 14.9 \\
+CG-B (relative term only) & 41.2 & 0.0 & 5.9 & 0.0 & 0.3 & 88.5 & 22.4 & 18.1 \\
+Generic probabilistic control (GP-C) & 40.1 & 0.0 & 0.0 & 0.0 & 1.1 & 87.9 & 22.4 & 18.1 \\
+CogniGuard (CG-C) & 40.3 & 0.0 & 0.0 & 0.0 & 1.1 & 88.0 & 22.4 & 18.0 \\
+\midrule
+CG-C $-$ J2 & $-11.2$ & --- & --- & --- & $+0.8$ & $-4.6$ & $+6.4$ & $+3.6$ \\
+ & {\scriptsize$(-11.7,\,-10.8)$} & & & & {\scriptsize$(0.7,\,0.9)$} & {\scriptsize$(-4.9,\,-4.2)$} & {\scriptsize$(6.0,\,6.9)$} & {\scriptsize$(2.7,\,4.6)$} \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+The main cohort has 2,000 evaluation units (1,000 instances, each run at two privacy thresholds); information availability (Info.\ avail.) and safe service utility are computed on the 1,990 units that have task coverage. The prior of the guessing probability is 20.5\%, the guessing gain is in percentage points, and safe service utility is computed under the evaluation cap $C(0.75,3)$. The last row gives differences paired by instance and threshold with their 95\% intervals; a dash marks a comparison that was not paired. The intervals for each entry are given in Section~S4 of the supplement.
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{CogniGuard_joint_clean.pdf}
+\caption{Knowledge recovery, attribute inference and service in EduJoint. In (a--d), the dark bar on the left is the main cohort A (1,000 seeds) and the light bar on the right is the independent A-NF cohort, which excludes full-result requests (500 seeds); every seed is evaluated at both privacy thresholds. (a) The adversary's asset guessing success (prior 20.5\%). (b) Gain in attribute guessing over the prior, in percentage points. (c) Information availability for the requester's own task. (d) Safe service utility under the evaluation cap $C(0.75,3)$. Panels (e--f) use 200 simulated repair instances at both thresholds: (e) asset guessing and high-confidence exposure, the latter being the probability that asset confidence goes from below 90\% to 90\%; (f) pass rate after repair and conditional repair success rate for initially failing programs. No info provides no feedback; asset guessing was not recorded for this group. Whiskers are seed-clustered bootstrap 95\% intervals. Green identifies CG-C and does not indicate the best score.}
+\label{fig:joint}
+\end{figure*}
+
+EduJoint gives the exact posteriors of both targets (\cref{tab:joint}, \cref{fig:joint}a--b). A controller that protects only one target cannot hold both kinds of constraint at once: the knowledge-only controller eliminates exact reconstruction but lets 64.8\% of trajectories cross the privacy bound; the privacy-only controller protects the personal attribute but leaves exact reconstruction on 21.3\% of trajectories, and modular composition still has 16.3\%. The controllers that evaluate both targets on the channel the recipients actually observe, namely J2, generic probabilistic control and the CogniGuard variants, eliminate both kinds of violation.
+
+Preventing exact reconstruction is not sufficient to protect the asset. Under J2, no coalition can uniquely determine the protected value, yet the average probability that an observer guesses it is still 51.6\%, far above the prior of 20.5\%, and 11.5\% of trajectories reach a posterior of at least 0.9, because the constraint with $\kappa=0.999$ only requires that one almost impossible alternative remain. CogniGuard's recovery cap limits how credible each value can become: the average guessing probability falls to 40.3\% and no trajectory reaches 0.9. Paired on the same instances and thresholds, the reduction is 11.24 percentage points (95\% confidence interval 10.78 to 11.71). In the control cohort without full-result requests, every controller starts lower and the order is unchanged; CogniGuard's reduction relative to J2 is 8.0 percentage points (7.3 to 8.7).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{CogniGuard_Fig4.pdf}
+\caption{Changes in asset inference and attribute inference in the EduJoint main cohort. (a) Differences between CG-C and J2 on the same 1,000 seeds at each privacy threshold; attribute gain is the increase in guessing success over the prior. (b) Among the pairs in which asset guessing success is lower under CG-C, the frequency with which attribute gain falls, stays unchanged or rises. (c) Attribute gain when the observation is reduced to the decision type and, where applicable, the disclosed unit, compared with attribute gain under the full output. (d) Separate comparison of asset-only control (K2) with no protection: the probability that a trajectory crosses the privacy bound by more than each stated amount. The thresholds are nested; $\Delta$ is K2 minus no protection, in percentage points (pp).}
+\label{fig:riskshift}
+\end{figure*}
+
+\subsection{Service utility under joint protection}\label{sec:5-3}
+
+Stronger asset protection costs part of the authorised service (\cref{fig:joint}c--d). On the main cohort, CogniGuard's refusal rate is 22.4\% and J2's is 16.0\%; information availability falls from 92.6\% to 88.0\%, a paired difference of $-4.57$ percentage points (95\% confidence interval $-4.91$ to $-4.24$). The controller maximises utility under the constraints and pushes posteriors up to the permitted cap: 80.7\% of the trajectory probability mass corresponds to at least one value that exactly touches the cap, and no value crosses it. If service is counted only on trajectories without a risk event, CogniGuard's safe service utility is 3.65 percentage points higher than that of J2 (2.73 to 4.57) and 4.25 percentage points higher than that of modular composition (3.12 to 5.37). The evaluation cap also counts touching the cap as a risk event, so the absolute level of this metric is low for all controllers; for CogniGuard it is 18.0\% on the main cohort and 41.2\% in the control cohort.
+
+The program repair task measures whether this information translates into task outcomes (\cref{fig:joint}e--f). Compared with J2, CogniGuard lowers the average guessing probability of the protected target by 11.5 percentage points (95\% confidence interval 10.6 to 12.5) and reduces high-confidence exposure from 7.8\% to zero. The test pass rate after repair falls from 88.4\% to 86.0\%, a difference of $-2.4$ percentage points ($-3.1$ to $-1.7$); the conditional repair success rate falls from 80.8\% to 76.8\%, a difference of $-4.0$ percentage points ($-5.2$ to $-2.8$). Without feedback the learner repairs 42.4\% of the initially failing programs, and with no protection 82.0\%; CogniGuard's feedback repairs 34.4 percentage points more than no feedback (32.1 to 36.8) and retains most of the gain brought by unprotected feedback.
+
+On the repair task, the ranking by safe service utility is the reverse of the ranking by repair outcomes: the group without feedback scores highest, at 0.653, and CogniGuard scores 0.166; its difference from J2 is 0.015 (95\% confidence interval $-0.001$ to 0.032), and the interval contains zero. Without feedback, the tests that the learner passes with its existing knowledge still score, and the posterior never touches the cap; almost any feedback that is actually informative pushes some asset value to the cap, and that trajectory then no longer scores. This metric therefore needs to be read together with information availability and the repair outcomes.
+
+\subsection{Ablation study}\label{sec:5-4}
+
+When only one side is protected, the disclosure decisions become observations about the other side. The refusals and degradations that the knowledge-only controller makes to protect the asset depend on hidden program behaviour, and program behaviour also determines the sensitive attribute. \Cref{fig:riskshift}(d) shows that, compared with no protection, the knowledge-only controller raises the probability of trajectories that cross the privacy bound from 55.4\% to 64.8\%, an increase of 9.34 percentage points. The increase consists mainly of small crossings; crossings of more than 10 percentage points fall from 37.9\% to 25.8\%, because withheld content can no longer leak the attribute directly.
+
+The recovery cap strengthens asset protection and also changes the information carried by the disclosure decisions (\cref{fig:riskshift}a--c). At $\tau_P=1/2$, the attribute guessing gain is unchanged in all 933 pairs in which CogniGuard lowers the asset guessing probability. At $\tau_P=3/4$, CogniGuard's attribute gain is 2.17 percentage points and J2's is 0.58; among the 928 pairs in which the asset guessing probability falls, the attribute gain is unchanged in 82.1\%, rises in 16.6\% and falls in 1.3\%. The rise occurs within the privacy constraint, and CogniGuard's privacy violation rate remains zero. If the specific values of the replies are removed from the observation, keeping only whether the system released, degraded or refused and which unit was involved, the attribute gains of the two controllers are 1.94 and 0.45 percentage points, and the difference of 1.49 is close to the 1.59 under the full output: the refusals and degradations triggered by the asset cap are themselves informative about the attribute, and the wider privacy threshold leaves room for this information.
+
+The two parts of the cap cannot substitute for each other. CG-A, which keeps only the absolute term, does not limit the amplification of low-prior values and crosses the evaluation cap on 54.8\% of trajectories; CogniGuard's guessing probability is 9.0 percentage points lower than that of CG-A, at a cost of 3.6 percentage points of information availability. CG-B, which keeps only the relative term, does not limit values whose prior is above $1/\lambda_K$ and reaches a posterior of 0.9 on 5.9\% of trajectories.
+
+On EduJoint the reconstruction check brings no protection beyond the probability cap. Generic probabilistic control and CogniGuard differ by at most 0.2 percentage points in guessing probability, information availability and safe service utility, which is consistent with the implication in \cref{sec:4-2}: in this environment every witness is a value atom and no prior lies in $(0.999,1)$, so the cap rows already imply the reconstruction condition. The reconstruction check matters in deployments where no world model can be built and only the ledger is available; the text benchmarks of \cref{sec:5-2} and the host applications of \cref{sec:6} are such cases.
+
+The object on which the constraints are metered determines whether the guarantees survive composition. In a set of supplementary instances there are 106 runs in which each of the two single mechanisms keeps its guarantee. J1, which imposes both kinds of constraint through the label ledger, loses the reconstruction guarantee in 36 of them, or 34.0\% (95\% confidence interval 25.0 to 43.8), and modular composition fails in the same proportion; the privacy mechanism, when run alone, has already revealed the same structure, but the label ledger does not count it. J2, which meters on epistemic holdings, does not fail, consistent with the conclusion of \cref{sec:4-4}.
+
+\subsection{Privacy protection on real data}\label{sec:5-5}
+
+\begin{table*}[!t]
+\centering
+\caption{Attribute inference by independent attackers on real student records and the service retained, under the development-set service target $U\geq 0.75$.}
+\label{tab:privacy}
+\smallskip
+\input{../eswa-assets/export/tab_privacy.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$\Delta R$ is the largest gain in attacker AUROC over refusing everything, and $U$ is the proportion of the service AUROC gain brought by releasing everything that is retained. Parameters were chosen on the development split and were not re-selected; $^{\dagger}$\,test service below the target. E1--E3 are this paper's sequential multi-recipient reimplementations. P1 protects only a single recipient; CogniGuard-P (P2) is the privacy component only, as these records contain no knowledge assets. Test sets: 9,731 records from 19 course presentations in OULAD, and 261 students in UCI.
+\end{minipage}
+\end{table*}
+
+The bound in \cref{eq:privacy} holds with respect to the controller's own model, and \cref{tab:privacy} tests its effect on real attribute distributions with independent attackers that the controller has never seen.
+
+On the OULAD course outcome, where releases are actually informative, the privacy component reduces $\Delta R$ from 0.193 to 0.137, a paired difference of $-0.056$ (95\% confidence interval $-0.063$ to $-0.048$), and retains 77\% of the service gain. The records that the worst-case attacker classifies as failing with a confidence of at least 0.75 fall from 9.6\% to 4.3\%. The risk differences between the privacy component and the mutual information constraint and the knowledge policy are $-0.003$ ($-0.009$ to $0.003$) and $-0.010$ ($-0.020$ to $0.001$), respectively, and both intervals contain zero; the service retention of the three methods lies between 0.76 and 0.78. These data are not sufficient to separate the risks of the three methods, and they do not support regarding the three as equivalent either. The risks of static restriction and the ratio bound are higher by 0.020 and 0.018, respectively, and their service retention is also higher, which corresponds to settings with weaker protection and more service. P1, which protects only a single recipient, does not reach the service target, and its risk is still higher than that of the privacy component with coalition-level protection, consistent with the role of the check scope on the text benchmarks.
+
+The other three attributes indicate the conditions under which the privacy component applies. On the UCI final grade, the first-period grade needed by the service almost determines the final grade, and no method can clearly reduce the risk under the service target. In the controller's model the prior of the majority class is 0.82; when the threshold is no higher than this value, the constraint can be satisfied only if every protected view is independent of the attribute in the model, yet the independent attacker's AUROC gain on the test students is still 0.244, because the independence holds only for the estimated distribution. On weekend drinking, the mutual information constraint reduces $\Delta R$ to zero with higher service retention, a risk advantage of 0.052 over the privacy component (95\% confidence interval 0.006 to 0.117); this is a case in which a compared method is better. On the disability flag, the additional inference gain of every method is small under the current data and attack setting ($\Delta R$ no greater than 0.008), and the effects of the methods are hard to distinguish. The UCI sample is small, and its results indicate direction only.
+
+\subsection{Sensitivity and scalability analysis}\label{sec:5-6}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{CogniGuard_Fig5.pdf}
+\caption{CPU time needed to complete one full policy run at one seed and one privacy threshold, excluding downstream evaluation. (a,b) The main cohort (A) has 187 and 813 seeds at 12 and 24 worlds, respectively; the independent A-NF cohort has 95 and 405. (c,d) Simulated program repair uses 37, 155 and 8 seeds at 48, 72 and 96 worlds, respectively; every seed is run at both thresholds. $\dagger$ Given the small sample, the summary statistics for 96 worlds (the 95th percentile in particular) are descriptive only. The two tasks have different state spaces and do not form a single scalability experiment.}
+\label{fig:cost}
+\end{figure*}
+
+CogniGuard enforces the tolerance it is given. Under the wider evaluation cap $C(0.9,5)$ it never crosses the cap; under the stricter $C(0.5,2)$, 92.8\% of its trajectories cross the cap, close to the 94.1\% of J2 and the 94.3\% of modular composition. An owner who needs stronger protection should set a stricter cap directly and accept the corresponding loss of service. The privacy threshold and the accuracy of the prior also affect the practical outcome: the rise in attribute gain in \cref{sec:5-4} appears only at $\tau_P=3/4$; on the real data at $\tau_P=0.75$, for one coalition and the logistic regression attacker, the records that are classified as failing with high confidence and correctly so rise from 8.9\% to 11.2\%, because the controller pushes the model posterior to the bound while the estimated prior differs from the test distribution (\cref{sec:7-4}).
+
+The cost of exact certification grows with the state space (\cref{fig:cost}). On the main cohort, CogniGuard needs on average 0.30 seconds (12 worlds) and 2.46 seconds (24 worlds) to complete one four-step run, J2 needs 0.10 and 0.48 seconds, and generic probabilistic control needs 0.12 and 1.06 seconds. The repair task, whose instances are larger, shows the same trend: CogniGuard needs on average 9.2, 19.9 and 35.2 seconds at 48, 72 and 96 worlds, and J2 needs 1.3, 2.9 and 5.6 seconds. These times are CPU times of whole runs over enumerable worlds and cannot be converted directly into request latency in a deployed system. The full controller applies to assets and attributes for which the worlds involved in each request can be enumerated; larger applications need to restrict the scope of the world model or use only the ledger check (\cref{sec:6}).

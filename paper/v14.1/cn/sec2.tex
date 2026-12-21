@@ -1,0 +1,22 @@
+%% 第2章：相关工作（v14.1）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体应用中的信息流与服务边界}\label{sec:2-1}
+
+基于大语言模型的智能体通过对话、共享状态或工具调用协同完成单个模型难以处理的任务 \citep{wang2024survey,guo2024survey,tran2025collaboration}。早期框架验证了角色分工与对话式协作的可行性 \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev}，随后的工作把这种组织方式带入多智能体课堂 \citep{yu2026maic,openmaicSoftware,chu2025education}、医疗问诊 \citep{kim2024mdagents,almansoori2025medagentsim} 与企业知识服务 \citep{yuxiSoftware}。进入应用之后，智能体代表服务方使用专业资源，同时处理多名用户的个人数据，服务应当交付什么、不应当让用户由此得知什么，成为应用自身需要划定的边界。辅导场景中智能体既要给出有用的提示，又要避免把答案泄露给带有对抗意图的学生 \citep{zhao2026tutor}；面向多智能体系统的风险分析把跨主体的信息流动、用户之间的合谋和共享状态带来的泄露列为主要问题 \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}。这些工作界定了风险出现的位置，应用在逐次答复时如何决定披露内容是本文关注的环节。
+
+\subsection{知识资产保护、知识抽取与组合重构}\label{sec:2-2}
+
+针对语言模型的知识保护研究最初围绕抽取展开：训练数据可以被逐字提取 \citep{carlini2021extracting}，系统提示可以被逆向恢复 \citep{zhang2024extraction}，外接知识库的内容会通过答复泄露，甚至被逐步取回 \citep{zeng2024goodbad,qi2025spill,jiang2024ragthief,anderson2024membership}。相应的防护依靠水印与数据集推断在事后证明知识库被使用 \citep{jovanovic2025ward,lv2025ragwm}，或以输出过滤与语义审查阻止敏感内容外流。这一路线以文档或文本片段为保护对象，适用于阻止原文外流；用户可以变换或组合输出时，语义审查难以同时做到有用和完整 \citep{glukhov2023censorship}。
+
+另一条路线关注从允许的回答中能够推出什么。数据库领域把它作为推断问题研究，即通过逻辑或统计通道从获准的查询结果中推出受保护的数据 \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}；合谋检查考虑多方已发布视图的并集 \citep{deutsch2005privacy}，联合推出的知识对应分布式知识 \citep{fagin1995reasoning}，已登记规则的推论可以通过 Horn 闭包在线性时间内计算 \citep{dowling1984horn}。Sum Leaks 与 Agent Mosaic 把这种组合风险带入语言模型智能体的场景，并表明基于内容或意图的逐条防御会放过大部分组合 \citep{patil2025sumleaks,ruiz2026agentmosaic}。本文的知识资产属于这一路线所刻画的对象。CogniGuard 沿用合并持有与规则闭包，并把检查放在控制器实际执行的观察信道上，使降级与拒绝所携带的信息也被计入；在联盟无法唯一确定资产时，框架还限制其对各个取值的置信程度。
+
+\subsection{个人隐私与概率推断控制}\label{sec:2-3}
+
+语言模型能够从看似普通的文本中推断作者的个人属性 \citep{staab2024beyond}，模型和智能体在多方场景中也会披露人类不会透露的私人信息 \citep{mireshghallah2024secret,shao2024privacylens,juneja2025magpie}。对这类推断的控制以观察者信念的变化为对象。在度量上，贝叶斯脆弱性衡量最优单次猜测的成功概率 \citep{smith2009foundations}，逐点最大泄露刻画单个输出所揭示的信息 \citep{saeidian2023pml}，后验与先验之比是差分隐私与 Pufferfish 框架语义解释的基础 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}。在机制上，统计推断框架以失真预算为约束设计随机化映射 \citep{calmon2012privacy}，并被用于用户公开数据的发布 \citep{salamatian2015managing}；$\rho_1$-to-$\rho_2$ 判据结合了绝对与相对的后验限制 \citep{evfimievski2003limiting}，基于知识的策略在查询序列上执行信念阈值 \citep{mardziel2013dynamic}。
+
+“是否回答”这一决定本身也是一条信道。受控查询评估在已知策略下决定回答、拒绝或说谎 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}；可模拟审计证明，除非拒绝与否只依赖查询者已知的内容，否则拒绝本身就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}，匿名化算法公开时也有类似现象 \citep{wong2007minimality}。CogniGuard 的隐私组件以这些判据与决策方法为基础，本文也把其中三种方法重新实现为实验对照。这些方法大多以单个秘密或敏感属性为保护对象，刻画同一查询者的观察序列带来的推断；本文面对的保护对象同时包括结构化知识与他人的个人属性，观察者是可以合并答复的接收者联盟。
+
+\subsection{运行时安全控制与可审计执行}\label{sec:2-4}
+
+面向智能体的防御在运行时约束其可接触的数据与可执行的动作。数据最小化与抽象化减少智能体接收的个人数据 \citep{zharmagambetov2025agentdam,bagdasarian2024airgap,abdelnabi2026firewalls}，上下文隐私检查依据规范审查信息流 \citep{wang2025privacyinaction,wen2026cdi}，守卫智能体对输入与输出执行访问控制 \citep{xiang2025guardagent}，规则语言与信息流控制在执行层面约束智能体的行为和数据流向 \citep{debenedetti2025camel,costa2025fides,wang2026agentspec}，另有工作以经过验证的证据和防篡改账本中介数据释放 \citep{ocelot2026}；哈希链与时间戳为记录的完整性提供了基础 \citep{haber1991timestamp,fips180-4}。这些机制大多以标签或规则判断单条信息流是否允许，并不刻画多名接收者合并观察之后的后验；推断控制方法刻画了后验，却较少讨论回退、取消与交付失败如何改变接收者实际观察到的信道。多接收者环境中的联合披露控制位于这些方向的交汇处：它需要在同一个观察模型上同时约束结构化知识的恢复与个人属性的推断，并保证实际交付的正是经过认证的信道。
