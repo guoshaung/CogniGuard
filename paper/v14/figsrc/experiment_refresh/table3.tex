@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\centering
+\caption{EduJoint 主队列中的联合保护与服务表现。}
+\label{tab:joint}
+\smallskip
+\begingroup
+\fontsize{8.6}{10.6}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{知识资产} & \multicolumn{2}{c}{个人属性} & \multicolumn{3}{c}{服务} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+控制器 & 猜中率 $\downarrow$ & 精确重构 $\downarrow$ & 高置信暴露 $\downarrow$ & 隐私违规 $\downarrow$ & 猜测增益 $\downarrow$ & 可得性 $\uparrow$ & 拒绝率 & 安全效用 $\uparrow$ \\
+\midrule
+无保护 & 65.3 & 62.4 & 62.4 & 55.4 & 2.2 & 99.8 & 0.0 & 10.9 \\
+仅知识保护 & 47.6 & 0.0 & 10.7 & 64.8 & 2.7 & 95.1 & 2.8 & 13.5 \\
+仅隐私保护 & 57.9 & 21.3 & 21.4 & 0.0 & 0.1 & 94.5 & 13.3 & 13.1 \\
+独立组合 & 54.4 & 16.3 & 16.5 & 0.0 & 0.1 & 93.0 & 13.4 & 13.8 \\
+标签级联合控制 & 54.4 & 16.1 & 16.2 & 0.0 & 0.2 & 93.0 & 13.5 & 13.4 \\
+重构级联合控制 & 51.6 & 0.0 & 11.5 & 0.0 & 0.3 & 92.6 & 16.0 & 14.4 \\
+\midrule
+仅绝对上限 & 49.3 & 0.0 & 0.0 & 0.0 & 0.7 & 91.6 & 16.6 & 14.9 \\
+仅相对上限 & 41.2 & 0.0 & 5.9 & 0.0 & 0.3 & 88.5 & 22.4 & 18.1 \\
+通用概率控制 & 40.1 & 0.0 & 0.0 & 0.0 & 1.1 & 87.9 & 22.4 & 18.1 \\
+\textbf{CogniGuard} & 40.3 & 0.0 & 0.0 & 0.0 & 1.1 & 88.0 & 22.4 & 18.0 \\
+\midrule
+配对差值 & $-11.2$ & --- & --- & --- & $+0.8$ & $-4.6$ & $+6.4$ & $+3.6$ \\
+ & {\scriptsize$(-11.7,\,-10.8)$} & & & & {\scriptsize$(0.7,\,0.9)$} & {\scriptsize$(-4.9,\,-4.2)$} & {\scriptsize$(6.0,\,6.9)$} & {\scriptsize$(2.7,\,4.6)$} \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+主队列共 2,000 个评估单元（1,000 个实例，各在两个隐私阈值下运行）；信息可得性与安全服务效用在其中具有任务覆盖的 1,990 个单元上计算。猜中率的先验为 20.5\%，安全服务效用按评价上限 $C(0.75,3)$ 计算。除猜测增益（百分点）和安全服务效用（$\times100$）外，各项以百分比表示。末两行报告 CogniGuard 相对重构级联合控制的配对差值及其 95\% 区间，短横线表示未作配对比较。各项的区间见补充材料第~S4~节。
+\end{minipage}
+\end{table*}
