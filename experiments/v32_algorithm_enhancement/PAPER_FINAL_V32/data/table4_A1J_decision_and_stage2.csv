@@ -1,0 +1,17 @@
+criterion,statistic,value,threshold,result
+A0 safety,units with R_exact>0 or R_C0.75x3:viol>0 or PVR>0; failed units,0; 0,0,True
+A1 utility non-inferiority,one-sided 97.5% conservative lower bound of dSU_task (n=299),-0.011113094308765354,> -0.01,False
+A2 asset improvement,raw p (Holm input) / Holm-adjusted p / adjusted p with bootstrap resolution,1.02e-50 / 2.03e-50 / 0.0002,adjusted p <= 0.025,True
+A2 privacy improvement,raw p (Holm input) / Holm-adjusted p / adjusted p with bootstrap resolution,1.57e-10 / 1.57e-10 / 0.0002,adjusted p <= 0.025,True
+A3 asset non-inferiority,one-sided 97.5% conservative upper bound of dbgT_post (n=300),-0.025081425804994357,< 0.005,pass
+A3 privacy non-inferiority,one-sided 97.5% conservative upper bound of dbgS_post (n=300),-0.005502417751737279,< 0.005,pass
+Success = A0 and A1 and A2 and A3,,,,False
+stage2 decisions,,3425,,
+stage2 applicable,,3076,,
+stage2 replaced,,782,,
+stage2 replaced share of applicable,,0.2542262678803641,,
+stage2 exact utility-check failures,,0,,
+stage2 category A (proven optimal at this decision),,3076,,
+stage2 categories B/C/D,,0,,
+stage2 certificate timeouts (60 s),,0,,
+certificate CPU ms p50/p95/p99/max,,20/3239/13379/37731,,

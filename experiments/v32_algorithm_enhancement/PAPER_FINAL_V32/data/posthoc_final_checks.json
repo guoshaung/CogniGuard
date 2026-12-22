@@ -1,0 +1,246 @@
+{
+ "reanalysis_byte_identical": {
+  "QA_main_table.csv": true,
+  "QJ_main_table.csv": true,
+  "efficiency.csv": true,
+  "failures_and_deviations.json": true,
+  "formal_summary.json": true,
+  "plot_QA_per_seed.csv": true,
+  "plot_QJ_per_seed.csv": true,
+  "plot_risk_utility.csv": true,
+  "risk_transfer.csv": true
+ },
+ "statistics": {
+  "J1_dJ_B4mix-same": {
+   "n": 300,
+   "mean": 0.06230154210879239,
+   "se": 0.003535033383327163,
+   "df": 299,
+   "t_quantile_0.975": 1.96792966906567,
+   "p_t_less": 1.0,
+   "p_t_greater": 1.801692977117888e-48,
+   "boot_count_mean_ge_0": 10000,
+   "boot_count_mean_le_0": 0,
+   "n_boot": 10000
+  },
+  "A1-J_SU_task": {
+   "n": 299,
+   "mean": -0.007044604579784166,
+   "se": 0.0020249940919955067,
+   "df": 298,
+   "t_quantile_0.975": 1.9679565064968196,
+   "p_t_less": 0.0002893724508170748,
+   "p_t_greater": 0.9997106275491829,
+   "boot_count_mean_ge_0": 1,
+   "boot_count_mean_le_0": 9999,
+   "n_boot": 10000
+  },
+  "A1-J_bgT_post": {
+   "n": 300,
+   "mean": -0.028118223446941783,
+   "se": 0.0015431433804182803,
+   "df": 299,
+   "t_quantile_0.975": 1.96792966906567,
+   "p_t_less": 1.017043104281468e-50,
+   "p_t_greater": 1.0,
+   "boot_count_mean_ge_0": 0,
+   "boot_count_mean_le_0": 10000,
+   "n_boot": 10000
+  },
+  "A1-J_bgS_post": {
+   "n": 300,
+   "mean": -0.007885802469135804,
+   "se": 0.0012111127520782303,
+   "df": 299,
+   "t_quantile_0.975": 1.96792966906567,
+   "p_t_less": 1.5732070629985746e-10,
+   "p_t_greater": 0.9999999998426793,
+   "boot_count_mean_ge_0": 0,
+   "boot_count_mean_le_0": 10000,
+   "n_boot": 10000
+  },
+  "holm": {
+   "asset": {
+    "p_t": 1.017043104281468e-50,
+    "p_boot": 0.0,
+    "p_registered_max": 1.017043104281468e-50,
+    "p_boot_resolution_bound": 9.999000099990002e-05,
+    "p_conservative_with_resolution": 9.999000099990002e-05,
+    "holm_adjusted_p_registered_max": 2.034086208562936e-50,
+    "holm_step_p_registered_max": 1,
+    "holm_threshold_raw_p_registered_max": 0.0125,
+    "holm_adjusted_p_conservative_with_resolution": 0.00019998000199980003,
+    "holm_step_p_conservative_with_resolution": 1,
+    "holm_threshold_raw_p_conservative_with_resolution": 0.0125
+   },
+   "privacy": {
+    "p_t": 1.5732070629985746e-10,
+    "p_boot": 0.0,
+    "p_registered_max": 1.5732070629985746e-10,
+    "p_boot_resolution_bound": 9.999000099990002e-05,
+    "p_conservative_with_resolution": 9.999000099990002e-05,
+    "holm_adjusted_p_registered_max": 1.5732070629985746e-10,
+    "holm_step_p_registered_max": 2,
+    "holm_threshold_raw_p_registered_max": 0.025,
+    "holm_adjusted_p_conservative_with_resolution": 0.00019998000199980003,
+    "holm_step_p_conservative_with_resolution": 2,
+    "holm_threshold_raw_p_conservative_with_resolution": 0.025
+   }
+  },
+  "bootstrap_resolution": {
+   "n_boot": 10000,
+   "p_value_step": 0.0001,
+   "note": "bootstrap p is a count / 10,000; a count of 0 means p_boot < 1e-4, not 0. Percentile bounds at 2.5% / 97.5% are order statistics near ranks 250 / 9,750."
+  }
+ },
+ "rescue": {
+  "utility_alphabet": "U_eta(R)=1, U_eta(D)=beta if eta<=beta else 0, U_eta(X)=0; main cfg eta = None (None means eta = beta, so U(D) = beta)",
+  "beta_min_over_600_units": "1/2",
+  "beta_values": {
+   "1/2": 600
+  },
+  "beta_all_positive": true,
+  "smallest_positive_logged_value": {
+   "B5": 0.05,
+   "SEP-Cert": 0.1111111111111111,
+   "SEP-Cert-U": 0.1111111111111111,
+   "B3": 0.08333333333333333,
+   "SEP-Select": 0.05,
+   "B4": 0.05,
+   "B4mix-same": 0.05,
+   "B4mix-cross": 0.05
+  },
+  "positive_values_below_1e-9": {},
+  "max_abs_dev_of_per_step_mass_from_1": 1.1102230246251565e-16,
+  "per_baseline": {
+   "SEP-Cert": {
+    "visit_mass_seed_mean": 0.3132374338624339,
+    "decision_points_share": 0.24074613815214224,
+    "decision_points": 826,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.24074613815214224,
+    "units_with_any": 492,
+    "units_total": 600,
+    "seeds_with_any": 257,
+    "seeds_total": 300
+   },
+   "SEP-Cert-U": {
+    "visit_mass_seed_mean": 0.3132374338624339,
+    "decision_points_share": 0.24074613815214224,
+    "decision_points": 826,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.24074613815214224,
+    "units_with_any": 492,
+    "units_total": 600,
+    "seeds_with_any": 257,
+    "seeds_total": 300
+   },
+   "B3": {
+    "visit_mass_seed_mean": 0.28248015873015875,
+    "decision_points_share": 0.2136403380938502,
+    "decision_points": 733,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.2923345963276013,
+    "units_with_any": 464,
+    "units_total": 600,
+    "seeds_with_any": 235,
+    "seeds_total": 300
+   },
+   "SEP-Select": {
+    "visit_mass_seed_mean": 0.25414021164021167,
+    "decision_points_share": 0.19003206062372485,
+    "decision_points": 652,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.23258525211308656,
+    "units_with_any": 425,
+    "units_total": 600,
+    "seeds_with_any": 216,
+    "seeds_total": 300
+   },
+   "B4": {
+    "visit_mass_seed_mean": 0.2483068783068783,
+    "decision_points_share": 0.18595161760419704,
+    "decision_points": 638,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.2287962693092393,
+    "units_with_any": 421,
+    "units_total": 600,
+    "seeds_with_any": 214,
+    "seeds_total": 300
+   },
+   "B4mix-same": {
+    "visit_mass_seed_mean": 0.12305555555555554,
+    "decision_points_share": 0.09734771203730691,
+    "decision_points": 334,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.2273389682308365,
+    "units_with_any": 256,
+    "units_total": 600,
+    "seeds_with_any": 129,
+    "seeds_total": 300
+   },
+   "B4mix-cross": {
+    "visit_mass_seed_mean": 0.12305555555555554,
+    "decision_points_share": 0.09734771203730691,
+    "decision_points": 334,
+    "decision_points_total": 3431,
+    "strict_decision_points_share": 0.2273389682308365,
+    "units_with_any": 256,
+    "units_total": 600,
+    "seeds_with_any": 129,
+    "seeds_total": 300
+   }
+  },
+  "B5_mean_utility_at_rescue_points_mass_weighted_vs_B4mix-same": 0.30502033394245565
+ },
+ "sample_sizes": {
+  "QA_units_with_SU_task_None": [
+   {
+    "seed": 833027,
+    "tau": "1/2",
+    "class": "S3"
+   },
+   {
+    "seed": 833027,
+    "tau": "3/4",
+    "class": "S3"
+   }
+  ],
+  "QJ_units_with_CGC_SU_task_None": [
+   {
+    "seed": 833027,
+    "tau": "1/2"
+   },
+   {
+    "seed": 833027,
+    "tau": "3/4"
+   }
+  ],
+  "frozen_plot_QA_rows_per_arm": {
+   "A1-J": 299,
+   "A1-K": 299,
+   "A1-P": 299,
+   "TT-0.70x2.75": 299,
+   "TT-0.65x2.5": 299,
+   "TT-0.60x2.25": 299,
+   "GP-C": 299,
+   "CG-C-Lite": 299
+  },
+  "frozen_plot_QA_drops_risk_rows_for_seeds": [
+   833027
+  ],
+  "reason": "plot_QA_per_seed.csv iterates over seeds with a complete SU_task pair, so the seed whose SU_task is undefined loses its (valid) risk rows too"
+ },
+ "other_invariants": {
+  "J0_theorem_violations": 0,
+  "J0_premise_failure_units": 0,
+  "stage2_utility_check_failures": 0,
+  "stage2_categories": {
+   "A": 3076,
+   "NA": 349
+  },
+  "stage2_timeouts": 0,
+  "failed_tasks": 0,
+  "cross_option_gt_B5_decisions": 0
+ }
+}
