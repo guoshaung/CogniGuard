@@ -1,0 +1,38 @@
+\begin{table*}[!t]
+\centering
+\caption{EduJoint 主队列上的资产恢复、个人属性推断与服务表现。}
+\label{tab:joint}
+\smallskip
+\begingroup
+\fontsize{8.5}{10.5}\selectfont
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+\toprule
+& \multicolumn{5}{c}{知识资产} & \multicolumn{2}{c}{个人属性} & \multicolumn{3}{c}{服务} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
+控制器 & 猜中率$\downarrow$ & 重构$\downarrow$ & 高置信$\downarrow$ & 越界$\downarrow$ & 触界 & 越界$\downarrow$ & 增益$\downarrow$ & 可得性$\uparrow$ & 拒绝$\downarrow$ & 安全效用$\uparrow$ \\
+\midrule
+无保护 & 65.3 & 62.4 & 62.4 & 72.7 & 31.2 & 55.4 & 2.2 & \textbf{99.8} & \textbf{0.0} & 10.9 \\
+仅知识保护 & 47.6 & \textbf{0.0} & 10.7 & 48.9 & 27.2 & 64.8 & 2.7 & 95.1 & 2.8 & 13.5 \\
+仅隐私保护 & 57.9 & 21.3 & 21.4 & 68.3 & 66.7 & \textbf{0.0} & \textbf{0.1} & 94.5 & 13.3 & 13.1 \\
+独立组合 & 54.4 & 16.3 & 16.5 & 63.5 & 67.0 & \textbf{0.0} & \textbf{0.1} & 93.0 & 13.4 & 13.8 \\
+标签级联合控制 & 54.4 & 16.1 & 16.2 & 64.0 & 67.3 & \textbf{0.0} & 0.2 & 93.0 & 13.5 & 13.4 \\
+重构级联合控制 & 51.6 & \textbf{0.0} & 11.5 & 61.5 & 56.1 & \textbf{0.0} & 0.3 & 92.6 & 16.0 & 14.4 \\
+\midrule
+仅绝对上限 & 49.3 & \textbf{0.0} & \textbf{0.0} & 54.8 & 73.1 & \textbf{0.0} & 0.7 & 91.6 & 16.6 & 14.9 \\
+仅相对上限 & 41.2 & \textbf{0.0} & 5.9 & 5.9 & 75.8 & \textbf{0.0} & 0.3 & 88.5 & 22.4 & \textbf{18.1} \\
+通用概率控制 & \textbf{40.1} & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & 80.5 & \textbf{0.0} & 1.1 & 87.9 & 22.4 & \textbf{18.1} \\
+\textbf{CogniGuard} & 40.3 & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & 80.7 & \textbf{0.0} & 1.1 & 88.0 & 22.4 & 18.0 \\
+\midrule
+配对差值 & $-11.2$ & $0.0$ & $-11.5$ & $-61.5$ & $+24.6$ & $0.0$ & $+0.8$ & $-4.6$ & $+6.4$ & $+3.6$ \\
+95\% 区间下限 & $-11.7$ & $0.0$ & $-12.5$ & $-63.3$ & $22.8$ & $0.0$ & $0.7$ & $-4.9$ & $6.0$ & $2.7$ \\
+95\% 区间上限 & $-10.8$ & $0.0$ & $-10.6$ & $-59.7$ & $26.3$ & $0.0$ & $0.9$ & $-4.2$ & $6.9$ & $4.6$ \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+主队列含 1,000 个实例，各测两个隐私阈值；可得性和安全效用按有任务覆盖的 1,990 个单元计算。除属性猜测增益（百分点）与安全效用（$\times100$）外，均为百分比。重构指精确重构，高置信指后验从低于 90\% 升至至少 90\%。对 $0<p_0<1$ 的资产取值，按统一上限 $b=\min\{\max(0.75,p_0),3p_0\}$ 评价。越界与触界分别统计出现 $q>b$ 和 $q=b>p_0$ 的轨迹概率质量，二者可重叠。粗体为带方向列的显示最优值（含并列），不表示显著性。末三行为 CogniGuard 减重构级联合控制的配对差及区间。
+\end{minipage}
+\end{table*}

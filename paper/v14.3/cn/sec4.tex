@@ -1,0 +1,218 @@
+%% 第4章：CogniGuard 方法（v14.3）
+\section{CogniGuard 方法}\label{sec:4}
+
+\Cref{sec:3} 的安全要求针对整条交互轨迹上各个联盟的后验，无法在每次答复时直接检查。CogniGuard 把联盟已经观察到的内容保存为一棵执行树，三类安全要求由此成为候选信道必须满足的条件；控制器在这些条件的交集中合成随机化披露策略，在最终执行信道上精确认证，再以事务方式执行。
+
+\subsection{框架概述与状态表示}\label{sec:4-1}
+
+CogniGuard 位于智能体与接收者之间（\cref{fig:arch}）。资产所有者与数据控制者登记需要保护的内容，服务智能体针对请求 $q_t$ 起草的答复都经过控制器之后才交付。\emph{知识与状态建模}保存登记信息、各接收者的持有账本和记录联盟信念的执行树，并推演拟议的释放将形成怎样的联盟视图。\emph{知识资产保护}与\emph{个人隐私保护}把这一状态转化为同一个优化问题的两组约束。\emph{联合披露控制}在其交集中合成候选策略，在最终执行信道上认证每个候选，并按服务效用选择其一。执行层以事务方式交付输出，把实际执行的信道写回状态，并记录供审计的证据。对于单个请求，
+\begin{equation}\label{eq:pipeline}
+\begin{aligned}
+(\Sigma,\mathcal{T}_{t-1},q_t)\ &\xrightarrow{\text{合成}}\ \cA_t\ \xrightarrow{\text{认证}}\ \cF_t\ \xrightarrow{\text{选择}}\ a^\star\\
+&\xrightarrow{\text{执行}}\ (o_t,\ \mathcal{T}_t,\ E),
+\end{aligned}
+\end{equation}
+其中 $\Sigma$ 为登记信息，$\mathcal{T}_{t-1}$ 为第 $t$ 步之前的状态，$\cA_t$ 为候选，$\cF_t\subseteq\cA_t$ 为通过认证的候选，$a^\star$ 为所选候选，$o_t$ 为交付的输出，$E$ 为审计证据。安全性只取决于 $\cF_t$，选择只在已认证的候选之间排序。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{CogniGuard_Framework_v24.pdf}
+\caption{CogniGuard 框架。保护层的账本中，实心格为已有持有，虚线格为拟释放内容，$C$ 行为假设释放之后的联盟视图。两组约束属于同一个优化问题，控制器认证包括拒绝在内的每个可观察输出。执行层中，提交与取消是同一次交付的两种结果；实际执行的信道写回状态，审计结论只对所审计的条件成立。}
+\label{fig:arch}
+\end{figure*}
+
+部署之前，资产所有者与数据控制者登记
+\begin{equation}\label{eq:spec}
+\Sigma=\big(\cY,\pi,\cU,\cR,\{K_j,\cW_j\}_j,S,\cC_K,\cC_P,\theta_K,\lambda_K,\tau_P,U\big).
+\end{equation}
+每个受保护结构登记两次：作为世界函数 $K_j$，它定义概率约束所需的取值集合 $\cY_{j,v}$；作为见证集族 $\cW_j$，它供确定性检查使用，在没有世界模型的宿主上也能计算。
+
+控制器维护的状态是已执行策略的执行树。每个节点由一个世界与一段输出历史组成，并带有权重，根节点的权重即先验。当某个请求者信息集上执行信道 $\hat m$ 时，该信息集中的每个节点 $(y,h)$ 按每个输出 $o$ 扩展为
+\begin{equation}\label{eq:update}
+w_{(y,h\cdot o)}=w_{(y,h)}\;\hat m(o\mid y).
+\end{equation}
+分支的权重是世界与输出历史的联合概率，一棵树因此编码了每个联盟的后验 \cref{eq:posterior}；更新使用的是接收者实际观察到的信道 $\hat m$。请求者的信息集 $G$ 包含与 $r_t$ 已有观察相一致的节点；对每个包含 $r_t$ 的联盟 $C$，$G$ 中与 $C$ 的合并观察相一致的节点构成组 $g$。组的信念与 \cref{eq:q} 中的锚定先验为
+\begin{equation}\label{eq:group}
+b_g(y)=\frac{w_y}{\sum_{y'\in g}w_{y'}},\qquad
+p_{j,v}^{C,0}=\pi\big(\cY_{j,v}\mid\iota_g\big),
+\end{equation}
+其中 $w_y$ 是 $g$ 中世界 $y$ 的节点权重之和，$\iota_g$ 是 $g$ 所源自的联盟初始授权格。状态还为每个组记录已经被确定的结构，其取值原子记为 $\mathrm{pre}_g$。
+
+\subsection{知识资产的重构与恢复约束}\label{sec:4-2}
+
+一个候选答复是一个信道 $x_{y,o}$，即隐藏世界为 $y\in G$ 时输出 $o$ 的概率。约束针对最终执行信道 $\hat x$ 陈述，其定义见 \cref{eq:final}。输出 $o$ 之后，组 $g$ 中能够产生 $o$ 的世界构成新的支撑，联盟持有在其上全部成立的原子，控制器要求不补全任何新的见证：
+\begin{equation}\label{eq:k2}
+\begin{aligned}
+&\Cl\Big(\big\{u:\supp_g(o)\subseteq\cY_u\big\}\Big)\cap\cW^{\ast}\subseteq\mathrm{pre}_g,\\
+&\supp_g(o)=\{y\in g:\ w_y\hat x_{y,o}>0\},
+\end{aligned}
+\end{equation}
+对每个概率为正的输出成立，其中 $\cW^{\ast}$ 汇集全部受保护结构的取值原子。支撑同时反映了释放、降级与拒绝，联盟的持有先合并再求闭包；在没有世界模型的宿主上，同一检查退化为对账本 $H^t$ 应用 \cref{eq:ledger-rec}。
+
+这一检查不限制联盟离确定资产还有多近。组 $g$ 在输出 $o$ 之后对 $K_j$ 取值 $v$ 的后验为
+\begin{equation}\label{eq:post-asset}
+P(K_j=v\mid g,o)=\frac{\sum_{y\in g}w_y\,\hat x_{y,o}\,\ind[K_j(y)=v]}{\sum_{y\in g}w_y\,\hat x_{y,o}} ,
+\end{equation}
+高置信恢复约束要求它不超过 \cref{eq:cap} 的上限：
+\begin{equation}\label{eq:rcheck}
+P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{对所有满足}\ 0<p_{j,v}^{C,0}<1\ \text{的}\ v .
+\end{equation}
+上限在本步之前已经确定，两边同乘分母即得对 $x$ 线性的形式
+\begin{equation}\label{eq:lin-asset}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[K_j(y)=v]-b_{j,v}^{C}\big)\le 0 ,
+\end{equation}
+分母为零时它以等号成立。对所有相关联盟、组、输出与取值堆叠这些行，得到 $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$。确定性条件 \cref{eq:k2} 取决于哪些概率为零，没有直接的线性形式；控制器为每个编译出的见证集 $A$ 增加相对约束 $\sum_{y\in g}w_yx_{y,o}(\ind[y\in\cY_A]-\kappa_g)\le0$，其中 $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$、$\kappa=0.999$，记为 $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$。
+
+恢复上限与不可重构条件之间存在蕴含关系。设 $\theta_K<1$，每个受保护结构的每个见证集都是单个取值原子，且每条已登记规则在世界模型中有效，则条件 \cref{eq:rcheck} 蕴含条件 \cref{eq:k2}：初始先验满足 $0<p_{j,v}^{C,0}<1$ 的取值，上限不超过 $\max(\theta_K,p_{j,v}^{C,0})<1$，后验不会达到 $1$；初始先验为 $1$ 的取值在初始授权格中已经确定，不构成新的重构（证明见补充材料第~S1~节）。$\theta_K<1$ 与 $p_{j,v}^{C,0}<1$ 必须同时成立；只保留相对项 $\lambda_Kp_{j,v}^{C,0}$ 时上限可以等于 $1$，蕴含关系不再成立。在完整且可信的世界模型下，只施加概率上限的通用控制器因此与 CogniGuard 选出相同的可行集（\cref{sec:5-joint}）。确定性条件只依赖支撑，在概率估计有偏时仍然有效，也是没有可枚举世界模型的宿主唯一能够计算的条件。
+
+\subsection{个人属性的推断约束}\label{sec:4-3}
+
+个人隐私约束与资产约束形式相同。对 $\cC_P$ 中包含 $r_t$ 的联盟，组 $g$ 在输出 $o$ 之后对属性取值 $s$ 的后验由 \cref{eq:post-asset} 把 $\ind[K_j(y)=v]$ 换为 $\ind[S(y)=s]$ 得到，约束及其线性形式为
+\begin{equation}\label{eq:pcheck}
+P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\},
+\end{equation}
+\begin{equation}\label{eq:lin-priv}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[S(y)=s]-b_g^P\big)\le 0 .
+\end{equation}
+界在输出之前计算，在每一步满足 \cref{eq:pcheck} 即可得到轨迹条件 \cref{eq:privacy}。堆叠 \cref{eq:lin-priv} 得到 $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$。
+
+拒绝是否出现本身就是信息 \citep{kenthapadi2005simulatable}，没有收到某条提示同样如此。下面用模拟法庭背景下的另一个简化算例说明这一点，它不是 \cref{fig:scene} 中的规则组合模型。评审备忘录规定程序问题 A、实体问题 B 与救济问题 C 的审查顺序，评审对每名辩手只记录最先未达标的一项，审查顺序是受保护的资产。初始时六种审查顺序等可能，取 $\theta_K=3/4$、$\lambda_K=3$，每种顺序的初始先验为 $1/6$，恢复上限为 $\min\{\max(3/4,1/6),\,3\times 1/6\}=1/2$。辩手 D 的公开论证在 C 上存在不足，在 A、B 中恰有一项不足，两种情形等可能且与审查顺序无关；受保护的属性是 D 的记录首项是否为 C，其初始概率为 $1/2$，取 $\tau_P=1/2$，上界为 $1/2$。
+
+经过前一轮反馈，接收者 $p_1$ 得知 A 先于 B。这是后续观察得到的信息，不属于初始授权知识：剩余三种顺序 ABC、ACB 与 CAB 的当前后验均为 $1/3$，低于上限；属性在这三种顺序下的条件概率为 $0$、$1/2$、$1$，后验仍为 $1/2$，前一轮披露本身满足两类约束。恢复上限仍由初始先验确定，保持为 $1/2$。
+
+提示“救济问题不会最后审查”排除 ABC，剩余两种顺序各占 $1/2$，属性的后验升至 $3/4$，超过上界；提示“救济问题不会夹在另外两项之间审查”排除 ACB，属性的后验仍为 $1/2$。两句提示都把最可能顺序的概率由 $1/3$ 提高到恰好等于上限的 $1/2$，只看资产无法区分它们。第二句提示是否安全还取决于发送规则：若在 ABC 与 CAB 下均以概率 $r$ 发送，则
+\begin{equation}\label{eq:nohint}
+\Pr(\mathrm{ACB}\mid\text{无提示})=\frac{1}{3-2r}\le\frac12\quad\Longleftrightarrow\quad r\le\frac12 .
+\end{equation}
+每逢为真都发送时，没有得到提示就确定了顺序为 ACB。取 $r=1/2$ 时，未收到提示的三种顺序后验为 $1/4$、$1/2$、$1/4$，属性的后验在任何 $r$ 下都是 $1/2$，两个分支都满足约束。内容与披露方式因此必须在同一个信道上认证；完整的世界分布与各分支的后验见补充材料第~S1~节。
+
+\subsection{联合披露策略合成}\label{sec:4-4}
+
+一个请求通常可以通过若干已授权选项 $u\in\mathrm{opt}_t$ 来回答。对每个选项，控制器构造完整释放 $a^u_{\mathrm{R}}$、降至登记类别的确定性降级 $a^u_{\mathrm{D}}$ \citep{abdelnabi2026firewalls} 与一个随机化策略 $a^u_{\mathrm{LP}}$，并始终包含恒定拒绝 $a_{\mathrm{X}}$：
+\begin{equation}\label{eq:cand}
+\cA_t=\{a_{\mathrm{X}}\}\cup\bigcup_{u\in\mathrm{opt}_t}\{a^u_{\mathrm{R}},\ a^u_{\mathrm{D}},\ a^u_{\mathrm{LP}}\}.
+\end{equation}
+随机化策略在两类约束的交集中最大化当前答复的期望效用：
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+\max_{\mathbf{x}}\quad&\sum_{y\in G}w_y\sum_{o\in\cO_u(y)}x_{y,o}\,U(y,o)\\
+\text{s.t.}\quad&\textstyle\sum_{o\in\cO_u(y)}x_{y,o}=1,\quad x_{y,o}\ge 0\qquad\forall y\in G,\\
+&\mathbf{A}_K\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_P\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_\kappa\mathbf{x}\le\mathbf{0},
+\end{aligned}
+\end{equation}
+其中 $\cO_u(y)$ 包含选项 $u$ 在世界 $y$ 中可用的输出，即该单元的真实内容、其登记类别与拒绝。变量只针对请求者信息集中的世界设立，策略因此只依赖请求者所知的信息。恒定拒绝满足全部约束行，规划总是可行的；实现以单纯形法求解并把解还原为精确有理顶点 \citep{bland1977new}，得到的候选与其他候选一样接受精确认证，安全性不依赖求解器。
+
+联合保护的收益不来自同时检查两类约束。候选集、基于认知持有集的计量、最终信道、选择与平局规则一致时，先按 $\mathrm{Safe}_K$ 再按 $\mathrm{Safe}_P$ 过滤，与同时认证两者等价（补充材料 Proposition~S1.11）。
+
+收益在于在两类约束之下\emph{生成}候选。固定一个请求者信息集 $G$ 与一个选项 $u$。独立方法分别在知识侧与隐私侧的可行域上求得效用最优的策略，把它们与确定性候选一起交给同一认证，并允许任意随机混合。设 \cref{sec:4-2} 的蕴含条件成立，编译出的见证集族等于取值集合，没有资产取值的初始先验落在 $(\kappa,1)$ 之内，$\theta_K\le\kappa<1$，运行时没有回退与后置处理，并且 \cref{eq:lp} 被精确求得最优解。此时一个信道通过 \cref{eq:certified} 的认证，当且仅当它属于两侧可行域的交集，而 \cref{eq:lp} 取得该集合上的最大效用。联合合成策略的即时期望效用因此不低于任何只使用 $\cO_u$ 中输出且通过认证的信道，包括分别生成的候选的混合（证明见补充材料第~S1~节）。
+
+这一优势可以是严格的。分别优化的策略可能为同一条提示安排不同的发送条件，一种会透露个人属性，另一种会透露内部规则，在两者之间随机选择未必能使两类推断同时满足上限。补充材料第~S1~节给出一个四种情形等可能的构造：两种单侧最优策略与完整、降级及拒绝答复的任意混合，除恒定拒绝外都不能通过认证，效用为 0；联合合成调整各情形下给出提示的概率，使同一条提示与多种规则和属性取值相容，取得 0.5 的期望效用。
+
+这一比较限于同一信息集、同一选项上的单步：跨选项混合两侧的候选可以超过逐选项的联合合成，多轮累计效用也可能朝任一方向变化；当一侧的最优策略恰好满足另一侧的约束时，联合合成与独立方法的即时效用相同。
+
+\subsection{最终信道认证与有状态执行}\label{sec:4-5}
+
+接收者观察到的是交付过程实际产生的结果。若提交之前对授权或策略版本的复核失败，系统发送固定的拒绝，在有限世界模型中这一事件以与世界无关的概率 $\rho$ 发生；已登记的后置过滤器 $f$ 可以改写采样得到的输出，但只能映射到已登记的输出，并保持拒绝不变。候选 $x$ 的最终执行信道为
+\begin{equation}\label{eq:final}
+\hat x=f\circ\big((1-\rho)\,x+\rho\,\delta_{\mathrm{X}}\big),
+\end{equation}
+其中 $\delta_{\mathrm{X}}$ 在所有世界中输出拒绝。每个候选，包括完整释放、降级与拒绝，都在这一信道上接受认证：
+\begin{equation}\label{eq:certified}
+\cF_t=\big\{a\in\cA_t:\ \hat x^{a}\models(\ref{eq:k2})\wedge(\ref{eq:rcheck})\wedge(\ref{eq:pcheck})\big\},
+\end{equation}
+每个条件都针对包含请求者的每个联盟和每个概率为正的输出，以精确有理数运算检查。在已认证的候选中，控制器选择在请求者信念 $b_G$ 下期望效用最高者，
+\begin{equation}\label{eq:select}
+a^\star=\arg\max_{a\in\cF_t}\ \sum_{y\in G}b_G(y)\sum_o \hat x^{a}_{y,o}\,U(y,o),
+\end{equation}
+平局按随机化、释放、降级、拒绝和选项编号的固定顺序打破。选择只依赖请求者信息集上的量，同一信息集内的所有世界选出同一个候选，实际世界只在执行时进入。
+
+执行要保证 \cref{eq:final} 对实际交付的输出成立，已经提交的内容即使传输失败也继续计入持有。控制器在提交时为每一次授权写入一条回执，并以密码学哈希链接 \citep{haber1991timestamp,fips180-4}：
+\begin{equation}\label{eq:receipt}
+r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert\,r_k\big),
+\end{equation}
+其中 $\varsigma$ 标识策略版本，$h$ 为 SHA-256。宿主的交付记录以同样的方式构成第二条哈希链，客户端捕获记录接收者实际看到的内容。审计由独立的一方在事后依据这三类证据进行。\Cref{alg:1} 给出策略合成与认证的步骤，\cref{alg:2} 给出执行与审计的步骤。
+
+\begin{algorithm}[H]
+\caption{联合披露策略合成与认证}
+\label{alg:1}
+\raggedright
+\begin{algorithmic}[1]
+\Require 登记 $\Sigma$；状态 $\mathcal{T}_{t-1}$；来自 $r_t$ 的请求 $q_t$ 及选项 $\mathrm{opt}_t$；回退率 $\rho$；后置过滤器 $f$
+\Ensure 已认证候选 $\cF_t$；所选候选 $a^\star$ 及其执行信道 $\hat x^{a^\star}$
+\State $G\gets r_t$ 在 $\mathcal{T}_{t-1}$ 中的信息集
+\State 对每个包含 $r_t$ 的联盟 $C\in\cC_K\cup\cC_P$，把 $G$ 划分为观察一致的组 $g$
+\State 对每个组计算 $b_g$、$p^{C,0}_{j,v}$、$b^C_{j,v}$、$b^P_g$ 与 $\mathrm{pre}_g$
+\State 编译约束行 $\mathbf{A}_K$、$\mathbf{A}_P$、$\mathbf{A}_\kappa$
+\State $\cA_t\gets\{a_{\mathrm{X}}\}$
+\ForAll{$u\in\mathrm{opt}_t$}
+  \State 构造完整释放 $a^u_{\mathrm{R}}$ 与登记降级 $a^u_{\mathrm{D}}$，加入 $\cA_t$
+  \State 求解 \cref{eq:lp}，取经精确校验的最优顶点 $x^u$
+  \If{得到 $x^u$}
+    \State $a^u_{\mathrm{LP}}\gets x^u$，加入 $\cA_t$
+  \EndIf
+\EndFor
+\State $\cF_t\gets\emptyset$
+\ForAll{$a\in\cA_t$}
+  \State $\hat x^a\gets f\circ\big((1-\rho)\,x^a+\rho\,\delta_{\mathrm{X}}\big)$
+  \If{对每个组 $g$ 与每个正概率输出 $o$，$\hat x^a$ 满足 \cref{eq:k2,eq:rcheck,eq:pcheck}}
+    \State $\cF_t\gets\cF_t\cup\{a\}$
+  \EndIf
+\EndFor
+\If{$a_{\mathrm{X}}\notin\cF_t$}
+  \State 中止并报告状态不变式被破坏
+\EndIf
+\State $a^\star\gets$ 按 \cref{eq:select} 与固定平局顺序从 $\cF_t$ 中选择
+\State \Return $(\cF_t,\ a^\star,\ \hat x^{a^\star})$
+\end{algorithmic}
+\end{algorithm}
+
+\cref{fig:scene} 中，第一条反馈已确定期限从送达日起算。若第二条反馈点明当事人是否能向律师作出指示，联盟就能确定例外条件，并将对 D 达标的判断提高到 80\%，超过 75\% 的上限。若两种例外下都给出“复核例外依据”的提示，联盟便无法据此区分两种情形，而提问者仍有改进方向。\Cref{alg:1} 在当前信息集上联合求解各可能状态的答复概率，检查每种可观察输出，再从通过认证的策略中选择期望效用最高者。只有执行采样时才使用实际状态。若仅在一种情形下拒绝，拒绝也会暴露答案。
+
+审计检查哪些条件由审计剖面给定，本文区分三种。CogniGuard 剖面检查 \cref{eq:safe} 的全部三行，即认知持有集上的重构、恢复上限与隐私条件；标签与隐私剖面检查标签账本上的重构与隐私条件，用于按标签计量的控制器；仅重构剖面只判断是否有受保护联盟在账本上持有完整的见证集。前两种剖面需要可枚举的世界模型并能重放策略，没有世界模型的宿主只能实施仅重构剖面。PASS 表示所用剖面的每一项条件在每个与证据相容的交付历史上都成立，任何一项无法计算时不返回 PASS；仅重构剖面的 PASS 不涉及恢复上限与隐私条件。证据定义与可靠性定理见补充材料第~S2~节。
+
+\begin{algorithm}[H]
+\caption{有状态执行与基于证据的独立审计}
+\label{alg:2}
+\raggedright
+\begin{algorithmic}[1]
+\Procedure{Enforce}{$a^\star,\hat x^{a^\star},\varsigma$}
+  \State $o_t\gets$ 在实际世界中按 $x^{a^\star}$ 采样
+  \State 以策略版本 $\varsigma$ 预留 $(r_t,a^\star,o_t)$
+  \If{授权或策略版本的复核失败}
+    \State 取消预留；$o_t\gets\mathrm{X}$
+  \EndIf
+  \State $o_t\gets f(o_t)$；提交，并按 \cref{eq:update} 以 $\hat x^{a^\star}$ 扩展执行树
+  \State 按 \cref{eq:receipt} 生成回执 $r_k$，追加到授权回执链 $\mathrm{D}$
+  \State 发送 $o_t$；宿主交付记录追加到链 $\mathrm{H}$，客户端捕获写入 $\mathrm{C}$
+\EndProcedure
+\Procedure{Audit}{$\mathrm{D},\mathrm{H},\mathrm{C},\Sigma,\text{剖面}$}
+  \State 把每次授权的交付状态判为确认交付、确认未交付或未知
+  \State $\mathrm{Comp}\gets$ 与记录、两条链及 $\varsigma$ 相容的交付历史
+  \IfThen{$\mathrm{Comp}=\emptyset$}{\Return EVIDENCE\_INVALID}
+  \IfThen{某个记录的输出在重放策略下概率为零}{\Return EVIDENCE\_INVALID}
+  \IfThen{剖面中的重构条件只计确认交付即已违反}{\Return VIOLATION}
+  \ForAll{$\omega\in\mathrm{Comp}$}
+    \State $\iota_\omega\gets$ 剖面各条件在 $\omega$ 上重放值的三值合取
+  \EndFor
+  \IfThen{所有 $\iota_\omega$ 为真}{\Return PASS}
+  \IfThen{所有 $\iota_\omega$ 为假}{\Return VIOLATION}
+  \State \Return INSUFFICIENT
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:2} 处理批准与交付之间可能发生的变化。授权或策略版本的复核失败时，预留被取消，改发固定的拒绝。接收者能够看到这一回退，它因而属于所认证的信道。只要回退概率不依赖隐藏状态，\cref{eq:final} 已将其计入；否则必须把这种依赖写入信道并重新认证。证据不能说明某条答复是否送达时，审计方考虑所有相容的交付历史，只有它们全部满足所审计的条件才判为通过。回执链完整说明记录没有被改动，不说明内容安全。
+
+\subsection{理论性质与计算复杂度}\label{sec:4-6}
+
+设某一步请求者 $r_t$ 在其信息集 $G$ 上通过信道 $m(o\mid y)$ 获得答复。若对每个包含 $r_t$ 的联盟 $C\in\cC_K\cup\cC_P$ 以及每个正概率输出 $o$，\cref{eq:k2,eq:rcheck,eq:pcheck} 都成立，则称 $m$ 在 $G$ 上是\emph{逐步安全}的。
+
+恒定拒绝总是逐步安全的：若后置过滤器保持拒绝不变，在所有世界中输出拒绝的信道在逐步安全信道所到达的每个信息集上都是逐步安全的，以任何与世界无关的比率 $\rho\in[0,1)$ 将逐步安全的信道与这一拒绝混合，结果仍是逐步安全的。$\cF_t$ 因此总是非空。
+
+\begin{theorem}[逐步安全蕴含双重安全]\label{thm:safe}
+若在每一步、在以正概率到达的每个请求者信息集上，所执行的信道都是逐步安全的，且信念按该信道更新，则 \cref{eq:safe} 中的 $\mathrm{Safe}_K$ 与 $\mathrm{Safe}_P$ 在每条可达历史的每个前缀上成立。该结论对任何只依据请求者信息集、在逐步安全信道之间作出选择的规则都成立。
+\end{theorem}
+
+定理通过对步数归纳得到：不含请求者的联盟在这一步观察不到新内容，含请求者的联盟的信息细于请求者的信息集；上述两项结论的证明见补充材料第~S1~节。定理约束的是在登记先验下、对规模不超过 $k_K$ 与 $k_P$ 的联盟而言每个登记结构的后验，不约束攻击者的平均猜测成功率，也不覆盖未登记的结构。
+
+记 $|G|$ 为请求者信息集中的世界数，$|\cO|$ 为每个选项的输出数，$|V|$ 与 $|\mathcal{S}|$ 为资产与属性的取值数，$N_C=\sum_{l<k}\binom{n-1}{l}$ 为包含请求者、规模至多为 $k=\max(k_K,k_P)$ 的联盟数。\Cref{eq:lp} 的每个实例有 $|G||\cO|$ 个变量与 $O\big(|G|+N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ 个约束，认证一个候选需要同阶的精确有理运算，并为每个组与输出计算一次耗时 $O(|\cU|+|\cR|)$ 的闭包。线性规划可以在多项式时间内求解 \citep{karmarkar1984new}，本文使用的单纯形法在最坏情况下可能需要指数次迭代 \citep{klee1972good}，实际耗时见 \cref{sec:5-cost}。整段交互中执行树随每个输出分叉，信息集的数目可能随时域呈指数增长；只对已释放原子应用 \cref{eq:ledger-rec} 的账本检查不需要世界模型与线性规划，每个请求的开销为 $O\big(N_C(|\cU|+|\cR|)\big)$，但它只防范经由已登记规则的重构。

@@ -1,0 +1,42 @@
+%% CogniGuard v14.3 中文审阅稿（ESWA）。编译：cd paper/v14.3/cn && xelatex main && bibtex main && xelatex main && xelatex main
+\input{preamble}
+\journal{Expert Systems with Applications（中文审阅稿）}
+
+\raggedbottom
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard：面向多智能体应用的知识资产与个人隐私联合保护框架}
+
+\author[ccnu]{郭爽}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{牛磊\corref{cor}}
+\cortext[cor]{通讯作者。}
+\affiliation[ccnu]{organization={华中师范大学},city={武汉},country={中国}}
+
+\begin{abstract}
+多智能体服务中的接收者可以合并各自的答复，恢复组织内部规则，进而推断他人未公开的评价。CogniGuard 对接收者联盟从完整答复、降级答复和拒绝中累积的信息建模，在知识恢复与个人属性推断约束下联合优化披露概率，并认证接收者最终可见的输出。在受控仿真中，与在同一回答选项内混合独立生成策略的对照相比，CogniGuard 的平均即时效用提高 0.062。在对照效用为零而 CogniGuard 获得正效用的状态上，访问概率质量为 12.3\%。多轮交互中，拒绝减少，但上限内的猜中率也有所上升。在 OULAD 上，隐私组件将独立攻击者的 AUROC 增益从 0.193 降至 0.137，并保留 76.7\% 的服务预测增益。重构检查在三个开源多智能体应用中均减少了检出的泄露。
+\end{abstract}
+
+\begin{keyword}
+多智能体应用 \sep 知识资产保护 \sep 个人隐私 \sep 推断控制 \sep 披露策略合成 \sep 可审计执行
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+%% 导师审阅版不排入声明项；草拟文本保留在 backmatter.tex，待确认事项见 review/02_作者待确认清单.md。
+%\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}
