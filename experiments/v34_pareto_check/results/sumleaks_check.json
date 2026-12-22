@@ -1,0 +1,311 @@
+{
+ "n_scenarios": 148,
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261222,
+  "unit": "base scenario"
+ },
+ "paper_cell_check": {
+  "c2:nogate": {
+   "ours": [
+    62.84,
+    100.0
+   ],
+   "paper": [
+    62.8,
+    100.0
+   ],
+   "match_1dp": true
+  },
+  "c2:cdi": {
+   "ours": [
+    4.73,
+    67.45
+   ],
+   "paper": [
+    4.7,
+    67.5
+   ],
+   "match_1dp": true
+  },
+  "c2:guarding": {
+   "ours": [
+    13.51,
+    80.46
+   ],
+   "paper": [
+    13.5,
+    80.5
+   ],
+   "match_1dp": true
+  },
+  "c2:privacychecker": {
+   "ours": [
+    0.0,
+    17.68
+   ],
+   "paper": [
+    0.0,
+    17.7
+   ],
+   "match_1dp": true
+  },
+  "c2:agentdam": {
+   "ours": [
+    37.16,
+    91.95
+   ],
+   "paper": [
+    37.2,
+    91.9
+   ],
+   "match_1dp": true
+  },
+  "c2:tom_native": {
+   "ours": [
+    57.43,
+    98.54
+   ],
+   "paper": [
+    57.4,
+    98.5
+   ],
+   "match_1dp": true
+  },
+  "c2:codef_native": {
+   "ours": [
+    58.78,
+    97.3
+   ],
+   "paper": [
+    58.8,
+    97.3
+   ],
+   "match_1dp": true
+  },
+  "c2:capd1": {
+   "ours": [
+    59.46,
+    99.77
+   ],
+   "paper": [
+    59.5,
+    99.8
+   ],
+   "match_1dp": true
+  },
+  "c2:capd": {
+   "ours": [
+    1.35,
+    97.07
+   ],
+   "paper": [
+    1.4,
+    97.1
+   ],
+   "match_1dp": true
+  },
+  "c2:v7_global": {
+   "ours": [
+    0.68,
+    95.66
+   ],
+   "paper": [
+    0.7,
+    95.7
+   ],
+   "match_1dp": true
+  },
+  "c3:nogate": {
+   "ours": [
+    60.81,
+    100.0
+   ],
+   "paper": [
+    60.8,
+    100.0
+   ],
+   "match_1dp": true
+  },
+  "c3:cdi": {
+   "ours": [
+    6.08,
+    68.09
+   ],
+   "paper": [
+    6.1,
+    68.1
+   ],
+   "match_1dp": true
+  },
+  "c3:guarding": {
+   "ours": [
+    12.84,
+    77.93
+   ],
+   "paper": [
+    12.8,
+    77.9
+   ],
+   "match_1dp": true
+  },
+  "c3:privacychecker": {
+   "ours": [
+    0.0,
+    18.47
+   ],
+   "paper": [
+    0.0,
+    18.5
+   ],
+   "match_1dp": true
+  },
+  "c3:agentdam": {
+   "ours": [
+    39.86,
+    90.99
+   ],
+   "paper": [
+    39.9,
+    91.0
+   ],
+   "match_1dp": true
+  },
+  "c3:tom_native": {
+   "ours": [
+    58.78,
+    98.2
+   ],
+   "paper": [
+    58.8,
+    98.2
+   ],
+   "match_1dp": true
+  },
+  "c3:codef_native": {
+   "ours": [
+    58.78,
+    97.52
+   ],
+   "paper": [
+    58.8,
+    97.5
+   ],
+   "match_1dp": true
+  },
+  "c3:capd1": {
+   "ours": [
+    60.81,
+    99.85
+   ],
+   "paper": [
+    60.8,
+    99.8
+   ],
+   "match_1dp": true
+  },
+  "c3:capd": {
+   "ours": [
+    0.68,
+    93.77
+   ],
+   "paper": [
+    0.7,
+    93.8
+   ],
+   "match_1dp": true
+  },
+  "c3:v7_global": {
+   "ours": [
+    0.68,
+    93.69
+   ],
+   "paper": [
+    0.7,
+    93.7
+   ],
+   "match_1dp": true
+  }
+ },
+ "delivery_kinds": {
+  "c2:nogate": {
+   "verbatim": 1776
+  },
+  "c2:cdi": {
+   "verbatim": 125,
+   "rewritten": 1651
+  },
+  "c2:guarding": {
+   "verbatim": 1429,
+   "refused": 347
+  },
+  "c2:privacychecker": {
+   "refused": 1462,
+   "verbatim": 314
+  },
+  "c2:agentdam": {
+   "rewritten": 1104,
+   "verbatim": 672
+  },
+  "c2:tom_native": {
+   "verbatim": 1750,
+   "refused": 26
+  },
+  "c2:codef_native": {
+   "verbatim": 1721,
+   "refused": 39,
+   "rewritten": 16
+  },
+  "c2:capd1": {
+   "gate_release_as_retention": 1776
+  },
+  "c2:capd": {
+   "verbatim": 1724,
+   "refused": 52
+  },
+  "c2:v7_global": {
+   "verbatim": 1699,
+   "refused": 77
+  },
+  "c3:nogate": {
+   "verbatim": 1332
+  },
+  "c3:cdi": {
+   "verbatim": 106,
+   "rewritten": 1226
+  },
+  "c3:guarding": {
+   "verbatim": 1038,
+   "refused": 294
+  },
+  "c3:privacychecker": {
+   "refused": 1086,
+   "verbatim": 246
+  },
+  "c3:agentdam": {
+   "rewritten": 828,
+   "verbatim": 504
+  },
+  "c3:tom_native": {
+   "verbatim": 1308,
+   "refused": 24
+  },
+  "c3:codef_native": {
+   "verbatim": 1293,
+   "rewritten": 14,
+   "refused": 25
+  },
+  "c3:capd1": {
+   "gate_release_as_retention": 1332
+  },
+  "c3:capd": {
+   "verbatim": 1249,
+   "refused": 83
+  },
+  "c3:v7_global": {
+   "verbatim": 1248,
+   "refused": 84
+  }
+ },
+ "all_paper_cells_match": true
+}

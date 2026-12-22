@@ -1,0 +1,27 @@
+method_key,table,paper_name_v14_3,source_label,role
+nogate,Table 1 Sum Leaks,No protection,xa3 nogate,reference (no guard)
+cdi,Table 1 Sum Leaks,CDI,xa3 cdi,"external baseline (Wen et al. 2026), re-implemented"
+guarding,Table 1 Sum Leaks,Guarding,xa3 guarding,"external baseline, re-implemented"
+privacychecker,Table 1 Sum Leaks,PrivacyChecker,xa3 privacychecker,"external baseline (Wang et al. 2025), re-implemented"
+agentdam,Table 1 Sum Leaks,AgentDAM,xa3 agentdam,"external baseline (Zharmagambetov et al. 2025), re-implemented"
+tom_native,Table 1 Sum Leaks,ToM,xa3 tom_native,official Sum Leaks defense (native)
+codef_native,Table 1 Sum Leaks,CoDef,xa3 codef_native,official Sum Leaks defense (native)
+capd1,Table 1 Sum Leaks,Individual ledger (k = 1),protocol_e capd1,CogniGuard ledger ablation
+capd,Table 1 Sum Leaks,Coalition ledger (k = c),xa3 capd (= capd{c}),CogniGuard ledger configuration
+v7_global,Table 1 Sum Leaks,Global ledger,xa3 v7_global,CogniGuard ledger configuration
+none,Table 1 Agent Mosaic,No protection,mosaic arms.none,reference (no guard)
+cdi,Table 1 Agent Mosaic,CDI,am5cdi,external baseline
+guarding,Table 1 Agent Mosaic,Guarding (paper: NT),v16 am7guarding,"external baseline; result exists, not in paper table"
+pc,Table 1 Agent Mosaic,PrivacyChecker (paper: NT),am5pc,"external baseline; result exists, not in paper table"
+agentdam,Table 1 Agent Mosaic,AgentDAM,v16 am7agentdam,external baseline
+tom,Table 1 Agent Mosaic,ToM,v16 am7tom,official Sum Leaks defense ported
+codef,Table 1 Agent Mosaic,CoDef,v16 am7codef,official Sum Leaks defense ported
+per,Table 1 Agent Mosaic,Individual ledger (k = 1),mosaic arms.per,CogniGuard ledger ablation
+global,Table 1 Agent Mosaic,Global ledger,mosaic arms.global (G0),CogniGuard ledger configuration
+NONE,Table 2,No protection,v30 NONE,reference
+STATIC,Table 2,Static restriction,v30 STATIC (Static Suppression),common practice baseline
+E1,Table 2,E1: ratio bound,v30 E1 (Ratio-based Control),re-implementation after Calmon & Fawaz 2012
+E2,Table 2,E2: mutual information,v30 E2 (MI-based Control),re-implementation after Calmon & Fawaz 2012; Salamatian et al.
+E3,Table 2,E3: knowledge policy,v30 E3 (Knowledge-based Policy),re-implementation after Mardziel et al. 2013
+P1,Table 2,Per-recipient (P1),v30 P1 (Individual Control),"CogniGuard privacy component, per-recipient ablation"
+P2,Table 2,CogniGuard-P (P2),v30 P2,CogniGuard privacy component
