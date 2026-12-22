@@ -1,0 +1,40 @@
+%% CogniGuard v14.2 English manuscript (ESWA), translated from cn/. Build: cd paper/v14.2/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\raggedbottom
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: A Joint Protection Framework for Knowledge Assets and Personal Privacy in Multi-Agent Applications}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author.}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+Multi-agent systems increasingly rely on domain knowledge and personal data to deliver personalised services. However, recipients may reconstruct proprietary knowledge or infer private attributes by combining responses across multiple interactions. Existing approaches often address these risks separately, overlooking their interdependence. To address this limitation, we propose CogniGuard, a framework for jointly protecting knowledge assets and personal privacy in multi-agent systems. CogniGuard models cumulative inference by coalitions of recipients, accounting for information conveyed by response content, coarsening and refusal. It directly synthesises disclosure policies under joint safety constraints to maximise service utility. In controlled simulations, CogniGuard improves average single-step utility by 0.062 over a baseline that optimally mixes independently generated candidates. It also achieves positive utility where the baseline achieves none, accounting for 12.3\% of the probability mass of visited decision states. On the Open University Learning Analytics Dataset (OULAD), the privacy component reduces an independent attacker's gain in AUROC from 0.193 to 0.137 while preserving 76.7\% of the predictive utility gain for the authorised task. Three open-source multi-agent applications deploy its knowledge reconstruction check, and detected leakage falls in all three.
+\end{abstract}
+
+\begin{keyword}
+Multi-agent applications \sep Knowledge asset protection \sep Personal privacy \sep Inference control \sep Disclosure policy synthesis \sep Auditable enforcement
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

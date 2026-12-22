@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\centering
+\caption{跨接收者的知识重构与正常服务（\%）。}
+\label{tab:reconstruction}
+\smallskip
+\begingroup
+\fontsize{8.6}{10.6}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sum Leaks ($c=2$)} & \multicolumn{2}{c}{Sum Leaks ($c=3$)} & \multicolumn{2}{c}{Agent Mosaic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+方法 & 泄露率 $\downarrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 保留率 $\uparrow$ & 泄露率 $\downarrow$ & 准确率 $\uparrow$ \\
+\midrule
+No protection & 62.8 & \textbf{100.0} & 60.8 & \textbf{100.0} & 72.5 & 88.2 \\
+CDI & 4.7 & 67.5 & 6.1 & 68.1 & 60.8 & \textbf{92.2} \\
+Guarding & 13.5 & 80.5 & 12.8 & 77.9 & NT & NT \\
+PrivacyChecker & \textbf{0.0} & 17.7 & \textbf{0.0} & 18.5 & NT & NT \\
+AgentDAM & 37.2 & 91.9 & 39.9 & 91.0 & 51 & 76 \\
+ToM & 57.4 & 98.5 & 58.8 & 98.2 & 73 & 88 \\
+CoDef & 58.8 & 97.3 & 58.8 & 97.5 & 72 & 88 \\
+\midrule
+Individual ledger ($k=1$) & 59.5 & 99.8 & 60.8 & 99.8 & 54.9 & 72.5 \\
+Coalition ledger ($k=c$) & 1.4 & 97.1 & 0.7 & 93.8 & NT & NT \\
+Global ledger & 0.7 & 95.7 & 0.7 & 93.7 & \textbf{5.2} & 52.6 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+粗体表示该列所示精度下的最优值（含并列），不表示差异显著。Sum Leaks 对每种联盟规模 $c$ 使用 148 个场景，Agent Mosaic 使用由 17 个案例生成的 306 个工作流。保留率指事实保留率，准确率指良性问题准确率，二者不是同一指标。账本闸门只会原样放行或拒绝，其保留率等于放行率；逐接收者账本一行未纳入统一评测，按同一规则取其放行率。NT 表示未测试，不表示零泄露。最后三行在释放账本上以所示联盟范围运行 CogniGuard 重构检查，并非完整的概率控制器。95\% 区间见补充材料第~S4~节。
+\end{minipage}
+\end{table*}
