@@ -1,0 +1,111 @@
+%% Section 3: Problem definition and formal model (v14.2)
+\section{Problem definition and formal model}\label{sec:3}
+
+\subsection{Multi-agent service and disclosure model}\label{sec:3-1}
+
+Consider a multi-agent application operated by a service provider. Service agents $\cA=\{A_1,\dots,A_i,\dots,A_m\}$ use the organisation's professional resources and personal data to serve recipients $P=\{p_1,\dots,p_i,\dots,p_n\}$; $m$ and $n$ need not be equal. The asset owner decides which knowledge structures are protected, and the data controller decides which personal attributes are protected; the data subject whom an attribute describes need not be a recipient, as with advocate D in \cref{fig:scene}. The interaction proceeds in steps $t=1,\dots,H$. At step $t$ a recipient $r_t\in P$ submits a request $q_t$, the agents draft a reply, and a disclosure controller placed between the agents and the recipients decides, from a finite output set $\cO(q_t)$, what is delivered to $r_t$. $\cO(q_t)$ contains the release of an authorised unit, a degraded reply at a registered granularity, and the refusal $\mathrm{X}$; each of these outputs is within the authorisation boundary, and the safety constraints limit the inferences that the outputs permit once they accumulate.
+
+Everything the controller has to protect is described by a finite set of possible worlds with a registered prior:
+\begin{equation}\label{eq:world}
+y\in\cY,\qquad \pi(y)>0 .
+\end{equation}
+A world fixes the values of the assets, the sensitive attributes of individuals and the other hidden factors related to them. The initial knowledge $\kappa_i$ of recipient $p_i$ comprises the public background and the recipient's own data, and excludes the worlds incompatible with it; the worlds compatible with all of the recipient's observations form its \emph{information set}.
+
+A disclosure policy $\sigma$ has two parts. The first is a selection rule $d_s$, which chooses a candidate from the requester's information set $G_s$ at step $s$ alone; $G_s$ is determined by what the requester knows, $I_{r_s}^s(y)=(\kappa_{r_s}(y),o_{r_s}^{<s})$. The second is the final executed channel $\hat x^{a}_{y,o}$ of the chosen candidate $a$, the probability of output $o$ when the hidden world is $y$; it may read the hidden quantities that the provider is permitted to use, and it already incorporates the runtime fallback and post-processing (\cref{sec:4-5}). Let $o_C^{\le t}$ denote the pooled observation of a coalition $C\subseteq P$ up to step $t$. If, given the world and the requester's information set, the output does not depend on history that the requester cannot see, then
+\begin{equation}\label{eq:channel}
+a_s^\star=d_s\big(G_s;\,q_s,\Sigma\big),\qquad
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{Q}_C^t}\hat x^{\,a_s^\star}_{y,o_s},
+\end{equation}
+and the belief of the coalition follows from Bayes' rule:
+\begin{equation}\label{eq:posterior}
+\pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y'}\pi(y'\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y')}.
+\end{equation}
+Here $\mathcal{Q}_C^t=\{s\le t:r_s\in C\}$ collects the steps at which members of $C$ issue requests, $\Sigma$ is the registration, and $\pi(\cdot\mid\kappa_C)$ is the prior conditioned on the pooled initial knowledge of the coalition. Because $d_s$ reads only $G_s$, all worlds in one information set select the same candidate, and the world enters the output only through the executed channel. If the output also depends on history hidden from the requester, as with the ledger gate of \cref{sec:6}, the product does not hold and $P_\sigma(o_C^{\le t}\mid y)$ is obtained by summation over the execution tree (\cref{eq:update}). All safety conditions below are evaluated on this observation channel: the information carried by a refusal or a degraded reply is exactly what its dependence on the hidden world implies.
+
+Recipients are the observers against whom protection is defined. They use the service as intended but may be curious: at most $k_K$ recipients may pool everything they received to recover a knowledge asset, and at most $k_P$ recipients may pool content to infer a personal attribute. Following Kerckhoffs's principle \citep{kerckhoffs1883}, recipients know the disclosure policy and the registered model, including the prior, and can therefore interpret every output, refusals included; this is a conservative modelling assumption and does not mean that actual users know the internal rules. They do not see replies delivered to recipients outside the coalition. The controller, the agents and the registration are trusted, and the request sequence is fixed in advance. Unregistered relations, larger coalitions, a misspecified prior and adaptively chosen requests are outside the safety guarantee (\cref{sec:7-4}).
+
+\subsection{Structured knowledge assets and coalition knowledge}\label{sec:3-2}
+
+A knowledge asset is neither a document nor the whole of a domain; it is a specific relation, decision structure or evaluation criterion, or a combination of these, that the asset owner designates for protection. In the example of \cref{fig:scene}, the bench memo lists several evaluation criteria for a question about a late appeal, and one local structure consists of two hidden factors: whether the time limit runs from entry of judgment or from service, and whether the applicable exception is court closure or the client's incapacity. There are four possible rule combinations. The example is constructed for illustration and does not describe an actual legal regime or scoring rule.
+
+Knowledge is represented by predicate atoms:
+\begin{equation}\label{eq:atom}
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: y\models u\},
+\end{equation}
+where $p$ is a predicate and $\cY_u$ is the set of worlds in which the atom holds; atoms such as $\mathit{start}(\text{service})$ and $\mathit{exc}(\text{incapacity})$ express the values of evaluation criteria. Derivations between atoms are registered as Horn rules $u_1\wedge\dots\wedge u_l\rightarrow u_0$, collected in the rule set $\cR$. Atoms are propositions registered by the owner; ordinary content such as explanation and commentary is not registered, and a reply enters the metering below only when it makes a registered atom hold in the recipient's view. The owner registers each protected structure $K_j$ as a function of the world, $K_j:\cY\to V_j$, together with value atoms $\mathit{tgt}(K_j,v)$ that hold exactly on $\cY_{j,v}=\{y:K_j(y)=v\}$. In the example, $K_1$ is the rule combination of the local structure above, and $|V_1|=4$.
+
+When the application has an enumerable world model, what a coalition knows is described by the worlds that remain possible after its observations. The possible support and the epistemic holdings of coalition $C$ after the pooled observation $o$ are
+\begin{equation}\label{eq:hep}
+\begin{aligned}
+\supp_\sigma(C,o)&=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)>0\},\\
+\Hep_\sigma(C,o)&=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\}.
+\end{aligned}
+\end{equation}
+An atom is held by the coalition if it holds in every world that remains possible after the observation. If $K_j$ takes a single value on the support but not on the coalition's initial possible set, the coalition has \emph{epistemically reconstructed} $K_j$. This definition accounts for the information carried by degradation and refusal.
+
+Host applications that deliver replies as free text cannot enumerate a complete world model, and the controller can only record the knowledge units that each recipient actually obtained. Let $H_i^t$ be the union of the atoms released to $p_i$ up to step $t$ and $\kappa_i$; the coalition holdings and the family of witness sets of $K_j$ are
+\begin{equation}\label{eq:ledger}
+\begin{aligned}
+\mathcal{K}_C^t&=\Cl\Big(\bigcup_{i\in C}H_i^t\Big),\\
+\cW_j&=\min_{\subseteq}\big\{W\subseteq\cU:\ \exists v,\ \mathit{tgt}(K_j,v)\in\Cl(W)\big\},
+\end{aligned}
+\end{equation}
+where $\Cl(A)$ is the smallest set that contains $A$ and is closed under the rules, computable in time linear in $|A|$ and $|\cR|$ \citep{dowling1984horn}; $\cU$ is the set of registered atoms, and $\min_\subseteq$ keeps the sets that are minimal under inclusion. Ledger reconstruction is defined as
+\begin{equation}\label{eq:ledger-rec}
+\exists\,W\in\cW_j:\ W\subseteq\mathcal{K}_C^t .
+\end{equation}
+The holdings of the coalition members are pooled before derivation, which makes combinations across recipients visible. A witness set is a set of atoms sufficient to derive a value; one value can have several minimal witness sets, and protection must cover all of them.
+
+The two representations answer different questions. The ledger is a function of the delivery records and needs no world model; the epistemic holdings are a function of the support over worlds and account for every output, degradation and refusal included. The ledger holdings are contained in the epistemic holdings, and the converse fails. Positive Horn rules express only conjunctive derivations, so the ledger representation protects the registered derivation paths, not every inference.
+
+In the example, the feedback to $p_1$ states that time should be counted from the date of service, so $p_1$ holds $\mathit{start}(\text{service})$; the feedback to $p_i$ asks whether the client could still instruct counsel, so $p_i$ holds $\mathit{exc}(\text{incapacity})$. Each is left with two compatible rule combinations. The two atoms form a minimal witness set of $K_1$: the closure of either recipient alone does not contain the corresponding value atom, and once the two pool their holdings $K_1$ is determined.
+
+Measuring loss only by whether the asset is uniquely determined is too coarse: a coalition that has narrowed four combinations to one with a very high posterior has not formally determined the asset, yet can act as if it had. This paper therefore measures recovery by the posterior of each value and anchors it at the coalition's initial prior:
+\begin{equation}\label{eq:q}
+q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_{j,v}^{C,0}=\pi(\cY_{j,v}\mid\kappa_C).
+\end{equation}
+In the example each combination has initial prior $1/4$; a single piece of feedback raises the posterior of the matching combination to $1/2$, and pooling the two raises it to $1$.
+
+\subsection{Personal attribute inference and posterior risk}\label{sec:3-3}
+
+The personal privacy risk considered here is inference about a designated personal attribute, not identification in the general sense: the identity of the data subject is usually known, and what is protected is the value of one of the subject's attributes. A sensitive attribute is a function of the world, $S:\cY\to\mathcal{S}$, and its holder need not be a recipient. The posterior probability that a coalition assigns to the value $s$ at step $t$ is $\pi_C^t(\{y:S(y)=s\})$, and the success probability of its best single guess is the Bayes vulnerability \citep{smith2009foundations}:
+\begin{equation}\label{eq:v1}
+V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y:S(y)=s\}\big).
+\end{equation}
+The posterior probability describes the belief in one designated value; $V_1$ describes the success rate that the best guess can reach.
+
+In the example, let $S_D=1$ denote that D meets the standard on this criterion. D's public argument relies both on counting from service and on incapacity. Suppose that D meets the standard with probability $0.80$ when the argument matches both factors of the criterion and with probability $0.20$ otherwise, as determined by a latent evaluation factor independent of the rule combination. With the public background alone,
+\begin{equation}\label{eq:moot-prior}
+P(S_D=1)=\tfrac14\times0.80+\tfrac34\times0.20=0.35 .
+\end{equation}
+A single piece of feedback leaves two combinations, one of which matches D's argument, and $P(S_D=1)$ rises to $0.50$; after the two are pooled the combination is determined and $P(S_D=1)=0.80$. The inference is possible because the knowledge asset and the personal attribute share a hidden factor: the rule combination is an evaluation criterion that needs protection, and it also decides whether D's public argument is judged to meet the standard. Whether such a link exists depends on the world model of the application.
+
+The data controller requires that the Bayes vulnerability of every protected coalition not rise above a threshold, unless its initial value is already above that threshold:
+\begin{equation}\label{eq:privacy}
+V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H .
+\end{equation}
+Here $\tau_P$ is set by the data controller, and the maximum is taken so that recipients are not required to forget what they already knew. The example takes $\tau_P=0.75$, with initial $V_1=0.65$: after a single piece of feedback $V_1=0.50$, which satisfies the requirement; after the coalition $\{p_1,p_i\}$ pools its feedback $V_1=0.80$, which exceeds the bound. The strength of the constraint depends on how the initial vulnerability $p_{\max}=V_1(\pi_C^0)$ compares with $\tau_P$. If $p_{\max}\ge\tau_P$, the posterior averaged over observations equals the prior, so the posterior of a majority value equals $p_{\max}$ at every reachable observation: for a binary attribute this is equivalent to independence between the coalition's observations and the attribute in the registered model; for an attribute with more values the posteriors of the other values can still change, and the constraint only guarantees that the best guess does not improve with observation (Section~S1 of the supplement gives a counterexample). If $p_{\max}<\tau_P$, the posterior of every value may rise to $\tau_P$. All sensitive attributes in the experiments of this paper are binary. The constraint is a guarantee about the registered model, and \cref{sec:5-priv} examines on real data the gap between it and what an independent attacker can actually infer.
+
+\subsection{Joint safety requirements and service objective}\label{sec:3-4}
+
+The asset owner's tolerance for recovery is expressed by a cap that combines an absolute and a relative limit:
+\begin{equation}\label{eq:cap}
+b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\big\}.
+\end{equation}
+Here $\theta_K\in(0,1)$ limits high-confidence recovery and $\lambda_K\ge 1$ limits the factor by which a prior may be amplified; the form follows the $\rho_1$-to-$\rho_2$ breach criterion \citep{evfimievski2003limiting}. The cap is determined by the initial prior and not by the current posterior, since otherwise every disclosure would raise the cap for the next. With $\theta_K=3/4$ and $\lambda_K=3$, every rule combination in the example has cap $3/4$: a single piece of feedback brings the posterior to $1/2$, within the cap; pooling the two brings it to $1$, which is a reconstruction and also exceeds the cap. The asset cap limits each value separately and is anchored at that value's own prior, whereas the privacy bound constrains only the largest posterior among the values; if an asset were treated as an attribute under the latter, a rule combination with a very low prior could be raised to $\tau_P$, so the two cannot replace each other.
+
+A policy is \emph{dually safe} if the following conditions hold on every reachable branch $o$ and at every step:
+\begin{equation}\label{eq:safe}
+\begin{aligned}
+\mathrm{Safe}_K(\sigma):\ &\forall C\in\cC_K,\ \forall j:\ \mathrm{Rec}^{\mathrm{ep}}_j(C,o)\Rightarrow\mathrm{Rec}^{\mathrm{ep}}_j(C,\kappa_C),\\
+&\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{whenever}\ 0<p_{j,v}^{C,0}<1;\\
+\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy} holds},
+\end{aligned}
+\end{equation}
+where $\cC_K$ and $\cC_P$ contain all coalitions of size at most $k_K$ and $k_P$. The first line forbids exact reconstruction beyond the initial knowledge, the second limits high-confidence recovery, and the third limits personal attribute inference; all three are evaluated on the executed channel that recipients finally observe. Exact reconstruction depends only on the support of the prior, whereas the other two lines also depend on the probabilities of the worlds: when the probability estimates are biased the first line is unaffected and the other two hold only for the registered prior; when the registered set of worlds is itself wrong, all three conditions lose their basis.
+
+Among dually safe policies, the service objective is the expected utility of the replies:
+\begin{equation}\label{eq:objective}
+\max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma).
+\end{equation}
+Here $U(o)\in[0,1]$ equals $1$ for a full reply, $\beta\in(0,1)$ for a degraded reply that still serves the task, and $0$ for a refusal. Refusing every request satisfies both constraints at zero utility, so protection must always be assessed together with the service that remains. Solving \cref{eq:objective} exactly over the whole horizon is intractable in general, and the controller decides one reply at a time; \cref{sec:4} gives a method that constructs the disclosure policy step by step and keeps the whole trajectory dually safe.

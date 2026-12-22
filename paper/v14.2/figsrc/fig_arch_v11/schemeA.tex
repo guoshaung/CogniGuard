@@ -1,0 +1,99 @@
+%% Scheme A: keeps the left-middle-right layout; state modelling as a band over the core and the enforcement column.
+\documentclass[border=1pt]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+%% ---------------- left: the multi-agent application (unframed) ----------------
+\node[font=\ft,text=bk,align=center] at (47,278) {Multi-Agent\\Application};
+\node[lab,anchor=east,align=right] at (73,243) {service\\provider};
+\pers{82}{236}
+\node[lab,anchor=west] at (5,216) {agents};
+\foreach \x/\l in {16/1,40/i,64/m}{\agent{\x}{196}\node[lab] at (\x,190) {$A_{\l}$};}
+\node[lab] at (28,201) {$\cdots$};\node[lab] at (52,201) {$\cdots$};
+\draw[line width=0.7pt,draw=bk,fill=b3,rounded corners=2pt] (10,140) rectangle (90,160);
+\node[font=\fg\bfseries,text=bk] at (50,150) {CogniGuard};
+\foreach \x/\l in {16/1,40/i,64/n}{\pers{\x}{88}\node[lab] at (\x,81) {$p_{\l}$};}
+\node[lab] at (28,94) {$\cdots$};\node[lab] at (52,94) {$\cdots$};
+\node[lab,anchor=west] at (5,69) {recipients};
+\draw[data] (82,232) -- node[lab,right,pos=0.5]{$\Sigma$} (82,160);
+\draw[data] (40,184) -- node[lab,right,pos=0.45]{candidate} (40,160);
+\draw[data] (40,140) -- node[lab,right,pos=0.45]{reply $o_t$} (40,104);
+\draw[data] (9,94) -- (4,94) -- (4,202) -- (8,202); \node[lab,anchor=west] at (4,120) {$q_t$};
+% legend
+\begin{scope}[shift={(4,8)}]
+ \draw[data] (0,34) -- (14,34); \node[lab,anchor=west] at (16,34) {data flow};
+ \draw[fb] (0,22) -- (14,22); \node[lab,anchor=west] at (16,22) {state feedback};
+ \draw[ev] (0,10) -- (14,10); \node[lab,anchor=west] at (16,10) {audit evidence};
+\end{scope}
+%% ---------------- zoom guide ----------------
+\fill[zg,opacity=0.18] (90,160) -- (100,288) -- (100,2) -- (90,140) -- cycle;
+\draw[zg,line width=0.4pt] (90,160) -- (100,288) (90,140) -- (100,2);
+\draw[zg,line width=0.6pt,rounded corners=3pt] (100,2) rectangle (521,288);
+\node[font=\fg\bfseries,text=tg,anchor=west] at (105,281) {CogniGuard (enlarged)};
+%% ---------------- Knowledge and State Modeling ----------------
+\draw[panel] (106,206) rectangle (512,273);
+\node[font=\ft,text=bk,anchor=north west,inner sep=0pt] at (110,270) {Knowledge and State Modeling};
+\begin{scope}[shift={(122,222)}]\assetgraph\end{scope}
+\node[cgcap] at (146,212) {servable units, protected $K_j$};
+\begin{scope}[shift={(206,216)}]\holdmatrix\end{scope}
+\node[cgcap] at (246,211) {holdings of $n$ recipients over $r$ units};
+\draw[data] (292,236) -- (304,236);
+\begin{scope}[shift={(308,216)}]\coalview\end{scope}
+\node[cgcap] at (346,211) {pooled view of coalition $C$};
+\begin{scope}[shift={(416,222)}]\exectree\end{scope}
+\node[cgcap] at (436,212) {execution tree $\mathcal T_t$, beliefs $b_g$};
+%% ---------------- Joint Disclosure Control ----------------
+\draw[panel] (106,6) rectangle (384,198);
+\node[font=\ft,text=bk,anchor=north west,inner sep=0pt] at (110,195) {Joint Disclosure Control};
+\draw[data] (160,206) -- node[lab,right]{state} (160,198);
+% candidate -> certified -> selected
+\begin{scope}[shift={(114,142)}]\polyglyph\end{scope}
+\node[cgcap] at (138,133) {LP candidate on\\linear rows};
+\draw[data] (166,160) -- (178,160);
+\draw[bk,line width=0.45pt] (204,163) ellipse (24 and 17); \node[lab,anchor=south east] at (190,176) {$\mathcal A_t$};
+\node[pt] (x1) at (193,170) {};\node[lab,anchor=west,inner sep=0.6pt] at (x1.east) {$a_{\mathrm X}$};
+\node[pt] (x2) at (209,170) {};\node[lab,anchor=west,inner sep=0.6pt] at (x2.east) {$a^u_{\mathrm R}$};
+\node[pt] (x3) at (193,157) {};\node[lab,anchor=west,inner sep=0.6pt] at (x3.east) {$a^u_{\mathrm D}$};
+\node[pt] (x4) at (209,157) {};\node[lab,anchor=west,inner sep=0.6pt] at (x4.east) {$a^u_{\mathrm{LP}}$};
+\draw[data] (229,163) -- node[lab,above]{certify on $\hat x$} (276,163);
+\draw[bk,line width=0.45pt] (298,163) ellipse (21 and 15); \node[lab,anchor=south east] at (286,175) {$\mathcal F_t$};
+\node[pt] at (288,168) {};\node[pt] at (302,168) {};\node[pt] at (295,156) {};
+\node[ptx] (rj) at (272,136) {}; \node[lab,anchor=west,text=tg] at (rj.east) {$a^u_{\mathrm R}$ rejected};
+\draw[data] (320,163) -- node[lab,above]{$\max\mathbb E[U]$} (350,163);
+\node[circle,fill=b1,draw=bk,line width=0.45pt,inner sep=0pt,minimum size=5.5pt] (as) at (355,163) {};
+\node[lab,anchor=north] at (355,159) {$a_t^\star$};
+% risk criteria (bottom row)
+\draw[bk,line width=0.4pt] (114,92) -- (176,92); \node[lab,fill=b4] at (145,92) {personal attribute};
+\draw[bk,line width=0.4pt] (192,92) -- (378,92); \node[lab,fill=b4] at (290,92) {knowledge asset};
+\begin{scope}[shift={(118,52)}]\privglyph\end{scope}
+\node[cgcap] at (140,33) {(3) inference bound $b^P_g$};
+\begin{scope}[shift={(204,52)}]\capglyph\end{scope}
+\node[cgcap] at (234,33) {(2) recovery cap $b^C_{j,v}$};
+\begin{scope}[shift={(308,52)}]\reconglyph\end{scope}
+\node[lab] at (330,45) {$\mathcal W_j\not\subseteq\mathrm{Cl}_{\mathcal R}(h_C)$};
+\node[cgcap] at (330,33) {(1) reconstruction check};
+\draw[data] (140,96) -- node[lab,left,align=right]{rows of\\(2), (3)} (140,126);
+\draw[data] (252,96) -- node[lab,left,align=right,pos=0.4]{exact checks\\(1)--(3)} (252,161);
+%% ---------------- Disclosure Enforcement and Auditing ----------------
+\draw[panel] (392,6) rectangle (512,198);
+\node[font=\ft,text=bk,anchor=north west,inner sep=0pt,align=left] at (396,195) {Disclosure Enforcement\\and Auditing};
+\node[cgstep,minimum width=96pt] (s1) at (452,163) {reserve $(r_t,a_t^\star,o_t)$};
+\draw[data] (as) -- (s1.west);
+\node[cgstep,minimum width=96pt] (s2) at (452,141) {re-check authorisation $\varsigma$};
+\node[dec] (s3) at (452,118) {valid?};
+\node[cgstep] (s4) at (424,92) {commit,\\deliver $o_t$};
+\node[cgstep] (s5) at (484,92) {cancel,\\deliver $\mathrm X$};
+\node[cgstep,minimum width=96pt] (s6) at (452,64) {receipt $r_k$; chain $c_{k-1}\!\rightarrow c_k$};
+\draw[data] (s1) -- (s2); \draw[data] (s2) -- (s3);
+\draw[ctrl] (s3.west) -| node[lab,above,pos=0.25]{yes} (s4.north);
+\draw[ctrl] (s3.east) -| node[lab,above,pos=0.25]{no} (s5.north);
+\draw[data] (s4.south) -- (s4.south |- s6.north); \draw[data] (s5.south) -- (s5.south |- s6.north);
+\auditor{408}{14}
+\node[lab,anchor=north west,align=left] at (424,38) {independent auditor};
+\node[cgcap,anchor=north west,align=left] at (424,30) {verdict: PASS, VIOLATION,\\INSUFFICIENT,\\EVIDENCE\_INVALID};
+\draw[ev] (s6.south) -- (452,40);
+% state feedback: executed channel updates the tree and the holdings
+\draw[fb] (s6.east) -- (517,64) -- (517,240) -- (512,240);
+\node[lab,rotate=90,fill=white] at (517,150) {update $\mathcal T_t$, $H^t$};
+\end{tikzpicture}
+\end{document}
