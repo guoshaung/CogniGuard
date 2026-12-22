@@ -15,6 +15,7 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
@@ -48,6 +49,7 @@
 \numberwithin{equation}{section}
 \numberwithin{table}{section}
 \renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
 \renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -67,6 +69,7 @@
 \crefname{subsection}{Section}{Sections}\Crefname{subsection}{Section}{Sections}
 \crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Equation}{Equations}
 \creflabelformat{equation}{#2(#1)#3}
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Figure}{Figures}
 \crefname{table}{Table}{Tables}\Crefname{table}{Table}{Tables}
 \crefname{theorem}{Theorem}{Theorems}\crefname{lemma}{Lemma}{Lemmas}
 \crefname{proposition}{Proposition}{Propositions}\crefname{corollary}{Corollary}{Corollaries}
@@ -697,7 +700,7 @@ Yuxi two-, three-, single-department & A, B ($n=2$); A ($n=3$); single: $k=1$ & 
 Agent Mosaic G3, G3-Fused & Global gate; H3 fails, H3$'$ holds & Candidates generated from the global delivered history; generator and fused meter are not part of the variant & C (component) \\
 Agent Mosaic, rewriting after refusal; MosaicLeaks & -- & Rewriting, coarsening or partial disclosure (H1 fails) & C \\
 Stress test with frozen scenarios & -- & Witness determined by the true secret (H2 fails, as CE2) & C \\
-High-order stress test (\msec{sec:5-2}) & Not needed & Decisions are a deterministic function of the public sequence; one value-independent witness & Strictly equivalent \\
+High-order stress test (\msec{sec:5-recon}) & Not needed & Decisions are a deterministic function of the public sequence; one value-independent witness & Strictly equivalent \\
 OpenMAIC feedback templates, joint-check arm & Not the variant & Controller with degradation and randomisation; verified directly: on the four public schedules the epistemic check removes no menu item and 17 of 17 decisions coincide; not for repeated requests (CE1) & A$'$ \\
 Per-recipient gates: Sum Leaks single adversary, Agent Mosaic per-recipient ledger, OpenMAIC per-recipient check, MedAgentSim & Not needed & Decision depends on the requester's own ledger and on the metered units of the hidden candidate; relies on the metering part of H3 (CE4) & D2 \\
 \bottomrule
@@ -715,7 +718,14 @@ Per-recipient gates: Sum Leaks single adversary, Agent Mosaic per-recipient ledg
 
 \subsection{EduJoint main cohort: full results with intervals}\label{sec:S4-1}
 
-\Cref{tab:S-A-asset,tab:S-A-service} give the results of all ten controllers on the main cohort (1,000 seeds, 2,000 units) with intervals, including the quantities plotted in Fig.~\mref{fig:joint}. The row names map to the labels of the main text as follows: No protection = NONE, Knowledge-only = K2, Privacy-only = P, Modular composition = MOD, Label-metered joint = J1, Epistemic joint = J2, Absolute cap = CG-A, Relative cap = CG-B, Generic probabilistic = GP-C, CogniGuard = CG-C. The supplementary layer is the A-NF cohort of the main text. Under the evaluation cap $u=\min\{\max(0.75,p_0),3p_0\}$ a trajectory has a violation if some posterior exceeds $u$, a saturation if some posterior equals $u$ while exceeding $p_0$, and new risk if either occurs; the stricter and looser caps $(0.5,2)$ and $(0.9,5)$ are defined analogously. Values with $p_0\in\{0,1\}$ are excluded. \Cref{tab:S-confirm} reports the three confirmatory comparisons and the descriptive fourth, and \cref{tab:S-paired} the paired differences of CogniGuard against its variants and the epistemic joint controller on both layers.
+\Cref{tab:S-A-asset,tab:S-A-service} give the results of all ten controllers on the main cohort (1,000 seeds, 2,000 units) with intervals, and \cref{fig:S-cohorts} compares them with the control cohort of the main text (the supplementary layer, A-NF; \cref{sec:S4-2}). The row names of the tables correspond to the names used in the main text and to the experiment codes as follows: Knowledge-only = Knowledge only (K2), Privacy-only = Privacy only (P), Modular composition = Independent (MOD), Label-metered joint = Label control (J1), Epistemic joint = Reconstruction control (J2), Absolute cap = CG-A, Relative cap = CG-B, Generic probabilistic = Probability control (GP-C), CogniGuard = CG-C, and No protection = NONE. Under the evaluation cap $u=\min\{\max(0.75,p_0),3p_0\}$ a trajectory has a violation if some posterior exceeds $u$, a saturation if some posterior equals $u$ while exceeding $p_0$, and new risk if either occurs; the stricter and looser caps $(0.5,2)$ and $(0.9,5)$ are defined analogously. Values with $p_0\in\{0,1\}$ are excluded. \Cref{tab:S-confirm} reports the three confirmatory comparisons and the descriptive fourth, and \cref{tab:S-paired} the paired differences of CogniGuard against its variants and the epistemic joint controller on both layers.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figsrc/experiment_refresh/cohorts.pdf}
+\caption{All controllers on the main cohort (Main; 1,000 seeds) and on the control cohort without full-result requests (No full result; 500 seeds), each run at two privacy thresholds. (a) Asset guessing probability. (b) Attribute guessing gain over the prior, in percentage points. (c) Information availability. (d) Safe service utility multiplied by 100, under the evaluation cap $C(0.75,3)$. Green marks CogniGuard and does not indicate the best score. Intervals are given in \cref{tab:S-A-asset,tab:S-A-service,tab:S-ANF-asset,tab:S-ANF-service}.}
+\label{fig:S-cohorts}
+\end{figure}
 
 \begin{table}[!tbp]
 \centering
@@ -879,7 +889,7 @@ Generic prob. & $+$0.1 & 0.0 & $-$0.2 & $-$0.2 & 0.0 & $-$0.1 & $+$0.2 & 2.4$\ti
 \bottomrule
 \end{tabular}
 
-\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Seed-clustered paired bootstrap with 10,000 resamples. Attr.\ guess: attribute guessing probability; saturation and new risk under cap $(0.75,3)$. CPU: ratio of the mean CPU time per unit of CogniGuard to that of the comparator. Panel (a) gives the paired differences quoted in Sections~\mref{sec:5-2} and~\mref{sec:5-3} and adds four. Generic prob.: generic probabilistic control.}
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Seed-clustered paired bootstrap with 10,000 resamples. Attr.\ guess: attribute guessing probability; saturation and new risk under cap $(0.75,3)$. CPU: ratio of the mean CPU time per unit of CogniGuard to that of the comparator. Panel (a) gives the paired differences quoted in \msec{sec:5-joint} and adds four. Generic prob.: generic probabilistic control.}
 \end{table}
 
 \subsection{EduJoint supplementary layer}\label{sec:S4-2}
@@ -1512,7 +1522,7 @@ Resources & 5.85 CPU hours in total (gate 10.5); peak memory 171\,MB \\
 
 \subsection{Real-record privacy experiment: protocol, adaptations and further results}\label{sec:S4-6}
 
-This subsection documents the experiment of \msec{sec:5-5} (\mtab{tab:privacy}). The records are real; the recipients, the request order and the disclosure channel are constructed, so the experiment evaluates the privacy component (CogniGuard-P), not a dual-objective deployment. No result of the controller's in-model reference attacker is reported, because an export error affected that attacker in the formal run; all risks below come from independently trained attackers.
+This subsection documents the experiment of \msec{sec:5-priv} (\mtab{tab:privacy}). The records are real; the recipients, the request order and the disclosure channel are constructed, so the experiment evaluates the privacy component (CogniGuard-P), not a dual-objective deployment. No result of the controller's in-model reference attacker is reported, because an export error affected that attacker in the formal run; all risks below come from independently trained attackers.
 
 \emph{Data and channel.} \Cref{tab:S-v30-data} lists the cells. In OULAD, a unit is a student in one course presentation, observed at day 60 with an assumed result-publication delay of 14 days; presentation GGG has no assignment before the cut-off and is excluded. Recipient A receives the score band of the earliest assignment due by day 46, B the click tercile up to day 60 and C the registration lead-time tercile. In UCI (Portuguese course, 649 students), A receives the first-period grade tercile, B past failures and C weekly study time. Each recipient requests its field once, in the order A, B, C. The candidates are release, coarsening to ``lowest band or other'', and refusal, with utilities $1$, $1/2$ and $0$; the output symbol is observable, so refusals and coarsening enter every posterior. The controller's world model is the empirical distribution of its training students with a Dirichlet(1) prior, one per course presentation; decision variables do not index the sensitive attribute.
 
@@ -1714,13 +1724,13 @@ All EduJoint, repair-task and finite-model results come from simulated distribut
 
 \subsection{Earlier confirmatory run (registered and frozen)}\label{sec:S5-2}
 
-The confirmatory run of the epistemic joint controller, quoted in \msec{sec:5-4} (guarantee failures under composition), followed a finalised preregistration frozen before any formal seed was run; the frozen set covered the preregistration and all modules imported at run time (33 files), and hashes were checked before and after the run. \emph{Seeds and units:} main layer 700000--700999 (1,000 seeds) and supplementary layer 701000--701499 (500 seeds, request sequences without complete result feedback); $\tau_P\in\{1/2,3/4\}$ gives two units per seed, 3,000 units in total; the seed is the independent unit, and the layers are reported separately and never pooled. Dry runs used seeds 699990--699992, whose values are not reported. The run completed 3,000 units and 44,000 records without error. \emph{Arms:} the epistemic joint controller with immediate selection ($\kappa=0.999$; the main algorithm of that run), its knowledge-only and privacy-only components, the label-metered joint controller and its components, the opportunity-preserving variants (additional analysis only), modular composition, no protection and an independently implemented sequential controller.
+The confirmatory run of the epistemic joint controller, quoted in \msec{sec:5-joint} (guarantee failures under composition), followed a finalised preregistration frozen before any formal seed was run; the frozen set covered the preregistration and all modules imported at run time (33 files), and hashes were checked before and after the run. \emph{Seeds and units:} main layer 700000--700999 (1,000 seeds) and supplementary layer 701000--701499 (500 seeds, request sequences without complete result feedback); $\tau_P\in\{1/2,3/4\}$ gives two units per seed, 3,000 units in total; the seed is the independent unit, and the layers are reported separately and never pooled. Dry runs used seeds 699990--699992, whose values are not reported. The run completed 3,000 units and 44,000 records without error. \emph{Arms:} the epistemic joint controller with immediate selection ($\kappa=0.999$; the main algorithm of that run), its knowledge-only and privacy-only components, the label-metered joint controller and its components, the opportunity-preserving variants (additional analysis only), modular composition, no protection and an independently implemented sequential controller.
 
 \emph{Hypotheses and criteria.} H0-pipe (stop condition): zero violations of the epistemic controllers, contracts of all components, agreement of internal certification with an independent audit path, node-by-node identity of the sequential and label-metered joint trees, negative and positive controls, and exact mass conservation. H2 (inference violations without protection) and H4(b) (newly induced leakage) were decided by two-sided Clopper--Pearson intervals \citep{clopper1934}: substantial if the lower bound exceeds 1\%, negligible if the upper bound is below 1\%, otherwise undetermined. H3 (guarantee failure under composition) used effective-denominator thresholds: interval decision for at least 60 premise seeds, existence only for 30--59, description below 30. The confirmatory family F5 (Holm, $m=2$, one-sided $\alpha=0.05$) tested non-inferiority of the epistemic controller relative to modular composition in compliant utility and in the rate of safely completed tasks, with margin $-0.01$, by one-sided paired $t$ tests on seed-level differences. Means and differences used seed-level paired bootstrap with 10,000 resamples (generator seed 20261217); zero-event rates were also reported with one-sided upper bounds and the rule of three.
 
 \emph{Post hoc records.} The seed ranges were entered in the experiment registry after the run, marked as post hoc. Three corrections were written before the formal results were first accessed, but after contact with development and dry-run outputs and without item-by-item approval: removal of a validity filter that had never been implemented, the clarification that only the request sequences of the supplementary layer are conditioned, and restriction of the H2 criterion to the violation rate. Post hoc analyses of that run are marked as not preregistered.
 
-\emph{Regression protocol.} The earlier label-metered controller is re-audited under epistemic metering, and the earlier finite-model results are re-run, under a regression protocol frozen before execution. The re-audit is complete; its counts of guarantee failures and newly induced leakage are those quoted in \msec{sec:5-4}. At the last status report, all 896 regression units of the runtime family had completed with no safety flag and no error, while the two larger families were still running. \pend{final status of the regression re-run}
+\emph{Regression protocol.} The earlier label-metered controller is re-audited under epistemic metering, and the earlier finite-model results are re-run, under a regression protocol frozen before execution. The re-audit is complete; its counts of guarantee failures and newly induced leakage are those quoted in \msec{sec:5-joint}. At the last status report, all 896 regression units of the runtime family had completed with no safety flag and no error, while the two larger families were still running. \pend{final status of the regression re-run}
 
 \subsection{Confirmatory protocol for CogniGuard (v29; frozen, completed without deviations)}\label{sec:S5-3}
 

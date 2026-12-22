@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\centering
+\caption{Joint protection and service on the EduJoint main cohort.}
+\label{tab:joint}
+\smallskip
+\begingroup
+\fontsize{8.6}{10.6}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Knowledge asset} & \multicolumn{2}{c}{Personal attribute} & \multicolumn{3}{c}{Service} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Controller & Guessing $\downarrow$ & Exact rec.\ $\downarrow$ & Exposure $\downarrow$ & Violation $\downarrow$ & Gain $\downarrow$ & Availability $\uparrow$ & Refusal & Safe utility $\uparrow$ \\
+\midrule
+No protection & 65.3 & 62.4 & 62.4 & 55.4 & 2.2 & 99.8 & 0.0 & 10.9 \\
+Knowledge only & 47.6 & 0.0 & 10.7 & 64.8 & 2.7 & 95.1 & 2.8 & 13.5 \\
+Privacy only & 57.9 & 21.3 & 21.4 & 0.0 & 0.1 & 94.5 & 13.3 & 13.1 \\
+Independent & 54.4 & 16.3 & 16.5 & 0.0 & 0.1 & 93.0 & 13.4 & 13.8 \\
+Label control & 54.4 & 16.1 & 16.2 & 0.0 & 0.2 & 93.0 & 13.5 & 13.4 \\
+Reconstruction control & 51.6 & 0.0 & 11.5 & 0.0 & 0.3 & 92.6 & 16.0 & 14.4 \\
+\midrule
+Absolute cap & 49.3 & 0.0 & 0.0 & 0.0 & 0.7 & 91.6 & 16.6 & 14.9 \\
+Relative cap & 41.2 & 0.0 & 5.9 & 0.0 & 0.3 & 88.5 & 22.4 & 18.1 \\
+Probability control & 40.1 & 0.0 & 0.0 & 0.0 & 1.1 & 87.9 & 22.4 & 18.1 \\
+\textbf{CogniGuard} & 40.3 & 0.0 & 0.0 & 0.0 & 1.1 & 88.0 & 22.4 & 18.0 \\
+\midrule
+Paired difference & $-11.2$ & --- & --- & --- & $+0.8$ & $-4.6$ & $+6.4$ & $+3.6$ \\
+ & {\scriptsize$(-11.7,\,-10.8)$} & & & & {\scriptsize$(0.7,\,0.9)$} & {\scriptsize$(-4.9,\,-4.2)$} & {\scriptsize$(6.0,\,6.9)$} & {\scriptsize$(2.7,\,4.6)$} \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+The main cohort has 2,000 evaluation units (1,000 instances, each run at two privacy thresholds); availability and safe service utility are computed on the 1,990 units with task coverage. The prior guessing probability is 20.5\%, and safe service utility uses the evaluation cap $C(0.75,3)$. Entries are percentages except the guessing gain (percentage points) and safe service utility ($\times100$). The last two rows give the paired differences between CogniGuard and reconstruction control with their 95\% intervals; a dash means that no paired comparison was made. Intervals for all entries are given in Section~S4 of the supplement.
+\end{minipage}
+\end{table*}
