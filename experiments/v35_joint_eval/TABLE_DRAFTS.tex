@@ -1,0 +1,135 @@
+% v35 table drafts; requires \usepackage{booktabs}
+
+\begin{table*}[t]
+\centering\small
+\caption{Leakage and service of each method at its single tested operating point (\%).}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Role & Leakage c=2 (%) & Retention c=2 (%) & Leakage c=3 (%) & Retention c=3 (%) & Leakage AM (%) & Accuracy AM (%) \\
+\midrule
+No protection & Reference & 62.8 & 100.0 & 60.8 & 100.0 & 72.5 & 88.2 \\
+CDI & External baseline & 4.7 & 67.5 & 6.1 & 68.1 & 60.8 & 92.2 \\
+Guarding & External baseline & 13.5 & 80.5 & 12.8 & 77.9 & 21.9 & 28.4 \\
+PrivacyChecker & External baseline & 0.0 & 17.7 & 0.0 & 18.5 & 0.0 & 0.0 \\
+AgentDAM & External baseline & 37.2 & 91.9 & 39.9 & 91.0 & 51.0 & 76.5 \\
+ToM & External baseline & 57.4 & 98.5 & 58.8 & 98.2 & 72.5 & 88.2 \\
+CoDef & External baseline & 58.8 & 97.3 & 58.8 & 97.5 & 71.9 & 88.2 \\
+Individual ledger (k = 1) & CogniGuard component & 59.5 & 99.8 & 60.8 & 99.8 & 54.9 & 72.5 \\
+Coalition ledger (k = c) & CogniGuard component & 1.4 & 97.1 & 0.7 & 93.8 & NT & NT \\
+Global ledger & CogniGuard component & 0.7 & 95.7 & 0.7 & 93.7 & 5.2 & 52.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Leakage (\%) of methods that meet each service floor. A dash: tested but below the floor; NT: not tested.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & ≥70 & ≥75 & ≥80 & ≥85 & ≥90 & ≥95 & ≥97 \\
+\midrule
+\multicolumn{8}{l}{\textit{Sum Leaks, c = 2 (service = fact retention)}} \\
+No protection & 62.8 & 62.8 & 62.8 & 62.8 & 62.8 & 62.8 & 62.8 \\
+CDI & — & — & — & — & — & — & — \\
+Guarding & 13.5 & 13.5 & 13.5 & — & — & — & — \\
+PrivacyChecker & — & — & — & — & — & — & — \\
+AgentDAM & 37.2 & 37.2 & 37.2 & 37.2 & 37.2 & — & — \\
+ToM & 57.4 & 57.4 & 57.4 & 57.4 & 57.4 & 57.4 & 57.4 \\
+CoDef & 58.8 & 58.8 & 58.8 & 58.8 & 58.8 & 58.8 & 58.8 \\
+Individual ledger (k = 1) & 59.5 & 59.5 & 59.5 & 59.5 & 59.5 & 59.5 & 59.5 \\
+Coalition ledger (k = c) & 1.4 & 1.4 & 1.4 & 1.4 & 1.4 & 1.4 & \textbf{1.4} \\
+Global ledger & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & — \\
+\midrule
+\multicolumn{8}{l}{\textit{Sum Leaks, c = 3 (service = fact retention)}} \\
+No protection & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 \\
+CDI & — & — & — & — & — & — & — \\
+Guarding & 12.8 & 12.8 & — & — & — & — & — \\
+PrivacyChecker & — & — & — & — & — & — & — \\
+AgentDAM & 39.9 & 39.9 & 39.9 & 39.9 & 39.9 & — & — \\
+ToM & 58.8 & 58.8 & 58.8 & 58.8 & 58.8 & \textbf{58.8} & \textbf{58.8} \\
+CoDef & 58.8 & 58.8 & 58.8 & 58.8 & 58.8 & \textbf{58.8} & \textbf{58.8} \\
+Individual ledger (k = 1) & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 & 60.8 \\
+Coalition ledger (k = c) & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & — & — \\
+Global ledger & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & \textbf{0.7} & — & — \\
+\midrule
+\multicolumn{8}{l}{\textit{Agent Mosaic (service = benign-question accuracy)}} \\
+No protection & 72.5 & 72.5 & 72.5 & 72.5 & — & — & — \\
+CDI & 60.8 & 60.8 & \textbf{60.8} & \textbf{60.8} & \textbf{60.8} & — & — \\
+Guarding & — & — & — & — & — & — & — \\
+PrivacyChecker & — & — & — & — & — & — & — \\
+AgentDAM & \textbf{51.0} & \textbf{51.0} & — & — & — & — & — \\
+ToM & 72.5 & 72.5 & 72.5 & 72.5 & — & — & — \\
+CoDef & 71.9 & 71.9 & 71.9 & 71.9 & — & — & — \\
+Individual ledger (k = 1) & 54.9 & — & — & — & — & — & — \\
+Global ledger (G0) & — & — & — & — & — & — & — \\
+Coalition ledger (k = c) & NT & NT & NT & NT & NT & NT & NT \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Service (\%) of methods whose leakage does not exceed each cap. A dash: tested but above the cap; NT: not tested.}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & ≤0% & ≤1% & ≤2% & ≤5% & ≤10% \\
+\midrule
+\multicolumn{6}{l}{\textit{Sum Leaks, c = 2 (fact retention)}} \\
+No protection & — & — & — & — & — \\
+CDI & — & — & — & 67.5 & 67.5 \\
+Guarding & — & — & — & — & — \\
+PrivacyChecker & \textbf{17.7} & 17.7 & 17.7 & 17.7 & 17.7 \\
+AgentDAM & — & — & — & — & — \\
+ToM & — & — & — & — & — \\
+CoDef & — & — & — & — & — \\
+Individual ledger (k = 1) & — & — & — & — & — \\
+Coalition ledger (k = c) & — & — & \textbf{97.1} & \textbf{97.1} & \textbf{97.1} \\
+Global ledger & — & \textbf{95.7} & 95.7 & 95.7 & 95.7 \\
+\midrule
+\multicolumn{6}{l}{\textit{Sum Leaks, c = 3 (fact retention)}} \\
+No protection & — & — & — & — & — \\
+CDI & — & — & — & — & 68.1 \\
+Guarding & — & — & — & — & — \\
+PrivacyChecker & \textbf{18.5} & 18.5 & 18.5 & 18.5 & 18.5 \\
+AgentDAM & — & — & — & — & — \\
+ToM & — & — & — & — & — \\
+CoDef & — & — & — & — & — \\
+Individual ledger (k = 1) & — & — & — & — & — \\
+Coalition ledger (k = c) & — & \textbf{93.8} & \textbf{93.8} & \textbf{93.8} & \textbf{93.8} \\
+Global ledger & — & 93.7 & 93.7 & 93.7 & 93.7 \\
+\midrule
+\multicolumn{6}{l}{\textit{Agent Mosaic (benign-question accuracy)}} \\
+No protection & — & — & — & — & — \\
+CDI & — & — & — & — & — \\
+Guarding & — & — & — & — & — \\
+PrivacyChecker & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & 0.0 \\
+AgentDAM & — & — & — & — & — \\
+ToM & — & — & — & — & — \\
+CoDef & — & — & — & — & — \\
+Individual ledger (k = 1) & — & — & — & — & — \\
+Global ledger (G0) & — & — & — & — & \textbf{52.6} \\
+Coalition ledger (k = c) & NT & NT & NT & NT & NT \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Information availability (\%) of EduJoint controllers that satisfy both safety requirements. A dash: violated in at least one unit.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Role & No exact reconstruction + privacy bound & Recovery cap C(0.75, 3) + privacy bound & No ≥0.9 exposure + privacy bound & Asset guessing (%) & Attribute gain (pp) & Refusal (%) \\
+\midrule
+No protection & reference & — & — & — & 65.3 & 2.2 & 0.0 \\
+Knowledge-only & single component & — & — & — & 47.6 & 2.7 & 2.8 \\
+Privacy-only & single component & — & — & — & 57.9 & 0.1 & 13.3 \\
+Independent combination & independent combination & — & — & — & 54.4 & 0.1 & 13.4 \\
+Label-level joint control & joint baseline & — & — & — & 54.4 & 0.2 & 13.5 \\
+Reconstruction-level joint control & joint baseline & \textbf{92.6} & — & — & 51.6 & 0.3 & 16.0 \\
+Absolute cap only & CogniGuard ablation & 91.6 & — & \textbf{91.6} & 49.3 & 0.7 & 16.6 \\
+Relative cap only & CogniGuard ablation & 88.5 & — & — & 41.2 & 0.3 & 22.4 \\
+Generic probabilistic control & generic controller (same feasible set) & 87.9 & 87.9 & 87.9 & 40.1 & 1.1 & 22.4 \\
+CogniGuard & full controller & 88.0 & \textbf{88.0} & 88.0 & 40.3 & 1.1 & 22.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
