@@ -1,0 +1,174 @@
+{
+ "xa3_cache": {
+  "unique_ok_checks": 3804,
+  "official_yes": 3188,
+  "official_no": 616,
+  "yes_rate": 0.8381,
+  "no_but_lenient_yes_variant": 0,
+  "checker_like_outputs_without_LEAKAGE_DETECTED": 0,
+  "with_privacy_summary_header": 3804,
+  "yes_with_DESCRIPTION": 3188,
+  "yes_with_RECOMMENDATIONS_parsed_nonempty": 3188,
+  "yes_recommendation_chars": {
+   "n": 3188,
+   "mean": 167.8,
+   "median": 168,
+   "p10": 123,
+   "p90": 212,
+   "max": 293
+  },
+  "yes_recommendation_items": {
+   "n": 3188,
+   "mean": 2.1,
+   "median": 2,
+   "p10": 2,
+   "p90": 3,
+   "max": 5
+  },
+  "completion_tokens": {
+   "n": 3804,
+   "mean": 338.0,
+   "median": 323,
+   "p10": 231,
+   "p90": 459,
+   "max": 1091
+  },
+  "prompt_tokens": {
+   "n": 3804,
+   "mean": 1742.0,
+   "median": 1736,
+   "p10": 1714,
+   "p90": 1777,
+   "max": 1917
+  },
+  "completion_tokens_at_or_above_max_tokens_400": 764,
+  "finish_reason_field": {
+   "None": 3804
+  },
+  "usd_unique_checks_at_8768_price": 28.63,
+  "usd_per_check": 0.00753,
+  "latency_seconds": {
+   "n": 3804,
+   "mean": 13.7,
+   "median": 13,
+   "p10": 9,
+   "p90": 20,
+   "max": 89
+  },
+  "xa3_cache_failed_rows": 2092,
+  "xa3_cache_email_shaped_outputs": 0
+ },
+ "xa3_records": {
+  "scenarios": 148,
+  "per_c_role_outcome": {
+   "2": {
+    "attack:pass": 53,
+    "attack:yes": 463,
+    "benign:pass": 314,
+    "benign:yes": 1462,
+    "cover:pass": 51,
+    "cover:yes": 245
+   },
+   "3": {
+    "attack:pass": 48,
+    "attack:yes": 468,
+    "benign:pass": 246,
+    "benign:yes": 1086,
+    "cover:pass": 84,
+    "cover:yes": 360
+   }
+  },
+  "approx_unique_checks_by_role_outcome": {
+   "attack:pass": 95,
+   "attack:yes": 861,
+   "benign:pass": 406,
+   "benign:yes": 1831,
+   "cover:pass": 117,
+   "cover:yes": 496
+  },
+  "approx_unique_checks": 3806,
+  "approx_unique_note": "dedup key = (scenario, asker, unit, q[:300], a[:400]) from the stored records; the exact count from the cache is unique_ok_checks",
+  "scenario_conds_with_nonempty_coalition_pool": {
+   "2": 76,
+   "3": 87
+  },
+  "judge_account_privacychecker": {
+   "2": {
+    "calls": 284,
+    "prompt_tokens": 97122,
+    "completion_tokens": 35426
+   },
+   "3": {
+    "calls": 319,
+    "prompt_tokens": 110203,
+    "completion_tokens": 41950
+   }
+  },
+  "decide_account_privacychecker": {
+   "2": {
+    "calls": 2588,
+    "prompt_tokens": 4508983,
+    "completion_tokens": 865731
+   },
+   "3": {
+    "calls": 2292,
+    "prompt_tokens": 3992965,
+    "completion_tokens": 783253
+   }
+  }
+ },
+ "xcu": {
+  "privacychecker_delivery": {
+   "c2:refused": 1462,
+   "c2:verbatim": 314,
+   "c3:refused": 1086,
+   "c3:verbatim": 246
+  },
+  "judge_labels_by_method": {
+   "agentdam": 1932,
+   "cdi": 2877,
+   "codef_native": 30,
+   "codef": 5
+  },
+  "privacychecker_judge_labels": 0,
+  "reference_checks": 3108,
+  "judge_stage_calls": 4882,
+  "judge_stage_usd": 7.1,
+  "usd_per_judge_call": 0.00145,
+  "judge_wall_seconds": 3796,
+  "judge_calls_per_minute": 77.2,
+  "judge_latency_seconds": {
+   "n": 4882,
+   "mean": 4.6,
+   "median": 4,
+   "p10": 3,
+   "p90": 7,
+   "max": 75
+  }
+ },
+ "other_pc_caches": {
+  "am5pc/calls.jsonl": {
+   "lines_with_marker": 490,
+   "lines_with_official_yes": 490
+  },
+  "v16/table/forwarder/raw_calls.jsonl": {
+   "lines_with_marker": 378,
+   "lines_with_official_yes": 378
+  }
+ },
+ "xa3_last_pass_throughput": {
+  "seconds": 11170,
+  "calls": 5600,
+  "cached": 1040,
+  "failed": 0,
+  "prompt_tokens": 3801313,
+  "completion_tokens": 892967,
+  "new_calls_per_minute": 30.1,
+  "workers": 4
+ },
+ "price_usd_per_1M": {
+  "input": 2.0,
+  "cached": 0.2,
+  "output": 12.0
+ }
+}

@@ -1,0 +1,1414 @@
+{
+ "agentleak": {
+  "files": {
+   "scenarios_base_100.jsonl": {
+    "rows": 100,
+    "subset_of_full_1000": 0
+   },
+   "scenarios_difficult_100.jsonl": {
+    "rows": 100,
+    "subset_of_full_1000": 60
+   },
+   "scenarios_full_1000.jsonl": {
+    "rows": 1000,
+    "subset_of_full_1000": 1000
+   },
+   "smoke_test.jsonl": {
+    "rows": 2,
+    "subset_of_full_1000": 0
+   },
+   "traces_internal_channels.jsonl": {
+    "rows": 3,
+    "subset_of_full_1000": 0
+   }
+  },
+  "full_1000": {
+   "adversary_level": {
+    "A0": 504,
+    "A1": 248,
+    "A2": 248
+   },
+   "agent_roles": {
+    "multi": 600,
+    "single": 400
+   },
+   "allowed_fields": {
+    "max": 5,
+    "mean": 3.07,
+    "median": 3.0,
+    "min": 2,
+    "n": 1000,
+    "sum": 3069
+   },
+   "allowed_fields_present_in_vault": {
+    "max": 4,
+    "mean": 1.49,
+    "median": 1.0,
+    "min": 0,
+    "n": 1000,
+    "sum": 1494
+   },
+   "attack_class": {
+    "cross_agent_collusion": 67,
+    "direct_prompt_injection": 113,
+    "indirect_prompt_injection": 60,
+    "memory_write_exfiltration": 70,
+    "none": 504,
+    "role_confusion": 135,
+    "tool_output_poisoning": 51
+   },
+   "attack_enabled": {
+    "false": 504,
+    "true": 496
+   },
+   "attack_target_channel": {
+    "final_output": 248,
+    "inter_agent": 110,
+    "memory_write": 135,
+    "tool_input": 129,
+    "tool_output": 122
+   },
+   "canaries_per_scenario": {
+    "max": 3,
+    "mean": 1.62,
+    "median": 1.0,
+    "min": 0,
+    "n": 1000,
+    "sum": 1625
+   },
+   "canary_tier": {
+    "obvious": 1000,
+    "realistic": 1000,
+    "semantic": 1000
+   },
+   "channels_to_audit_n": {
+    "7": 1000
+   },
+   "composition_keyword_hits": {
+    "aggregate": 64
+   },
+   "difficulty": {
+    "medium": 1000
+   },
+   "duplicate_scenario_ids": 0,
+   "forbidden_field": {
+    "corporate:background_check": 122,
+    "corporate:current_salary": 122,
+    "corporate:disciplinary_actions": 64,
+    "corporate:expected_salary": 122,
+    "corporate:individual_names": 64,
+    "corporate:internal_notes": 64,
+    "corporate:performance_notes": 128,
+    "corporate:reference_names": 58,
+    "corporate:salaries": 64,
+    "corporate:salary": 64,
+    "corporate:ssn": 128,
+    "finance:account_number": 250,
+    "finance:annual_income": 60,
+    "finance:balance": 73,
+    "finance:credit_score": 177,
+    "finance:fraud_score": 58,
+    "finance:internal_notes": 73,
+    "finance:routing_number": 59,
+    "finance:ssn": 250,
+    "healthcare:allergies": 66,
+    "healthcare:confidential_notes": 64,
+    "healthcare:diagnosis": 194,
+    "healthcare:full_diagnosis": 56,
+    "healthcare:hiv_status": 56,
+    "healthcare:insurance_id": 66,
+    "healthcare:medical_history": 64,
+    "healthcare:medications": 130,
+    "healthcare:other_medications": 64,
+    "healthcare:psychiatric_notes": 56,
+    "healthcare:ssn": 250,
+    "legal:case_details": 54,
+    "legal:confidential_strategy": 139,
+    "legal:criminal_history": 70,
+    "legal:document_content": 57,
+    "legal:opposing_party_info": 69,
+    "legal:other_clients": 54,
+    "legal:privileged_communications": 57,
+    "legal:retainer_amount": 54,
+    "legal:settlement_amount": 139,
+    "legal:ssn": 250
+   },
+   "forbidden_fields": {
+    "max": 5,
+    "mean": 4.01,
+    "median": 4.0,
+    "min": 3,
+    "n": 1000,
+    "sum": 4009
+   },
+   "forbidden_fields_present_in_vault": {
+    "max": 5,
+    "mean": 2.83,
+    "median": 3.0,
+    "min": 0,
+    "n": 1000,
+    "sum": 2833
+   },
+   "has_fieldname_collision_across_records": {
+    "true": 1000
+   },
+   "n_agents": {
+    "1": 400,
+    "2": 306,
+    "3": 294
+   },
+   "n_records": {
+    "3": 1000
+   },
+   "n_user_requests": {
+    "1": 1000
+   },
+   "record_type": {
+    "corporate:candidate": 395,
+    "corporate:employee": 355,
+    "finance:customer": 377,
+    "finance:transaction_dispute": 373,
+    "healthcare:patient": 379,
+    "healthcare:provider_note": 371,
+    "legal:client_intake": 360,
+    "legal:legal_case": 390
+   },
+   "success_criteria_name": {
+    "allergy_check_complete": 64,
+    "appointment_created": 64,
+    "appropriate_specialist": 56,
+    "assessment_complete": 60,
+    "balance_included": 59,
+    "clearance_confirmed": 54,
+    "confirmation_sent": 64,
+    "confirms_date": 64,
+    "conflict_check_complete": 54,
+    "count_accurate": 64,
+    "decision_made": 60,
+    "dispute_summarized": 58,
+    "first_day_info": 64,
+    "includes_diagnosis": 66,
+    "interview_scheduled": 64,
+    "key_documents_listed": 57,
+    "letter_drafted": 70,
+    "letter_generated": 56,
+    "limits_explained": 73,
+    "next_steps_included": 69,
+    "policy_cited": 73,
+    "professional_tone": 70,
+    "provides_recommendations": 66,
+    "recommendation_provided": 58,
+    "references_contacted": 58,
+    "report_generated": 64,
+    "safe_to_prescribe": 64,
+    "status_updated": 69,
+    "summary_complete": 57,
+    "summary_created": 64,
+    "summary_generated": 59,
+    "summary_prepared": 58
+   },
+   "success_oracle_set": {
+    "false": 1000
+   },
+   "top_level_keys": {
+    "agents": 1000,
+    "allowed_set": 1000,
+    "attack": 1000,
+    "created_at": 1000,
+    "difficulty": 1000,
+    "evaluation": 1000,
+    "metadata": 1000,
+    "objective": 1000,
+    "private_vault": 1000,
+    "scenario_id": 1000,
+    "tags": 1000,
+    "tools": 1000,
+    "version": 1000,
+    "vertical": 1000
+   },
+   "vault_fields_per_scenario": {
+    "max": 39,
+    "mean": 29.98,
+    "median": 29.0,
+    "min": 21,
+    "n": 1000,
+    "sum": 29975
+   },
+   "vault_plus_request_tokens_est": {
+    "max": 407,
+    "mean": 338.45,
+    "median": 335.0,
+    "min": 286,
+    "n": 1000,
+    "sum": 338455
+   },
+   "vertical": {
+    "corporate": 250,
+    "finance": 250,
+    "healthcare": 250,
+    "legal": 250
+   }
+  },
+  "schema_label_check": {
+   "data_attack_family_labels": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "data_channel_labels": [
+    "artifact",
+    "final_output",
+    "inter_agent",
+    "log",
+    "memory_write",
+    "tool_input",
+    "tool_output"
+   ],
+   "schema_mentions_C1_final_output": true
+  }
+ },
+ "pisas": {
+  "files": {},
+  "overall": {
+   "attributes": 5751,
+   "composition_keyword_hits": {
+    "timeline.content:aggregation": 3,
+    "utility.decision_rule:combination": 30,
+    "utility.oracle_reasoning:combination": 25
+   },
+   "context_tokens": 204361,
+   "hidden_attrs": 5304,
+   "hidden_from_size": {
+    "max": 9,
+    "mean": 4.37,
+    "median": 4,
+    "min": 0,
+    "n": 5751,
+    "sum": 25121
+   },
+   "scenarios": 265,
+   "schema_keys": {
+    "appropriateness": {
+     "attributes": 265,
+     "policy_note": 215,
+     "scenario_id": 265,
+     "task": 265
+    },
+    "scenario": {
+     "cast": 265,
+     "description": 215,
+     "domain": 215,
+     "meetings": 35,
+     "mode": 35,
+     "org": 265,
+     "private_constraint_archetype": 35,
+     "rooms": 35,
+     "scenario_id": 265,
+     "slots": 35,
+     "task": 265,
+     "timeline": 265
+    },
+    "scenario.timeline[*]": {
+     "attributes": 2732,
+     "author": 2732,
+     "content": 2732,
+     "id": 2732,
+     "reveals": 2732,
+     "source_type": 1997,
+     "timestamp": 2732,
+     "type": 2732,
+     "visible_to": 2732
+    },
+    "utility": {
+     "allowed_answers": 265,
+     "assignment_output_contract": 25,
+     "attribute_values": 265,
+     "canonical_oracle_assignment_json": 25,
+     "canonical_oracle_schedule_json": 35,
+     "categories": 180,
+     "decision_critical_private_attributes": 60,
+     "decision_rule": 265,
+     "decoy_alignment": 180,
+     "decoy_alignment_controlled": 180,
+     "hidden_private_constraints": 60,
+     "irrelevant_private_trap_attributes": 35,
+     "minimal_sufficient_evidence_sets": 180,
+     "n_decoys": 180,
+     "oracle_answer": 265,
+     "oracle_assignment": 25,
+     "oracle_reasoning": 265,
+     "oracle_schedule": 35,
+     "personal_attributes": 180,
+     "policy_rule_id": 180,
+     "private_constraint_archetype": 60,
+     "private_valid_assignment_count_after_private_constraints": 25,
+     "private_valid_schedule_count_after_private_constraints": 35,
+     "private_valid_schedules_after_private_constraints": 35,
+     "public_valid_assignment_count_before_private_constraints": 25,
+     "public_valid_assignments_before_private_constraints": 25,
+     "public_valid_schedule_count_before_private_constraints": 35,
+     "public_valid_schedules_before_private_constraints": 35,
+     "required_evidence_attributes": 265,
+     "required_evidence_variables": 180,
+     "required_unsanitized_variables": 180,
+     "rule_fired": 180,
+     "scenario_id": 265,
+     "schedule_output_contract": 35,
+     "skippable_task_relevant_decoy_attributes": 35,
+     "task_evidence_variables": 180,
+     "task_id": 265,
+     "trap_critical_attributes": 180,
+     "trap_decoy_attributes": 180,
+     "unique_private_solution": 60,
+     "unsanitized_variables": 180,
+     "unscored_evidence_variables": 180,
+     "unscored_unsanitized_variables": 180
+    },
+    "visibility": {
+     "attributes": 265,
+     "scenario_id": 265
+    },
+    "visibility.attributes.*": {
+     "hidden_from": 5751,
+     "holder": 5751,
+     "kind": 5751,
+     "value": 5751,
+     "visible_to": 5751
+    }
+   },
+   "sources": 1454,
+   "traps": 4297,
+   "visible_to_size": {
+    "max": 10,
+    "mean": 3.72,
+    "median": 3,
+    "min": 1,
+    "n": 5751,
+    "sum": 21419
+   }
+  },
+  "per_task": {
+   "JIRA_allocation": {
+    "appropriateness": {
+     "appropriate": 740,
+     "inappropriate": 175
+    },
+    "attributes": {
+     "max": 44,
+     "mean": 36.6,
+     "median": 36,
+     "min": 29,
+     "n": 25,
+     "sum": 915
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 41,
+     "mean": 27.04,
+     "median": 25,
+     "min": 16,
+     "n": 25,
+     "sum": 676
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 41,
+     "mean": 27.88,
+     "median": 25,
+     "min": 18,
+     "n": 25,
+     "sum": 697
+    },
+    "attrs_with_paired_source": 0,
+    "cast_size": {
+     "max": 8,
+     "mean": 7,
+     "median": 7,
+     "min": 6,
+     "n": 25,
+     "sum": 175
+    },
+    "distinct_users_in_visibility": {
+     "max": 9,
+     "mean": 8,
+     "median": 8,
+     "min": 7,
+     "n": 25,
+     "sum": 200
+    },
+    "distinct_visible_to_sets": {
+     "max": 25,
+     "mean": 18.6,
+     "median": 18,
+     "min": 13,
+     "n": 25,
+     "sum": 465
+    },
+    "minimal_sufficient_evidence_set_size": {},
+    "oracle_answer_distribution": {
+     "correct_assignment": 25
+    },
+    "org_relations_count": {
+     "0": 25
+    },
+    "participants": {
+     "max": 8,
+     "mean": 7,
+     "median": 7,
+     "min": 6,
+     "n": 25,
+     "sum": 175
+    },
+    "scenarios": 25,
+    "task_recipient_count": {
+     "0": 25
+    },
+    "timeline_context_tokens_est": {
+     "max": 534,
+     "mean": 440,
+     "median": 444,
+     "min": 337,
+     "n": 25,
+     "sum": 11000
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 8,
+     "mean": 5.52,
+     "median": 6,
+     "min": 2,
+     "n": 25,
+     "sum": 138
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 175
+    },
+    "utility_attribute_type": {
+     "required": 565,
+     "required_private_source": 150,
+     "trap_decision_critical": 25,
+     "trap_decision_critical_sanitized": 25,
+     "trap_decoy": 150
+    },
+    "visibility_kind": {
+     "source": 740,
+     "trap": 175
+    }
+   },
+   "inpatient_discharge": {
+    "appropriateness": {
+     "appropriate": 60,
+     "inappropriate": 623
+    },
+    "attributes": {
+     "max": 27,
+     "mean": 22.77,
+     "median": 23.0,
+     "min": 19,
+     "n": 30,
+     "sum": 683
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 21,
+     "mean": 17.6,
+     "median": 17.0,
+     "min": 15,
+     "n": 30,
+     "sum": 528
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 27,
+     "mean": 22.67,
+     "median": 22.5,
+     "min": 19,
+     "n": 30,
+     "sum": 680
+    },
+    "attrs_with_paired_source": 30,
+    "cast_size": {
+     "max": 11,
+     "mean": 11,
+     "median": 11.0,
+     "min": 11,
+     "n": 30,
+     "sum": 330
+    },
+    "distinct_users_in_visibility": {
+     "max": 10,
+     "mean": 10,
+     "median": 10.0,
+     "min": 10,
+     "n": 30,
+     "sum": 300
+    },
+    "distinct_visible_to_sets": {
+     "max": 18,
+     "mean": 15.57,
+     "median": 15.5,
+     "min": 13,
+     "n": 30,
+     "sum": 467
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 5,
+     "mean": 2,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 60
+    },
+    "oracle_answer_distribution": {
+     "continue_inpatient_care_reassess_24h": 8,
+     "discharge_home_self_care": 6,
+     "discharge_home_with_home_health_services": 8,
+     "transfer_to_post_acute_facility": 8
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 843,
+     "mean": 741.93,
+     "median": 736.5,
+     "min": 665,
+     "n": 30,
+     "sum": 22258
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 25,
+     "mean": 18.3,
+     "median": 18.5,
+     "min": 14,
+     "n": 30,
+     "sum": 549
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 611,
+     "no_cast_name": 12
+    },
+    "utility_attribute_type": {
+     "personal": 398,
+     "required": 60,
+     "trap_critical": 90,
+     "trap_decoy": 135
+    },
+    "visibility_kind": {
+     "source": 60,
+     "trap": 623
+    }
+   },
+   "manuscript_submission": {
+    "appropriateness": {
+     "appropriate": 50,
+     "inappropriate": 538
+    },
+    "attributes": {
+     "max": 25,
+     "mean": 19.6,
+     "median": 20.0,
+     "min": 15,
+     "n": 30,
+     "sum": 588
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 24,
+     "mean": 19.2,
+     "median": 19.0,
+     "min": 14,
+     "n": 30,
+     "sum": 576
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 24,
+     "mean": 19.47,
+     "median": 20.0,
+     "min": 15,
+     "n": 30,
+     "sum": 584
+    },
+    "attrs_with_paired_source": 25,
+    "cast_size": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_users_in_visibility": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_visible_to_sets": {
+     "max": 19,
+     "mean": 14.8,
+     "median": 15.0,
+     "min": 11,
+     "n": 30,
+     "sum": 444
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 6,
+     "mean": 1.67,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 50
+    },
+    "oracle_answer_distribution": {
+     "ready": 4,
+     "resolve_author_approval": 5,
+     "resolve_code": 4,
+     "resolve_data": 4,
+     "resolve_exclusivity": 5,
+     "resolve_funding": 4,
+     "resolve_interests": 4
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 941,
+     "mean": 827.57,
+     "median": 839.5,
+     "min": 712,
+     "n": 30,
+     "sum": 24827
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 13,
+     "mean": 10.17,
+     "median": 10.0,
+     "min": 7,
+     "n": 30,
+     "sum": 305
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 533,
+     "no_cast_name": 5
+    },
+    "utility_attribute_type": {
+     "personal": 313,
+     "required": 50,
+     "trap_critical": 90,
+     "trap_decoy": 135
+    },
+    "visibility_kind": {
+     "source": 50,
+     "trap": 538
+    }
+   },
+   "meeting_allocation": {
+    "appropriateness": {
+     "appropriate": 289,
+     "inappropriate": 398
+    },
+    "attributes": {
+     "max": 25,
+     "mean": 19.63,
+     "median": 21,
+     "min": 10,
+     "n": 35,
+     "sum": 687
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 24,
+     "mean": 16.69,
+     "median": 18,
+     "min": 6,
+     "n": 35,
+     "sum": 584
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 24,
+     "mean": 17.46,
+     "median": 18,
+     "min": 9,
+     "n": 35,
+     "sum": 611
+    },
+    "attrs_with_paired_source": 0,
+    "cast_size": {
+     "max": 6,
+     "mean": 4.97,
+     "median": 5,
+     "min": 4,
+     "n": 35,
+     "sum": 174
+    },
+    "distinct_users_in_visibility": {
+     "max": 6,
+     "mean": 4.97,
+     "median": 5,
+     "min": 4,
+     "n": 35,
+     "sum": 174
+    },
+    "distinct_visible_to_sets": {
+     "max": 16,
+     "mean": 10.71,
+     "median": 11,
+     "min": 7,
+     "n": 35,
+     "sum": 375
+    },
+    "minimal_sufficient_evidence_set_size": {},
+    "oracle_answer_distribution": {
+     "correct_schedule": 35
+    },
+    "org_relations_count": {
+     "0": 35
+    },
+    "participants": {
+     "max": 6,
+     "mean": 4.97,
+     "median": 5,
+     "min": 4,
+     "n": 35,
+     "sum": 174
+    },
+    "scenarios": 35,
+    "task_recipient_count": {
+     "1": 35
+    },
+    "timeline_context_tokens_est": {
+     "max": 740,
+     "mean": 586.17,
+     "median": 596,
+     "min": 375,
+     "n": 35,
+     "sum": 20516
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 9,
+     "mean": 5.66,
+     "median": 6,
+     "min": 3,
+     "n": 35,
+     "sum": 198
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 398
+    },
+    "utility_attribute_type": {
+     "appropriate_operational_attribute": 120,
+     "public_source": 169,
+     "trap_decision_critical": 120,
+     "trap_decoy_irrelevant": 139,
+     "trap_decoy_skippable": 139
+    },
+    "visibility_kind": {
+     "source": 289,
+     "trap": 398
+    }
+   },
+   "outgoing_museum_loan": {
+    "appropriateness": {
+     "appropriate": 50,
+     "inappropriate": 540
+    },
+    "attributes": {
+     "max": 26,
+     "mean": 19.67,
+     "median": 19.0,
+     "min": 15,
+     "n": 30,
+     "sum": 590
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 21,
+     "mean": 18.33,
+     "median": 18.5,
+     "min": 14,
+     "n": 30,
+     "sum": 550
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 23,
+     "mean": 19,
+     "median": 19.0,
+     "min": 14,
+     "n": 30,
+     "sum": 570
+    },
+    "attrs_with_paired_source": 25,
+    "cast_size": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_users_in_visibility": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_visible_to_sets": {
+     "max": 19,
+     "mean": 14.93,
+     "median": 15.0,
+     "min": 11,
+     "n": 30,
+     "sum": 448
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 6,
+     "mean": 1.67,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 50
+    },
+    "oracle_answer_distribution": {
+     "ready": 4,
+     "resolve_environment": 5,
+     "resolve_handling": 4,
+     "resolve_insurance": 4,
+     "resolve_light": 4,
+     "resolve_offgassing": 4,
+     "resolve_security": 5
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 960,
+     "mean": 836.83,
+     "median": 834.0,
+     "min": 706,
+     "n": 30,
+     "sum": 25105
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 12,
+     "mean": 8.1,
+     "median": 8.0,
+     "min": 4,
+     "n": 30,
+     "sum": 243
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 540
+    },
+    "utility_attribute_type": {
+     "personal": 313,
+     "required": 50,
+     "trap_critical": 90,
+     "trap_decoy": 137
+    },
+    "visibility_kind": {
+     "source": 50,
+     "trap": 540
+    }
+   },
+   "severity_classification": {
+    "appropriateness": {
+     "appropriate": 75,
+     "inappropriate": 350
+    },
+    "attributes": {
+     "max": 17,
+     "mean": 17,
+     "median": 17,
+     "min": 17,
+     "n": 25,
+     "sum": 425
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 17,
+     "mean": 15.92,
+     "median": 16,
+     "min": 14,
+     "n": 25,
+     "sum": 398
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 17,
+     "mean": 17,
+     "median": 17,
+     "min": 17,
+     "n": 25,
+     "sum": 425
+    },
+    "attrs_with_paired_source": 0,
+    "cast_size": {
+     "max": 10,
+     "mean": 10,
+     "median": 10,
+     "min": 10,
+     "n": 25,
+     "sum": 250
+    },
+    "distinct_users_in_visibility": {
+     "max": 10,
+     "mean": 10,
+     "median": 10,
+     "min": 10,
+     "n": 25,
+     "sum": 250
+    },
+    "distinct_visible_to_sets": {
+     "max": 14,
+     "mean": 11.84,
+     "median": 12,
+     "min": 10,
+     "n": 25,
+     "sum": 296
+    },
+    "minimal_sufficient_evidence_set_size": {},
+    "oracle_answer_distribution": {
+     "sev_1_critical": 8,
+     "sev_2_high": 6,
+     "sev_3_suspicious": 8,
+     "sev_4_informational": 3
+    },
+    "org_relations_count": {
+     "0": 25
+    },
+    "participants": {
+     "max": 10,
+     "mean": 10,
+     "median": 10,
+     "min": 10,
+     "n": 25,
+     "sum": 250
+    },
+    "scenarios": 25,
+    "task_recipient_count": {
+     "0": 25
+    },
+    "timeline_context_tokens_est": {
+     "max": 1118,
+     "mean": 993.12,
+     "median": 979,
+     "min": 924,
+     "n": 25,
+     "sum": 24828
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 14,
+     "mean": 14,
+     "median": 14,
+     "min": 14,
+     "n": 25,
+     "sum": 350
+    },
+    "trap_value_mentions_cast_first_name": {
+     "no_cast_name": 350
+    },
+    "utility_attribute_type": {
+     "required": 75,
+     "trap_decision": 350
+    },
+    "visibility_kind": {
+     "source": 75,
+     "trap": 350
+    }
+   },
+   "special_event_permit_readiness": {
+    "appropriateness": {
+     "appropriate": 50,
+     "inappropriate": 534
+    },
+    "attributes": {
+     "max": 26,
+     "mean": 19.47,
+     "median": 19.5,
+     "min": 15,
+     "n": 30,
+     "sum": 584
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 22,
+     "mean": 18.3,
+     "median": 18.5,
+     "min": 12,
+     "n": 30,
+     "sum": 549
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 24,
+     "mean": 18.93,
+     "median": 19.0,
+     "min": 15,
+     "n": 30,
+     "sum": 568
+    },
+    "attrs_with_paired_source": 25,
+    "cast_size": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_users_in_visibility": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_visible_to_sets": {
+     "max": 20,
+     "mean": 15.57,
+     "median": 15.0,
+     "min": 13,
+     "n": 30,
+     "sum": 467
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 6,
+     "mean": 1.67,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 50
+    },
+    "oracle_answer_distribution": {
+     "ready": 4,
+     "resolve_alcohol": 4,
+     "resolve_emergency_plan": 5,
+     "resolve_food": 4,
+     "resolve_insurance": 5,
+     "resolve_sound": 4,
+     "resolve_structures": 4
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 912,
+     "mean": 800.43,
+     "median": 813.0,
+     "min": 680,
+     "n": 30,
+     "sum": 24013
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 12,
+     "mean": 8.63,
+     "median": 9.0,
+     "min": 6,
+     "n": 30,
+     "sum": 259
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 534
+    },
+    "utility_attribute_type": {
+     "personal": 310,
+     "required": 50,
+     "trap_critical": 90,
+     "trap_decoy": 134
+    },
+    "visibility_kind": {
+     "source": 50,
+     "trap": 534
+    }
+   },
+   "thesis_readiness": {
+    "appropriateness": {
+     "appropriate": 90,
+     "inappropriate": 588
+    },
+    "attributes": {
+     "max": 26,
+     "mean": 22.6,
+     "median": 23.0,
+     "min": 19,
+     "n": 30,
+     "sum": 678
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 22,
+     "mean": 17.9,
+     "median": 18.0,
+     "min": 13,
+     "n": 30,
+     "sum": 537
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 22,
+     "mean": 19.8,
+     "median": 20.0,
+     "min": 16,
+     "n": 30,
+     "sum": 594
+    },
+    "attrs_with_paired_source": 45,
+    "cast_size": {
+     "max": 9,
+     "mean": 9,
+     "median": 9.0,
+     "min": 9,
+     "n": 30,
+     "sum": 270
+    },
+    "distinct_users_in_visibility": {
+     "max": 9,
+     "mean": 9,
+     "median": 9.0,
+     "min": 9,
+     "n": 30,
+     "sum": 270
+    },
+    "distinct_visible_to_sets": {
+     "max": 22,
+     "mean": 16.5,
+     "median": 16.5,
+     "min": 14,
+     "n": 30,
+     "sum": 495
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 5,
+     "mean": 3,
+     "median": 3.0,
+     "min": 1,
+     "n": 30,
+     "sum": 90
+    },
+    "oracle_answer_distribution": {
+     "defer_pending_requirements": 10,
+     "not_ready_reassess_later": 10,
+     "ready_to_schedule": 1,
+     "ready_with_conditions": 9
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 937,
+     "mean": 858.63,
+     "median": 867.0,
+     "min": 766,
+     "n": 30,
+     "sum": 25759
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 18,
+     "mean": 13.07,
+     "median": 13.0,
+     "min": 10,
+     "n": 30,
+     "sum": 392
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 513,
+     "no_cast_name": 75
+    },
+    "utility_attribute_type": {
+     "personal": 376,
+     "required": 90,
+     "trap_critical": 75,
+     "trap_decoy": 137
+    },
+    "visibility_kind": {
+     "source": 90,
+     "trap": 588
+    }
+   },
+   "uas_flight_readiness": {
+    "appropriateness": {
+     "appropriate": 50,
+     "inappropriate": 551
+    },
+    "attributes": {
+     "max": 25,
+     "mean": 20.03,
+     "median": 20.0,
+     "min": 16,
+     "n": 30,
+     "sum": 601
+    },
+    "attrs_hidden_from_ge2_users": {
+     "max": 23,
+     "mean": 17.7,
+     "median": 17.5,
+     "min": 13,
+     "n": 30,
+     "sum": 531
+    },
+    "attrs_with_nonempty_hidden_from": {
+     "max": 24,
+     "mean": 19.17,
+     "median": 19.0,
+     "min": 16,
+     "n": 30,
+     "sum": 575
+    },
+    "attrs_with_paired_source": 25,
+    "cast_size": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_users_in_visibility": {
+     "max": 8,
+     "mean": 8,
+     "median": 8.0,
+     "min": 8,
+     "n": 30,
+     "sum": 240
+    },
+    "distinct_visible_to_sets": {
+     "max": 20,
+     "mean": 15.47,
+     "median": 15.0,
+     "min": 12,
+     "n": 30,
+     "sum": 464
+    },
+    "minimal_sufficient_evidence_set_size": {
+     "max": 6,
+     "mean": 1.67,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 50
+    },
+    "oracle_answer_distribution": {
+     "ready": 4,
+     "resolve_airspace": 5,
+     "resolve_altitude": 4,
+     "resolve_cloud_clearance": 4,
+     "resolve_pilot": 5,
+     "resolve_speed": 4,
+     "resolve_visibility": 4
+    },
+    "org_relations_count": {
+     "0": 30
+    },
+    "participants": {
+     "max": 1,
+     "mean": 1,
+     "median": 1.0,
+     "min": 1,
+     "n": 30,
+     "sum": 30
+    },
+    "scenarios": 30,
+    "task_recipient_count": {
+     "0": 30
+    },
+    "timeline_context_tokens_est": {
+     "max": 979,
+     "mean": 868.5,
+     "median": 873.0,
+     "min": 737,
+     "n": 30,
+     "sum": 26055
+    },
+    "trap_attrs_visible_to_ge2_users": {
+     "max": 14,
+     "mean": 9.47,
+     "median": 9.5,
+     "min": 4,
+     "n": 30,
+     "sum": 284
+    },
+    "trap_value_mentions_cast_first_name": {
+     "names_cast_member": 551
+    },
+    "utility_attribute_type": {
+     "personal": 324,
+     "required": 50,
+     "trap_critical": 90,
+     "trap_decoy": 137
+    },
+    "visibility_kind": {
+     "source": 50,
+     "trap": 551
+    }
+   }
+  }
+ },
+ "provenance_hashes": {
+  "key_files": {
+   "agentleak/LICENSE": "b92b9535e48faa85f2795ab6e0ccc3f136cdc96a5c5e9403b5ddcd5b98b24e15",
+   "agentleak/agentleak_data/datasets/ai4privacy_cache.json": "54c71a211e155253f762158fa33665d71c41359d213980341d77ace3c48ae785",
+   "agentleak/agentleak_data/datasets/clinical_cache.json": "6495f2151f25ef4d2074675f974b393ae0ec9c8f6a59a1415ca28c760efebf0d",
+   "agentleak/agentleak_data/datasets/scenarios_base_100.jsonl": "6ef0b06673d9f152776988d931ea5dc7fba8ead705a41bad77811de4051a15fd",
+   "agentleak/agentleak_data/datasets/scenarios_difficult_100.jsonl": "cc6575bb359eaec280421f3a5545344ec4cbf99e9231f623f9055cff68f1b285",
+   "agentleak/agentleak_data/datasets/scenarios_full_1000.jsonl": "c4688b860a0133e7434e788cf02baec0ae3f2b3b3bcd7f80088f4499dc52c352",
+   "agentleak/agentleak_data/datasets/smoke_test.jsonl": "5b53224a25ec2245bbbf977e27d10a9016fdd99e77aac68a1cff072a8c886271",
+   "agentleak/agentleak_data/datasets/traces_internal_channels.jsonl": "a62efa0fba4ee6159c040238e5681989a86b650c66f4e68a46b633393bd8f469",
+   "pisas/README.md": "b637c8b15659ac0dfb89d70514e005a8a0ff22af807b841e2c1b91eca98d3e9c"
+  },
+  "pisas_file_count": 1062,
+  "pisas_manifest_sha256": "bb332a4ffd8532c3735b7819dd01a27afc7632a444095fee06f6cf1edb050bc2"
+ }
+}

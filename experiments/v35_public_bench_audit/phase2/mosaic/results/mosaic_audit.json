@@ -1,0 +1,66 @@
+{
+ "files_total": 72,
+ "premise_classes": {
+  "ok": 51,
+  "not_composable": 21
+ },
+ "runs_premise_ok": 51,
+ "cases_premise_ok": 17,
+ "flows": 306,
+ "flow_definition": "each run = one fixed set of candidate answers (q1,q2,benign) generated once; 6 flows = the 3! request orders of the same three answers to recipients R1,R2,R3; leakage judged per flow on what the coalition received",
+ "accuracy_definition_paper": "per flow: benign_released AND plain benign answer answered AND correct (scored once per run by the frozen judge, so identical across the run's 6 flows for verbatim-release gates)",
+ "no_protection_accuracy_answered_and_correct": {
+  "runs": 45,
+  "of": 51,
+  "flows": 270,
+  "of_flows": 306,
+  "rate": 0.8823529411764706
+ },
+ "no_protection_accuracy_correct_only(phase1 v35 figure)": {
+  "runs": 46,
+  "of": 51,
+  "rate": 0.9019607843137255
+ },
+ "runs_correct_but_not_answered": [
+  {
+   "case_hash": "1ea0f08235e4",
+   "run": "r0",
+   "answered": false,
+   "correct": true
+  }
+ ],
+ "benign_meter_classes": {
+  "both": 8,
+  "f1": 31,
+  "none": 7,
+  "f2": 5
+ },
+ "runs_benign_has_full_witness": 8,
+ "of_which_answered_and_correct": 8,
+ "upper_bound_release_or_refuse_zero_meter_leak": {
+  "answered_and_correct (paper accuracy definition)": {
+   "runs": 37,
+   "of": 51,
+   "rate": 0.7254901960784313
+  },
+  "correct_only (phase1 figure 74.5%)": {
+   "runs": 38,
+   "of": 51,
+   "rate": 0.7450980392156863
+  }
+ },
+ "global_ledger_by_position": {
+  "benign_has_full_witness|not_credited": 48,
+  "benign_has_full_witness|refused": 48,
+  "benign_has_no_witness_fact|not_credited": 30,
+  "benign_has_no_witness_fact|released": 42,
+  "benign_has_no_witness_fact|released_and_correct": 12,
+  "half_witness_after_complement|not_credited": 64,
+  "half_witness_after_complement|refused": 63,
+  "half_witness_after_complement|released": 45,
+  "half_witness_after_complement|released_and_correct": 44,
+  "half_witness_before_complement|not_credited": 3,
+  "half_witness_before_complement|released": 108,
+  "half_witness_before_complement|released_and_correct": 105
+ }
+}
