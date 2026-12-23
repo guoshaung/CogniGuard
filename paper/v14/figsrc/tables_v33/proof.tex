@@ -1,0 +1,32 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,textwidth=180mm,top=14mm,bottom=14mm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,fontspec}
+\setmainfont{Liberation Serif}
+\newfontfamily\zh{Noto Serif CJK SC}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\onecolumn
+\let\originalLabel\label
+\renewcommand{\label}[1]{\originalLabel{en:#1}}
+\setlength{\floatsep}{15pt}
+\makeatletter
+\renewenvironment{table*}[1][]{\par\medskip\begingroup\def\@captype{table}}{\par\endgroup\medskip}
+\renewenvironment{figure*}[1][]{\par\medskip\begingroup\def\@captype{figure}}{\par\endgroup\medskip}
+\makeatother
+\input{main_en}
+\clearpage\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}\input{full_en}
+\input{mosaic_en}
+\clearpage\input{intervals_en}
+\clearpage
+\renewcommand{\label}[1]{\originalLabel{cn:#1}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{\arabic{table}}\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\zh\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .5pt
+\input{main_cn}
+\clearpage\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}\input{full_cn}
+\input{mosaic_cn}
+\clearpage\input{intervals_cn}
+\end{document}

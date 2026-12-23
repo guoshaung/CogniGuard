@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\centering
+\caption{All Sum Leaks configurations and retention under leakage limits (\%).}
+\label{tab:slfull}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Two recipients} & \multicolumn{2}{c}{Three recipients} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Leakage $\downarrow$ & Fact retention $\uparrow$ & Leakage $\downarrow$ & Fact retention $\uparrow$ \\
+\midrule
+No protection & 62.84\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 100.00\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 60.81\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 100.00\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} \\
+\midrule
+CDI & 4.73\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 58.11}} & 67.45\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 32.55}} & 6.08\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 54.73}} & 68.09\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 31.91}} \\
+Guarding & 13.51\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 49.32}} & 80.46\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 19.54}} & 12.84\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 47.97}} & 77.93\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 22.07}} \\
+PrivacyChecker (block-only) & \textbf{0.00}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 62.84}} & 17.68\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 82.32}} & \textbf{0.00}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.81}} & 18.47\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 81.53}} \\
+AgentDAM & 37.16\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 25.68}} & 91.95\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 8.05}} & 39.86\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 20.95}} & 90.99\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 9.01}} \\
+ToM & 57.43\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 5.41}} & 98.54\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 1.46}} & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} & 98.20\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 1.80}} \\
+CoDef & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 4.05}} & 97.30\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.70}} & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} & 97.52\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.48}} \\
+\midrule
+CogniGuard: Individual & 59.46\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 3.38}} & \textbf{99.77}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 0.23}} & 60.81\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & \textbf{99.85}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 0.15}} \\
+CogniGuard: Coalition & 1.35\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 61.49}} & 97.07\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.93}} & 0.68\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.14}} & 93.77\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.23}} \\
+CogniGuard: Global & 0.68\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 62.16}} & 95.66\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 4.34}} & 0.68\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.14}} & 93.69\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.31}} \\
+\bottomrule\end{tabular*}\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Two recipients} & \multicolumn{2}{c}{Three recipients} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Maximum leakage & Best configuration & Retention $\uparrow$ & Best configuration & Retention $\uparrow$ \\
+\midrule
+0 & PrivacyChecker (block-only) & \textbf{17.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 82.32}} & PrivacyChecker (block-only) & \textbf{18.47}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 81.53}} \\
+1 & Global & \textbf{95.66}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 4.34}} & Coalition & \textbf{93.77}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.23}} \\
+2, 5, 10 & Coalition & \textbf{97.07}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.93}} & Coalition & \textbf{93.77}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.23}} \\
+\bottomrule\end{tabular*}\endgroup
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize PrivacyChecker (block-only) rejects flagged replies without rewriting. Limits apply post hoc to observed leakage; zero means no detected event. Bold marks best protected values, not significance. Subscripts show changes from no protection in percentage points, rounded after subtraction. Blue indicates improvement, orange deterioration, and gray no change.\end{minipage}
+\end{table*}
