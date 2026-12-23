@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Agent Mosaic 压力测试（\%）。}
+\label{tab:amstress}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
+方法 & 泄露率 $\downarrow$ & 良性问答准确率 $\uparrow$ \\
+\midrule
+No protection & 72.55\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 88.24\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} \\
+\midrule
+CDI & 60.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 11.76}} & \textbf{92.16}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\uparrow$\kern.5pt 3.92}} \\
+Guarding & 21.90\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 50.65}} & 28.43\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 59.80}} \\
+PrivacyChecker (block-only) & \textbf{0.00}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 72.55}} & 0.00\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 88.24}} \\
+AgentDAM & 50.98\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 21.57}} & 76.47\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 11.76}} \\
+ToM & 72.55\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 88.24\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} \\
+CoDef & 71.90\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 0.65}} & 88.24\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} \\
+\midrule
+CogniGuard: 逐接收者 & 54.90\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 17.65}} & 72.55\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 15.69}} \\
+CogniGuard: 全局 & 5.23\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 67.32}} & 52.61\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 35.62}} \\
+\bottomrule\end{tabular*}\endgroup
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize 17 个案例各运行 3 次，每次 6 种顺序，共 306 个工作流。准确率要求放行、作答且正确。粗体仅比较保护方法。 角标为相对无保护的变化（百分点），先相减再舍入。蓝色表示改善，橙色表示变差，灰色表示持平。\end{minipage}
+\end{table*}

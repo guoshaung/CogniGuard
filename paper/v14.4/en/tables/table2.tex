@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\centering
+\caption{Attribute inference and retained service on real student records (development target $U\geq 0.75$).}
+\label{tab:privacy}
+\smallskip
+\begingroup
+\fontsize{8.6}{10.6}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{OULAD} & \multicolumn{4}{c}{UCI Student Performance} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{Course outcome} & \multicolumn{2}{c}{Disability} & \multicolumn{2}{c}{Final grade} & \multicolumn{2}{c}{Weekend drinking} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & $\Delta R\downarrow$ & $U\uparrow$ & $\Delta R\downarrow$ & $U\uparrow$ & $\Delta R\downarrow$ & $U\uparrow$ & $\Delta R\downarrow$ & $U\uparrow$ \\
+\midrule
+No protection & 0.193 & \textbf{1.000} & 0.004 & \textbf{1.000} & 0.418 & \textbf{1.000} & 0.138 & \textbf{1.000} \\
+Static restriction & 0.158 & 0.890 & 0.004 & 0.923 & 0.403 & 0.914 & 0.079 & 0.269\rlap{$^{\dagger}$} \\
+E1: ratio bound & 0.156 & 0.808 & 0.007 & 0.847 & 0.392 & 0.811 & 0.054 & 0.887 \\
+E2: mutual information & 0.140 & 0.756 & 0.008 & 0.853 & 0.368 & 0.848 & \textbf{0.000} & 0.929 \\
+E3: knowledge policy & 0.147 & 0.777 & 0.002 & 0.772 & 0.406 & 0.982 & 0.003 & 0.891 \\
+\midrule
+Per-recipient (P1) & 0.146 & 0.733\rlap{$^{\dagger}$} & \textbf{0.001} & 0.859 & \textbf{0.321} & 0.682\rlap{$^{\dagger}$} & 0.024 & 0.813 \\
+\textbf{CogniGuard-P (P2)} & \textbf{0.137} & 0.767 & 0.004 & \textbf{1.000} & 0.377 & 0.867 & 0.052 & 0.875 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Bold marks the best value in a column at the displayed precision, ties included, and does not indicate a significant difference. $\Delta R$ is the largest gain in attacker AUROC over refusing everything, and $U$ is the proportion of the service AUROC gain from releasing everything that is retained. Parameters were chosen on the development split and not re-selected; $^{\dagger}$\,test service below the target. E1--E3 are this paper's sequential multi-recipient re-implementations. P1 protects only a single recipient; CogniGuard-P (P2) is the privacy component alone, since these records contain no knowledge assets. Test sets: 9,731 records from 19 course presentations in OULAD, and 261 students in UCI.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,98 @@
+%% CogniGuard v14.4 English manuscript: shared preamble (translated from cn/, same macros).
+\documentclass[final,5p,twocolumn,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{cleveref}
+\graphicspath{{figs/}{../cn/figs/}{../eswa-assets/export/}{../figsrc/experiment_refresh/}{../figsrc/framework_v24/}}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{example}{Example}
+\newcommand{\ev}[1]{\textsf{\MakeUppercase{#1}}}
+\newcommand{\Comb}{\mathrm{Comb}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\Inv}{\mathrm{Inv}}
+\newcommand{\Hold}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cK}{\mathcal{K}}
+
+%% table styling
+\definecolor{zebra}{HTML}{F4F5F7}
+\definecolor{ownrow}{HTML}{DCE6F2}
+\definecolor{cggood}{HTML}{1F7A4D}
+\definecolor{cgbad}{HTML}{B03A2E}
+\newcommand{\ci}[1]{\,{\fontsize{5.5}{6.5}\selectfont(#1)}}
+\newcommand{\dngood}[1]{\,{\fontsize{6}{7}\selectfont\color{cggood}$\downarrow$#1}}
+\newcommand{\upgood}[1]{\,{\fontsize{6}{7}\selectfont\color{cggood}$\uparrow$#1}}
+\newcommand{\dnbad}[1]{\,{\fontsize{6}{7}\selectfont\color{cgbad}$\downarrow$#1}}
+\newcommand{\upbad}[1]{\,{\fontsize{6}{7}\selectfont\color{cgbad}$\uparrow$#1}}
+\newcommand{\nochg}{\,{\fontsize{6}{7}\selectfont\color{gray}0.0}}
+
+%% run-in subsubsection headings
+\makeatletter
+\newcommand\cg@subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {6\p@ \@plus 2\p@ \@minus 1\p@}{-0.5em}{\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection[1]{\cg@subsubsection{#1.}}
+\makeatother
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\algnewcommand{\IfThen}[2]{\State \algorithmicif\ #1\ \algorithmicthen\ #2}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$\,#1}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Equation}{Equations}
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}\Crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{Section}{Sections}\Crefname{subsubsection}{Section}{Sections}
+\crefname{algorithm}{Algorithm}{Algorithms}\Crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{theorem}{Theorem}{Theorems}\Crefname{theorem}{Theorem}{Theorems}
+
+%% number of the supplementary section on joint synthesis (checked by build.sh)
+\newcommand{\Ssynth}{S4.4}
+%% 正文写死的补充材料表号，build.sh 会与编译结果核对
+\newcommand{\Tfull}{S4.19}
+\newcommand{\Tmosaic}{S4.21}
+
+%% ---- working-draft macros ----
+\definecolor{cgpend}{HTML}{B03A2E}
+\newcommand{\pendingresult}[1][]{--}         % formal result pending; optional key for automatic filling
+\newcommand{\TBD}[1][]{--}
+\newcommand{\NA}{N/A}                           
+\newcommand{\na}{N/A}
+\newcommand{\pend}[1]{}
+\newcommand{\internal}[1]{}
+\newcommand{\chk}{\textsuperscript{\textdagger}}
+\newcommand{\leg}{\textsuperscript{\textdaggerdbl}}
+\newcommand{\Hlab}{\mathcal{H}^{\mathrm{lab}}}
+\newcommand{\Hep}{\mathcal{H}^{\mathrm{ep}}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Cl}{\mathrm{Cl}_{\cR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\capf}{\operatorname{cap}}
+\newcommand{\pe}[1]{\,(#1)}
+\newcommand{\ind}{\mathbb{I}}

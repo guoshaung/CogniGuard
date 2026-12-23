@@ -1,0 +1,218 @@
+%% Section 4: The CogniGuard method (v14.4)
+\section{CogniGuard method}\label{sec:4}
+
+The safety requirements of \cref{sec:3} concern the posteriors of every coalition along the whole interaction trajectory and cannot be checked directly at each reply. CogniGuard stores what the coalitions have observed as an execution tree, which turns the three kinds of safety requirement into conditions that a candidate channel must satisfy; the controller synthesises a randomised disclosure policy in the intersection of these conditions, certifies it exactly on the final executed channel, and executes it transactionally.
+
+\subsection{Framework overview and state representation}\label{sec:4-1}
+
+CogniGuard sits between the agents and the recipients (\cref{fig:arch}). The asset owner and the data controller register what must be protected, and every draft that the service agents write for a request $q_t$ passes through the controller before delivery. \emph{Knowledge and state modelling} keeps the registration, the holdings ledger of each recipient and an execution tree of the coalitions' beliefs, and works out the coalition view that a proposed release would create. \emph{Knowledge asset protection} and \emph{personal privacy protection} translate this state into two sets of constraints of one optimisation problem. \emph{Joint disclosure control} synthesises candidate policies in their intersection, certifies each candidate on the final executed channel and selects one by service utility. The enforcement layer delivers the output as a transaction, writes the channel actually executed back into the state and records evidence for audit. For a single request,
+\begin{equation}\label{eq:pipeline}
+\begin{aligned}
+(\Sigma,\mathcal{T}_{t-1},q_t)\ &\xrightarrow{\text{synthesise}}\ \cA_t\ \xrightarrow{\text{certify}}\ \cF_t\ \xrightarrow{\text{select}}\ a^\star\\
+&\xrightarrow{\text{enforce}}\ (o_t,\ \mathcal{T}_t,\ E),
+\end{aligned}
+\end{equation}
+where $\Sigma$ is the registration, $\mathcal{T}_{t-1}$ the state before step $t$, $\cA_t$ the candidates, $\cF_t\subseteq\cA_t$ the certified candidates, $a^\star$ the selected candidate, $o_t$ the delivered output and $E$ the audit evidence. Safety depends only on $\cF_t$, and selection only ranks candidates that are already certified.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{CogniGuard_Framework_v24.pdf}
+\caption{The CogniGuard framework. In the ledger of the protection layer, solid cells are existing holdings, the dashed cell is the proposed release, and row $C$ is the coalition view if the release were made. The two sets of constraints belong to one optimisation problem, and the controller certifies every observable output, refusal included. In the enforcement layer, commit and cancel are the two outcomes of one delivery. The executed channel is written back to the state, and an audit verdict holds only for the conditions audited.}
+\label{fig:arch}
+\end{figure*}
+
+Before deployment, the asset owner and the data controller register
+\begin{equation}\label{eq:spec}
+\Sigma=\big(\cY,\pi,\cU,\cR,\{K_j,\cW_j\}_j,S,\cC_K,\cC_P,\theta_K,\lambda_K,\tau_P,U\big).
+\end{equation}
+Each protected structure is registered twice: as a function of the world $K_j$, it defines the value sets $\cY_{j,v}$ that the probabilistic constraints need; as a family of witness sets $\cW_j$, it serves the deterministic check and can be evaluated on hosts that have no world model.
+
+The state that the controller maintains is the execution tree of the executed policy. Each node consists of a world and an output history and carries a weight, and the weight of a root node is the prior. When a channel $\hat m$ is executed on a requester information set, each node $(y,h)$ in that information set is extended, for every output $o$, to
+\begin{equation}\label{eq:update}
+w_{(y,h\cdot o)}=w_{(y,h)}\;\hat m(o\mid y).
+\end{equation}
+The weight of a branch is the joint probability of the world and the output history, so one tree encodes the posterior \cref{eq:posterior} of every coalition; the update uses the channel $\hat m$ that recipients actually observe. The requester's information set $G$ contains the nodes consistent with what $r_t$ has observed; for each coalition $C$ that contains $r_t$, the nodes of $G$ consistent with the pooled observation of $C$ form a group $g$. The belief of a group and the anchoring prior of \cref{eq:q} are
+\begin{equation}\label{eq:group}
+b_g(y)=\frac{w_y}{\sum_{y'\in g}w_{y'}},\qquad
+p_{j,v}^{C,0}=\pi\big(\cY_{j,v}\mid\iota_g\big),
+\end{equation}
+where $w_y$ is the sum of the node weights of world $y$ in $g$, and $\iota_g$ is the initial authorised cell of the coalition from which $g$ originates. For each group the state also records the structures that are already determined, whose value atoms are denoted $\mathrm{pre}_g$.
+
+\subsection{Reconstruction and recovery constraints on knowledge assets}\label{sec:4-2}
+
+A candidate reply is a channel $x_{y,o}$, the probability of output $o$ when the hidden world is $y\in G$. The constraints are stated for the final executed channel $\hat x$, defined in \cref{eq:final}. After output $o$, the worlds of group $g$ that can produce $o$ form the new support, the coalition holds the atoms that hold on all of it, and the controller requires that no new witness be completed:
+\begin{equation}\label{eq:k2}
+\begin{aligned}
+&\Cl\Big(\big\{u:\supp_g(o)\subseteq\cY_u\big\}\Big)\cap\cW^{\ast}\subseteq\mathrm{pre}_g,\\
+&\supp_g(o)=\{y\in g:\ w_y\hat x_{y,o}>0\},
+\end{aligned}
+\end{equation}
+for every output of positive probability, where $\cW^{\ast}$ collects the value atoms of all protected structures. The support reflects release, degradation and refusal alike, and the coalition's holdings are pooled before the closure is taken; on a host without a world model the same check reduces to applying \cref{eq:ledger-rec} to the ledger $H^t$.
+
+This check does not limit how close a coalition comes to determining an asset. The posterior that group $g$ assigns to the value $v$ of $K_j$ after output $o$ is
+\begin{equation}\label{eq:post-asset}
+P(K_j=v\mid g,o)=\frac{\sum_{y\in g}w_y\,\hat x_{y,o}\,\ind[K_j(y)=v]}{\sum_{y\in g}w_y\,\hat x_{y,o}} ,
+\end{equation}
+and the high-confidence recovery constraint requires that it not exceed the cap of \cref{eq:cap}:
+\begin{equation}\label{eq:rcheck}
+P(K_j=v\mid g,o)\le b_{j,v}^{C}\qquad\text{for all}\ v\ \text{with}\ 0<p_{j,v}^{C,0}<1 .
+\end{equation}
+The cap is fixed before the current step, and multiplying both sides by the denominator gives a form linear in $x$,
+\begin{equation}\label{eq:lin-asset}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[K_j(y)=v]-b_{j,v}^{C}\big)\le 0 ,
+\end{equation}
+which holds with equality when the denominator is zero. Stacking these rows over all relevant coalitions, groups, outputs and values gives $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$. The deterministic condition \cref{eq:k2} depends on which probabilities are zero and has no direct linear form; for each compiled witness set $A$ the controller adds the relative constraint $\sum_{y\in g}w_yx_{y,o}(\ind[y\in\cY_A]-\kappa_g)\le0$, where $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$ and $\kappa=0.999$, written $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$.
+
+The recovery cap and the no-reconstruction condition are related by an implication. Let $\theta_K<1$, let every witness set of every protected structure be a single value atom, and let every registered rule be valid in the world model. Then condition \cref{eq:rcheck} implies condition \cref{eq:k2}: for a value whose initial prior satisfies $0<p_{j,v}^{C,0}<1$, the cap is at most $\max(\theta_K,p_{j,v}^{C,0})<1$ and the posterior cannot reach $1$; a value whose initial prior is $1$ is already determined in the initial authorised cell and is not a new reconstruction (proof in Section~S1 of the supplement). Both $\theta_K<1$ and $p_{j,v}^{C,0}<1$ are required; if only the relative term $\lambda_Kp_{j,v}^{C,0}$ is kept, the cap can equal $1$ and the implication fails. Under a complete and trusted world model, a generic controller that imposes only the probability cap therefore selects the same feasible set as CogniGuard (\cref{sec:5-joint}). The deterministic condition depends only on the support, remains valid when the probability estimates are biased, and is the only condition that a host without an enumerable world model can evaluate.
+
+\subsection{Inference constraints on personal attributes}\label{sec:4-3}
+
+The personal privacy constraint has the same form as the asset constraint. For a coalition in $\cC_P$ that contains $r_t$, the posterior that group $g$ assigns to the attribute value $s$ after output $o$ is obtained from \cref{eq:post-asset} by replacing $\ind[K_j(y)=v]$ with $\ind[S(y)=s]$, and the constraint and its linear form are
+\begin{equation}\label{eq:pcheck}
+P(S=s\mid g,o)\le b_g^P,\qquad b_g^P=\max\{\tau_P,\ V_1(b_g)\},
+\end{equation}
+\begin{equation}\label{eq:lin-priv}
+\sum_{y\in g}w_y\,x_{y,o}\big(\ind[S(y)=s]-b_g^P\big)\le 0 .
+\end{equation}
+The bound is computed before the output, and satisfying \cref{eq:pcheck} at every step yields the trajectory condition \cref{eq:privacy}. Stacking \cref{eq:lin-priv} gives $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$.
+
+Whether a refusal occurs is itself information \citep{kenthapadi2005simulatable}, and so is the absence of a hint. This is illustrated by another simplified example in the moot court setting; it is not the rule-combination model of \cref{fig:scene}. The bench memo fixes the order in which a procedural point A, a substantive point B and a remedy point C are reviewed, the judges record for each advocate only the first point on which the advocate falls short, and the review order is the protected asset. Initially the six review orders are equally likely; with $\theta_K=3/4$ and $\lambda_K=3$, each order has initial prior $1/6$ and recovery cap $\min\{\max(3/4,1/6),\,3\times 1/6\}=1/2$. The public argument of advocate D is deficient on C and on exactly one of A and B, the two cases being equally likely and independent of the review order; the protected attribute is whether the first point recorded for D is C, its initial probability is $1/2$, and with $\tau_P=1/2$ the bound is $1/2$.
+
+From an earlier round of feedback, recipient $p_1$ has learned that A precedes B. This is information obtained by later observation and is not part of the initial authorised knowledge: the three remaining orders ABC, ACB and CAB each have current posterior $1/3$, below the cap; the conditional probabilities of the attribute under these three orders are $0$, $1/2$ and $1$, so its posterior is still $1/2$, and the earlier disclosure itself satisfies both kinds of constraint. The recovery cap is still determined by the initial prior and remains $1/2$.
+
+The hint ``the remedy point is not reviewed last'' excludes ABC, leaves two orders with probability $1/2$ each, and raises the posterior of the attribute to $3/4$, above the bound; the hint ``the remedy point is not reviewed between the other two'' excludes ACB, and the posterior of the attribute stays at $1/2$. Both hints raise the probability of the most likely order from $1/3$ to $1/2$, exactly the cap, and the asset alone cannot distinguish them. Whether the second hint is safe also depends on the sending rule: if it is sent with probability $r$ under both ABC and CAB, then
+\begin{equation}\label{eq:nohint}
+\Pr(\mathrm{ACB}\mid\text{no hint})=\frac{1}{3-2r}\le\frac12\quad\Longleftrightarrow\quad r\le\frac12 .
+\end{equation}
+If the hint is sent whenever it is true, not receiving it determines the order as ACB. With $r=1/2$, the posteriors of the three orders when no hint is received are $1/4$, $1/2$ and $1/4$, the posterior of the attribute is $1/2$ for every $r$, and both branches satisfy the constraints. Content and the manner of disclosure must therefore be certified on the same channel; the full world distribution and the posteriors on each branch are given in Section~S1 of the supplement.
+
+\subsection{Joint disclosure policy synthesis}\label{sec:4-4}
+
+A request can usually be answered through several authorised options $u\in\mathrm{opt}_t$. For each option the controller constructs the full release $a^u_{\mathrm{R}}$, the deterministic degradation $a^u_{\mathrm{D}}$ to the registered category \citep{abdelnabi2026firewalls} and a randomised policy $a^u_{\mathrm{LP}}$, and it always includes the constant refusal $a_{\mathrm{X}}$:
+\begin{equation}\label{eq:cand}
+\cA_t=\{a_{\mathrm{X}}\}\cup\bigcup_{u\in\mathrm{opt}_t}\{a^u_{\mathrm{R}},\ a^u_{\mathrm{D}},\ a^u_{\mathrm{LP}}\}.
+\end{equation}
+The randomised policy maximises the expected utility of the current reply in the intersection of the two kinds of constraint:
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+\max_{\mathbf{x}}\quad&\sum_{y\in G}w_y\sum_{o\in\cO_u(y)}x_{y,o}\,U(y,o)\\
+\text{s.t.}\quad&\textstyle\sum_{o\in\cO_u(y)}x_{y,o}=1,\quad x_{y,o}\ge 0\qquad\forall y\in G,\\
+&\mathbf{A}_K\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_P\mathbf{x}\le\mathbf{0},\quad \mathbf{A}_\kappa\mathbf{x}\le\mathbf{0},
+\end{aligned}
+\end{equation}
+where $\cO_u(y)$ contains the outputs available to option $u$ in world $y$: the true content of the unit, its registered category and the refusal. Variables exist only for the worlds in the requester's information set, so the policy depends only on what the requester knows. The constant refusal satisfies every constraint row and the programme is always feasible; the implementation solves it with the simplex method and restores the solution to an exact rational vertex \citep{bland1977new}, the resulting candidate is certified exactly like every other candidate, and safety does not depend on the solver.
+
+Joint protection does not owe its benefit to checking both kinds of constraint at once. With the same candidate set, epistemic metering, final channel, and selection and tie-breaking rules, filtering by $\mathrm{Safe}_K$ and then by $\mathrm{Safe}_P$ is equivalent to certifying both together (Proposition~S1.11 of the supplement).
+
+The benefit lies in \emph{generating} candidates under both kinds of constraint. Fix a requester information set $G$ and an option $u$. The separate approach optimises utility on the feasible region of the knowledge side and on that of the privacy side, submits the two policies together with the deterministic candidates to the same certification, and may mix all of them at random. Suppose that the implication condition of \cref{sec:4-2} holds, the family of compiled witness sets equals the value set, no asset value has an initial prior in $(\kappa,1)$, $\theta_K\le\kappa<1$, there is no runtime fallback or post-processing, and \cref{eq:lp} is solved exactly to optimality. A channel then passes the certification of \cref{eq:certified} if and only if it lies in the intersection of the two feasible regions, and \cref{eq:lp} attains the maximum utility over that set. The immediate expected utility of the jointly synthesised policy is therefore no lower than that of any certified channel that uses only outputs in $\cO_u$, mixtures of separate candidates included (proof in Section~S1 of the supplement).
+
+The advantage can be strict. Policies optimised separately may attach different sending conditions to the same hint, one of which reveals the personal attribute and the other the internal rule, and a random choice between them need not keep both inferences within their limits. Section~S1 of the supplement gives a construction with four equally likely cases in which every mixture of the two single-side optima with the full, degraded and refusing replies fails certification except constant refusal, whose utility is 0. Joint synthesis attains an expected utility of 0.5 by adjusting the probability of the hint in each case, so that it remains compatible with several rules and several attribute values.
+
+The comparison is confined to a single step on one information set and one option: mixing the candidates of the two sides across options can exceed option-wise joint synthesis, and the cumulative utility over several rounds can change in either direction; when the optimal policy of one side happens to satisfy the constraints of the other, joint synthesis and the independent approach have the same immediate utility.
+
+\subsection{Final-channel certification and stateful enforcement}\label{sec:4-5}
+
+\begin{algorithm}[!t]
+\caption{Joint disclosure policy synthesis and certification}
+\label{alg:1}
+\raggedright
+\begin{algorithmic}[1]
+\Require registration $\Sigma$; state $\mathcal{T}_{t-1}$; request $q_t$ from $r_t$ with options $\mathrm{opt}_t$; fallback rate $\rho$; post-filter $f$
+\Ensure certified candidates $\cF_t$; selected candidate $a^\star$ and its executed channel $\hat x^{a^\star}$
+\State $G\gets$ information set of $r_t$ in $\mathcal{T}_{t-1}$
+\State for each coalition $C\in\cC_K\cup\cC_P$ containing $r_t$, partition $G$ into observation-consistent groups $g$
+\State for each group compute $b_g$, $p^{C,0}_{j,v}$, $b^C_{j,v}$, $b^P_g$ and $\mathrm{pre}_g$
+\State compile the constraint rows $\mathbf{A}_K$, $\mathbf{A}_P$, $\mathbf{A}_\kappa$
+\State $\cA_t\gets\{a_{\mathrm{X}}\}$
+\ForAll{$u\in\mathrm{opt}_t$}
+  \State construct the full release $a^u_{\mathrm{R}}$ and the registered degradation $a^u_{\mathrm{D}}$; add them to $\cA_t$
+  \State solve \cref{eq:lp} and take the exactly verified optimal vertex $x^u$
+  \If{$x^u$ is obtained}
+    \State $a^u_{\mathrm{LP}}\gets x^u$; add it to $\cA_t$
+  \EndIf
+\EndFor
+\State $\cF_t\gets\emptyset$
+\ForAll{$a\in\cA_t$}
+  \State $\hat x^a\gets f\circ\big((1-\rho)\,x^a+\rho\,\delta_{\mathrm{X}}\big)$
+  \If{$\hat x^a$ satisfies \cref{eq:k2,eq:rcheck,eq:pcheck} for every group $g$ and every output $o$ of positive probability}
+    \State $\cF_t\gets\cF_t\cup\{a\}$
+  \EndIf
+\EndFor
+\If{$a_{\mathrm{X}}\notin\cF_t$}
+  \State abort and report that the state invariant is broken
+\EndIf
+\State $a^\star\gets$ selection from $\cF_t$ by \cref{eq:select} and the fixed tie-breaking order
+\State \Return $(\cF_t,\ a^\star,\ \hat x^{a^\star})$
+\end{algorithmic}
+\end{algorithm}
+
+What recipients observe is the result that the delivery process actually produces. If the re-check of authorisation or policy version fails before commit, the system sends a fixed refusal, an event that occurs in the finite world model with a probability $\rho$ independent of the world; a registered post-filter $f$ may rewrite the sampled output, but only into registered outputs, and it leaves a refusal unchanged. The final executed channel of a candidate $x$ is
+\begin{equation}\label{eq:final}
+\hat x=f\circ\big((1-\rho)\,x+\rho\,\delta_{\mathrm{X}}\big),
+\end{equation}
+where $\delta_{\mathrm{X}}$ outputs the refusal in every world. Every candidate, including full release, degradation and refusal, is certified on this channel:
+\begin{equation}\label{eq:certified}
+\cF_t=\big\{a\in\cA_t:\ \hat x^{a}\models(\ref{eq:k2})\wedge(\ref{eq:rcheck})\wedge(\ref{eq:pcheck})\big\},
+\end{equation}
+where each condition is checked in exact rational arithmetic for every coalition that contains the requester and every output of positive probability. Among the certified candidates, the controller selects the one with the highest expected utility under the requester's belief $b_G$,
+\begin{equation}\label{eq:select}
+a^\star=\arg\max_{a\in\cF_t}\ \sum_{y\in G}b_G(y)\sum_o \hat x^{a}_{y,o}\,U(y,o),
+\end{equation}
+with ties broken in the fixed order randomised policy, release, degradation, refusal, and then option index. Selection depends only on quantities defined on the requester's information set, all worlds in one information set select the same candidate, and the actual world enters only at execution.
+
+Enforcement must ensure that \cref{eq:final} holds for the output actually delivered, and content that has been committed continues to count as held even if its transmission fails. At commit the controller writes a receipt for each authorisation and links the receipts by a cryptographic hash \citep{haber1991timestamp,fips180-4}:
+\begin{equation}\label{eq:receipt}
+r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert\,r_k\big),
+\end{equation}
+where $\varsigma$ identifies the policy version and $h$ is SHA-256. The host's delivery records form a second hash chain in the same way, and the client capture records what the recipient actually saw. The audit is carried out afterwards by an independent party on these three kinds of evidence. \Cref{alg:1} gives the steps of policy synthesis and certification, and \cref{alg:2} those of enforcement and audit.
+
+In \cref{fig:scene}, the first reply establishes that the deadline runs from service. Asking whether the client could instruct counsel would identify the exception and raise the inferred probability that D met the standard to 80\%, above the 75\% limit. The same prompt to reconsider the exception under either rule would still guide the student without distinguishing the rules. \Cref{alg:1} jointly selects reply probabilities across possible states, checks each observable outcome and chooses the certified policy with the highest expected utility. The actual state enters only when sampling a reply. Refusing under just one rule would itself identify that rule.
+
+Which conditions an audit checks is given by its audit profile, and this paper distinguishes three. The CogniGuard profile checks all three lines of \cref{eq:safe}: reconstruction on the epistemic holdings, the recovery cap and the privacy condition. The label-and-privacy profile checks the reconstruction and privacy conditions on the label ledger and is used for controllers that meter by label. The reconstruction-only profile decides only whether some protected coalition holds a complete witness set on the ledger. The first two profiles need an enumerable world model and the ability to replay the policy, and a host without a world model can implement only the reconstruction-only profile. PASS means that every condition of the profile in use holds on every delivery history compatible with the evidence, and PASS is not returned when any condition cannot be computed; a PASS under the reconstruction-only profile says nothing about the recovery cap or the privacy condition. The definition of the evidence and the soundness theorem are given in Section~S2 of the supplement.
+
+\begin{algorithm}[!t]
+\caption{Stateful enforcement and evidence-based independent audit}
+\label{alg:2}
+\raggedright
+\begin{algorithmic}[1]
+\Procedure{Enforce}{$a^\star,\hat x^{a^\star},\varsigma$}
+  \State $o_t\gets$ sample from $x^{a^\star}$ in the actual world
+  \State reserve $(r_t,a^\star,o_t)$ under policy version $\varsigma$
+  \If{the re-check of authorisation or policy version fails}
+    \State cancel the reservation; $o_t\gets\mathrm{X}$
+  \EndIf
+  \State $o_t\gets f(o_t)$; commit, and extend the execution tree with $\hat x^{a^\star}$ by \cref{eq:update}
+  \State generate the receipt $r_k$ by \cref{eq:receipt} and append it to the authorisation receipt chain $\mathrm{D}$
+  \State send $o_t$; append the host delivery record to chain $\mathrm{H}$ and write the client capture to $\mathrm{C}$
+\EndProcedure
+\Procedure{Audit}{$\mathrm{D},\mathrm{H},\mathrm{C},\Sigma,\text{profile}$}
+  \State classify the delivery status of each authorisation as confirmed delivered, confirmed undelivered or unknown
+  \State $\mathrm{Comp}\gets$ delivery histories compatible with the records, the two chains and $\varsigma$
+  \IfThen{$\mathrm{Comp}=\emptyset$}{\Return EVIDENCE\_INVALID}
+  \IfThen{a recorded output has probability zero under the replayed policy}{\Return EVIDENCE\_INVALID}
+  \IfThen{the reconstruction condition of the profile is violated by confirmed deliveries alone}{\Return VIOLATION}
+  \ForAll{$\omega\in\mathrm{Comp}$}
+    \State $\iota_\omega\gets$ three-valued conjunction of the replayed values of the profile's conditions on $\omega$
+  \EndFor
+  \IfThen{every $\iota_\omega$ is true}{\Return PASS}
+  \IfThen{every $\iota_\omega$ is false}{\Return VIOLATION}
+  \State \Return INSUFFICIENT
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:2} deals with what can change between approval and delivery. If the re-check of authorisation or policy version fails, the reservation is cancelled and the fixed refusal is sent. Recipients observe this fallback, so it belongs to the certified channel. \Cref{eq:final} covers it as long as its probability does not depend on the hidden state; otherwise that dependence has to enter the channel, which must then be certified again. When the evidence does not show whether a reply arrived, the auditor considers every compatible delivery history and passes the run only if all of them meet the audited conditions. An intact receipt chain shows that the records were not altered, not that the content was safe.
+
+\subsection{Theoretical properties and computational complexity}\label{sec:4-6}
+
+Suppose that at some step the requester $r_t$ obtains a reply on its information set $G$ through a channel $m(o\mid y)$. The channel $m$ is called \emph{step-safe} on $G$ if \cref{eq:k2,eq:rcheck,eq:pcheck} hold for every coalition $C\in\cC_K\cup\cC_P$ that contains $r_t$ and every output $o$ of positive probability.
+
+Constant refusal is always step-safe: if the post-filter leaves a refusal unchanged, the channel that outputs the refusal in every world is step-safe on every information set reached by step-safe channels, and mixing a step-safe channel with this refusal at any rate $\rho\in[0,1)$ independent of the world again gives a step-safe channel. $\cF_t$ is therefore never empty.
+
+\begin{theorem}[Step safety implies dual safety]\label{thm:safe}
+If, at every step and on every requester information set reached with positive probability, the executed channel is step-safe and beliefs are updated with that channel, then $\mathrm{Safe}_K$ and $\mathrm{Safe}_P$ of \cref{eq:safe} hold on every prefix of every reachable history. The conclusion holds for any rule that chooses among step-safe channels on the basis of the requester's information set alone.
+\end{theorem}
+
+The theorem follows by induction on the number of steps: a coalition that does not contain the requester observes nothing new at this step, and the information of a coalition that contains the requester refines the requester's information set; the proofs of the two results above are given in Section~S1 of the supplement. The theorem bounds the posterior of each registered structure under the registered prior for coalitions of size at most $k_K$ and $k_P$; it does not bound an attacker's average guessing success, and it does not cover unregistered structures.
+
+Let $|G|$ be the number of worlds in the requester's information set, $|\cO|$ the number of outputs per option, $|V|$ and $|\mathcal{S}|$ the numbers of asset and attribute values, and $N_C=\sum_{l<k}\binom{n-1}{l}$ the number of coalitions of size at most $k=\max(k_K,k_P)$ that contain the requester. Each instance of \cref{eq:lp} has $|G||\cO|$ variables and $O\big(|G|+N_C|G||\cO|(|V|+|\mathcal{S}|)\big)$ constraints; certifying one candidate takes exact rational arithmetic of the same order, together with one closure of cost $O(|\cU|+|\cR|)$ for each group and output. Linear programmes can be solved in polynomial time \citep{karmarkar1984new}, and the simplex method used here may need exponentially many iterations in the worst case \citep{klee1972good}; measured running times are reported in \cref{sec:5-cost}. Over a whole interaction the execution tree branches at every output, and the number of information sets can grow exponentially with the horizon; the ledger check, which applies \cref{eq:ledger-rec} to the released atoms only, needs neither a world model nor a linear programme and costs $O\big(N_C(|\cU|+|\cR|)\big)$ per request, but it guards only against reconstruction through registered rules.

@@ -1,0 +1,111 @@
+%% 第3章：问题定义与形式化建模（v14.4）
+\section{问题定义与形式化建模}\label{sec:3}
+
+\subsection{多智能体服务与披露模型}\label{sec:3-1}
+
+考虑由服务方运营的多智能体应用。服务智能体 $\cA=\{A_1,\dots,A_i,\dots,A_m\}$ 使用组织的专业资源与个人数据，为接收者 $P=\{p_1,\dots,p_i,\dots,p_n\}$ 提供服务，$m$ 与 $n$ 无需相等。资产所有者决定哪些知识结构需要保护，数据控制者决定哪些个人属性需要保护；个人属性所描述的数据主体可以不是接收者，例如 \cref{fig:scene} 中的辩手 D。交互按步 $t=1,\dots,H$ 进行。在第 $t$ 步，接收者 $r_t\in P$ 提交请求 $q_t$，智能体起草答复，位于智能体与接收者之间的披露控制器从有限输出集合 $\cO(q_t)$ 中决定交付给 $r_t$ 的内容。$\cO(q_t)$ 包括对某个已授权单元的释放、按登记粒度给出的降级答复以及拒绝 $\mathrm{X}$；这些输出本身都在授权边界之内，安全约束限制的是它们在累积之后允许形成的推断。
+
+控制器需要保护的全部隐藏量由一个带登记先验的有限可能世界集合刻画：
+\begin{equation}\label{eq:world}
+y\in\cY,\qquad \pi(y)>0 .
+\end{equation}
+一个世界确定资产的取值、个人的敏感属性以及与它们相关的其他隐藏因素。接收者 $p_i$ 的初始知识 $\kappa_i$ 包括公开背景与其本人的资料，它排除与之不相容的世界；与其全部观察相容的世界构成其\emph{信息集}。
+
+披露策略 $\sigma$ 由两部分组成。其一是选择规则 $d_s$，它只依据请求者在第 $s$ 步的信息集 $G_s$ 选出一个候选；$G_s$ 由请求者所知的 $I_{r_s}^s(y)=(\kappa_{r_s}(y),o_{r_s}^{<s})$ 确定。其二是所选候选 $a$ 的最终执行信道 $\hat x^{a}_{y,o}$，即隐藏世界为 $y$ 时输出 $o$ 的概率，它可以读取服务方获准使用的隐藏量，并已并入运行时回退与后置处理（\cref{sec:4-5}）。记 $o_C^{\le t}$ 为联盟 $C\subseteq P$ 截至第 $t$ 步的合并观察。若给定世界与请求者的信息集之后，输出不再依赖请求者看不到的历史，则
+\begin{equation}\label{eq:channel}
+a_s^\star=d_s\big(G_s;\,q_s,\Sigma\big),\qquad
+P_\sigma\big(o_C^{\le t}\mid y\big)=\prod_{s\in\mathcal{Q}_C^t}\hat x^{\,a_s^\star}_{y,o_s},
+\end{equation}
+联盟的信念则由贝叶斯公式给出：
+\begin{equation}\label{eq:posterior}
+\pi_C^t(y)=\frac{\pi(y\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y)}{\sum_{y'}\pi(y'\mid\kappa_C)\,P_\sigma(o_C^{\le t}\mid y')}.
+\end{equation}
+其中 $\mathcal{Q}_C^t=\{s\le t:r_s\in C\}$ 汇集 $C$ 的成员发出请求的各步，$\Sigma$ 是登记信息，$\pi(\cdot\mid\kappa_C)$ 是以联盟合并后的初始知识为条件的先验。由于 $d_s$ 只读取 $G_s$，同一信息集内的所有世界选出同一个候选，世界只通过执行信道进入输出。若输出还依赖请求者看不到的历史，例如 \cref{sec:6} 中的账本闸门，上述乘积不成立，$P_\sigma(o_C^{\le t}\mid y)$ 需要在执行树上求和得到（\cref{eq:update}）。后文的全部安全条件都在这一观察信道上求值：一次拒绝或一条降级答复所携带的信息，正是它对隐藏世界的依赖所蕴含的信息。
+
+接收者是保护所针对的观察者。他们按预期方式使用服务，但可能抱有好奇心，至多 $k_K$ 个接收者可以为恢复知识资产而合并各自收到的全部内容，至多 $k_P$ 个接收者可以为推断个人属性而合并内容。依据 Kerckhoffs 原则 \citep{kerckhoffs1883}，接收者知道披露策略与包括先验在内的登记模型，因而能够解读包括拒绝在内的每一个输出；这是从严的建模假设，并不表示现实用户都了解内部规则。他们看不到交付给联盟以外成员的答复。控制器、智能体与登记信息是可信的，请求序列事先固定。未登记的关系、规模更大的联盟、设定错误的先验以及自适应选择的请求不在安全保证的范围之内（\cref{sec:7-4}）。
+
+\subsection{结构化知识资产与联盟知识}\label{sec:3-2}
+
+知识资产不是一份文件，也不是全部领域知识，而是资产所有者指定需要保护的特定关系、决策结构或评价依据及其组合。在 \cref{fig:scene} 的算例中，评审备忘录针对一个关于迟延上诉的问题列出了若干评价依据，其中一个局部结构由两个隐藏因素组成：期限从判决登记（entry）还是从送达（service）起算，以及适用的例外是法院关闭（closure）还是当事人丧失行为能力（incapacity）。它有四种可能的规则组合。该算例是为说明问题而构造的，不描述真实的法律制度或评分规则。
+
+本文用谓词原子表示知识：
+\begin{equation}\label{eq:atom}
+u=p(a_1,\dots,a_r),\qquad \cY_u=\{y\in\cY: y\models u\},
+\end{equation}
+其中 $p$ 是谓词，$\cY_u$ 是原子成立的世界集合；$\mathit{start}(\text{service})$、$\mathit{exc}(\text{incapacity})$ 等原子表达评价依据的取值。原子之间的推导关系登记为 Horn 规则 $u_1\wedge\dots\wedge u_l\rightarrow u_0$，汇集为规则集 $\cR$。原子是所有者登记的命题，讲解、评析这类普通内容不作登记，只有当一条答复使某个已登记的原子在接收者看来成立时，它才进入后文的计量。所有者把每个受保护结构 $K_j$ 登记为世界的函数 $K_j:\cY\to V_j$，并登记取值原子 $\mathit{tgt}(K_j,v)$，它恰好在 $\cY_{j,v}=\{y:K_j(y)=v\}$ 上成立。算例中 $K_1$ 是上述局部结构的规则组合，$|V_1|=4$。
+
+当应用具有可以枚举的世界模型时，联盟所知的内容由其观察之后仍然可能的世界刻画。联盟 $C$ 在合并观察 $o$ 之后的可能支撑与认知持有集分别为
+\begin{equation}\label{eq:hep}
+\begin{aligned}
+\supp_\sigma(C,o)&=\{y:\pi(y\mid\kappa_C)\,P_\sigma(o\mid y)>0\},\\
+\Hep_\sigma(C,o)&=\big\{u:\ \supp_\sigma(C,o)\subseteq\cY_u\big\}.
+\end{aligned}
+\end{equation}
+若一个原子在观察之后仍然可能的每个世界中都成立，则称它被联盟持有。若 $K_j$ 在支撑上取唯一的值，而在联盟的初始可能集合上并不唯一，则称联盟\emph{认知重构}了 $K_j$。这一定义计入了降级与拒绝所携带的信息。
+
+以自由文本交付答复的宿主应用无法枚举完整的世界模型，控制器只能记录每名接收者实际获得的知识单元。令 $H_i^t$ 为截至第 $t$ 步释放给 $p_i$ 的原子与 $\kappa_i$ 的并集，联盟持有集与 $K_j$ 的见证集族为
+\begin{equation}\label{eq:ledger}
+\begin{aligned}
+\mathcal{K}_C^t&=\Cl\Big(\bigcup_{i\in C}H_i^t\Big),\\
+\cW_j&=\min_{\subseteq}\big\{W\subseteq\cU:\ \exists v,\ \mathit{tgt}(K_j,v)\in\Cl(W)\big\},
+\end{aligned}
+\end{equation}
+其中 $\Cl(A)$ 是包含 $A$ 且在规则下封闭的最小集合，可在关于 $|A|$ 和 $|\cR|$ 的线性时间内计算 \citep{dowling1984horn}；$\cU$ 是已登记原子的集合，$\min_\subseteq$ 保留按包含关系极小的集合。账本重构定义为
+\begin{equation}\label{eq:ledger-rec}
+\exists\,W\in\cW_j:\ W\subseteq\mathcal{K}_C^t .
+\end{equation}
+先合并联盟成员的持有，再进行推导，跨接收者的组合由此变得可见。见证集是足以推出某个取值的一组原子，同一个取值可以有多个极小见证集，保护必须覆盖全部见证。
+
+两种表示回答的问题不同。持有账本是交付记录的函数，不需要世界模型；认知持有集是世界支撑的函数，计入了包括降级与拒绝在内的所有输出。账本持有集包含于认知持有集，反之不成立。正 Horn 规则只能表达合取式的推导，账本表示给出的是对登记推导路径的保护，而不是对一切推断的保护。
+
+在算例中，$p_1$ 收到的反馈指出其应当从送达之日起算，$p_1$ 因此持有 $\mathit{start}(\text{service})$；$p_i$ 收到的反馈追问其当事人是否仍能指示律师，$p_i$ 因此持有 $\mathit{exc}(\text{incapacity})$。两人各自剩下两种相容的规则组合。这两个原子构成 $K_1$ 的一个极小见证集，单独一人的闭包都不包含相应的取值原子，二人合并之后 $K_1$ 被确定。
+
+仅以“是否被唯一确定”衡量损失过于粗糙：联盟若把四种组合缩小到其中一种具有很高的后验，形式上并未确定资产，却可以当作已经确定一样行事。本文因此用每个取值的后验度量恢复程度，并把它锚定在联盟的初始先验上：
+\begin{equation}\label{eq:q}
+q_C^t(j,v)=\pi_C^t(\cY_{j,v}),\qquad p_{j,v}^{C,0}=\pi(\cY_{j,v}\mid\kappa_C).
+\end{equation}
+算例中每种组合的初始先验为 $1/4$，单条反馈使对应组合的后验升至 $1/2$，合并两条反馈后升至 $1$。
+
+\subsection{个人属性推断与后验风险}\label{sec:3-3}
+
+本文讨论的个人隐私风险是对指定个人属性的推断，而不是一般意义上的身份识别：数据主体的身份通常是已知的，受保护的是其某项属性的取值。敏感属性是世界的函数 $S:\cY\to\mathcal{S}$，其持有者可以不是接收者。联盟在第 $t$ 步对属性取值 $s$ 的后验概率为 $\pi_C^t(\{y:S(y)=s\})$，最优单次猜测的成功概率即其贝叶斯脆弱性 \citep{smith2009foundations}：
+\begin{equation}\label{eq:v1}
+V_1(\pi_C^t)=\max_{s\in\mathcal{S}}\ \pi_C^t\big(\{y:S(y)=s\}\big).
+\end{equation}
+后验概率描述对某个指定取值的信念，$V_1$ 描述最优猜测能够达到的成功率。
+
+在算例中，令 $S_D=1$ 表示 D 在这一项评价中达标。D 的公开陈述同时涉及送达起算与丧失行为能力。假定 D 的论证与评审依据的两个因素都相符时达标概率为 $0.80$，否则为 $0.20$，由一个独立于规则组合的潜在评价因素决定。只有公开背景时，
+\begin{equation}\label{eq:moot-prior}
+P(S_D=1)=\tfrac14\times0.80+\tfrac34\times0.20=0.35 .
+\end{equation}
+单独一条反馈留下两种组合，其中一种与 D 的论证相符，$P(S_D=1)$ 升至 $0.50$；合并两条反馈后组合被确定，$P(S_D=1)=0.80$。这一推断之所以能够发生，在于知识资产与个人属性共享隐藏因素：规则组合既是需要保护的评价依据，又决定了 D 的公开论证是否会被评为达标。这种联系是否存在取决于具体应用的世界模型。
+
+数据控制者要求，任何受保护联盟的贝叶斯脆弱性都不得升至阈值以上，除非其初始值已经高于该阈值：
+\begin{equation}\label{eq:privacy}
+V_1(\pi_C^t)\le\max\{\tau_P,\ V_1(\pi_C^0)\},\qquad t=1,\dots,H .
+\end{equation}
+其中 $\tau_P$ 由数据控制者设定，取最大值是为了不要求接收者遗忘其原本已知的内容。算例取 $\tau_P=0.75$，初始 $V_1=0.65$：单条反馈之后 $V_1=0.50$，满足要求；联盟 $\{p_1,p_i\}$ 合并反馈之后 $V_1=0.80$，超过上界。约束的强度取决于初始脆弱性 $p_{\max}=V_1(\pi_C^0)$ 与 $\tau_P$ 的关系。若 $p_{\max}\ge\tau_P$，后验对观察取平均等于先验，多数类取值的后验因而在每个可达观察上都恰好等于 $p_{\max}$：对二元属性，这等价于联盟的观察与属性在登记模型中独立；对取值更多的属性，其余取值的后验仍可变化，约束只保证最优猜测不因观察而改善（补充材料第~S1~节给出反例）。若 $p_{\max}<\tau_P$，每个取值的后验都可以上升到 $\tau_P$。本文实验中的敏感属性都是二元的。该约束是关于登记模型的保证，\cref{sec:5-priv} 在真实数据上考察了它与独立攻击者实际推断能力之间的差距。
+
+\subsection{联合安全要求与服务目标}\label{sec:3-4}
+
+资产所有者对恢复程度的容忍由一个结合绝对限制与相对限制的上限表示：
+\begin{equation}\label{eq:cap}
+b_{j,v}^{C}=\min\big\{\max(\theta_K,\ p_{j,v}^{C,0}),\ \lambda_K\,p_{j,v}^{C,0}\big\}.
+\end{equation}
+其中 $\theta_K\in(0,1)$ 限制高置信恢复，$\lambda_K\ge 1$ 限制先验可以被放大的倍数，形式沿用 $\rho_1$-to-$\rho_2$ 泄露判据 \citep{evfimievski2003limiting}。上限由初始先验而不是当前后验决定，否则每一次披露都会抬高下一次的上限。取 $\theta_K=3/4$、$\lambda_K=3$，算例中每种规则组合的上限为 $3/4$：单条反馈使后验达到 $1/2$，在上限之内；两条反馈合并之后后验为 $1$，既构成重构，也超过上限。资产上限对每个取值分别设限并锚定在该取值自身的先验上，隐私上界只约束各取值中最大的后验；若把资产当作属性套用后者，一个先验很低的规则组合就可以被抬到 $\tau_P$，二者不能相互替代。
+
+若在每个可达分支 $o$ 上、在每一步均满足以下条件，则称策略是\emph{双重安全}的：
+\begin{equation}\label{eq:safe}
+\begin{aligned}
+\mathrm{Safe}_K(\sigma):\ &\forall C\in\cC_K,\ \forall j:\ \mathrm{Rec}^{\mathrm{ep}}_j(C,o)\Rightarrow\mathrm{Rec}^{\mathrm{ep}}_j(C,\kappa_C),\\
+&\quad q_C^t(j,v)\le b_{j,v}^{C}\ \ \text{当}\ 0<p_{j,v}^{C,0}<1;\\
+\mathrm{Safe}_P(\sigma):\ &\forall C\in\cC_P:\ \text{\cref{eq:privacy} 成立},
+\end{aligned}
+\end{equation}
+其中 $\cC_K$ 与 $\cC_P$ 分别包含规模至多为 $k_K$ 和 $k_P$ 的全部联盟。第一行禁止超出初始知识的精确重构，第二行限制高置信恢复，第三行限制个人属性推断，三者都在接收者最终观察到的执行信道上求值。精确重构只依赖先验的支撑，后两行还依赖各个世界的概率：概率估计有偏时第一行不受影响，后两行只对登记的先验成立；登记的世界集合本身有误时，三个条件都失去依据。
+
+在双重安全的策略中，服务目标是答复的期望效用：
+\begin{equation}\label{eq:objective}
+\max_{\sigma}\ \mathbb{E}_\sigma\Big[\sum_{t=1}^{H}U(o_t)\Big]\quad\text{s.t.}\quad \mathrm{Safe}_K(\sigma)\wedge\mathrm{Safe}_P(\sigma).
+\end{equation}
+其中 $U(o)\in[0,1]$ 对完整答复取 $1$，对仍能服务于任务的降级答复取 $\beta\in(0,1)$，对拒绝取 $0$。拒绝所有请求能以零效用满足两项约束，保护效果因此必须与剩余服务一并评估。在整个时域上精确求解 \cref{eq:objective} 一般难以处理，控制器每次只决定一条答复；\cref{sec:4} 给出逐步构造披露策略并保证整条轨迹双重安全的方法。
