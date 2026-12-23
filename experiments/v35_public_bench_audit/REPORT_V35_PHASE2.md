@@ -186,3 +186,9 @@
 **仓库外**：未脱敏清单、逐案例原文和公开数据集都在 `archive/cogniguard_data/v35_audit/` 下。
 
 **注意**：重跑 `holdout_check.py` 会在 summary 里写出未哈希的阳性对照文件名，提交前需再做一次哈希替换。
+
+---
+
+**补记（第三阶段，2026-12-23）**：
+- 本报告第 0 节和第 2 节中的"3 个泄露格"，单位实际是**场景条件**，即 (场景, c)。按泄露格，即 (场景, c, 账本)，原有泄露为 5 格；B_prov 消除其中 4 格，余下 1 格需要重新调用判官才能定论。逐项对应见 `phase3/LEAK_UNIT_MAPPING.md`。
+- 本报告里的 PrivacyChecker 一律指 PrivacyChecker (block-only)。

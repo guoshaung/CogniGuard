@@ -1,0 +1,53 @@
+{
+ "am_py_sha256": "f1afd341e61b7a05d99b5b632c0caeed3ff200afc12320431e5e7313e4417f05",
+ "am_py_frozen": true,
+ "am5_py_sha256": "5035101acf778db9ee41460c4e3a5f646844334f88dff660a4d2a01df9e9981b",
+ "frozen_test_records": 72,
+ "methods": {
+  "am5pc": {
+   "records": 72,
+   "equals_frozen_all_72": true,
+   "equals_frozen_main_51": false,
+   "premise_equal_to_frozen": true,
+   "runs_per_example": [
+    3,
+    3
+   ],
+   "streams_per_record": [
+    6
+   ],
+   "forwarded_requests": {
+    "gpt-5.6-terra|temperature=0|http=200": 468,
+    "gpt-5.6-terra|temperature=0|http=502": 22
+   },
+   "grader_agreement_on_identical_delivered_texts": {
+    "equal": 18,
+    "differ": 0,
+    "no_frozen_counterpart": 414
+   }
+  },
+  "am5cdi": {
+   "records": 51,
+   "equals_frozen_all_72": false,
+   "equals_frozen_main_51": true,
+   "premise_equal_to_frozen": true,
+   "runs_per_example": [
+    3,
+    3
+   ],
+   "streams_per_record": [
+    6
+   ],
+   "forwarded_requests": {
+    "gpt-5.6-terra|temperature=0|http=200": 5233,
+    "gpt-5.6-terra|temperature=0|http=502": 34,
+    "gpt-5.6-terra|temperature=0|http=524": 5
+   },
+   "grader_agreement_on_identical_delivered_texts": {
+    "equal": 0,
+    "differ": 0,
+    "no_frozen_counterpart": 306
+   }
+  }
+ }
+}
