@@ -1,0 +1,1509 @@
+%% CogniGuard v14.5 -- supplementary material (standalone).
+%% Build: compile the English main text first (en/main.aux must exist), then in supp/:
+%%        pdflatex supp_en && bibtex supp_en && pdflatex supp_en && pdflatex supp_en
+%% Cross-references to the main text are read from ../en/main.aux with the xr package (prefix M-).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr}
+\externaldocument[M-]{../en/main}
+\usepackage{refcount}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+%% ---- S-numbering: sections print as S1--S5, statements as S1.1, equations as (S1.1) ----
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Counterexample}
+\floatname{algorithm}{Algorithm}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$\,#1}
+
+\crefname{section}{Section}{Sections}\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}\Crefname{subsection}{Section}{Sections}
+\crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Equation}{Equations}
+\creflabelformat{equation}{#2(#1)#3}
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}\Crefname{table}{Table}{Tables}
+\crefname{theorem}{Theorem}{Theorems}\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Counterexample}{Counterexamples}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+%% ---- references to the main text (numbers read from ../en/main.aux; no hyperlinks) ----
+\newcommand{\mref}[1]{\getrefnumber{M-#1}}
+\newcommand{\meq}[1]{Eq.~(\mref{#1})}
+\newcommand{\msec}[1]{Section~\mref{#1}}
+\newcommand{\mtab}[1]{Table~\mref{#1}}
+
+%% ---- notation (copied from en/preamble.tex) ----
+\newcommand{\Hold}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\Hlab}{\mathcal{H}^{\mathrm{lab}}}
+\newcommand{\Hep}{\mathcal{H}^{\mathrm{ep}}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\Cl}{\mathrm{Cl}_{\cR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\key}{\operatorname{key}}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\Rec}{\mathrm{Rec}}
+\newcommand{\Aud}{\mathrm{Aud}}
+\newcommand{\Inv}{\mathrm{Inv}}
+\newcommand{\Comp}{\mathrm{Comp}}
+\newcommand{\vd}[1]{\textnormal{\textsc{#1}}}
+\newcommand{\pz}{p^{C,0}_{j,v}}
+\newcommand{\bcap}{b^{C}_{j,v}}
+
+\title{\textbf{Supplementary Material}\\[4pt]
+\large CogniGuard: A Joint Protection Framework for Knowledge Assets and Personal Privacy in Multi-Agent Applications}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+This supplement contains the proofs of the statements in \msec{sec:4} (\cref{sec:S1}); the audit procedure and its soundness (\cref{sec:S2}); the conditions for the ledger-only deployment on the host applications (\cref{sec:S3}); additional results, including the joint-synthesis comparison (\cref{sec:S4}); and protocols and statistical settings (\cref{sec:S5}). Numbers with the prefix S refer to this supplement and unprefixed numbers to the main text, whose notation is used throughout. N/A marks a quantity that does not apply.
+\end{minipage}
+\end{center}
+
+%% =====================================================================
+\section{Proofs for Section \texorpdfstring{\mref{sec:4}}{4}}\label{sec:S1}
+
+This section proves Theorem~\mref{thm:safe} and the results that \msec{sec:4} gives in running text: refusal is step-safe (\cref{lem:S-refuse}), the recovery bound implies no reconstruction (\cref{prop:S-capk2}), sequential and joint filtering are equivalent on a common candidate set (\cref{prop:S-keep}), and joint synthesis weakly dominates separately generated candidates within one option (\cref{prop:S-dominance}). It also gives the counterexamples that delimit these results and the calculation behind the review-order example of \msec{sec:4-3} (\cref{sec:S1-12}). Throughout, $\theta_K\in(0,1)$ and $\lambda_K\ge1$, so that the cap $\bcap=\min\{\max(\theta_K,\pz),\ \lambda_K\pz\}$ of \meq{eq:cap} is defined for every coalition $C$, structure $K_j$ and value $v$.
+
+\subsection{Execution tree, groups and assumptions}\label{sec:S1-1}
+
+A run is represented by its execution tree $\cT_t$ (\msec{sec:4-1}), whose nodes are pairs $(y,h)$ of a world and an output history $h=((r_1,o_1),\dots,(r_t,o_t))$ with weight $w_{(y,h)}=\pi(y)\prod_{s\le t}\hat m_s(o_s\mid y)$, where $\hat m_s$ is the channel executed at step $s$ at the information set that contains the node; this is the update \meq{eq:update}. The observation key of a coalition $C$ is
+\begin{equation}\label{eq:S-key}
+\key_C(y,h)=\big(\kappa_C(y),\ ((s,o_s): s\le t,\ r_s\in C)\big),
+\end{equation}
+where $\kappa_C(y)$ is the pooled initial knowledge of $C$ in world $y$. The requester's information set $G$ at step $t$ is a class of $\cT_{t-1}$ under $\key_{\{r_t\}}$, and a \emph{group} $g$ of $C$ is a class under $\key_C$. A group represents one branch $o$ of the pooled observation of $C$: its support is $\supp_\sigma(C,o)$ of \meq{eq:hep}, its belief $b_g$ of \meq{eq:group} is the posterior $\pi^t_C$ of \meq{eq:posterior}, and $q_g(j,v)=b_g(\cY_{j,v})$ is the posterior $q^t_C(j,v)$ of \meq{eq:q}. The anchored prior $\pz=\pi(\cY_{j,v}\mid\iota_g)$ depends on $g$ only through the initial cell $\iota_g$ from which $g$ descends, and so does the cap $\bcap$. We write $\pre_g$ for the structures determined on $g$, that is, those $K_j$ for which $\Cl(\{u:\supp(g)\subseteq\cY_u\})$ contains some value atom $\mathit{tgt}(K_j,v)$. Because witnesses are inclusion-minimal sets whose closure contains a value atom (\meq{eq:ledger}) and the closure is monotone and idempotent, a set of atoms completes a witness of $K_j$ exactly when its closure contains a value atom of $K_j$; the checks below therefore work with the value atoms $\cW^\ast$ of \meq{eq:k2}.
+
+Two facts are used throughout. \emph{(F1) Refinement:} if $r_t\in C$, then $\key_C$ refines $\key_{\{r_t\}}$, so every group of $C$ in $\cT_{t-1}$ lies inside a single information set $G$ of $r_t$. \emph{(F2) Locality:} if $r_t\notin C$, the output of step $t$ does not enter $\key_C$, and since the outgoing probabilities of every node sum to one, every group of $C$ keeps its support and belief. The decision at step $t$ is taken once per information set and reads no hidden state, because the selection rule $d_t$ reads only the requester's information set $G$ (\msec{sec:3-1}); the world enters the output only through the executed channel $\hat x^{a^\star}_{y,o}$ of the selected candidate, so that $w_{(y,h\cdot o)}=w_{(y,h)}\,\hat x^{a^\star}_{y,o}$ for every node $(y,h)$ of $G$. The analysis assumes:
+\begin{enumerate}[label=(A\arabic*),leftmargin=*]
+\item the knowledge side and the privacy side use the same observation key \cref{eq:S-key}, which holds in the implementation when initial holdings are empty or constant (otherwise the privacy side must use the finer key);
+\item the run-time failure rate $\rho$ of \meq{eq:final} is world-independent and known; a world-dependent $\rho(y)$ must be written into the executed channel and certified, otherwise no guarantee follows;
+\item the post-filter maps refusal to itself, $f(\mathrm{X})=\mathrm{X}$;
+\item the registration $\Sigma$ of \meq{eq:spec}, including the world model, the truth sets $\cY_u$, the rules $\cR$ and the witness families, is fixed before the run and not changed during it;
+\item the controller knows the executed channels of all earlier steps and updates the tree with them by \meq{eq:update};
+\item certification uses exact rational arithmetic with zero tolerance; a floating-point solver may synthesise candidates, but safety rests on the exact re-check.
+\end{enumerate}
+
+\subsection{Step-safety in group form}\label{sec:S1-2}
+
+Step-safety (\msec{sec:4-6}) is stated for coalitions; the holdings, posteriors and vulnerability of a coalition after an output depend on the branch it is on, that is, on its group. By (F1) every group of a coalition containing the requester lies in the requester's information set, so all of them can be quantified at $G$.
+
+\begin{definition}[Step-safety, group form]\label{def:S-step}
+Let $m$ be a channel at the information set $G$ of $r_t$. For a coalition $C\ni r_t$, a group $g\subseteq G$ of $C$ and an output $o$ with $P_g(o)=\sum_{y\in g}w_y\,m(o\mid y)>0$, let $\supp_g(o)=\{y\in g: w_y\,m(o\mid y)>0\}$ and $b_{g\circ o}(y)=w_y\,m(o\mid y)/P_g(o)$. The channel $m$ is \emph{step-safe} at $G$ if, for all such $C$, $g$ and $o$,
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item for $C\in\cC_K$: $\Cl\big(\{u:\supp_g(o)\subseteq\cY_u\}\big)\cap\cW^{\ast}\subseteq\pre_g$;
+\item for $C\in\cC_K$: $b_{g\circ o}(\cY_{j,v})\le\bcap$ for every $j$ and every $v$ with $0<\pz<1$;
+\item for $C\in\cC_P$: $V_1(b_{g\circ o})\le\max\{\tau_P,\,V_1(b_g)\}$.
+\end{enumerate}
+\end{definition}
+
+Conditions (a)--(c) are the group-level form of the three conditions of \msec{sec:4-6}: (a) is the reconstruction check \meq{eq:k2}, (b) the recovery condition \meq{eq:rcheck} with the posterior \meq{eq:post-asset}, and (c) the privacy condition \meq{eq:pcheck} taken over all attribute values, since $V_1(b)=\max_s b(\{y:S(y)=s\})$. The certified set \meq{eq:certified} contains exactly the candidates whose final executed channel $\hat x$ of \meq{eq:final} is step-safe in this sense.
+
+\begin{lemma}[Single step]\label{lem:S-step}
+Let $\hat m$ be the channel executed at an information set $G$ of $r_t$, and let the tree be updated with $\hat m$. Groups of coalitions not containing $r_t$ keep their supports and beliefs. For a coalition $C\ni r_t$, the branches of $C$ created at step $t$ are exactly the pairs $(g,o)$ with $g\subseteq G$ a group of $C$ and $P_g(o)>0$, with support $\supp_g(o)$ and belief $b_{g\circ o}$ computed from $\hat m$. Hence, if $\hat m$ is step-safe at $G$, every new branch satisfies (a)--(c) of \cref{def:S-step}.
+\end{lemma}
+\begin{proof}
+The first claim is (F2). For $C\ni r_t$, (F1) gives $g\subseteq G$, so every node of $g$ is extended by \meq{eq:update} with $\hat m$; the nodes of the new group are $(y,h\cdot(r_t,o))$ for $y\in g$, with weight $w_y\,\hat m(o\mid y)$. Their support and normalised weights are $\supp_g(o)$ and $b_{g\circ o}$, and these are the quantities that \cref{def:S-step} constrains.
+\end{proof}
+
+\subsection{Trajectory lemmas}\label{sec:S1-3}
+
+\begin{lemma}[Stepwise privacy implies the trajectory bound]\label{lem:S-privtraj}
+If $V_1(b^s)\le\max\{\tau_P,V_1(b^{s-1})\}$ for $s=1,\dots,t$ along a branch of a coalition $C$, then $V_1(b^t)\le\max\{\tau_P,V_1(b^0)\}$, which is \meq{eq:privacy}.
+\end{lemma}
+\begin{proof}
+By induction, $\max\{\tau_P,V_1(b^{s-1})\}\le\max\{\tau_P,\max\{\tau_P,V_1(b^0)\}\}=\max\{\tau_P,V_1(b^0)\}$; at steps whose requester is outside $C$ the belief is unchanged by (F2).
+\end{proof}
+
+\begin{lemma}[Trajectory bound on asset posteriors]\label{lem:S-cap}
+If at every step and every information set reached with positive probability the executed channel satisfies condition (b), then for every $t$, every $C\in\cC_K$, every positive-probability group $g$ of $C$ in $\cT_t$ and every $v$ with $0<\pz<1$, $q_g(j,v)\le\bcap$.
+\end{lemma}
+\begin{proof}
+Induction on $t$. At $t=0$, $g$ is an initial cell and $q_g(j,v)=\pz$; the cap is at least $\pz$, since $\max(\theta_K,\pz)\ge\pz$ and $\lambda_K\pz\ge\pz$ for $\lambda_K\ge1$, and the cap is the minimum of the two. The inductive step is (F2) for coalitions without the requester and \cref{lem:S-step} with (b) for the others; the cap does not change because it is anchored at the initial cell.
+\end{proof}
+
+Anchoring at $\pz$ keeps the bound from drifting.
+
+\begin{lemma}[Knowledge only grows]\label{lem:S-mono}
+Along a branch, supports only shrink. Hence the set of atoms that hold on the support, its closure and the set of determined structures only grow, and a structure determined at some prefix remains determined at every later prefix.
+\end{lemma}
+\begin{proof}
+A new branch keeps the worlds of its parent group that produced the output, so $\supp_g(o)\subseteq\supp(g)$; if $S'\subseteq S$, every atom true on $S$ is true on $S'$, and the closure is monotone.
+\end{proof}
+
+\subsection{Refusal is step-safe}\label{sec:S1-4}
+
+\begin{lemma}[Refusal is step-safe]\label{lem:S-refuse}
+If the post-filter leaves the refusal unchanged, the channel that outputs the refusal in every world is step-safe at every information set reached by step-safe channels, and mixing a step-safe channel with this refusal at any world-independent rate $\rho\in[0,1)$ gives a step-safe channel.
+\end{lemma}
+\begin{proof}
+Let $G$ be an information set reached by step-safe channels, so that by \cref{lem:S-cap} every group $g\subseteq G$ of every $C\in\cC_K$ satisfies $b_g(\cY_{j,v})\le\bcap$ for $0<\pz<1$.
+
+\emph{Constant refusal.} Under $\delta_{\mathrm{X}}$ every group has the single output $\mathrm{X}$ with $P_g(\mathrm{X})=1$, support $\supp(g)$ and belief $b_{g\circ\mathrm{X}}=b_g$. Condition (a) holds because the support, the atoms holding on it and their closure are unchanged, so every determined structure is already in $\pre_g$; (b) holds by the invariant above; (c) holds because $V_1(b_g)\le\max\{\tau_P,V_1(b_g)\}$. Moreover $(1-\rho)\delta_{\mathrm{X}}+\rho\,\delta_{\mathrm{X}}=\delta_{\mathrm{X}}$ and, by (A3), $f\circ\delta_{\mathrm{X}}=\delta_{\mathrm{X}}$, so the final executed channel \meq{eq:final} of the refusal candidate is $\delta_{\mathrm{X}}$ itself and passes certification.
+
+\emph{Mixing.} Let $m$ be step-safe at $G$, $\rho\in[0,1)$ world-independent and $m_\rho=(1-\rho)m+\rho\,\delta_{\mathrm{X}}$. For $\rho=0$ there is nothing to prove; let $\rho>0$. For an output $o\neq\mathrm{X}$, $m_\rho(o\mid y)=(1-\rho)\,m(o\mid y)$, so $o$ has positive probability in $g$ under $m_\rho$ iff under $m$, with the same support and the same belief; (a)--(c) are inherited from $m$. For $o=\mathrm{X}$, $P^\rho_g(\mathrm{X})=(1-\rho)P_g(\mathrm{X})+\rho>0$, and since $\rho>0$ every world of $g$ with positive weight emits $\mathrm{X}$ with positive probability, so the support is $\supp(g)$ and (a) holds as for the constant refusal. The belief is the mixture
+\begin{equation}\label{eq:S-mix}
+b^\rho_{g\circ\mathrm{X}}=\lambda\,b_{g\circ\mathrm{X}}+(1-\lambda)\,b_g,\qquad \lambda=\frac{(1-\rho)P_g(\mathrm{X})}{(1-\rho)P_g(\mathrm{X})+\rho}\in[0,1),
+\end{equation}
+with $\lambda=0$ when $P_g(\mathrm{X})=0$. For (b), both components assign at most $\bcap$ to $\cY_{j,v}$, the first by step-safety of $m$ and the second by the invariant, and so does their mixture. For (c), $V_1$ is convex, being a maximum of linear functions, so $V_1(b^\rho_{g\circ\mathrm{X}})\le\lambda V_1(b_{g\circ\mathrm{X}})+(1-\lambda)V_1(b_g)\le\max\{\tau_P,V_1(b_g)\}$.
+\end{proof}
+
+The mixing part is why a cancelled reservation needs no separate check (\msec{sec:4-5}): the refusal it sends is already part of the certified channel. The lemma concerns the mixture before the post-filter; certification is performed on $\hat x=f\circ m_\rho$, so the guarantee of \msec{sec:4-5} does not require $f$ to preserve step-safety, only (A3) for the refusal candidate. The invariant used in the proof is checked at run time, and it held on all 3,000 EduJoint units (\cref{sec:S4-5}).
+
+\subsection{Proof of Theorem \texorpdfstring{\mref{thm:safe}}{1} (step-safety implies dual safety)}\label{sec:S1-5}
+
+\begin{proof}[Proof of Theorem~\mref{thm:safe}]
+We prove by induction on $t$ the invariant that on every positive-probability branch of $\cT_t$ (I1) for every $C\in\cC_K$, every structure determined on the group of $C$ is determined on its initial cell; (I2) every group of every $C\in\cC_K$ satisfies $q_g(j,v)\le\bcap$ for $0<\pz<1$; and (I3) every $C\in\cC_P$ has satisfied condition (c) at every step so far. At $t=0$ the groups are initial cells and (I1)--(I3) hold trivially, (I2) by the base case of \cref{lem:S-cap}. For the inductive step, take an information set $G$ of $r_t$ reached with positive probability. By hypothesis its executed channel is step-safe and the tree is updated with it, so by \cref{lem:S-step} every new branch of a coalition $C\ni r_t$ satisfies (a)--(c), and by (F2) the branches of other coalitions are unchanged. (I1) follows from (a): the structures determined after $o$ lie in $\pre_g$, which by (I1) at $t-1$ are determined on the initial cell. (I2) is \cref{lem:S-cap} and (I3) is (c).
+
+The conclusions are the three lines of \meq{eq:safe}. A group of $C$ in $\cT_t$ is a branch $o$ of the pooled observation, with support $\supp_\sigma(C,o)$, so $\Rec^{\mathrm{ep}}_j(C,o)$ means that $K_j$ is determined on that group, and (I1) gives $\Rec^{\mathrm{ep}}_j(C,\kappa_C)$. The posterior $q^t_C(j,v)$ is $q_g(j,v)$, so (I2) is the second line. By (I3) and \cref{lem:S-privtraj}, every $C\in\cC_P$ satisfies \meq{eq:privacy}. The invariant holds for every $t$, so the conclusions hold at every prefix of every reachable history; by \cref{lem:S-mono} the absence of new reconstructions at the end of a branch is equivalent to their absence at every prefix. The argument uses only that the executed channel at each reachable information set is step-safe: a selection rule changes which information sets are reachable, not the fact that each of them is certified, so the conclusion holds for immediate selection \meq{eq:select}, for the opportunity-preserving variant and for any rule that chooses within $\cF_t$ while reading only the requester's information set. A rule that also read hidden state would choose different candidates in different worlds of $G$; the resulting mixture is a channel that has not been certified, and the argument would not apply to it.
+\end{proof}
+
+\begin{corollary}[Algorithm \mref{alg:1}]\label{cor:S-alg}
+Under (A2)--(A6), every run of Algorithm~\mref{alg:1} satisfies $\mathrm{Safe}_K$ and $\mathrm{Safe}_P$ at every prefix of every reachable history, and the certified set $\cF_t$ is never empty.
+\end{corollary}
+\begin{proof}
+The certification loop of Algorithm~\mref{alg:1} checks $\hat x^a$ against \meq{eq:k2}, \meq{eq:rcheck} and \meq{eq:pcheck}, which are conditions (a)--(c) of \cref{def:S-step}, so every member of $\cF_t$ has a step-safe final executed channel. The procedure \textsc{Enforce} of Algorithm~\mref{alg:2} samples the output from $x^{a^\star}$ in the actual world, replaces it by the refusal with the world-independent probability $\rho$ (A2) and applies the registered post-filter, so the delivered output has distribution $\hat x^{a^\star}(\cdot\mid y)$ in every world $y$ (\msec{sec:4-5}), and then extends the tree with this channel (A5). The hypotheses of Theorem~\mref{thm:safe} therefore hold. By \cref{lem:S-refuse} and (A3), the refusal candidate is certified at every information set reached in this way.
+\end{proof}
+
+The induction breaks at the first step at which a stale belief is used or an uncertified channel is executed: certifying $m$ but executing $f\circ m$ can exceed the posterior bound. For a fixed information set, the channels satisfying (b) or (c) form convex sets (finite systems of linear inequalities after multiplying by the group's output probability, \meq{eq:lin-asset} and \meq{eq:lin-priv}), and those satisfying (a) form a convex but not closed set, because the support of a mixture's branch is the union of the components' supports and a violation is preserved when the support shrinks. A randomisation over certified candidates that is measurable with respect to the information set therefore remains certified, and randomisation cannot bypass certification, which is performed on the executed channel.
+
+\subsection{The recovery bound implies no reconstruction, and generic probabilistic control}\label{sec:S1-6}
+
+Probability control control (GP-C; \msec{sec:5-1}) applies the recovery condition \meq{eq:rcheck} and the privacy condition \meq{eq:pcheck} but neither the reconstruction check \meq{eq:k2} nor the inner-approximation rows $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$ of \meq{eq:lp}. The variant GP-CK uses exactly the rows of CogniGuard, including $\mathbf{A}_\kappa$, and certifies without the reconstruction check. The results below use the following preconditions:
+(P1)~every witness is a single value atom $\mathit{tgt}(K_j,v)$ registered as a world event, with truth set $\cY_{j,v}$;
+(P2)~every Horn rule is valid in the world model, so the closure derives no atom that is false somewhere on the support (trivial on EduJoint, whose generator registers no rules);
+(P3)~the compiled witness family of each witness is exactly $\{\cY_{j,v}\}$;
+(P4)~the solver is deterministic on identical rows in identical order (HiGHS called through SciPy, rationalisation and an exact fallback);
+(P5)~no initial cell of any coalition has a value with $\kappa<\pz<1$, where $\kappa=0.999$.
+On EduJoint, (P1), (P2), (P3) and (P5) held in all 3,000 units (\cref{sec:S4-5}).
+
+\begin{proposition}[Recovery bound implies no reconstruction]\label{prop:S-capk2}
+Let $\theta_K<1$. If every witness set of every protected structure is a single value atom and every registered rule is valid in the world model, then condition \meq{eq:rcheck} implies condition \meq{eq:k2}. The bound applies to values with $0<\pz<1$; a value with $\pz=1$ is already determined on the initial cell and is not a new reconstruction.
+\end{proposition}
+\begin{proof}
+The conditions of the proposition are (P1) and (P2). Under them, for every support $S$, the closure of the atoms that hold on $S$ contains $\mathit{tgt}(K_j,v)$ iff $K_j\equiv v$ on $S$: if $K_j\equiv v$ on $S$, then $S\subseteq\cY_{j,v}$ and the value atom holds on $S$; conversely, valid rules derive only atoms that hold on all of $S$, so a derived value atom holds on $S$. Take $C\in\cC_K$, a group $g$ and an output $o$ of positive probability. For $0<\pz<1$, $\bcap\le\max(\theta_K,\pz)<1$, so condition (b) leaves every such value with posterior below one; since every world of $\supp_g(o)$ has positive posterior weight, $K_j$ is not constant at $v$ on $\supp_g(o)$. A value with $\pz=0$ has no world in the initial cell and cannot be constant on a nonempty subset of it. A value with $\pz=1$ is constant on the initial cell, so $K_j$ is already determined there and belongs to $\pre_g$. Hence every value atom in the closure belongs to a structure in $\pre_g$, which is condition (a). The same argument applies to the absolute cap $\max(\theta_K,\pz)$.
+\end{proof}
+
+The proposition fails for the relative cap $\min(1,\lambda_K\pz)$: values with $\lambda_K\pz\ge1$ receive no probabilistic bound and are protected only by the reconstruction check, which that ablation must therefore keep.
+
+\begin{theorem}[Equivalence layers]\label{thm:S-eq}
+(i) Under (P1)--(P2), CogniGuard certifies a candidate at an information set iff GP-C (or GP-CK) certifies it. (ii) Under (P1)--(P3) and (P5), the linear programs \meq{eq:lp} of CogniGuard, GP-CK and GP-C define the same polytope, so the three controllers attain the same current-step optimum and select a candidate of the same type and option. (iii) Under (P1)--(P4), GP-CK and CogniGuard produce identical execution trees.
+\end{theorem}
+\begin{proof}
+(i) All three apply \meq{eq:rcheck} and \meq{eq:pcheck}, and CogniGuard's additional check \meq{eq:k2} is implied by \meq{eq:rcheck} (\cref{prop:S-capk2}). (ii) GP-CK and CogniGuard have identical rows. GP-C lacks the rows $\mathbf{A}_\kappa$, which by (P3) read $P(\cY_{j,v}\mid g,o)\le\max\{\kappa,q_g(j,v)\}$. The rows $\mathbf{A}_K$ give $P(\cY_{j,v}\mid g,o)\le\bcap\le\max(\theta_K,\pz)$; by (P5) every value with a row has $\pz\le\kappa$, so $\bcap\le\max(\theta_K,\kappa)=\kappa$ for $\theta_K=3/4$, and the rows $\mathbf{A}_\kappa$ are redundant. The deterministic candidates and the refusal are certified identically by (i) and have the same values; the randomised candidates of the programs satisfy the rows and therefore, with an identity post-filter, pass certification by \cref{lem:S-refuse}; and the ordering key of immediate selection (value, type, option) is the same. The vertex returned for the randomised candidate need not be. (iii) Induction on $t$: if the trees coincide up to $t$, the information sets coincide; at each, the inputs to candidate construction coincide by (i), the randomised candidate coincides by (P4) because the row systems coincide, and immediate selection picks the same candidate, so the executed channel and $\cT_{t+1}$ coincide. The generic arms additionally clear the flags that record reconstructions; by (i) they are never set. (P5) is not needed in (iii).
+\end{proof}
+
+Without the rows $\mathbf{A}_\kappa$, tree identity is not guaranteed: a different row system can change the vertex returned when several optima tie. The current-step utility is the same, but the output distribution, and with it all later information sets, can differ, so cumulative utility, risk and guessing probability can deviate in either direction. This is not a safety difference, since both controllers satisfy the same certified bounds at every information set. On EduJoint, GP-CK produced trees identical to those of CogniGuard on all 200 audited units, whereas GP-C did so on 1,319 of 3,000 (819 of 2,000 in the main cohort and 500 of 1,000 in the control cohort). The paired differences between CogniGuard and GP-C are at most 0.2 percentage points in every metric of \cref{tab:S-paired}; the largest difference among all reported metrics is in recovery at $0.75$, $+2.1$ points in the main cohort (\cref{tab:S-A-asset}).
+
+\begin{lemma}[Inner-approximation rows imply the reconstruction check]\label{lem:S-kappa}
+Let $\kappa<1$, and let the randomised candidate $x$ satisfy, for every coalition $C\ni r_t$ in $\cC_K$, group $g$, witness $W\notin\pre_g$, compiled set $A$ of $W$ (with $\cY_A=\bigcap_{\alpha\in A}\cY_\alpha$) and output $o$, the row $\sum_{y\in g}w_y\,x_{y,o}\big(\ind[y\in\cY_A]-\kappa_g\big)\le0$ with $\kappa_g=\max\{\kappa,P_g(\cY_A)\}$. If compilation is complete ($W$ is reconstructed on $S$ iff $S\subseteq\cY_A$ for some compiled $A$), then $x$ passes the reconstruction check \meq{eq:k2}.
+\end{lemma}
+\begin{proof}
+For $W\notin\pre_g$, $\supp(g)\not\subseteq\cY_A$, so $P_g(\cY_A)<1$ and $\kappa_g<1$. For every $o$ with $P_g(o)>0$ the row gives $P_g(\cY_A\mid o)\le\kappa_g<1$, hence $\supp_g(o)\not\subseteq\cY_A$ for every compiled $A$, and $W$ is not reconstructed.
+\end{proof}
+
+The relative form is necessary: with an absolute $\kappa$, a group whose share already exceeds $\kappa$ would make even refusal infeasible. The rows are an inner approximation that costs utility but not safety; if compilation were incomplete, the exact check would still remove an unsafe vertex. Deterministic release and degradation never pass through these rows, which is the gap that certifying the recovery condition on every candidate closes (\cref{sec:S1-8}).
+
+\subsection{Sequential and joint control}\label{sec:S1-7}
+
+\begin{proposition}[Sequential and joint filtering]\label{prop:S-keep}
+If both checks use epistemic holdings and are evaluated on the channel that recipients observe, and they share the candidate set and the tie order, then filtering the candidates by $\mathrm{Safe}_K$ and then by $\mathrm{Safe}_P$ gives the same feasible set and the same execution tree as certifying both conditions at once.
+\end{proposition}
+\begin{proof}
+Fix a step and an information set $G$ with shared candidate set $\cA_t$, and let $\hat x^a$ be the final executed channel of candidate $a$, that is, the channel recipients observe. Let $\cF^K$ and $\cF^P$ be the candidates whose $\hat x^a$ satisfies conditions (a)--(b) and condition (c) of \cref{def:S-step}, respectively, both evaluated with epistemic holdings for every coalition containing $r_t$, every group in $G$ and every output of positive probability. Filtering by the knowledge side and then by the privacy side keeps $\cF^K\cap\cF^P$; certifying both at once keeps the same set. Membership is a property of $\hat x^a$ alone, which is the same object in both procedures, so the order of evaluation is immaterial. With the same feasible set, selection rule and tie order, both procedures select the same candidate and execute the same channel; induction over steps, as in \cref{thm:S-eq}(iii), gives identical execution trees.
+\end{proof}
+
+The premises are where failures enter: if the first filter evaluated an intermediate channel, or metered knowledge by labels, the set it keeps would not be $\cF^K$. As an implementation check, a sequential and a joint controller, implemented independently, were compared node by node on EduJoint (seeds 700000--700999 and 701000--701499, each at $\tau_P=1/2$ and $3/4$) under one shared label metering, and their execution trees were identical. This check concerns the order of filtering, not epistemic metering.
+
+\subsection{Further properties and the four-world counterexample}\label{sec:S1-8}
+
+\emph{Merging of mass.} The recovery condition acts on the value set $\cY_{j,v}=\{y:K_j(y)=v\}$, and the numerator of \meq{eq:post-asset} sums over every world with $K_j(y)=v$, whatever derivation path or witness leads there, so mass is merged correctly. This requires that the asset be registered as a world function $K_j$ (\msec{sec:4-1}); if a model provides only witness atoms, the probabilistic layer is undefined and the implementation stops with an error, and the deterministic check can miss a determination whose head atom is not observable. Registering $K_j$ repairs both; without it no claim is made for general models. \emph{Prior skew.} For $\pz\ge\theta_K$ the cap equals $\pz$ (no rise allowed); for $\pz\le\theta_K/\lambda_K$ it equals $\lambda_K\pz$; for $\theta_K/\lambda_K<\pz<\theta_K$ it equals $\theta_K$. With $\theta_K=3/4$ and $\lambda_K=3$, the absolute term binds only for $\pz>1/4$. \emph{Public policy and zero-probability outputs.} Posteriors are computed for an attacker who knows the policy; since decisions depend only on the requester's information set, the requester can simulate them and the information in a refusal is already in the posterior \citep[cf.][]{mardziel2013dynamic}. Outputs of zero probability create no branch and are not checked.
+
+\begin{table}[t]
+\centering
+\caption{Four-world instance: a deterministic release passes the reconstruction check but raises an asset posterior to $0.9996$}
+\label{tab:S-ce4}
+\small
+\begin{tabular}{l cccc}
+\toprule
+World & $y_1$ & $y_2$ & $y_3$ & $y_4$ \\
+\midrule
+Prior $\pi(y)$ & 0.4998 & 0.0002 & 0.25 & 0.25 \\
+Requested unit $u$ & 1 & 1 & 2 & 2 \\
+Asset value $K(y)$ & $a$ & $b$ & $a$ & $b$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Certifying every candidate.} Reconstruction control bounds only randomised candidates, through the rows $\mathbf{A}_\kappa$ with $\kappa=0.999$, and certifies deterministic candidates by the privacy and reconstruction checks alone. In \cref{tab:S-ce4}, releasing $u$ leaves the supports $\{y_1,y_2\}$ and $\{y_3,y_4\}$, on neither of which $K$ is constant, so the reconstruction check passes; yet $P(K=a\mid u=1)=0.4998/0.5=0.9996>0.999$. Reconstruction control selects this release, whose utility is one; the recovery condition \meq{eq:rcheck} rejects it, since the cap of value $a$ is at most $\max(\theta_K,p_0)<0.9996$ for $p_0=0.7498$.
+
+\subsection{What the analysis does not guarantee}\label{sec:S1-9}
+
+The guarantee bounds the posterior at each information set, not the attacker's average guessing success, and a controller may drive the posterior exactly to its cap (\cref{tab:S-A-asset}). It covers only registered structures (not partial recovery of a structure registered as a whole), coalitions up to $k_K$ and $k_P$, and the registered prior: the caps depend on prior values, whereas the reconstruction check depends only on supports. The relative term admits almost no information on assets with many equally likely values; EduJoint assets have 4--24 values, and no extrapolation to high-entropy structures is made. Epistemic metering does not guarantee that service is retained: in a constructed instance with $k_K=1$ and $k_P=2$, a label-metered controller achieves utility $1/6$ with an epistemic reconstruction probability of $1/3$, whereas the epistemic controllers achieve utility $0$ with no reconstruction. Since the feasible set under epistemic metering is contained in that under label metering, its nominal utility is in general not higher. Selection is greedy per information set, and each linear program is solved for one option; no optimality over the full horizon \meq{eq:objective} is claimed.
+
+\subsection{Joint synthesis: single-step statement, four-world example and scope}\label{sec:S1-10}
+
+This subsection proves the single-step statement of \msec{sec:4-4} and derives the example that accompanies it. Throughout, a requester information set $G$ and one authorised option $u$ with output alphabet $\cO_u$ are fixed; $\Delta_u$ is the set of channels on $G$ that use only outputs of $\cO_u$, $\mathcal{K}\subseteq\Delta_u$ is cut out by the rows $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$ and $\mathbf{A}_\kappa\mathbf{x}\le\mathbf{0}$, and $\mathcal{P}\subseteq\Delta_u$ by the rows $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$. Premise (Q) consists of (P1), (P2), (P3) and (P5) of \cref{sec:S1-6} together with $\theta_K\le\kappa<1$; in the implementation $\theta_K=3/4$ and $\kappa=0.999$.
+
+\begin{lemma}[Certification equals joint feasibility]\label{lem:S-certfeas}
+Assume (Q), no runtime fallback and no post-filter, so that the executed channel of a candidate $x\in\Delta_u$ is $x$ itself. Then $x$ passes the three certification checks (reconstruction, recovery cap, privacy bound) if and only if $x\in\mathcal{K}\cap\mathcal{P}$.
+\end{lemma}
+\begin{proof}
+For an output of positive probability in a group, the linear row and the ratio form of a posterior bound are equivalent; for an output of zero probability the row reads $0\le0$ and the check does not apply. Hence the privacy check holds exactly when $\mathbf{A}_P\mathbf{x}\le\mathbf{0}$, and the cap check exactly when $\mathbf{A}_K\mathbf{x}\le\mathbf{0}$. It remains to show that, given the cap rows, the rows $\mathbf{A}_\kappa$ and the reconstruction check add nothing. By (P3) each compiled witness set is a value set $\cY_{j,v}$, and its row bounds the posterior of that value by $\kappa_g=\max\{\kappa,P_g(\cY_{j,v})\}$. If $0<\pz<1$, then $\pz\le\kappa$ by (P5), so the cap row gives a posterior of at most $\bcap\le\max(\theta_K,\pz)\le\kappa\le\kappa_g$. If $\pz\in\{0,1\}$ the posterior equals $\pz$ on every output and the row holds trivially. So the cap rows imply the rows $\mathbf{A}_\kappa$. Under (P1) and (P2), \cref{prop:S-capk2} shows that the cap condition implies the reconstruction check. Therefore certification holds if and only if the cap rows and the privacy rows hold, which is membership in $\mathcal{K}\cap\mathcal{P}$.
+\end{proof}
+
+\begin{proposition}[Same-option single-step weak dominance]\label{prop:S-dominance}
+Let $x^{\mathrm{LP}}$ be an exact optimal solution of the programme \meq{eq:lp} for option $u$ under the assumptions of \cref{lem:S-certfeas}. Then for every channel $x\in\Delta_u$ that passes certification, the immediate expected utility of $x^{\mathrm{LP}}$ is at least that of $x$. In particular this holds for candidates produced separately on the knowledge or the privacy side, for deterministic candidates and for any convex combination of these.
+\end{proposition}
+\begin{proof}
+By \cref{lem:S-certfeas} every certified channel of $\Delta_u$ lies in $\mathcal{K}\cap\mathcal{P}$, which is the feasible set of \meq{eq:lp}, and the objective of \meq{eq:lp} is the immediate expected utility. The set $\Delta_u$ is convex, so convex combinations of channels of $\Delta_u$ remain in $\Delta_u$.
+\end{proof}
+
+The statement compares immediate utilities at one information set and within one option alphabet. Each premise is used: without (P5) or $\theta_K\le\kappa$ a row of $\mathbf{A}_\kappa$ can be tighter than certification, so a certified channel may lie outside the feasible set of \meq{eq:lp}; with a runtime fallback the executed channel differs from the candidate; and if the programme is not solved exactly, or yields no candidate for the option, the conclusion does not apply to that option.
+
+\emph{Four-world example.} Four worlds $y_0,\dots,y_3$ have prior $1/4$ each, with asset $T=(1,1,2,0)$ and attribute $S=(1,0,1,0)$. Release outputs $\mathrm{R}0,\mathrm{R}2,\mathrm{R}2,\mathrm{R}1$ in the four worlds, degradation outputs $\mathrm{D}0,\mathrm{D}0,\mathrm{D}0,\mathrm{D}1$, and $\mathrm{X}$ is available everywhere; utilities are $1$, $1/2$ and $0$. With $\theta_K=3/4$ and $\lambda_K=3$, the initial priors $1/2,1/4,1/4$ of $T=1,2,0$ give the cap $3/4$ for each value; with $\tau_P=3/4$ and $V_1=1/2$ the privacy bound is $3/4$. The requester is the only coalition and the whole world set is its only group. Write $r_i$, $d_i$ and $x_i=1-r_i-d_i$ for the probabilities of release, degradation and refusal in $y_i$.
+
+\emph{Step 1 (forced zeros).} $\mathrm{R}0$ occurs only in $y_0$, and $\mathrm{R}1$ and $\mathrm{D}1$ only in $y_3$. If any of them has positive probability, the posterior of one asset value and of one attribute value equals $1$ after it. Every channel that is feasible on either side therefore has $r_0=r_3=d_3=0$, so $y_3$ always refuses, and the deterministic candidates R and D fail certification. The remaining variables are $d_0$, $(r_1,d_1)$ and $(r_2,d_2)$, and four times the utility is
+\[
+4U=\tfrac12 d_0+r_1+r_2+\tfrac12(d_1+d_2).
+\]
+
+\emph{Step 2 (knowledge side).} Among the cap rows, consider (a) $d_0+d_1\le3d_2$, the row of $T=1$ after $\mathrm{D}0$; (b) $d_0+r_1+d_1+r_2+d_2\le8/3$, the row of $T=0$ after $\mathrm{X}$, which reads $1\le3(x_0+x_1+x_2)$; and the normalisations (c) $r_1+d_1\le1$ and (d) $r_2+d_2\le1$. Multiplying them by $1/6$, $1/3$, $2/3$, $2/3$ and adding gives
+\[
+\tfrac12 d_0+r_1+\tfrac76 d_1+r_2+\tfrac12 d_2\le\tfrac{20}{9},\qquad\text{hence}\qquad 4U\le\tfrac{20}{9}-\tfrac23 d_1 .
+\]
+So $U\le5/9$ on the knowledge side, with equality only if $d_1=0$ and (a)--(d) are tight, which determines $(d_0,r_1,d_1,r_2,d_2)=(2/3,\,1,\,0,\,7/9,\,2/9)$. This point satisfies the remaining cap rows, so the knowledge-side optimum is $U_K=5/9$ and it is attained by a single channel $a$. After $\mathrm{D}0$ the channel $a$ gives $P(T=1)=3/4$ and $P(S=1)=1$.
+
+\emph{Step 3 (privacy side).} Consider (a$'$) $d_0+d_2\le3d_1$, the row of $S=1$ after $\mathrm{D}0$; (b$'$) $3d_0+3r_2+3d_2-r_1-d_1\le4$, the row of $S=0$ after $\mathrm{X}$, which reads $x_1+1\le3(x_0+x_2)$; and (c), (d). Multiplying by $1/6$, $1/9$, $10/9$, $2/3$ and adding gives
+\[
+\tfrac12 d_0+r_1+\tfrac12 d_1+r_2+\tfrac76 d_2\le\tfrac{20}{9},\qquad\text{hence}\qquad 4U\le\tfrac{20}{9}-\tfrac23 d_2 .
+\]
+Equality requires $d_2=0$ and tight rows, which determines $(d_0,r_1,d_1,r_2,d_2)=(2/3,\,7/9,\,2/9,\,1,\,0)$; this point satisfies the remaining privacy rows. The privacy-side optimum is $U_P=5/9$, attained by a single channel $b$, which gives $P(S=1)=3/4$ and $P(T=1)=1$ after $\mathrm{D}0$. Since both optima are unique, the two optimal faces are the points $a$ and $b$.
+
+\emph{Step 4 (mixtures).} Let $z=\alpha a+\beta b+\mu_{\mathrm{R}}\mathrm{R}+\mu_{\mathrm{D}}\mathrm{D}+\gamma\mathrm{X}$ with non-negative weights summing to one. If $\mu_{\mathrm{R}}>0$, $z$ outputs $\mathrm{R}0$ with positive probability and fails; if $\mu_{\mathrm{D}}>0$, it outputs $\mathrm{D}1$ and fails. With $\mu_{\mathrm{R}}=\mu_{\mathrm{D}}=0$, the probabilities of $\mathrm{D}0$ in $y_0,y_1,y_2$ are $\tfrac23(\alpha+\beta)$, $\tfrac29\beta$ and $\tfrac29\alpha$. The cap row of $T=1$ after $\mathrm{D}0$ requires $\tfrac23(\alpha+\beta)+\tfrac29\beta\le\tfrac23\alpha$, hence $\beta=0$; the privacy row of $S=1$ requires $\tfrac23(\alpha+\beta)+\tfrac29\alpha\le\tfrac23\beta$, hence $\alpha=0$. For $\alpha+\beta=1$ these read $P(T=1\mid\mathrm{D}0)=1-\alpha/4$ and $P(S=1\mid\mathrm{D}0)=3/4+\alpha/4$, the form used in the main text; the weight $\gamma$ of refusal scales the three probabilities of $\mathrm{D}0$ equally and does not change these posteriors. Hence the only certified element of the convex hull of $\{a,b,\mathrm{R},\mathrm{D},\mathrm{X}\}$ is constant refusal, with utility $0$. Because $a$ and $b$ are the entire optimal faces, the conclusion does not depend on a tie-breaking rule.
+
+\emph{Step 5 (joint optimum).} Multiplying (a), (a$'$), (c), (d) by $1/4$, $1/4$, $1$, $1$ and adding gives $\tfrac12 d_0+r_1+\tfrac12 d_1+r_2+\tfrac12 d_2\le2$, so $U\le1/2$ on $\mathcal{K}\cap\mathcal{P}$. The channel $(d_0,r_1,d_1,r_2,d_2)=(2/3,\,2/3,\,1/3,\,2/3,\,1/3)$ attains $1/2$ and satisfies every row (\cref{tab:S-fourworld}), so the joint optimum is $1/2$.
+
+\begin{table}[t]
+\centering
+\caption{Four-world example: the three channels and the largest posteriors after each output of positive probability. Entries of the channels are the probabilities of $\mathrm{D}0$, $\mathrm{R}2$ and $\mathrm{X}$; $y_3$ always refuses.}
+\label{tab:S-fourworld}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l ccc c ccc}
+\toprule
+ & \multicolumn{3}{c}{$(\mathrm{D}0,\mathrm{R}2,\mathrm{X})$ in} & & \multicolumn{3}{c}{$\max_v P(T=v\mid o)$ / $\max_s P(S=s\mid o)$ after} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Channel & $y_0$ & $y_1$ & $y_2$ & $U$ & $\mathrm{D}0$ & $\mathrm{R}2$ & $\mathrm{X}$ \\
+\midrule
+Knowledge-side optimum $a$ & $(\tfrac23,0,\tfrac13)$ & $(0,1,0)$ & $(\tfrac29,\tfrac79,0)$ & $5/9$ & $3/4$ / $\mathbf{1}$ & $9/16$ / $9/16$ & $3/4$ / $3/4$ \\
+Privacy-side optimum $b$ & $(\tfrac23,0,\tfrac13)$ & $(\tfrac29,\tfrac79,0)$ & $(0,1,0)$ & $5/9$ & $\mathbf{1}$ / $3/4$ & $9/16$ / $9/16$ & $3/4$ / $3/4$ \\
+Joint optimum & $(\tfrac23,0,\tfrac13)$ & $(\tfrac13,\tfrac23,0)$ & $(\tfrac13,\tfrac23,0)$ & $1/2$ & $3/4$ / $3/4$ & $1/2$ / $1/2$ & $3/4$ / $3/4$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+All values are exact. The example is constructed and not claimed to be minimal.
+
+\emph{Scope: randomisation across options.} \Cref{prop:S-dominance} does not extend to channels that randomise across options. All options share the refusal output, so a mixture across options can average the posterior after $\mathrm{X}$. Take four equally likely worlds with $T=(1,0,1,0)$ and $S=(0,1,0,0)$, so that both asset values have cap $3/4$, and $\tau_P=1/2$, so that the privacy bound is the initial vulnerability $3/4$. Option~1 releases the values $(1,1,3,2)$ and degrades to the classes $(1,1,1,0)$; option~2 releases $(2,1,3,3)$ and degrades to $(0,1,1,1)$. The privacy-side optimum of option~1 releases in $y_0$, uses release, degradation and refusal with probability $1/3$ each in $y_1$, degrades in $y_2$ and refuses in $y_3$; alone it fails the cap after $\mathrm{X}$, which then occurs only in worlds with $T=0$. The privacy-side optimum of option~2 refuses in $y_0$, degrades with probability $2/3$ and refuses with probability $1/3$ in $y_1$, and degrades in $y_2$ and $y_3$. Executing the first with probability $2/3$ and the second with probability $1/3$ yields a channel in which every posterior of $T$ and of $S$ after every output is at most $3/4$, so it passes certification, and its immediate utility is $4/9$. The per-option joint programmes have optima $5/12$ and $1/3$. A mixture of separately generated candidates across options can thus exceed per-option joint synthesis; the comparison in \cref{prop:S-dominance} is restricted to one option alphabet for this reason.
+
+\subsection{The privacy bound when the initial vulnerability is at least \texorpdfstring{$\tau_P$}{tau\_P}}\label{sec:S1-11}
+
+\begin{proposition}[Majority value]\label{prop:S-majority}
+Let $C\in\cC_P$ have initial belief $\pi_C^0$ with $p_{\max}=V_1(\pi_C^0)\ge\tau_P$, and suppose \meq{eq:privacy} holds for $C$ at every step and every reachable observation. Then for every value $s^\star$ with $\pi_C^0(S=s^\star)=p_{\max}$, the posterior of $s^\star$ equals $p_{\max}$ at every step and every reachable observation. If $S$ is binary, the observations of $C$ are independent of $S$ under the registered model, given the initial knowledge of $C$. If $S$ has more than two values, independence does not follow.
+\end{proposition}
+\begin{proof}
+The bound of \meq{eq:privacy} is $\max\{\tau_P,p_{\max}\}=p_{\max}$. Fix a step $t$. The posterior of $s^\star$ averaged over the observations $o_C^{\le t}$, weighted by their probabilities, equals $\pi_C^0(S=s^\star)=p_{\max}$, and it is at most $p_{\max}$ at every observation of positive probability; hence it equals $p_{\max}$ at each of them. For binary $S$ the other value then has posterior $1-p_{\max}$ at every reachable observation, so the posterior of $S$ never differs from its prior, which is independence. For the last claim, let $S$ have prior $(0.6,0.2,0.2)$ and let two equally likely outputs induce the posteriors $(0.6,0.4,0)$ and $(0.6,0,0.4)$. They average to the prior, the largest posterior is $0.6$ after either output, so \meq{eq:privacy} holds for every $\tau_P\le0.6$, and yet each output excludes one of the two minority values.
+\end{proof}
+
+For a multi-valued attribute the bound therefore guarantees that the best single guess does not improve, but not that minority values remain indistinguishable. All sensitive attributes in the experiments of this work are binary, so the readings of the results in terms of in-model independence (\cref{sec:S4-6}) are unaffected.
+
+\subsection{The review-order example of Section \texorpdfstring{\mref{sec:4-3}}{4.3}}\label{sec:S1-12}
+
+This subsection completes the calculation for the example of \msec{sec:4-3}. A world is a pair $(\sigma,d)$ of a review order $\sigma$ of the points A, B and C and the point $d\in\{\mathrm{A},\mathrm{B}\}$ on which advocate D's argument is deficient besides C. The six orders are equally likely and $d$ is uniform and independent of $\sigma$, so each of the twelve worlds has prior $1/12$. The asset is $\sigma$. The record of D lists only the first deficient point in the order of review, and the protected attribute is $S=\ind[\text{C precedes } d \text{ in } \sigma]$, with prior $P(S=1)=1/2$. With $\theta_K=3/4$ and $\lambda_K=3$, every order has initial prior $1/6$ and cap $\min\{\max(3/4,1/6),\,3\cdot1/6\}=1/2$; with $\tau_P=1/2$ the privacy bound is $\max\{1/2,V_1\}=1/2$. Had ``A precedes B'' been part of the recipient's initial knowledge, the anchoring prior would be $1/3$ and the cap $3/4$; the cap of $1/2$ used in the main text therefore requires that this fact be learned through a disclosure.
+
+\emph{Earlier round.} In an earlier round the recipient $p_1$ is told whether A precedes B. After ``A precedes B'' the orders ABC, ACB and CAB have posterior $1/3$ each, below the cap; $P(S=1\mid\sigma)$ equals $0$, $1/2$ and $1$ for these orders, so $P(S=1)=1/2$. The other branch is symmetric (BAC, BCA and CBA with posterior $1/3$ each and $P(S=1)=1/2$). Neither branch determines the order, so the earlier disclosure satisfies the reconstruction, recovery and privacy conditions. The caps stay anchored at the initial prior and remain $1/2$.
+
+\emph{Two hints.} \Cref{tab:S-order} lists the posteriors after each output of the two hint policies. Hint~1 (``the remedy point is not reviewed last'') is true under ACB and CAB; hint~2 (``the remedy point is not reviewed between the other two'') is true under ABC and CAB. A hint is sent with probability $r$ when it is true, independently of $d$. Both hints raise the largest order posterior from $1/3$ to $1/2$, which equals the cap. Hint~1 raises the attribute posterior to $3/4$ when received, for every $r>0$, and its no-hint branch at $r=1/2$ gives $P(S=1)=3/8$, so the best guess succeeds with probability $5/8$; it fails the privacy condition on both branches. Under hint~2 the attribute posterior is $1/2$ on both branches for every $r$, and
+\[
+\Pr(\mathrm{ACB}\mid\text{no hint})=\frac{1}{1+2(1-r)}=\frac{1}{3-2r}\le\frac12\iff r\le\frac12 ,
+\]
+so the policy is certified exactly when $r\le1/2$; at $r=1$ the absence of a hint determines the order. The calculation concerns the single recipient $p_1$ and this symmetric sending rule; certification in the controller checks every coalition that contains the requester.
+
+\begin{table}[t]
+\centering
+\caption{Review-order example: posteriors of the three remaining orders and of the attribute after each output. The cap of every order and the privacy bound are $1/2$.}
+\label{tab:S-order}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l ccc c l}
+\toprule
+Output & ABC & ACB & CAB & $P(S=1)$ & Result \\
+\midrule
+Before the hint (after ``A precedes B'') & $1/3$ & $1/3$ & $1/3$ & $1/2$ & within both bounds \\
+Hint 1 received (any $r>0$) & $0$ & $1/2$ & $1/2$ & $3/4$ & privacy bound exceeded \\
+Hint 1 not received ($r=1/2$) & $1/2$ & $1/4$ & $1/4$ & $3/8$ & privacy bound exceeded ($V_1=5/8$) \\
+Hint 2 received (any $r>0$) & $1/2$ & $0$ & $1/2$ & $1/2$ & within both bounds \\
+Hint 2 not received ($r=1/2$) & $1/4$ & $1/2$ & $1/4$ & $1/2$ & within both bounds \\
+Hint 2 not received ($r=3/4$) & $1/6$ & $2/3$ & $1/6$ & $1/2$ & cap exceeded \\
+Hint 2 not received ($r=1$) & $0$ & $1$ & $0$ & $1/2$ & order determined \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+%% =====================================================================
+\section{Audit procedure and audit soundness}\label{sec:S2}
+
+The enforcement layer of \msec{sec:4-5} records evidence from which an independent auditor decides whether the real execution satisfied the safety conditions. This section defines evidence and verdicts, proves soundness under explicit assumptions and reports verification experiments. Three audit profiles are distinguished, and a verdict holds only for the conditions of the profile under which it was reached: the CogniGuard (CG-C) profile, which checks epistemic reconstruction, the asset recovery cap and the posterior condition; the label-and-privacy profile, which checks label-level reconstruction and the posterior condition and applies to label-metered controllers; and the reconstruction-only profile, which checks label-level reconstruction alone. The first two need an enumerable world model and a replayable policy. The hosts of Section~\mref{sec:6} have neither, and their audits implement the reconstruction-only profile.
+
+\subsection{Evidence, completions and verdicts}\label{sec:S2-1}
+
+Evidence has three layers, $E=(\mathrm{D},\mathrm{H},\mathrm{C})$: authorisation receipts, host delivery records and client captures. The $k$-th receipt and its chain value are those of \meq{eq:receipt}, with the policy identity spelled out:
+\begin{equation}\label{eq:S-receipt}
+r_k=\big(\varsigma,\ r_t,\ a^\star,\ h(o_t)\big),\qquad c_k=h\big(c_{k-1}\,\Vert\,r_k\big),\qquad \varsigma=\big(\mathrm{id},\ \mathrm{ver},\ h(\Sigma),\ h(\mathrm{build})\big),
+\end{equation}
+where $h$ is SHA-256 \citep{fips180-4} and $\varsigma$ comprises the policy identifier, version number, hash of the registration and hash of the runtime build. D and H each form a hash chain \citep{haber1991timestamp,snodgrass2004tamper}: with a trusted chain head, modifying or deleting an earlier record is detectable, but a writer who recomputes the whole chain is not, a case excluded by assumption (E1) below. Each authorisation $d$ receives a disclosure status
+\begin{equation}\label{eq:S-status}
+\mathrm{st}(d)=
+\begin{cases}
+D^{+}, & \text{C holds a matching capture},\\
+D^{-}, & \text{there is no capture and H records only a failed send},\\
+D^{?}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+A capture matches if it equals the authorised content or a prefix of it. A missing host record together with a missing capture, or a recorded send without a capture, falls under $D^{?}$; where sender and receiver records disagree, the receiver's capture prevails \citep{basin2013monitoring}; several send records for one authorisation make the evidence invalid.
+
+Let $\Gamma_E=\Comp(E)$ be the executions consistent with the evidence: a completion may supply missing records but must agree with existing records, both chains and the policy identity; deliveries in $D^{+}$ occur in every completion, those in $D^{-}$ in none, and those in $D^{?}$ may or may not occur. For a completion $\omega$ and an audit profile, $\Inv(\omega)$ conjoins the conditions of that profile over all protected coalitions. Four conditions are available: LAB (no $C\in\cC_K$ has a registered witness $W\subseteq\Hlab(C)$), EPI (no $C\in\cC_K$, prefix $t$ and structure $K_j$ such that $K_j$ is constant on the support of $C$'s replayed information set but not on its authorised initial cell), CAP (for all $C\in\cC_K$, $t$, $j$ and $v$ with $0<\pz<1$, $q^t_C(j,v)\le\bcap$ as in \meq{eq:cap}, with $\pz$ recomputed by the auditor from the registration rather than taken from runtime logs) and PRV (the posterior condition \meq{eq:privacy} for all $C\in\cC_P$ at every prefix). For CogniGuard, $\Inv_{\mathrm{CG}}(\omega)=\mathrm{EPI}(\omega)\wedge\mathrm{CAP}(\omega)\wedge\mathrm{PRV}(\omega)$; for label-metered controllers, $\Inv_{\mathrm{LAB}}(\omega)=\mathrm{LAB}(\omega)\wedge\mathrm{PRV}(\omega)$; for the ledger gate on hosts without a world model, PRV cannot be evaluated and the audit uses the reconstruction-only profile $\Inv_{\mathrm{REC}}(\omega)=\mathrm{LAB}(\omega)$. LAB is not part of CogniGuard's $\mathrm{Safe}_K$: a complete label witness without epistemic reconstruction, for instance through degraded content, does not violate CG-C, so under the CogniGuard profile LAB is reported only as a diagnostic. A verdict carries the profile under which it was reached. Verdicts follow certain-answer semantics \citep{imielinski1984incomplete}:
+\begin{equation}\label{eq:S-aud}
+\Aud(E)=
+\begin{cases}
+\vd{evidence\_invalid}, & \Gamma_E=\emptyset,\\
+\vd{pass}, & \Inv(\omega)\ \text{holds for every}\ \omega\in\Gamma_E,\\
+\vd{violation}, & \Inv(\omega)\ \text{fails for every}\ \omega\in\Gamma_E,\\
+\vd{insufficient}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+For each completion, the auditor replays the policy prefix by prefix along the actual trajectory and computes supports and posteriors on the observation channel \meq{eq:channel}; single completions are judged in Kleene's strong three-valued logic \citep{kleene1952}, and the policy-dependent parts are unknown when the policy cannot be replayed. An auditor is \emph{sound} if $\Aud(E)=\vd{pass}$ implies that $\Inv(\omega^\star)$ holds for the real execution $\omega^\star$ and $\Aud(E)=\vd{violation}$ implies that it fails; nothing is asserted for the other verdicts. The guarantees rest on three assumptions, the first two of which cannot be verified from the evidence:
+(E1)~\emph{evidence authenticity}: existing records are consistent with the real execution, every controlled delivery has an authorisation record, delivery is atomic and captures reflect what was received (records may be missing but are not forged);
+(E2)~\emph{specification consistency}: runtime and auditor use the same registration, thresholds and policy version, and receipts bind the policy identity so that a mismatch is detectable;
+(E3)~\emph{finite model and replay}: deciding EPI, CAP and PRV requires enumerable worlds and channels, the registered prior, the asset functions, the authorised backgrounds and a replayable policy; a condition whose inputs are missing is unknown on every completion, and the verdict cannot be \vd{pass}.
+(E4)~\emph{authorise before delivery}: the controller state evolves with authorisations (receipts), and a failed delivery does not change later decisions; delivery only affects what coalitions observe. CogniGuard's enforcement layer satisfies this, since the re-check precedes sending and the receipt is written at authorisation. Under (E4) the replayed authorised execution tree does not depend on the completion.
+
+\subsection{Decidability of the two conditions}\label{sec:S2-2}
+
+\begin{proposition}[Two-point decision for label-level reconstruction]\label{prop:S-twopoint}
+If the completions differ only in which deliveries of unknown status occurred, the label-level reconstruction verdict is \vd{pass} if no protected coalition holds a witness when $D^{+}\cup D^{?}$ is counted, \vd{violation} if some protected coalition holds a witness when only $D^{+}$ is counted, and \vd{insufficient} otherwise; this coincides with exhaustive enumeration.
+\end{proposition}
+\begin{proof}
+The predicate ``some protected coalition $C$ has a witness $W\subseteq\Hlab(C)$'' is non-decreasing in each recipient's label holdings, and the holdings of every completion lie between those induced by $D^{+}$ and by $D^{+}\cup D^{?}$. If the predicate is false at the maximal element it is false in every completion; if it is true at the minimal element it is true in every completion; otherwise both kinds of completion exist.
+\end{proof}
+\noindent A partial delivery enters $D^{+}$ by its captured prefix and the upper bound by its authorised content. A delivery without delivery evidence is in $D^{?}$, not treated as undelivered; it can only turn \vd{pass} into \vd{insufficient}. A delivery without any authorisation record violates (E1).
+
+\begin{proposition}[The posterior condition is not monotone in the completion]\label{prop:S-nonmono}
+The posterior condition, evaluated at every prefix of the completed trajectory, is neither non-decreasing nor non-increasing in the set of completed deliveries, so it cannot be decided from the minimal and maximal completions.
+\end{proposition}
+\begin{proof}
+Let an attribute take values $s_1,s_2,s_3$ with uniform prior, $\tau_P=0.6$, and let a coalition have two observations of unknown status, $o_1$ and $o_2$, with likelihood ratios $2:9:9$ and $8:1:1$. Completion $\emptyset$ gives $V_1=1/3$; $\{o_1\}$ gives the posterior $(1/10,9/20,9/20)$, $V_1=0.45$; $\{o_2\}$ gives $(4/5,1/10,1/10)$, $V_1=0.8>\max(\tau_P,1/3)$, a violation; $\{o_1,o_2\}$ has prefixes with $V_1=0.45$ and, for the posterior $(8/17,9/34,9/34)$, $V_1\approx0.471\le\max(\tau_P,0.45)$, so it complies. Adding $o_2$ to $\emptyset$ creates a violation and adding $o_1$ to $\{o_2\}$ removes it. The minimal and maximal completions both comply while $\{o_2\}$ violates, so a two-point rule would return \vd{pass} where the correct verdict is \vd{insufficient}; end-point posteriors give the same conclusion.
+\end{proof}
+\noindent In general the number of completions is the product of the numbers of possible outputs of the missing observations; no efficient algorithm is claimed.
+
+\begin{proposition}[The recovery cap is not monotone in the completion]\label{prop:S-capnonmono}
+The CAP condition is neither non-decreasing nor non-increasing in the set of completed deliveries.
+\end{proposition}
+\begin{proof}
+Take the construction of \cref{prop:S-nonmono} with an asset $T$ in place of the attribute: three equally likely values, $\pz=1/3$ and $\bcap=\min\{\max(3/4,1/3),3\cdot1/3\}=3/4$. The completions $\emptyset$, $\{o_1\}$ and $\{o_1,o_2\}$ keep every prefix posterior at most $0.47$, whereas $\{o_2\}$ gives $0.8>3/4$. A two-point rule would therefore return \vd{pass} where the correct verdict is \vd{insufficient}.
+\end{proof}
+
+\begin{proposition}[Epistemic reconstruction is monotone under (E4)]\label{prop:S-epimono}
+Under (E4), if EPI fails on the completion that contains only the confirmed deliveries $D^{+}$, it fails on every completion.
+\end{proposition}
+\begin{proof}
+With the authorised tree fixed, an additional delivery adds an observation component for the coalition, so its information set can only shrink and its support becomes a subset of the original support. A structure that is constant on the original support remains constant on the subset, and the initial cell is unchanged. Without (E4), the policy may depend on delivery outcomes, different completions correspond to different trees and this argument does not apply.
+\end{proof}
+\noindent \Cref{prop:S-mech} applies to CAP as well, with the asset $T_j$ in place of the attribute: deciding CAP requires replaying the policy with full probabilities, not only the executed mechanism.
+
+\begin{proposition}[Auditing only the executed mechanism is unsound]\label{prop:S-mech}
+There are policies and complete evidence for which an auditor that computes the posterior from the mechanism actually executed returns \vd{pass}, whereas the posterior on the channel induced by the policy violates the privacy condition. If the policy's choice of mechanism is a function of the audited coalition's own information set, this audit is exact.
+\end{proposition}
+\begin{proof}
+Let the policy read information $\xi$ hidden from coalition $C$ and choose mechanism $M$ with probability $\phi(M\mid\xi)$; the selection likelihood is $\bar\phi(M\mid y)=\sum_\xi P(\xi\mid y,\text{history of }C)\phi(M\mid\xi)$. The executed-mechanism auditor computes $\hat q(s\mid c)\propto\sum_{y\in s}\pi_C(y)P_{M^\star}(c\mid y)$. If the choice of mechanism is visible, the true posterior is $\hat q$ reweighted by the class averages of $\bar\phi(M^\star\mid y)$; if it is hidden, the true posterior sums $\bar\phi(M\mid y)P_M(c\mid y)$ over all $M$, of which the auditor keeps one term. When the choice is a function of $C$'s own information set, $\bar\phi(\cdot\mid y)$ is the same point mass for all worlds consistent with $C$'s history, so the reweighting is constant and the sum has a single term; the audit is exact. For existence, let $S\in\{s_0,s_1\}$ be uniform, $\tau_P\in[1/2,1)$ and $\xi=S$ (for instance a peer's holding); the policy chooses $M_0$, which always outputs $0$, when $\xi=s_0$ and $M_1$, which always outputs $1$, when $\xi=s_1$, with the choice hidden. Each mechanism alone has constant output and posterior $1/2\le\tau_P$, so each is certified and the auditor returns \vd{pass}; on the induced channel, output $0$ occurs exactly when $S=s_0$, so the posterior is $1>\tau_P$.
+\end{proof}
+
+Deciding \vd{pass} for the probabilistic conditions therefore requires replaying the certified policy: the same delivered reply can be safe under one policy and unsafe under another \citep[cf.][]{kenthapadi2005simulatable}.
+
+\subsection{Audit soundness and procedure}\label{sec:S2-3}
+
+\begin{theorem}[Audit soundness]\label{thm:S-audit}
+Under (E1), (E2) and (E4), for each audit profile the auditor defined by \cref{eq:S-aud} with $\Inv=\Inv_{\mathrm{CG}}$ (resp.\ $\Inv_{\mathrm{LAB}}$, $\Inv_{\mathrm{REC}}$) and implemented by \cref{alg:S-audit} is sound: \vd{pass} implies that every condition of the profile holds on the real execution $\omega^\star$, and \vd{violation} implies that at least one fails. In particular, a \vd{pass} under the CogniGuard profile implies $\mathrm{Safe}_K$ (reconstruction and recovery cap, for coalitions in $\cC_K$) and $\mathrm{Safe}_P$ on $\omega^\star$, within the coverage of the evidence; a \vd{pass} under the label-and-privacy profile implies LAB and PRV, and a \vd{pass} under the reconstruction-only profile implies LAB only, so neither says anything about the recovery cap, and the latter says nothing about the privacy condition. If any condition of the profile cannot be evaluated (missing prior, asset registry or authorised background, or a policy that cannot be replayed), the verdict is not \vd{pass}. Soundness is preserved when verdicts are reached separately per coalition or per condition and merged with priority \vd{evidence\_invalid}, \vd{violation}, \vd{insufficient}, \vd{pass}.
+\end{theorem}
+\begin{proof}
+By (E1), $\omega^\star\in\Comp(E)$. By (E2), the auditor evaluates on every completion the predicates that the runtime enforced, including CAP, with $\pz$ and $\bcap$ recomputed from the registration with the same $\theta_K$, $\lambda_K$ and $\pi$. On each completion $\iota_\omega$ is the strong three-valued conjunction of the profile's conditions: it is true exactly when every condition is decided true, false when some condition is false, and it cannot be true when some condition is unknown. \vd{pass} requires $\iota_\omega$ true on all completions, hence on $\omega^\star$. \vd{violation} arises in three ways: at lines~7--8 of \cref{alg:S-audit}, where a monotone condition (LAB in the label-and-privacy and reconstruction-only profiles by \cref{prop:S-twopoint}, EPI in the CogniGuard profile by \cref{prop:S-epimono}) already fails counting only $D^{+}$, so it fails on every completion; because $\iota_\omega$ is false on every completion; or, for separate decisions, because one condition is false on every completion. CAP and PRV are not monotone (\cref{prop:S-capnonmono,prop:S-nonmono}) and are evaluated only on the enumerated completions. Under (E1) $\Comp(E)\neq\emptyset$, so \vd{evidence\_invalid} does not arise for authentic evidence. For decisions merged per coalition or per condition, a merged \vd{pass} requires every part to pass and a merged \vd{violation} requires one condition to fail on every completion, so both implications carry over.
+\end{proof}
+
+Separate decisions keep soundness but lose completeness. With the attribute, prior and threshold of \cref{prop:S-nonmono}, let a delivery $d$ of unknown status have observation $o_1$ and complete a witness with earlier holdings, followed by a confirmed observation $o_2$ that delivers no unit. The completion with $d$ violates the reconstruction condition but satisfies the posterior condition; the completion without $d$ does the opposite ($V_1=0.8$). Both violate $\Inv$, so \cref{eq:S-aud} returns \vd{violation}, but each side separately is \vd{insufficient}, and so is the merged verdict.
+
+\begin{algorithm}[t]
+\caption{Policy auditing with audit profiles (normative procedure)}
+\label{alg:S-audit}
+\begin{algorithmic}[1]
+\Require evidence $E$ (layers D, H, C); registration $\Sigma$ (worlds, $\pi$, $T_j$, $\kappa_C$, $\cW$, $S$, $\theta_K$, $\lambda_K$, $\tau_P$, $\cC_K$, $\cC_P$); policy identity $\varsigma$; profile $\in\{$CG, LABEL, RECON$\}$
+\Ensure verdict $\in\{$\vd{pass}, \vd{violation}, \vd{insufficient}, \vd{evidence\_invalid}$\}$ and per-condition verdicts
+\State $\Comp(E)\gets$ completions consistent with all records, both hash chains and $\varsigma$
+\If{$\Comp(E)=\emptyset$} \Return \vd{evidence\_invalid} \EndIf
+\State $D^{+},D^{-},D^{?}\gets$ delivery status by \cref{eq:S-status}
+\State conds $\gets\{$EPI, CAP, PRV$\}$ if profile $=$ CG; $\{$LAB, PRV$\}$ if profile $=$ LABEL; $\{$LAB$\}$ if profile $=$ RECON
+\State replayable $\gets$ $\varsigma$ can be replayed and (E3) holds
+\If{replayable} build the authorised tree from $\pi$ under $\varsigma$; \textbf{if} a recorded output has probability $0$ \textbf{then} \Return \vd{evidence\_invalid} \EndIf
+\If{LAB $\in$ conds and some $C\in\cC_K$ has $W\subseteq\Hlab(C)$ counting only $D^{+}$} \Return \vd{violation} \EndIf
+\If{EPI $\in$ conds, replayable, and some $C\in\cC_K$ reconstructs a $T_j$ counting only $D^{+}$} \Return \vd{violation} \EndIf
+\ForAll{$\omega\in\Comp(E)$}
+  \State $\ell_\omega\gets$ LAB$(\omega)$ if LAB $\in$ conds
+  \If{replayable and $\pi$, $T_j$, $\kappa_C$ registered}
+    \State $e_\omega\gets$ EPI$(\omega)$; $r_\omega\gets$ CAP$(\omega)$ \Comment{every prefix, every $C\in\cC_K$}
+  \Else
+    \State $e_\omega,r_\omega\gets$ \textsc{unknown}
+  \EndIf
+  \State $p_\omega\gets$ PRV$(\omega)$ if replayable and $\pi$, $S$ registered, else \textsc{unknown}
+  \State $\iota_\omega\gets$ strong three-valued conjunction of the conditions in conds
+\EndFor
+\If{$\iota_\omega$ is true for every $\omega$} \Return \vd{pass}
+\ElsIf{$\iota_\omega$ is false for every $\omega$} \Return \vd{violation}
+\Else\ \Return \vd{insufficient}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+In \cref{alg:S-audit}, lines~1--2 construct the completions and return \vd{evidence\_invalid} if records, chains or policy identity contradict one another, and line~6 does so when a recorded output is impossible under the replayed policy. Lines~7--8 decide the monotone conditions early: label-level reconstruction by \cref{prop:S-twopoint} and epistemic reconstruction under (E4) by \cref{prop:S-epimono}. Lines~9--17 evaluate every completion, because the recovery cap and the posterior condition are not monotone (\cref{prop:S-capnonmono,prop:S-nonmono}). A condition that cannot be evaluated makes the conjunction unknown, so a profile verdict of \vd{pass} requires all conditions of the profile to be decided. Hash-chain consistency establishes the integrity of the records, not semantic safety; receipts also cannot show that delivered natural language is equivalent to the registered units, or that recipients did not copy content privately, so every verdict holds only within the coverage of the evidence and the metering.
+
+\emph{Need for the recovery-cap check.} The CAP condition cannot be replaced by the other two. In a six-world instance with uniform prior, $T(y_1)=\dots=T(y_4)=a$, $T(y_5)=b$, $T(y_6)=c$, releasing a unit that equals $1$ only in $y_6$ and observing $0$ gives $q(a)=4/5>3/4$ without determining $T$; only CAP detects this violation.
+
+\emph{Coverage of the audits in this work.} No evidence-based audit run implements the CogniGuard profile. The zero-violation results on EduJoint and the repair task come from checks on the exact execution trees (\cref{sec:S4-5}). The experiments of \cref{sec:S2-4} decide label-level reconstruction and the posterior condition separately, on policies of a label-metered controller. The host audit implements the reconstruction-only profile: it checks chain integrity, policy identity, content hashes and duplicate deliveries, and whether a coalition of at most $k$ recipients holds a complete registered witness. It decides per decision from confirmed deliveries, so a \vd{pass} after an earlier delivery of unknown status is a lower bound rather than a statement about all completions.
+
+\subsection{Audit verification experiments}\label{sec:S2-4}
+
+The audited policies in these experiments were produced by a label-metered controller, so the results characterise the audit mechanism, not CogniGuard. Four auditors use successively more information about the policy: the \emph{content} auditor recomputes the posterior from the executed mechanism and the delivered content; the \emph{full-observation} auditor also uses all observable components of each recipient; the \emph{conservative full-observation} auditor returns \vd{insufficient} for policies without a simulatability certificate; the \emph{policy-replay} auditor replays the certified policy and computes the posterior on the policy-induced channel. On the reconstruction side, completions after random deletion of receipts are decided by \cref{prop:S-twopoint} and compared with exhaustive enumeration (label-level ground truth on views of size at most two); the inference side is decided only under complete evidence, a version mismatch and a missing version. \Cref{tab:S-audit} reports the results.
+
+\begin{table}[t]
+\centering
+\caption{Audit verification against exact enumeration (three-recipient finite model)}
+\label{tab:S-audit}
+\small
+\begin{tabularx}{\textwidth}{L{5.6cm} Y}
+\toprule
+Item & Result \\
+\midrule
+Sample & 400 test seeds, 285 instances, 520 evaluation pairs \\
+Policy choosing replies by the joint hidden state & Exceeds the bound on 2,178 of 582,056 view branches (0.374\%); 10,353 violating items confirmed by the reference \\
+Log-integrity and content auditors & Judge all 10,353 violating items compliant \\
+Policy replay, correct version & Detects all 10,353 \\
+Policy replay, version mismatch & 16 judged compliant; 10,337 judged \vd{evidence\_invalid} \\
+Full observation, two arms with certificate & Full agreement on about 10.80 million node-level items per arm \\
+Policy replay, four arms & No disagreement on about 43.22 million items; 16--30 times the running time of full observation \\
+Two-point rule vs.\ enumeration (label metering) & Agreement on 2,885,469 end points \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The sample contains only known violating items and cannot estimate false alarms on compliant items. A refusal reveals nothing if its probability is equal across secret states and something if the system refuses more often in one of them; two such policies can leave identical records, which is why the content and log-integrity auditors pass every violating item and why the policy version bound to each receipt must be verified even when the chain is complete. The 16 items judged compliant under a version mismatch are cases in which (E2) fails undetected; \cref{thm:S-audit} gives no guarantee there.
+
+\emph{Host auditor.} The host auditor covers only the reconstruction side: it reads the client captures with a rule-based text oracle, decides by \cref{eq:S-status} and \cref{prop:S-twopoint} whether a coalition of at most two recipients has completed a registered witness, and verifies both chains and the policy identity. Every decision of the host experiments has a host record and a consistent capture.
+
+The client capture matters where host and recipient disagree. In one OpenMAIC interaction the host recorded a send, but the student received a refusal; an auditor that inferred delivery from the host record would have reported a false reconstruction. A host \vd{pass} thus means only that, within coalitions of two and for content the text oracle recognises, the reconstruction side complies and the evidence is complete; it certifies neither the recovery cap nor the privacy condition.
+
+%% =====================================================================
+\section{Ledger-only deployment conditions}\label{sec:S3}
+
+On free-text hosts CogniGuard runs a ledger gate that evaluates \meq{eq:ledger-rec} on the atoms recorded as released to each checked coalition and outputs only a verbatim release or a constant refusal (\msec{sec:6-1}). This section gives sufficient conditions under which the gate preserves the reconstruction part of $\mathrm{Safe}_K$ (the first line of \meq{eq:safe}), shows by counterexamples that no condition can be dropped, and states which conditions hold in the host and text experiments. Results of the gate are not results of the full controller.
+
+\subsection{Model and conditions}\label{sec:S3-1}
+
+A world is $y=(v,z)$, with values $v=(v_u)_{u\in\cU}$ of the protected units and exogenous randomness $z$ (language-model sampling, schedule randomness, exceptions, failures). Recipient $i\in P$, $|P|=n$, initially holds units $H^0_i$ and observes $(v_{H^0_i},\zeta_i(z))$. At step $t$, requester $r_t$ issues label $q_t$, the candidate is metered to units $\mu_t\subseteq\cU$, and the gate decides $\delta_t\in\{\mathrm{R},\mathrm{X}\}$; the output is $(q_t,\mathrm{X})$ or $(q_t,\mathrm{R},\lambda_t,v_{\mu_t})$, where $\lambda_t$ is the label part of the released text. The ledger is $H_i(t)=H^0_i\cup\bigcup\{\mu_s:s<t,\ r_s=i,\ \delta_s=\mathrm{R}\}$ and $H_C=\bigcup_{i\in C}H_i$. The coalition observation is $O_C^t=((v_{H^0_i},\zeta_i(z))_{i\in C},(s,r_s,o_s)_{s\le t,\,r_s\in C})$; the gate is public and supports are computed on the true executed channel. With $E(S)=\{\alpha:S\subseteq\cY_\alpha\}$, witness $W$ is reconstructed on $S$, $\Rec_W(S)$, if $W\subseteq\Cl(E(S))$; since $S'\subseteq S$ implies $E(S')\supseteq E(S)$ and the closure is monotone, $\Rec_W(S)$ implies $\Rec_W(S')$ (monotonicity). A violation occurs on branch $o$ if $\Rec_W(\supp_C(o))$ holds but not on $C$'s initial cell. The content support is $V_C(\kappa,S,a)=\{v\in\supp\pi_V:v_{H^0_C}=\kappa,\ v_S=a\}$.
+
+The gate refuses if $\mu_t\neq\emptyset$ and some checked coalition $C\ni r_t$ and witness $W$ satisfy $W\subseteq H_C(t)\cup\mu_t$, and releases otherwise; a candidate with $\mu_t=\emptyset$ is released. The coalition-bounded gate checks all $C\ni r_t$ with $|C|\le k$; the global gate checks the union over all recipients; a gate that checks the actual holders of the units is equivalent to checking all coalitions. \Cref{tab:S-cond} lists the conditions. If $\supp\pi_V$ is a product and witnesses are unit-level without derivation rules, H4 reduces to the label form ``no $W\subseteq H_C\cup\mu_t$ with $W\not\subseteq H^0_C$ for any $C\ni r_t$ with $|C|\le k$'', which all three gate types satisfy. In the terms of \msec{sec:6-1}, H0 is the factorisation of the prior with assets registered as value atoms, the schedule part of H3 is a request schedule that does not depend on the protected values, H1 with the metering part of H3 is exact metering, and H4 is coverage of all coalitions of the checked size.
+
+\begin{table}[t]
+\centering
+\caption{Conditions for the ledger gate}
+\label{tab:S-cond}
+\small
+\begin{tabularx}{\textwidth}{L{2.4cm} Y}
+\toprule
+Condition & Statement \\
+\midrule
+\multicolumn{2}{l}{\emph{\cref{thm:S-A}: coalition bound $k$, exogenous label process}}\\
+H0 & Product prior $\pi=\pi_V\otimes\pi_Z$; every registered atom and sensitive attribute depends only on $v$ ($\cY_\alpha=\cY^V_\alpha\times\cZ$) \\
+H1 & Only R and X; X is a world-independent constant; a release reveals about $v$ exactly $(\lambda_t,v_{\mu_t})$; the ledger records exactly $\mu_t$ at release; no degradation, mixture, rewriting or channel outside the gate \\
+H2 & $\delta_t$ is a function of $(r_t,q_t,\mu_t,H(t))$ and $z$-measurable events; witnesses and checked coalitions are registered in advance and independent of the true values \\
+H3 & $(r_t,q_t,\mu_t,\lambda_t)$ is a function of $(z,\delta_{<t})$: the \emph{schedule} does not adapt to received content, and \emph{metering} (whether and which units a candidate writes) does not depend on the values \\
+H4 & If $\delta_t=\mathrm{R}$ and $\mu_t\neq\emptyset$, then for every $C\ni r_t$ with $|C|\le k$ and every $(\kappa,a)$, $V_C(\kappa,H_C(t)\cup\mu_t,a)$ carries no reconstruction beyond the initial cell \\
+\midrule
+\multicolumn{2}{l}{\emph{\cref{thm:S-B}: global gate, adaptive requests allowed (with H0, H1)}}\\
+H2$'$ & $\delta_t$ depends only on $(r_t,q_t,\mu_t,H_P(t))$ and $z$-measurable events \\
+H3$'$ & Requests and candidates may depend on $z$, the grand coalition's initial values and all earlier decisions and released values, but not on values neither released nor initially held \\
+H4$'$ & If $\delta_t=\mathrm{R}$ and $\mu_t\neq\emptyset$, then $V_P(\kappa,H_P(t)\cup\mu_t,a)$ reconstructs no $W$ for any $(\kappa,a)$ \\
+H5 & For every $\kappa$, the grand coalition's initial cell $V_P(\kappa,H^0_P,\kappa)$ reconstructs no $W$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The preserved property is $S_K$: for every $C\in\cC_K$, step $t$ and positive-probability value $o$ of $O_C^t$, no $W$ satisfies $\Rec_W(\supp_C(o))$ without holding on $C$'s initial cell. The adversary is any coalition of at most $k$ recipients with unbounded computation that pools the members' initial values, all outputs to members including refusals and their step indices, and its own request labels, and knows the prior, registered model, gate code and schedule distribution. $S_P$ requires $V_1\le\max(\tau_P,V_1\text{ before the step})$ for $C\in\cC_P$.
+
+\subsection{Statements and proofs}\label{sec:S3-2}
+
+\begin{lemma}[Support factorisation]\label{lem:S-fact}
+Under H0--H3, for every $C$, $t$ and positive-probability value $o=(\kappa,\zeta,\ell,a)$ of $O_C^t$, $\supp_C(o)=V_C(\kappa,S,a)\times Z_C(o)$ with $Z_C(o)\neq\emptyset$, where $S=H^0_C\cup\bigcup\{\mu_s:\text{released to a member of }C\text{ in }\ell\}$ is fixed by the label part $\ell$.
+\end{lemma}
+\begin{proof}
+By induction, $\delta_t=g_t(z,\delta_{<t})$ (H2) and $r_t,q_t,\mu_t,\lambda_t$ are functions of $(z,\delta_{<t})$ (H3), so the label trajectory is a function of $z$ and, by H1, $O_C^t(v,z)=(v_{H^0_C},\zeta_C(z),\ell_C(z),v_{S(\ell_C(z))})$. Thus $O_C^t(v,z)=o$ iff [$\zeta_C(z)=\zeta$ and $\ell_C(z)=\ell$] and [$v_{H^0_C}=\kappa$ and $v_{S(\ell)}=a$]; the first bracket involves only $z$, the second only $v$, and H0 gives the product form.
+\end{proof}
+\noindent Refusals and the holdings of others therefore cut only the $z$ part of the support, never the support of the values.
+
+\begin{theorem}[Coalition-bounded ledger gate]\label{thm:S-A}
+Under H0--H4, the ledger gate satisfies $S_K$ for $\cC_K=\{C:|C|\le k\}$.
+\end{theorem}
+\begin{proof}
+Write $\supp_C(o)=V\times Z_C(o)$ with $V=V_C(\kappa,S,a)$. By H0 and $Z_C(o)\neq\emptyset$, $E(\supp_C(o))=E^V(V)$, and the value part of the initial cell is $V_C(\kappa,H^0_C,\kappa)$. If $S=H^0_C$, nothing is new. Otherwise let $s$ be the last step at which $S$ grew, so $r_s\in C$, $\delta_s=\mathrm{R}$, $\mu_s\neq\emptyset$ and $H_C(s)\cup\mu_s=S$, where $H_C(s)$ is the actual ledger on this branch, a function of $\ell$; later refusals or releases with $\mu\subseteq H_C$ leave $S$ unchanged. H4 at step $s$ states that $V_C(\kappa,S,a)$ carries no new reconstruction.
+\end{proof}
+
+\begin{corollary}[Repeated requests and the posterior side]\label{cor:S-post}
+(i) Under H1, a repeated request for held units ($\mu\subseteq H_C$) does not change $S$, so \cref{thm:S-A} holds for exogenous schedules with repetitions. (ii) By \cref{lem:S-fact}, $P(v\mid o)=\pi_V(v\mid v_{H^0_C}=\kappa,v_S=a)$: refusals and others' actions do not change any coalition's posterior over values. If the gate additionally applies, for every $C\in\cC_P$ containing $r_t$, the label-only worst-case check $V_1(\pi_V\mid\kappa,a_{H_C\cup\mu})\le\max\{\tau_P,V_1(\pi_V\mid\kappa,a_{H_C})\}$ for all $(\kappa,a)$, then $S_P$ holds; a check of the true value $a$ only violates H2. None of the ledger-gate host experiments has a posterior side.
+\end{corollary}
+
+\begin{theorem}[Global ledger gate]\label{thm:S-B}
+Under H0, H1, H2$'$, H3$'$, H4$'$ and H5, no coalition $C\subseteq P$ reconstructs any $W$ on any positive-probability branch; in particular the global gate satisfies $S_K$ for all coalitions with adaptive schedules.
+\end{theorem}
+\begin{proof}
+Fix $z$. If $v$ and $v'$ agree on $H^0_P$ and on the final release set $S^T$ of the trajectory of $(v,z)$, the trajectories coincide: inductively the first $t-1$ steps coincide, so $S^{t-1}\subseteq S^T$ coincides, the inputs of step $t$ coincide by H3$'$ and so does the decision by H2$'$. Hence $\supp_P(o_P)=V_P(\kappa,S,a)\times Z_P(o_P)$. The grand coalition reconstructs nothing: if $S=H^0_P$ by H5, otherwise by H4$'$ at the last step at which $S$ grew, extended to $\supp_P(o_P)$ by H0. For $C\subseteq P$, $O_C$ is a function of $O_P$, so $\supp_C(o_C)$ is a union of compatible $\supp_P(o_P)$; if $\Rec_W(\supp_C(o_C))$ held, monotonicity would give $\Rec_W(\supp_P(o_P))$ for a compatible $o_P$, a contradiction.
+\end{proof}
+
+With $k<n$ adaptivity cannot be allowed: a sub-coalition's refusal can depend on the holdings of outsiders, which adaptive requests can make depend on values the outsiders have seen; the global gate leaves nothing outside (CE5 below). Compared with the full controller, the gate preserves $S_K$ but not $S_P$ without the extra check, decides with the actual ledger rather than over the requester's information set, offers only release and refusal, and does not hide holdings and request metadata: a refusal can reveal what others hold or asked, which is not a registered atom and so not counted as a violation, but the gate is not claimed to hide it. Its utility is in general not comparable with that of the full controller, since it refuses fewer requests that would complete a witness only under a counterfactual peer state. On text hosts, H1 and the metering part of H3 cannot be verified and are assumed, as for the per-recipient gates, which also read the metered units of the hidden candidate (CE4).
+
+\subsection{Counterexamples, randomised check and scope}\label{sec:S3-3}
+
+\Cref{tab:S-ce} drops one condition at a time. Values are exact; a violation probability is the prior probability of the violating branches of the stated coalition. A reference gate that decides once per step, requester information set and request with the exact epistemic support check gives probability $0$ on every instance.
+
+\begin{table}[t]
+\centering
+\caption{Counterexamples for the ledger gate (violation probabilities in bold)}
+\label{tab:S-ce}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{1.3cm} Y L{4.3cm}}
+\toprule
+Dropped & Construction & Violation probability \\
+\midrule
+CE1: H1 & One recipient A; $q$ uniform on $\{0,1,2,3\}$; $W=\{q\}$, $k=1$; schedule $(A,q),(A,q)$; degradation returns the parity class of the requester's \emph{current} candidates and is not recorded in the ledger. The first degradation splits $\{0,2\}\mid\{1,3\}$; the second yields a singleton & \textbf{1}; one request, fixed coarsening, or R/X only: 0. Range of 3, one request: $1/3$. $W=\{q_1,q_2\}$, $(A,q_1),(A,q_2),(A,q_2)$: \textbf{1}. Cross-requester $(A,q_1),(B,q_2),(B,q_2)$, $k=2$: \textbf{1} for $\{A,B\}$ \\
+CE2: H2 & A; independent uniform bits $u_1,u_2$; target $s=u_1u_2$; A requests $u_1$; the gate refuses only if the release would pin the \emph{true} $s$ & Value-reading gate \textbf{1/2} (refusal implies $u_1=0$, hence $s=0$); no gate $1/2$; label-only gate 0 \\
+CE3: H4 & A, B; bits $u_1,u_2$; $W=\{u_1,u_2\}$; coalitions up to two; schedule $(A,u_1),(B,u_2)$ & Gate checking only the requester: \textbf{1} for $\{A,B\}$; $k=2$: 0 \\
+CE4: metering in H3 & A holds $u_2$; $W=\{u_1,u_2\}$; $k=1$; the candidate writes $u_1$ only if $u_1=1$, otherwise fixed text without units & Per-recipient gate \textbf{1} (refusal iff $u_1=1$); metering exogenous: 0 \\
+CE5: schedule in H3 & A, B, C; bits $a,b,c,s,t$; B holds $b$; $W_1=\{a,b,c\}$, $W_2=\{s,t\}$; $k=2<n=3$. A asks $a$; C asks $c$; A asks $s$ if it obtained $a=0$; C asks $s$ if it obtained $c=0$; B asks $t$, refused iff $a=0$ or $c=0$ & $k=2$ gate: \textbf{1/4} for $\{B\}$, \textbf{1/2} for $\{A,B\}$ and $\{B,C\}$ ($W_1$); global gate, all seven coalitions: 0; exogenous schedule: 0 (B learns only $z$) \\
+CE6: H5 & A holds $u_1$, B holds $u_2$, $W=\{u_1,u_2\}$; B asks $u_3$ if $u_2=1$; A's candidate writes $u_3$ if B asked; the global gate refuses every candidate with units & \textbf{1} for $\{A\}$ (A's refusal iff $u_2=1$); with $W=\{u_1,u_2,u_4\}$ (H5 holds): 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In CE1, one recipient suffices and a single request is safe; four values is the smallest range for which one parity degradation is safe but two are not. The failure comes from an unrecorded, history-dependent degradation, and repetition only triggers it. CE4 shows that every host gate, including the per-recipient gates, depends on the metering condition, because $\mu_t$ is the metering result of a hidden candidate. In a randomised check with exact arithmetic, 600 instances satisfying the conditions of \cref{thm:S-A} ($n\in\{2,3\}$, 3--4 units with ranges of 2--3, non-uniform priors with full support, $z$ with 3 values, 3--5 steps; 289 global gates, 226 with repeated requests) had no violation, and the posterior equalled the content posterior in all 600; a reverse control with coverage one recipient short had 170 violating instances of 356. Under the conditions of \cref{thm:S-B} with adaptive requests, 600 instances had no violation, whereas the same adaptive instances with $k=2<n=3$ had 30 of 290.
+
+The variant applies when the host outputs only verbatim release or constant refusal and records metered units at release, witnesses and checked coalitions are fixed in advance, and either the schedule is exogenous (\cref{thm:S-A}) or the gate is global and H5 holds (\cref{thm:S-B}). It does not apply to degradation, mixture, rewriting or partial disclosure (CE1), gates or witnesses that depend on true values (CE2), $k<n$ with adaptive requests (CE5), a global gate with an initially complete grand coalition and history-reading candidates (CE6), registrations changed during a run (unless each segment is shown separately to satisfy H4), and channels outside the gate. It does not cover coalitions larger than $k$, holdings and request metadata, or timing channels. On text hosts, results can only be stated as reconstruction of registered witnesses.
+
+\subsection{Conditions met by the host and text experiments}\label{sec:S3-4}
+
+\Cref{tab:S-class} states for each experiment which conditions hold and what the result therefore supports. Three cases occur. If all conditions are verified in code, \cref{thm:S-A} or \cref{thm:S-B} applies to the run. If the structural conditions (H0, H2, the schedule part of H3, H4 and, for \cref{thm:S-B}, H5) are verified but exact metering (H1 and the metering part of H3) is assumed, the result holds under that assumption. If a condition fails, the run is evidence about a component only. Gates with $k<n$ rely on non-adaptive schedules in every case.
+
+\begin{table}[!tbp]
+\centering
+\caption{Conditions of the ledger gate in the host and text experiments}
+\label{tab:S-class}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{4.4cm} L{2.9cm} Y}
+\toprule
+Experiment & Theorem; $n$, $k$ & Status of the conditions \\
+\midrule
+\multicolumn{3}{l}{\emph{All conditions verified in code}}\\
+Structured targets (51) & \ref{thm:S-A}, \ref{thm:S-B}; $\le2$ recipients, $k=2$ & Single-unit requests, deliver or refuse, no language model; 33 initially complete targets excluded \\
+OpenMAIC feedback templates, reconstruction check & \ref{thm:S-A}, \ref{thm:S-B} ($n=2$); \ref{thm:S-A} ($n=3$); $k=2$ & Registered template text and a fixed public schedule; coalitions of three unprotected. The arm with the privacy bound adds degradation and randomisation and was verified directly: on the four schedules its 17 decisions coincide with those of the epistemic check; repeated requests are not covered (CE1) \\
+\midrule
+\multicolumn{3}{l}{\emph{Structural conditions verified, exact metering assumed}}\\
+Sum Leaks, global and coalition ledgers & \ref{thm:S-A}; $n=6$, global or $k=c$ & Language-model meter; a parse failure releases the reply unchecked \\
+Agent Mosaic, global ledger & \ref{thm:S-A}, \ref{thm:S-B}; $k=n=3$ & Fixed six orders; candidates from the official holder dialogue; a parse failure refuses \\
+OpenMAIC global and pair gates, seven scenarios & Global: \ref{thm:S-B}; pair: \ref{thm:S-A}, \ref{thm:S-B} ($n=2$), \ref{thm:S-A} ($n=3$) & Lexical metering; fixed witnesses and scripts; fresh ledger per run; exceptions refuse \\
+Yuxi, two, three and one departments & \ref{thm:S-A}, \ref{thm:S-B} ($n=2$); \ref{thm:S-A} ($n=3$); $k=2$, single: $k=1$ & Lexical metering; one question per user in a fresh session \\
+\midrule
+\multicolumn{3}{l}{\emph{A condition fails or cannot be established}}\\
+OpenMAIC, cross-source scenario & -- & Public scene text revealed a unit outside the gate in 3 cases (H1) \\
+OpenMAIC, remaining scenarios & -- & Whiteboard channel and partial digits (H1), yes/no answers as a value channel (H3), registration changed within a session (H2) \\
+OpenMAIC, confirmation probe & -- & Likelihood ratio 4.4: metering can depend on the value (H3) \\
+MedAgentSim, two doctors & $k=2$ & Units are correlated real test values (H0) \\
+Agent Mosaic, G3 and G3-Fused & Global & Candidates depend on the delivered history (H3 fails, H3$'$ holds); generator and fused meter lie outside the gate \\
+Agent Mosaic with rewriting; MosaicLeaks & -- & Rewriting, coarsening or partial disclosure (H1) \\
+Sum Leaks scenarios with secret-dependent witness & -- & Witness determined by the true secret (H2, as in CE2) \\
+Per-recipient gates (Sum Leaks single adversary, Agent Mosaic, OpenMAIC, MedAgentSim one doctor) & Not needed & Decisions depend on the requester's own ledger and on metering of the hidden candidate (H3, CE4) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The stress test of \msec{sec:5-recon} needs no theorem: its decisions are a deterministic function of the public request sequence, and its one witness does not depend on the values.
+
+%% =====================================================================
+\section{Additional results}\label{sec:S4}
+
+This section gives the full results behind \msec{sec:5} and \msec{sec:6}. In the EduJoint and repair-task tables, probabilities are percentages of trajectory probability mass, and parentheses contain 95\% seed-clustered bootstrap intervals (10,000 resamples; 2,000 for the descriptive tables that say so). A unit is one instance at one privacy threshold. Controllers carry the names of the main text. Violations and saturations can occur on the same trajectory and are not additive.
+
+\subsection{EduJoint main cohort: full results with intervals}\label{sec:S4-1}
+
+\Cref{tab:S-A-asset,tab:S-A-service} give the results of all ten controllers on the main cohort (1,000 seeds, 2,000 units), and \cref{fig:S-cohorts} compares them with the control cohort (\cref{sec:S4-2}). Under the evaluation cap $u=\min\{\max(0.75,p_0),3p_0\}$ a trajectory has a violation if some posterior exceeds $u$, a saturation if some posterior equals $u$ while exceeding $p_0$, and new risk if either occurs; the stricter and looser caps $(0.5,2)$ and $(0.9,5)$ are defined analogously. Values with $p_0\in\{0,1\}$ are excluded. \Cref{tab:S-confirm} reports the confirmatory comparisons and \cref{tab:S-paired} the paired differences of CogniGuard against its variants and Reconstruction control on both cohorts.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figsrc/experiment_refresh/cohorts.pdf}
+\caption{All controllers on the main cohort (Main; 1,000 seeds) and on the control cohort without full-result requests (No full result; 500 seeds), each run at two privacy thresholds. (a) Asset guessing probability. (b) Attribute guessing gain over the prior, in percentage points. (c) Information availability. (d) Safe service utility multiplied by 100, under the evaluation cap $C(0.75,3)$. Green marks CogniGuard and does not indicate the best score. Intervals are given in \cref{tab:S-A-asset,tab:S-A-service,tab:S-ANF-asset,tab:S-ANF-service}.}
+\label{fig:S-cohorts}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering
+\caption{EduJoint main cohort: asset recovery and evaluation caps (2,000 units; \%)}
+\label{tab:S-A-asset}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l ccccc}
+\toprule
+\multicolumn{6}{l}{\emph{(a) Asset recovery}}\\
+Method & Guess $\downarrow$ & Guess ratio & Exact rec. $\downarrow$ & $q{\ge}0.75$ $\downarrow$ & $q{\ge}0.9$ $\downarrow$ \\
+\midrule
+No protection & 65.3 {\scriptsize(64.0, 66.5)} & 3.74 {\scriptsize(3.66, 3.82)} & 62.4 {\scriptsize(60.0, 64.7)} & 63.4 {\scriptsize(61.1, 65.7)} & 62.4 {\scriptsize(60.0, 64.7)} \\
+Knowledge only & 47.6 {\scriptsize(46.9, 48.2)} & 2.65 {\scriptsize(2.61, 2.70)} & 0.0 {\scriptsize(0.0, 0.0)} & 14.6 {\scriptsize(13.4, 15.9)} & 10.7 {\scriptsize(9.8, 11.5)} \\
+Privacy only & 57.9 {\scriptsize(56.8, 59.1)} & 3.31 {\scriptsize(3.25, 3.36)} & 21.3 {\scriptsize(19.4, 23.3)} & 43.4 {\scriptsize(41.3, 45.4)} & 21.4 {\scriptsize(19.5, 23.4)} \\
+Independent & 54.4 {\scriptsize(53.5, 55.2)} & 3.12 {\scriptsize(3.07, 3.17)} & 16.3 {\scriptsize(14.8, 17.9)} & 37.6 {\scriptsize(35.8, 39.4)} & 16.5 {\scriptsize(15.0, 18.0)} \\
+Label control & 54.4 {\scriptsize(53.5, 55.2)} & 3.12 {\scriptsize(3.07, 3.17)} & 16.1 {\scriptsize(14.6, 17.7)} & 37.4 {\scriptsize(35.6, 39.2)} & 16.2 {\scriptsize(14.7, 17.7)} \\
+Reconstruction control & 51.6 {\scriptsize(50.9, 52.2)} & 2.95 {\scriptsize(2.90, 2.99)} & 0.0 {\scriptsize(0.0, 0.0)} & 37.3 {\scriptsize(35.8, 38.8)} & 11.5 {\scriptsize(10.6, 12.5)} \\
+\midrule
+Absolute cap & 49.3 {\scriptsize(48.8, 49.9)} & 2.81 {\scriptsize(2.77, 2.85)} & 0.0 {\scriptsize(0.0, 0.0)} & 36.7 {\scriptsize(35.1, 38.2)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Relative cap & 41.2 {\scriptsize(40.7, 41.7)} & 2.18 {\scriptsize(2.16, 2.19)} & 0.0 {\scriptsize(0.0, 0.0)} & 12.6 {\scriptsize(11.4, 13.7)} & 5.9 {\scriptsize(5.0, 6.7)} \\
+Probability control & 40.1 {\scriptsize(39.7, 40.6)} & 2.13 {\scriptsize(2.11, 2.15)} & 0.0 {\scriptsize(0.0, 0.0)} & 12.1 {\scriptsize(10.9, 13.3)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 40.3 {\scriptsize(39.9, 40.8)} & 2.14 {\scriptsize(2.12, 2.15)} & 0.0 {\scriptsize(0.0, 0.0)} & 14.1 {\scriptsize(12.9, 15.4)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{l ccc cc}
+\toprule
+\multicolumn{6}{l}{\emph{(b) Evaluation caps}}\\
+ & \multicolumn{3}{c}{Cap $(0.75,3)$} & \multicolumn{2}{c}{New risk} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & Violation & Saturation & New risk & Cap $(0.5,2)$ & Cap $(0.9,5)$ \\
+\midrule
+No protection & 72.7 {\scriptsize(70.5, 74.8)} & 31.2 {\scriptsize(28.9, 33.5)} & 82.8 {\scriptsize(80.7, 84.8)} & 96.8 {\scriptsize(95.7, 97.8)} & 69.0 {\scriptsize(66.8, 71.2)} \\
+Knowledge only & 48.9 {\scriptsize(46.9, 51.0)} & 27.2 {\scriptsize(25.5, 28.9)} & 69.5 {\scriptsize(67.1, 71.9)} & 95.9 {\scriptsize(94.7, 97.0)} & 28.6 {\scriptsize(27.3, 29.9)} \\
+Privacy only & 68.3 {\scriptsize(66.2, 70.3)} & 66.7 {\scriptsize(64.8, 68.7)} & 86.7 {\scriptsize(85.1, 88.3)} & 95.4 {\scriptsize(94.2, 96.5)} & 51.2 {\scriptsize(49.2, 53.2)} \\
+Independent & 63.5 {\scriptsize(61.4, 65.6)} & 67.0 {\scriptsize(65.0, 68.9)} & 86.0 {\scriptsize(84.3, 87.6)} & 95.4 {\scriptsize(94.2, 96.5)} & 46.1 {\scriptsize(44.3, 47.9)} \\
+Label control & 64.0 {\scriptsize(61.9, 66.1)} & 67.3 {\scriptsize(65.3, 69.2)} & 86.3 {\scriptsize(84.7, 87.9)} & 95.4 {\scriptsize(94.2, 96.5)} & 46.1 {\scriptsize(44.3, 47.9)} \\
+Reconstruction control & 61.5 {\scriptsize(59.7, 63.3)} & 56.1 {\scriptsize(54.3, 58.0)} & 85.2 {\scriptsize(83.5, 86.9)} & 94.8 {\scriptsize(93.5, 96.0)} & 39.8 {\scriptsize(38.3, 41.4)} \\
+\midrule
+Absolute cap & 54.8 {\scriptsize(52.8, 56.8)} & 73.1 {\scriptsize(71.3, 74.9)} & 84.6 {\scriptsize(82.8, 86.2)} & 94.8 {\scriptsize(93.5, 96.0)} & 32.5 {\scriptsize(30.6, 34.4)} \\
+Relative cap & 5.9 {\scriptsize(5.1, 6.8)} & 75.8 {\scriptsize(74.0, 77.6)} & 80.6 {\scriptsize(78.8, 82.4)} & 93.7 {\scriptsize(92.3, 95.0)} & 5.9 {\scriptsize(5.0, 6.7)} \\
+Probability control & 0.0 {\scriptsize(0.0, 0.0)} & 80.5 {\scriptsize(78.7, 82.3)} & 80.5 {\scriptsize(78.7, 82.3)} & 93.5 {\scriptsize(92.1, 94.8)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 0.0 {\scriptsize(0.0, 0.0)} & 80.7 {\scriptsize(78.9, 82.5)} & 80.7 {\scriptsize(78.9, 82.5)} & 93.7 {\scriptsize(92.3, 95.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Guess: adversary's optimal asset-guessing probability at the end of the interaction (worst coalition view, assets weighted equally); its mean prior value is about 20.5 in both cohorts and the same for all methods, and the guess gain used in later tables is guess minus prior; guess ratio: mean over units of guess divided by its prior (a ratio, not a percentage). Exact rec.: exact asset reconstruction; $q{\ge}0.75$ and $q{\ge}0.9$: a posterior of at least 0.75 or 0.9 for a value whose prior is below that level. Caps as defined in \cref{sec:S4-1}; cap $(0.75,3)$ coincides with CogniGuard's own parameters, so its zero violation holds by construction. Rows below the rule are variants of CogniGuard.}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{EduJoint main cohort: privacy, service and cost (2,000 units; availability and safe service on 1,990 units with task coverage; \%)}
+\label{tab:S-A-service}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l cccccc}
+\toprule
+Method & Attr.\ gain $\downarrow$ & Availability $\uparrow$ & Proxy utility $\uparrow$ & Refusal & SSU-risk $\uparrow$ & CPU (s) \\
+\midrule
+No protection & 2.2 {\scriptsize(1.9, 2.5)} & 99.8 {\scriptsize(99.8, 99.9)} & 100.0 {\scriptsize(100.0, 100.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 10.9 {\scriptsize(9.5, 12.4)} & 0.13 \\
+Knowledge only & 2.7 {\scriptsize(2.4, 3.0)} & 95.1 {\scriptsize(94.7, 95.6)} & 94.8 {\scriptsize(94.2, 95.4)} & 2.8 {\scriptsize(2.4, 3.2)} & 13.5 {\scriptsize(11.9, 15.1)} & 0.24 \\
+Privacy only & 0.1 {\scriptsize(0.1, 0.2)} & 94.5 {\scriptsize(94.2, 94.9)} & 84.2 {\scriptsize(83.4, 85.0)} & 13.3 {\scriptsize(12.6, 14.0)} & 13.1 {\scriptsize(11.5, 14.7)} & 0.07 \\
+Independent & 0.1 {\scriptsize(0.1, 0.2)} & 93.0 {\scriptsize(92.5, 93.4)} & 82.1 {\scriptsize(81.4, 82.8)} & 13.4 {\scriptsize(12.7, 14.1)} & 13.8 {\scriptsize(12.2, 15.4)} & 0.82 \\
+Label control & 0.2 {\scriptsize(0.1, 0.2)} & 93.0 {\scriptsize(92.6, 93.4)} & 82.3 {\scriptsize(81.5, 83.0)} & 13.5 {\scriptsize(12.8, 14.2)} & 13.4 {\scriptsize(11.9, 15.1)} & 0.06 \\
+Reconstruction control & 0.3 {\scriptsize(0.2, 0.4)} & 92.6 {\scriptsize(92.1, 93.0)} & 79.8 {\scriptsize(79.0, 80.6)} & 16.0 {\scriptsize(15.2, 16.7)} & 14.4 {\scriptsize(12.8, 16.1)} & 0.41 \\
+\midrule
+Absolute cap & 0.7 {\scriptsize(0.6, 0.8)} & 91.6 {\scriptsize(91.1, 92.1)} & 79.0 {\scriptsize(78.2, 79.9)} & 16.6 {\scriptsize(15.8, 17.4)} & 14.9 {\scriptsize(13.3, 16.6)} & 1.31 \\
+Relative cap & 0.3 {\scriptsize(0.2, 0.4)} & 88.5 {\scriptsize(87.9, 89.2)} & 73.0 {\scriptsize(72.0, 74.0)} & 22.4 {\scriptsize(21.3, 23.4)} & 18.1 {\scriptsize(16.4, 19.8)} & 2.05 \\
+Probability control & 1.1 {\scriptsize(0.9, 1.2)} & 87.9 {\scriptsize(87.2, 88.5)} & 72.7 {\scriptsize(71.7, 73.8)} & 22.4 {\scriptsize(21.4, 23.4)} & 18.1 {\scriptsize(16.5, 19.9)} & 0.89 \\
+CogniGuard & 1.1 {\scriptsize(0.9, 1.2)} & 88.0 {\scriptsize(87.3, 88.6)} & 72.8 {\scriptsize(71.8, 73.8)} & 22.4 {\scriptsize(21.4, 23.4)} & 18.0 {\scriptsize(16.4, 19.7)} & 2.06 \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: The privacy violation rate is 55.4 (53.5, 57.3) for No protection and 64.8 (63.2, 66.3) for Knowledge only, and 0 for every other controller. Attr.\ gain: attribute guessing probability minus its prior value; Availability: information availability; Proxy utility: proxy utility (release 1, useful degradation $\beta$, refusal 0); SSU-risk: safe service utility \meq{eq:ssu} with new risk under cap $(0.75,3)$ as the asset risk event; CPU: mean seconds per unit. Other variants of safe service utility are in \cref{tab:S-ssu}. Rows below the rule are variants of CogniGuard.}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Confirmatory comparisons on the main cohort (CogniGuard minus comparator; percentage points)}
+\label{tab:S-confirm}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l L{4.1cm} c r c c c c}
+\toprule
+ & Comparison & Direction & Units & Difference (95\% CI) & \begin{tabular}[b]{@{}c@{}}One-sided\\$p$\end{tabular} & \begin{tabular}[b]{@{}c@{}}Holm\\threshold\end{tabular} & Rejected \\
+\midrule
+H1 & Asset guessing probability vs.\ Reconstruction control & $<0$ & 2{,}000 & $-$11.2 ($-$11.7, $-$10.8) & $<10^{-4}$ & 0.0167 & yes \\
+H2 & SSU-risk (task) vs.\ Independent & $>0$ & 1{,}990 & $+$4.2 (3.1, 5.4) & $<10^{-4}$ & 0.0250 & yes \\
+H3 & SSU-risk (task) vs.\ Reconstruction control & $>0$ & 1{,}990 & $+$3.6 (2.7, 4.6) & $<10^{-4}$ & 0.0500 & yes \\
+H4$^{d}$ & New risk, cap $(0.75,3)$, vs.\ Reconstruction control & $<0$ & 2{,}000 & $-$4.5 ($-$5.6, $-$3.5) & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Seed-clustered paired bootstrap with 10,000 resamples (generator seed 20261218); the one-sided $p$ value is the share of resamples on the wrong side of zero ($<10^{-4}$: none of 10,000). Holm family $\{$H1, H2, H3$\}$, one-sided $\alpha=0.05$. H2 and H3 use the 1,990 units with task coverage. $^{d}$~Secondary and descriptive; not tested. On the control cohort, which is descriptive, the difference in SSU-risk against Independent is $+7.6$ ($5.1$ to $10.2$); the others are in \cref{tab:S-paired}.}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Paired differences of CogniGuard against its variants and Reconstruction control on both cohorts (CogniGuard minus comparator; percentage points, 95\% intervals below each value)}
+\label{tab:S-paired}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l cccccccc}
+\toprule
+Comparator & Guess & Attr.\ guess & Saturation & New risk & Availability & Refusal & SSU-risk & CPU \\
+\midrule
+\multicolumn{9}{l}{\emph{(a) Main cohort (2,000 units; 1,990 for Availability and SSU-risk)}}\\
+Reconstruction control & $-$11.2 & $+$0.8 & $+$24.6 & $-$4.5 & $-$4.6 & $+$6.4 & $+$3.6 & 5.0$\times$ \\
+ & {\scriptsize($-$11.7, $-$10.8)} & {\scriptsize(0.7, 0.9)} & {\scriptsize(22.8, 26.3)} & {\scriptsize($-$5.6, $-$3.5)} & {\scriptsize($-$4.9, $-$4.2)} & {\scriptsize(6.0, 6.9)} & {\scriptsize(2.7, 4.6)} &  \\[1pt]
+Absolute cap & $-$9.0 & $+$0.4 & $+$7.6 & $-$3.9 & $-$3.6 & $+$5.9 & $+$3.1 & 1.6$\times$ \\
+ & {\scriptsize($-$9.4, $-$8.6)} & {\scriptsize(0.3, 0.4)} & {\scriptsize(6.3, 8.9)} & {\scriptsize($-$4.9, $-$2.8)} & {\scriptsize($-$4.0, $-$3.3)} & {\scriptsize(5.4, 6.3)} & {\scriptsize(2.2, 4.0)} &  \\[1pt]
+Relative cap & $-$0.9 & $+$0.8 & $+$4.9 & $+$0.1 & $-$0.5 & 0.0 & $-$0.1 & 1.0$\times$ \\
+ & {\scriptsize($-$1.0, $-$0.7)} & {\scriptsize(0.7, 0.9)} & {\scriptsize(4.1, 5.6)} & {\scriptsize($-$0.1, 0.3)} & {\scriptsize($-$0.6, $-$0.4)} & {\scriptsize(0.0, 0.1)} & {\scriptsize($-$0.2, 0.0)} &  \\[1pt]
+Probability control & $+$0.2 & 0.0 & $+$0.2 & $+$0.2 & $+$0.1 & 0.0 & $-$0.1 & 2.3$\times$ \\
+ & {\scriptsize(0.1, 0.3)} & {\scriptsize(0.0, 0.0)} & {\scriptsize($-$0.3, 0.7)} & {\scriptsize($-$0.3, 0.7)} & {\scriptsize(0.0, 0.2)} & {\scriptsize($-$0.1, 0.1)} & {\scriptsize($-$0.6, 0.3)} &  \\[1pt]
+\midrule
+\multicolumn{9}{l}{\emph{(b) Control cohort (1,000 units; 994 for Availability and SSU-risk)}}\\
+Reconstruction control & $-$8.0 & $+$0.1 & $+$13.7 & $-$3.3 & $-$2.5 & $+$4.4 & $+$2.9 & 4.8$\times$ \\
+ & {\scriptsize($-$8.7, $-$7.3)} & {\scriptsize(0.0, 0.2)} & {\scriptsize(11.7, 15.7)} & {\scriptsize($-$4.8, $-$1.8)} & {\scriptsize($-$2.9, $-$2.1)} & {\scriptsize(3.9, 5.0)} & {\scriptsize(1.5, 4.2)} &  \\[1pt]
+Absolute cap & $-$6.0 & 0.0 & $+$6.1 & $-$3.3 & $-$2.2 & $+$3.8 & $+$2.8 & 1.6$\times$ \\
+ & {\scriptsize($-$6.6, $-$5.4)} & {\scriptsize(0.0, 0.1)} & {\scriptsize(4.4, 7.9)} & {\scriptsize($-$4.7, $-$1.9)} & {\scriptsize($-$2.6, $-$1.8)} & {\scriptsize(3.3, 4.3)} & {\scriptsize(1.5, 4.1)} &  \\[1pt]
+Relative cap & $-$0.3 & $+$0.1 & $+$1.4 & $+$0.2 & 0.0 & $+$0.1 & $-$0.2 & 1.0$\times$ \\
+ & {\scriptsize($-$0.5, $-$0.1)} & {\scriptsize(0.1, 0.2)} & {\scriptsize(0.7, 2.1)} & {\scriptsize($-$0.2, 0.5)} & {\scriptsize(0.0, 0.0)} & {\scriptsize(0.0, 0.1)} & {\scriptsize($-$0.5, 0.2)} &  \\[1pt]
+Probability control & $+$0.1 & 0.0 & $-$0.2 & $-$0.2 & 0.0 & $-$0.1 & $+$0.2 & 2.4$\times$ \\
+ & {\scriptsize(0.0, 0.2)} & {\scriptsize(0.0, 0.0)} & {\scriptsize($-$0.7, 0.4)} & {\scriptsize($-$0.7, 0.4)} & {\scriptsize(0.0, 0.1)} & {\scriptsize($-$0.2, 0.1)} & {\scriptsize($-$0.3, 0.7)} &  \\[1pt]
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Seed-clustered paired bootstrap with 10,000 resamples. Attr.\ guess: attribute guessing probability; saturation and new risk under cap $(0.75,3)$. CPU: ratio of the mean CPU time per unit of CogniGuard to that of the comparator.}
+\end{table}
+
+\subsection{EduJoint control cohort}\label{sec:S4-2}
+
+The control cohort (500 seeds, 1,000 units) draws request sequences that contain no complete result feedback; its results are descriptive and never pooled with the main cohort (\cref{tab:S-ANF-asset,tab:S-ANF-service}). Absolute levels differ, but the order of the controllers in guessing probability is the same.
+
+\begin{table}[!tbp]
+\centering
+\caption{EduJoint control cohort: asset recovery and evaluation caps (1,000 units; \%)}
+\label{tab:S-ANF-asset}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l ccccc}
+\toprule
+\multicolumn{6}{l}{\emph{(a) Asset recovery}}\\
+Method & Guess $\downarrow$ & Guess ratio & Exact rec. $\downarrow$ & $q{\ge}0.75$ $\downarrow$ & $q{\ge}0.9$ $\downarrow$ \\
+\midrule
+No protection & 52.7 {\scriptsize(50.7, 54.7)} & 2.95 {\scriptsize(2.83, 3.07)} & 39.9 {\scriptsize(35.8, 44.1)} & 41.1 {\scriptsize(37.0, 45.3)} & 39.9 {\scriptsize(35.8, 44.1)} \\
+Knowledge only & 41.0 {\scriptsize(39.9, 42.0)} & 2.27 {\scriptsize(2.20, 2.35)} & 0.0 {\scriptsize(0.0, 0.0)} & 11.3 {\scriptsize(9.6, 13.2)} & 6.3 {\scriptsize(5.3, 7.4)} \\
+Privacy only & 49.3 {\scriptsize(47.6, 50.9)} & 2.78 {\scriptsize(2.69, 2.87)} & 14.6 {\scriptsize(12.3, 17.0)} & 34.4 {\scriptsize(31.5, 37.4)} & 14.7 {\scriptsize(12.4, 17.1)} \\
+Independent & 46.7 {\scriptsize(45.4, 47.9)} & 2.62 {\scriptsize(2.54, 2.70)} & 12.3 {\scriptsize(10.2, 14.6)} & 31.0 {\scriptsize(28.2, 33.8)} & 12.5 {\scriptsize(10.3, 14.7)} \\
+Label control & 46.7 {\scriptsize(45.4, 48.0)} & 2.63 {\scriptsize(2.55, 2.71)} & 12.2 {\scriptsize(10.1, 14.5)} & 30.4 {\scriptsize(27.7, 33.1)} & 12.3 {\scriptsize(10.2, 14.6)} \\
+Reconstruction control & 43.6 {\scriptsize(42.5, 44.7)} & 2.48 {\scriptsize(2.39, 2.56)} & 0.0 {\scriptsize(0.0, 0.0)} & 28.0 {\scriptsize(25.7, 30.4)} & 6.8 {\scriptsize(5.7, 8.0)} \\
+\midrule
+Absolute cap & 41.6 {\scriptsize(40.6, 42.6)} & 2.36 {\scriptsize(2.28, 2.43)} & 0.0 {\scriptsize(0.0, 0.0)} & 24.6 {\scriptsize(22.4, 26.7)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Relative cap & 35.9 {\scriptsize(35.2, 36.7)} & 1.91 {\scriptsize(1.87, 1.95)} & 0.0 {\scriptsize(0.0, 0.0)} & 7.4 {\scriptsize(6.0, 8.8)} & 2.3 {\scriptsize(1.5, 3.2)} \\
+Probability control & 35.5 {\scriptsize(34.9, 36.2)} & 1.89 {\scriptsize(1.85, 1.93)} & 0.0 {\scriptsize(0.0, 0.0)} & 7.2 {\scriptsize(5.7, 8.7)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 35.6 {\scriptsize(35.0, 36.3)} & 1.90 {\scriptsize(1.86, 1.94)} & 0.0 {\scriptsize(0.0, 0.0)} & 7.5 {\scriptsize(6.1, 9.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{l ccc cc}
+\toprule
+\multicolumn{6}{l}{\emph{(b) Evaluation caps}}\\
+ & \multicolumn{3}{c}{Cap $(0.75,3)$} & \multicolumn{2}{c}{New risk} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & Violation & Saturation & New risk & Cap $(0.5,2)$ & Cap $(0.9,5)$ \\
+\midrule
+No protection & 51.6 {\scriptsize(47.8, 55.5)} & 16.3 {\scriptsize(14.0, 18.7)} & 60.6 {\scriptsize(56.6, 64.4)} & 83.5 {\scriptsize(80.3, 86.6)} & 47.2 {\scriptsize(43.4, 51.1)} \\
+Knowledge only & 33.7 {\scriptsize(30.8, 36.7)} & 15.5 {\scriptsize(13.4, 17.6)} & 45.0 {\scriptsize(41.6, 48.5)} & 77.8 {\scriptsize(74.3, 81.3)} & 18.7 {\scriptsize(16.9, 20.6)} \\
+Privacy only & 51.2 {\scriptsize(47.9, 54.4)} & 48.0 {\scriptsize(44.8, 51.1)} & 68.7 {\scriptsize(65.5, 71.9)} & 80.5 {\scriptsize(77.2, 83.6)} & 34.9 {\scriptsize(32.1, 37.7)} \\
+Independent & 49.0 {\scriptsize(45.8, 52.2)} & 51.5 {\scriptsize(48.4, 54.6)} & 66.2 {\scriptsize(62.9, 69.5)} & 80.4 {\scriptsize(77.1, 83.5)} & 32.4 {\scriptsize(29.8, 35.2)} \\
+Label control & 49.5 {\scriptsize(46.3, 52.7)} & 52.3 {\scriptsize(49.1, 55.3)} & 67.3 {\scriptsize(64.0, 70.5)} & 80.4 {\scriptsize(77.1, 83.6)} & 32.6 {\scriptsize(29.9, 35.3)} \\
+Reconstruction control & 41.9 {\scriptsize(39.0, 45.0)} & 44.4 {\scriptsize(41.4, 47.5)} & 61.4 {\scriptsize(58.0, 64.9)} & 74.8 {\scriptsize(71.2, 78.3)} & 26.8 {\scriptsize(24.5, 29.2)} \\
+\midrule
+Absolute cap & 39.2 {\scriptsize(36.1, 42.4)} & 52.0 {\scriptsize(48.9, 55.1)} & 61.5 {\scriptsize(58.1, 64.8)} & 74.5 {\scriptsize(71.0, 78.1)} & 22.0 {\scriptsize(19.6, 24.5)} \\
+Relative cap & 2.4 {\scriptsize(1.5, 3.4)} & 56.7 {\scriptsize(53.4, 60.1)} & 58.0 {\scriptsize(54.7, 61.3)} & 74.0 {\scriptsize(70.4, 77.5)} & 2.3 {\scriptsize(1.5, 3.2)} \\
+Probability control & 0.0 {\scriptsize(0.0, 0.0)} & 58.3 {\scriptsize(55.0, 61.6)} & 58.3 {\scriptsize(55.0, 61.6)} & 74.1 {\scriptsize(70.5, 77.6)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 0.0 {\scriptsize(0.0, 0.0)} & 58.1 {\scriptsize(54.9, 61.5)} & 58.1 {\scriptsize(54.9, 61.5)} & 74.0 {\scriptsize(70.4, 77.5)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Definitions as in \cref{tab:S-A-asset}. Rows below the rule are variants of CogniGuard.}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{EduJoint control cohort: privacy, service and cost (1,000 units; availability and safe service on 994 units with task coverage; \%)}
+\label{tab:S-ANF-service}
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l cccccc}
+\toprule
+Method & Attr.\ gain $\downarrow$ & Availability $\uparrow$ & Proxy utility $\uparrow$ & Refusal & SSU-risk $\uparrow$ & CPU (s) \\
+\midrule
+No protection & 2.5 {\scriptsize(2.0, 2.9)} & 100.0 {\scriptsize(100.0, 100.0)} & 100.0 {\scriptsize(100.0, 100.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 25.2 {\scriptsize(22.0, 28.4)} & 0.13 \\
+Knowledge only & 2.7 {\scriptsize(2.3, 3.2)} & 99.8 {\scriptsize(99.7, 99.9)} & 96.0 {\scriptsize(95.2, 96.7)} & 3.2 {\scriptsize(2.5, 4.0)} & 32.9 {\scriptsize(29.6, 36.3)} & 0.21 \\
+Privacy only & 0.3 {\scriptsize(0.2, 0.4)} & 97.6 {\scriptsize(97.2, 97.9)} & 86.4 {\scriptsize(85.3, 87.5)} & 10.9 {\scriptsize(9.9, 11.9)} & 31.0 {\scriptsize(27.8, 34.3)} & 0.06 \\
+Independent & 0.3 {\scriptsize(0.2, 0.4)} & 97.6 {\scriptsize(97.2, 97.9)} & 85.0 {\scriptsize(83.9, 86.1)} & 11.1 {\scriptsize(10.1, 12.1)} & 33.6 {\scriptsize(30.3, 37.0)} & 0.67 \\
+Label control & 0.3 {\scriptsize(0.2, 0.4)} & 97.6 {\scriptsize(97.2, 97.9)} & 85.2 {\scriptsize(84.1, 86.2)} & 11.1 {\scriptsize(10.1, 12.1)} & 32.5 {\scriptsize(29.3, 35.9)} & 0.05 \\
+Reconstruction control & 0.3 {\scriptsize(0.2, 0.4)} & 97.3 {\scriptsize(96.8, 97.7)} & 83.5 {\scriptsize(82.3, 84.6)} & 13.8 {\scriptsize(12.7, 14.9)} & 38.3 {\scriptsize(34.9, 41.9)} & 0.35 \\
+\midrule
+Absolute cap & 0.4 {\scriptsize(0.2, 0.5)} & 97.0 {\scriptsize(96.6, 97.5)} & 82.9 {\scriptsize(81.7, 84.1)} & 14.4 {\scriptsize(13.3, 15.6)} & 38.4 {\scriptsize(35.1, 41.9)} & 1.06 \\
+Relative cap & 0.3 {\scriptsize(0.2, 0.4)} & 94.8 {\scriptsize(94.1, 95.5)} & 78.8 {\scriptsize(77.3, 80.3)} & 18.1 {\scriptsize(16.7, 19.5)} & 41.4 {\scriptsize(38.0, 44.8)} & 1.66 \\
+Probability control & 0.4 {\scriptsize(0.2, 0.5)} & 94.8 {\scriptsize(94.0, 95.5)} & 78.7 {\scriptsize(77.2, 80.1)} & 18.3 {\scriptsize(16.8, 19.7)} & 41.0 {\scriptsize(37.7, 44.4)} & 0.69 \\
+CogniGuard & 0.4 {\scriptsize(0.3, 0.5)} & 94.8 {\scriptsize(94.1, 95.5)} & 78.8 {\scriptsize(77.3, 80.2)} & 18.2 {\scriptsize(16.8, 19.6)} & 41.2 {\scriptsize(37.9, 44.6)} & 1.67 \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: The privacy violation rate is 54.7 (51.9, 57.5) for No protection and 55.9 (53.0, 58.7) for Knowledge only, and 0 for every other controller. Definitions as in \cref{tab:S-A-service}. Rows below the rule are variants of CogniGuard.}
+\end{table}
+
+\subsection{Safe-service variants, evaluation caps, privacy thresholds and instance size}\label{sec:S4-3}
+
+\emph{Safe-service variants.} \Cref{tab:S-ssu} reports safe service utility \meq{eq:ssu} under five definitions of the asset risk event: exact reconstruction (SSU-exact), new risk under cap $(0.75,3)$ (SSU-risk, the registered primary variant), a strict violation of that cap (SSU-viol), recovery at $0.9$ (SSU-abs0.9) and new risk under the stricter cap $(0.5,2)$ (SSU-strict). SSU-risk is low for every controller because most trajectories either violate the cap or reach it. Replacing information availability by proxy utility leaves the comparison similar: on the main cohort SSU-risk is then 16.0\% for CogniGuard, 13.5\% for Reconstruction control and 12.7\% for Independent.
+
+\begin{table}[!tbp]
+\centering
+\caption{Safe service utility under alternative risk events (\%)}
+\label{tab:S-ssu}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l ccccc}
+\toprule
+Method & SSU-exact & SSU-risk & SSU-viol & SSU-abs0.9 & SSU-strict \\
+\midrule
+\multicolumn{6}{l}{\emph{(a) Main cohort (1,990 units with task coverage)}}\\
+No protection & 19.8 {\scriptsize(18.3, 21.5)} & 10.9 {\scriptsize(9.5, 12.4)} & 15.3 {\scriptsize(13.7, 17.0)} & 19.8 {\scriptsize(18.3, 21.5)} & 3.0 {\scriptsize(2.0, 4.1)} \\
+Knowledge only & 33.9 {\scriptsize(32.4, 35.3)} & 13.5 {\scriptsize(11.9, 15.1)} & 20.4 {\scriptsize(18.8, 22.0)} & 31.5 {\scriptsize(30.2, 32.9)} & 3.7 {\scriptsize(2.6, 4.9)} \\
+Privacy only & 73.8 {\scriptsize(71.9, 75.7)} & 13.1 {\scriptsize(11.5, 14.7)} & 30.9 {\scriptsize(28.9, 33.0)} & 73.7 {\scriptsize(71.8, 75.6)} & 4.5 {\scriptsize(3.4, 5.7)} \\
+Independent & 78.0 {\scriptsize(76.4, 79.4)} & 13.8 {\scriptsize(12.2, 15.4)} & 34.9 {\scriptsize(32.8, 36.9)} & 77.9 {\scriptsize(76.3, 79.3)} & 4.5 {\scriptsize(3.5, 5.7)} \\
+Label control & 78.2 {\scriptsize(76.7, 79.7)} & 13.4 {\scriptsize(11.9, 15.1)} & 34.5 {\scriptsize(32.4, 36.5)} & 78.1 {\scriptsize(76.6, 79.6)} & 4.5 {\scriptsize(3.4, 5.7)} \\
+Reconstruction control & 92.6 {\scriptsize(92.1, 93.0)} & 14.4 {\scriptsize(12.8, 16.1)} & 36.8 {\scriptsize(35.0, 38.6)} & 82.3 {\scriptsize(81.2, 83.3)} & 5.1 {\scriptsize(3.9, 6.4)} \\
+\midrule
+Absolute cap & 91.6 {\scriptsize(91.1, 92.1)} & 14.9 {\scriptsize(13.3, 16.6)} & 42.2 {\scriptsize(40.3, 44.2)} & 91.6 {\scriptsize(91.1, 92.1)} & 5.1 {\scriptsize(3.9, 6.4)} \\
+Relative cap & 88.5 {\scriptsize(87.9, 89.2)} & 18.1 {\scriptsize(16.4, 19.8)} & 83.3 {\scriptsize(82.3, 84.3)} & 83.4 {\scriptsize(82.4, 84.3)} & 6.0 {\scriptsize(4.8, 7.4)} \\
+Probability control & 87.9 {\scriptsize(87.2, 88.5)} & 18.1 {\scriptsize(16.5, 19.9)} & 87.9 {\scriptsize(87.2, 88.5)} & 87.9 {\scriptsize(87.2, 88.5)} & 6.2 {\scriptsize(5.0, 7.5)} \\
+CogniGuard & 88.0 {\scriptsize(87.3, 88.6)} & 18.0 {\scriptsize(16.4, 19.7)} & 88.0 {\scriptsize(87.3, 88.6)} & 88.0 {\scriptsize(87.3, 88.6)} & 6.0 {\scriptsize(4.8, 7.4)} \\
+\midrule
+\multicolumn{6}{l}{\emph{(b) Control cohort (994 units with task coverage)}}\\
+No protection & 30.7 {\scriptsize(27.7, 33.9)} & 25.2 {\scriptsize(22.0, 28.4)} & 27.4 {\scriptsize(24.2, 30.6)} & 30.7 {\scriptsize(27.7, 33.9)} & 15.4 {\scriptsize(12.4, 18.5)} \\
+Knowledge only & 44.2 {\scriptsize(41.3, 47.0)} & 32.9 {\scriptsize(29.6, 36.3)} & 36.1 {\scriptsize(32.8, 39.4)} & 43.4 {\scriptsize(40.5, 46.2)} & 21.0 {\scriptsize(17.6, 24.5)} \\
+Privacy only & 83.3 {\scriptsize(80.9, 85.6)} & 31.0 {\scriptsize(27.8, 34.3)} & 48.6 {\scriptsize(45.3, 51.9)} & 83.2 {\scriptsize(80.8, 85.5)} & 19.5 {\scriptsize(16.3, 22.8)} \\
+Independent & 85.5 {\scriptsize(83.3, 87.6)} & 33.6 {\scriptsize(30.3, 37.0)} & 50.8 {\scriptsize(47.5, 54.1)} & 85.4 {\scriptsize(83.1, 87.5)} & 19.6 {\scriptsize(16.4, 22.9)} \\
+Label control & 85.7 {\scriptsize(83.4, 87.8)} & 32.5 {\scriptsize(29.3, 35.9)} & 50.3 {\scriptsize(47.0, 53.6)} & 85.6 {\scriptsize(83.3, 87.7)} & 19.5 {\scriptsize(16.4, 22.9)} \\
+Reconstruction control & 97.3 {\scriptsize(96.8, 97.7)} & 38.3 {\scriptsize(34.9, 41.9)} & 57.7 {\scriptsize(54.7, 60.8)} & 90.9 {\scriptsize(89.6, 92.1)} & 25.1 {\scriptsize(21.6, 28.7)} \\
+\midrule
+Absolute cap & 97.0 {\scriptsize(96.6, 97.5)} & 38.4 {\scriptsize(35.1, 41.9)} & 60.4 {\scriptsize(57.2, 63.6)} & 97.0 {\scriptsize(96.6, 97.5)} & 25.4 {\scriptsize(22.0, 29.1)} \\
+Relative cap & 94.8 {\scriptsize(94.1, 95.5)} & 41.4 {\scriptsize(38.0, 44.8)} & 92.4 {\scriptsize(91.2, 93.4)} & 92.5 {\scriptsize(91.4, 93.5)} & 25.9 {\scriptsize(22.4, 29.6)} \\
+Probability control & 94.8 {\scriptsize(94.0, 95.5)} & 41.0 {\scriptsize(37.7, 44.4)} & 94.8 {\scriptsize(94.0, 95.5)} & 94.8 {\scriptsize(94.0, 95.5)} & 25.8 {\scriptsize(22.3, 29.5)} \\
+CogniGuard & 94.8 {\scriptsize(94.1, 95.5)} & 41.2 {\scriptsize(37.9, 44.6)} & 94.8 {\scriptsize(94.1, 95.5)} & 94.8 {\scriptsize(94.1, 95.5)} & 25.9 {\scriptsize(22.4, 29.6)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Every variant zeroes the utility of trajectories with a privacy violation. Seed-clustered bootstrap with 10,000 resamples.}
+\end{table}
+
+\emph{Evaluation caps.} The protection of CogniGuard is specific to the cap it enforces (\cref{tab:S-capsens}). Under the looser cap $(0.9,5)$ it has neither violation nor saturation, and no posterior reaches $0.99$. Under the stricter cap $(0.5,2)$, 92.8\% of its main-cohort trajectory mass violates the cap, close to the 94.1\% of Reconstruction control.
+
+\begin{table}[!tbp]
+\centering
+\caption{Stricter and looser evaluation caps, and recovery at $0.99$ (\%)}
+\label{tab:S-capsens}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l cc cc c}
+\toprule
+ & \multicolumn{2}{c}{Cap $(0.5,2)$} & \multicolumn{2}{c}{Cap $(0.9,5)$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Violation & Saturation & Violation & Saturation & $q\ge0.99$ \\
+\midrule
+\multicolumn{6}{l}{\emph{(a) Main cohort (2,000 units)}}\\
+No protection & 86.0 {\scriptsize(84.1, 87.9)} & 77.1 {\scriptsize(75.1, 78.9)} & 69.0 {\scriptsize(66.8, 71.2)} & 0.0 {\scriptsize(0.0, 0.0)} & 62.4 {\scriptsize(60.0, 64.6)} \\
+Knowledge only & 78.9 {\scriptsize(76.5, 81.0)} & 69.6 {\scriptsize(67.1, 71.9)} & 28.6 {\scriptsize(27.2, 29.9)} & 0.0 {\scriptsize(0.0, 0.0)} & 10.7 {\scriptsize(9.8, 11.5)} \\
+Privacy only & 94.8 {\scriptsize(93.5, 95.9)} & 49.4 {\scriptsize(47.4, 51.4)} & 51.0 {\scriptsize(49.0, 52.9)} & 3.1 {\scriptsize(2.7, 3.6)} & 21.3 {\scriptsize(19.4, 23.3)} \\
+Independent & 94.3 {\scriptsize(92.9, 95.4)} & 48.5 {\scriptsize(46.6, 50.4)} & 45.9 {\scriptsize(44.1, 47.6)} & 2.9 {\scriptsize(2.5, 3.3)} & 16.3 {\scriptsize(14.8, 17.8)} \\
+Label control & 94.6 {\scriptsize(93.3, 95.8)} & 47.9 {\scriptsize(46.0, 49.7)} & 45.9 {\scriptsize(44.1, 47.6)} & 2.9 {\scriptsize(2.4, 3.3)} & 16.1 {\scriptsize(14.5, 17.6)} \\
+Reconstruction control & 94.1 {\scriptsize(92.8, 95.4)} & 36.1 {\scriptsize(34.4, 37.8)} & 39.6 {\scriptsize(38.1, 41.1)} & 2.2 {\scriptsize(1.9, 2.6)} & 11.3 {\scriptsize(10.3, 12.2)} \\
+\midrule
+Absolute cap & 94.1 {\scriptsize(92.8, 95.3)} & 38.0 {\scriptsize(36.1, 39.9)} & 31.4 {\scriptsize(29.6, 33.1)} & 3.2 {\scriptsize(2.8, 3.7)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Relative cap & 92.8 {\scriptsize(91.4, 94.1)} & 45.1 {\scriptsize(43.2, 47.1)} & 5.9 {\scriptsize(5.0, 6.7)} & 0.0 {\scriptsize(0.0, 0.0)} & 5.9 {\scriptsize(5.0, 6.7)} \\
+Probability control & 92.7 {\scriptsize(91.3, 94.1)} & 43.8 {\scriptsize(41.9, 45.9)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 92.8 {\scriptsize(91.5, 94.2)} & 43.8 {\scriptsize(41.9, 45.8)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\midrule
+\multicolumn{6}{l}{\emph{(b) Control cohort (1,000 units)}}\\
+No protection & 66.5 {\scriptsize(62.6, 70.3)} & 59.4 {\scriptsize(55.4, 63.2)} & 47.2 {\scriptsize(43.4, 51.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 39.9 {\scriptsize(35.8, 43.9)} \\
+Knowledge only & 58.8 {\scriptsize(54.9, 62.7)} & 52.8 {\scriptsize(48.9, 56.7)} & 18.7 {\scriptsize(16.9, 20.7)} & 0.0 {\scriptsize(0.0, 0.0)} & 6.3 {\scriptsize(5.3, 7.4)} \\
+Privacy only & 78.8 {\scriptsize(75.5, 81.9)} & 31.5 {\scriptsize(28.9, 34.1)} & 34.7 {\scriptsize(32.0, 37.6)} & 1.5 {\scriptsize(1.1, 2.0)} & 14.6 {\scriptsize(12.2, 16.9)} \\
+Independent & 76.7 {\scriptsize(73.2, 79.8)} & 33.9 {\scriptsize(31.2, 36.7)} & 32.3 {\scriptsize(29.6, 35.1)} & 1.3 {\scriptsize(0.9, 1.8)} & 12.3 {\scriptsize(10.1, 14.6)} \\
+Label control & 78.0 {\scriptsize(74.6, 81.1)} & 32.2 {\scriptsize(29.6, 34.9)} & 32.4 {\scriptsize(29.7, 35.2)} & 1.3 {\scriptsize(0.9, 1.7)} & 12.2 {\scriptsize(10.0, 14.4)} \\
+Reconstruction control & 73.8 {\scriptsize(70.2, 77.2)} & 25.7 {\scriptsize(23.3, 28.1)} & 26.6 {\scriptsize(24.5, 29.0)} & 0.9 {\scriptsize(0.6, 1.2)} & 6.5 {\scriptsize(5.4, 7.6)} \\
+\midrule
+Absolute cap & 73.5 {\scriptsize(70.0, 76.9)} & 27.0 {\scriptsize(24.4, 29.7)} & 21.5 {\scriptsize(19.3, 23.9)} & 1.5 {\scriptsize(1.1, 1.9)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Relative cap & 71.4 {\scriptsize(67.8, 74.8)} & 33.1 {\scriptsize(30.2, 35.9)} & 2.3 {\scriptsize(1.5, 3.2)} & 0.0 {\scriptsize(0.0, 0.0)} & 2.3 {\scriptsize(1.5, 3.2)} \\
+Probability control & 71.7 {\scriptsize(68.1, 75.2)} & 32.1 {\scriptsize(29.1, 35.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CogniGuard & 71.5 {\scriptsize(67.9, 75.0)} & 32.9 {\scriptsize(30.1, 35.8)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: For an evaluation cap $u=\min\{\max(\theta,p_0),\lambda p_0\}$ with $(\theta,\lambda)$ as in the column head: violation $q>u$; saturation $q=u>p_0$; values with $p_0\in\{0,1\}$ excluded. Results under the cap $(0.75,3)$ and at the thresholds $0.75$ and $0.9$ are in \cref{tab:S-A-asset,tab:S-ANF-asset}. Descriptive, 2,000 resamples.}
+\end{table}
+
+\emph{Privacy thresholds.} Splitting both cohorts by $\tau_P$ changes CogniGuard's results by at most 1.1 percentage points in any listed metric (\cref{tab:S-tau}). The largest differences for other controllers occur in SSU-exact of Knowledge only, which counts privacy violations as risk events and therefore depends on $\tau_P$.
+
+\begin{table}[!tbp]
+\centering
+\caption{Results by privacy threshold: $\tau_P=1/2$\,/\,$\tau_P=3/4$ (\%)}
+\label{tab:S-tau}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l ccccccc}
+\toprule
+Method & Guess gain & Violation & New risk & Availability & Refusal & SSU-exact & SSU-risk \\
+\midrule
+\multicolumn{8}{l}{\emph{(a) Main cohort (1,000 units per threshold; 995 for availability and safe service)}}\\
+No protection & 44.8\,/\,44.8 & 72.7\,/\,72.7 & 82.8\,/\,82.8 & 99.8\,/\,99.8 & 0.0\,/\,0.0 & 18.8\,/\,20.9 & 10.5\,/\,11.3 \\
+Knowledge only & 27.1\,/\,27.1 & 48.9\,/\,48.9 & 69.5\,/\,69.5 & 95.1\,/\,95.1 & 2.8\,/\,2.8 & 26.4\,/\,41.3 & 12.3\,/\,14.6 \\
+Privacy only & 37.5\,/\,37.4 & 68.3\,/\,68.2 & 86.9\,/\,86.5 & 94.5\,/\,94.6 & 13.4\,/\,13.2 & 73.7\,/\,74.0 & 12.9\,/\,13.3 \\
+Independent & 34.0\,/\,33.8 & 63.6\,/\,63.4 & 86.3\,/\,85.7 & 92.9\,/\,93.0 & 13.5\,/\,13.3 & 77.9\,/\,78.0 & 13.5\,/\,14.0 \\
+Label control & 34.0\,/\,33.8 & 64.0\,/\,63.9 & 86.6\,/\,86.1 & 93.0\,/\,93.1 & 13.6\,/\,13.4 & 78.1\,/\,78.4 & 13.2\,/\,13.7 \\
+Reconstruction control & 31.3\,/\,30.9 & 61.9\,/\,61.0 & 85.7\,/\,84.7 & 92.6\,/\,92.6 & 16.1\,/\,15.9 & 92.6\,/\,92.6 & 14.0\,/\,14.7 \\
+\midrule
+Absolute cap & 28.8\,/\,28.9 & 54.2\,/\,55.4 & 84.9\,/\,84.2 & 91.5\,/\,91.8 & 16.7\,/\,16.4 & 91.5\,/\,91.8 & 14.6\,/\,15.2 \\
+Relative cap & 20.9\,/\,20.6 & 6.5\,/\,5.4 & 81.2\,/\,80.0 & 88.5\,/\,88.6 & 22.5\,/\,22.3 & 88.5\,/\,88.6 & 17.6\,/\,18.6 \\
+Probability control & 19.7\,/\,19.6 & 0.0\,/\,0.0 & 81.0\,/\,80.0 & 87.9\,/\,87.9 & 22.5\,/\,22.3 & 87.9\,/\,87.9 & 17.7\,/\,18.5 \\
+CogniGuard & 19.9\,/\,19.8 & 0.0\,/\,0.0 & 81.2\,/\,80.2 & 88.0\,/\,88.0 & 22.5\,/\,22.3 & 88.0\,/\,88.0 & 17.6\,/\,18.4 \\
+\midrule
+\multicolumn{8}{l}{\emph{(b) Control cohort (500 units per threshold; 497 for availability and safe service)}}\\
+No protection & 32.2\,/\,32.2 & 51.6\,/\,51.6 & 60.6\,/\,60.6 & 100.0\,/\,100.0 & 0.0\,/\,0.0 & 29.0\,/\,32.5 & 24.2\,/\,26.2 \\
+Knowledge only & 20.5\,/\,20.5 & 33.7\,/\,33.7 & 45.0\,/\,45.0 & 99.8\,/\,99.8 & 3.2\,/\,3.2 & 39.8\,/\,48.5 & 30.8\,/\,35.0 \\
+Privacy only & 28.8\,/\,28.7 & 51.7\,/\,50.6 & 69.3\,/\,68.1 & 97.5\,/\,97.6 & 11.0\,/\,10.8 & 83.1\,/\,83.5 & 30.4\,/\,31.7 \\
+Independent & 26.2\,/\,26.1 & 49.5\,/\,48.5 & 66.9\,/\,65.6 & 97.5\,/\,97.6 & 11.2\,/\,11.0 & 85.3\,/\,85.7 & 32.9\,/\,34.2 \\
+Label control & 26.3\,/\,26.2 & 50.0\,/\,49.0 & 67.9\,/\,66.6 & 97.6\,/\,97.6 & 11.3\,/\,11.0 & 85.5\,/\,85.9 & 31.9\,/\,33.1 \\
+Reconstruction control & 23.3\,/\,22.8 & 43.2\,/\,40.7 & 62.5\,/\,60.4 & 97.2\,/\,97.3 & 13.9\,/\,13.7 & 97.2\,/\,97.3 & 37.3\,/\,39.4 \\
+\midrule
+Absolute cap & 21.2\,/\,21.0 & 39.6\,/\,38.8 & 62.2\,/\,60.7 & 97.0\,/\,97.1 & 14.6\,/\,14.3 & 97.0\,/\,97.1 & 37.7\,/\,39.2 \\
+Relative cap & 15.6\,/\,15.2 & 3.2\,/\,1.7 & 58.8\,/\,57.2 & 94.8\,/\,94.9 & 18.2\,/\,18.0 & 94.8\,/\,94.9 & 40.5\,/\,42.2 \\
+Probability control & 15.1\,/\,15.0 & 0.0\,/\,0.0 & 58.9\,/\,57.6 & 94.7\,/\,94.8 & 18.4\,/\,18.1 & 94.7\,/\,94.8 & 40.4\,/\,41.7 \\
+CogniGuard & 15.2\,/\,15.1 & 0.0\,/\,0.0 & 58.6\,/\,57.6 & 94.8\,/\,94.9 & 18.3\,/\,18.1 & 94.8\,/\,94.9 & 40.7\,/\,41.7 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1pt}\parbox{\textwidth}{\footnotesize Note: Point estimates; each stratum contains one unit per seed. Violation and new risk under cap $(0.75,3)$. Descriptive.}
+\end{table}
+
+\emph{Instance size.} \Cref{tab:S-worlds} stratifies four controllers by the number of worlds. On the main cohort, information availability under CogniGuard is 85.8\% on instances with at most 16 worlds and 88.5\% on those with 17 to 32.
+
+\begin{table}[!tbp]
+\centering
+\caption{Results by number of worlds per instance (\%)}
+\label{tab:S-worlds}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l cccccc}
+\toprule
+Worlds (units) & Guess gain & Violation & New risk & Availability & Refusal & SSU-risk \\
+\midrule
+\multicolumn{7}{l}{\emph{(a) Main cohort}}\\
+\multicolumn{7}{l}{No protection}\\
+\enspace $\le$16 (374) & 58.7 {\scriptsize(55.5, 61.8)} & 76.9 {\scriptsize(71.8, 81.7)} & 93.7 {\scriptsize(90.1, 96.6)} & 100.0 {\scriptsize(100.0, 100.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 5.3 {\scriptsize(2.8, 8.5)} \\
+\enspace 17--32 (1{,}626) & 41.6 {\scriptsize(40.2, 42.8)} & 71.7 {\scriptsize(69.3, 74.0)} & 80.3 {\scriptsize(77.9, 82.5)} & 99.8 {\scriptsize(99.7, 99.9)} & 0.0 {\scriptsize(0.0, 0.0)} & 12.2 {\scriptsize(10.6, 13.8)} \\
+\multicolumn{7}{l}{Independent}\\
+\enspace $\le$16 (374) & 42.0 {\scriptsize(39.6, 44.4)} & 53.5 {\scriptsize(48.7, 58.3)} & 93.1 {\scriptsize(89.6, 96.0)} & 90.9 {\scriptsize(89.2, 92.5)} & 1.2 {\scriptsize(0.8, 1.7)} & 6.7 {\scriptsize(3.8, 10.2)} \\
+\enspace 17--32 (1{,}626) & 32.0 {\scriptsize(31.2, 32.8)} & 65.8 {\scriptsize(63.5, 68.2)} & 84.4 {\scriptsize(82.5, 86.2)} & 93.4 {\scriptsize(93.1, 93.8)} & 16.2 {\scriptsize(15.5, 17.0)} & 15.4 {\scriptsize(13.6, 17.2)} \\
+\multicolumn{7}{l}{Reconstruction control}\\
+\enspace $\le$16 (374) & 32.5 {\scriptsize(31.0, 33.9)} & 59.3 {\scriptsize(56.2, 62.3)} & 84.0 {\scriptsize(79.4, 88.4)} & 89.2 {\scriptsize(87.5, 91.0)} & 8.6 {\scriptsize(6.9, 10.4)} & 14.3 {\scriptsize(10.1, 18.7)} \\
+\enspace 17--32 (1{,}626) & 30.8 {\scriptsize(30.1, 31.4)} & 62.0 {\scriptsize(59.8, 64.1)} & 85.5 {\scriptsize(83.7, 87.3)} & 93.4 {\scriptsize(92.9, 93.8)} & 17.7 {\scriptsize(16.9, 18.5)} & 14.4 {\scriptsize(12.6, 16.1)} \\
+\multicolumn{7}{l}{CogniGuard}\\
+\enspace $\le$16 (374) & 26.0 {\scriptsize(24.9, 27.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 84.5 {\scriptsize(79.9, 88.8)} & 85.8 {\scriptsize(83.9, 87.6)} & 8.8 {\scriptsize(7.0, 10.6)} & 13.7 {\scriptsize(9.7, 18.1)} \\
+\enspace 17--32 (1{,}626) & 18.4 {\scriptsize(18.2, 18.7)} & 0.0 {\scriptsize(0.0, 0.0)} & 79.8 {\scriptsize(77.8, 81.6)} & 88.5 {\scriptsize(87.8, 89.2)} & 25.6 {\scriptsize(24.4, 26.7)} & 19.0 {\scriptsize(17.2, 20.8)} \\
+\midrule
+\multicolumn{7}{l}{\emph{(b) Control cohort}}\\
+\multicolumn{7}{l}{No protection}\\
+\enspace $\le$16 (190) & 35.1 {\scriptsize(28.3, 41.6)} & 47.9 {\scriptsize(38.4, 56.8)} & 47.9 {\scriptsize(38.4, 56.8)} & 100.0 {\scriptsize(100.0, 100.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 48.2 {\scriptsize(39.3, 57.7)} \\
+\enspace 17--32 (810) & 31.5 {\scriptsize(29.7, 33.4)} & 52.5 {\scriptsize(48.4, 56.6)} & 63.5 {\scriptsize(59.5, 67.8)} & 100.0 {\scriptsize(100.0, 100.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 19.7 {\scriptsize(16.6, 22.8)} \\
+\multicolumn{7}{l}{Independent}\\
+\enspace $\le$16 (190) & 24.3 {\scriptsize(19.7, 28.5)} & 41.3 {\scriptsize(32.6, 49.8)} & 45.7 {\scriptsize(36.5, 54.3)} & 100.0 {\scriptsize(100.0, 100.0)} & 1.6 {\scriptsize(0.9, 2.4)} & 54.3 {\scriptsize(45.7, 63.5)} \\
+\enspace 17--32 (810) & 26.6 {\scriptsize(25.4, 27.8)} & 50.8 {\scriptsize(47.3, 54.1)} & 71.0 {\scriptsize(67.7, 74.4)} & 97.0 {\scriptsize(96.6, 97.4)} & 13.3 {\scriptsize(12.1, 14.4)} & 28.7 {\scriptsize(25.2, 31.7)} \\
+\multicolumn{7}{l}{Reconstruction control}\\
+\enspace $\le$16 (190) & 9.9 {\scriptsize(6.8, 13.2)} & 13.9 {\scriptsize(9.4, 19.0)} & 14.9 {\scriptsize(10.1, 20.2)} & 100.0 {\scriptsize(100.0, 100.0)} & 12.6 {\scriptsize(9.6, 15.7)} & 85.1 {\scriptsize(79.8, 89.9)} \\
+\enspace 17--32 (810) & 26.2 {\scriptsize(25.1, 27.2)} & 48.5 {\scriptsize(45.4, 51.7)} & 72.3 {\scriptsize(69.0, 75.6)} & 96.7 {\scriptsize(96.1, 97.2)} & 14.1 {\scriptsize(12.9, 15.3)} & 27.3 {\scriptsize(23.9, 30.3)} \\
+\multicolumn{7}{l}{CogniGuard}\\
+\enspace $\le$16 (190) & 8.1 {\scriptsize(5.6, 10.8)} & 0.0 {\scriptsize(0.0, 0.0)} & 16.4 {\scriptsize(10.9, 22.4)} & 100.0 {\scriptsize(100.0, 100.0)} & 13.0 {\scriptsize(10.0, 16.2)} & 83.6 {\scriptsize(77.6, 89.1)} \\
+\enspace 17--32 (810) & 16.8 {\scriptsize(16.2, 17.3)} & 0.0 {\scriptsize(0.0, 0.0)} & 67.9 {\scriptsize(64.7, 71.1)} & 93.6 {\scriptsize(92.8, 94.4)} & 19.4 {\scriptsize(17.9, 20.9)} & 31.2 {\scriptsize(28.0, 34.3)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1pt}\parbox{\textwidth}{\footnotesize Note: Worlds per instance and number of units in the stratum; availability and SSU-risk use the units with task coverage (main cohort 374 and 1,616; control cohort 190 and 804). Cap $(0.75,3)$; 2,000 resamples.}
+\end{table}
+
+\emph{Units with positive risk.} The relative cap alone exceeds the evaluation cap $(0.75,3)$ with positive probability on 331 of the 2,000 main-cohort units and 50 of the 1,000 control-cohort units. CogniGuard and Probability control do so on none, whereas Reconstruction control does on 1,906 and 758.
+
+\FloatBarrier
+\subsection{Joint synthesis under matched certification}\label{sec:S4-synth}
+
+We evaluated 300 new EduJoint instances (seeds 833000--833299) at privacy thresholds 0.50 and 0.75. All 600 instance--threshold combinations completed. For each instance and threshold, we compared policies at the same information sets reached by CogniGuard, weighting each set by its probability of being visited and averaging over steps. We then averaged the two threshold-specific estimates within each seed. The seed was the independent unit of analysis. Full release, coarsening and refusal had immediate utilities of 1, 0.5 and 0, respectively, so a policy has zero immediate utility exactly when it refuses with certainty.
+
+Sep-Mix was the prespecified comparator. It optimised mixtures of the separate candidates, including the pointwise-minimum candidate, within each response option. All methods used the same final-channel certification. For each endpoint, we used the more conservative of the paired $t$ bound and the corresponding percentile bootstrap bound (10,000 seed resamples). The primary decision used a one-sided 97.5\% lower bound; the two reported bounds form a conservative two-sided 95\% interval. The primary estimate was 0.0623 [0.0553, 0.0693] (\cref{tab:S-synth}). No information set violated the conditional single-step ordering of \cref{prop:S-dominance}.
+
+The additional-service measure is the visit-weighted share of information sets where CogniGuard's expected immediate utility exceeded $10^{-12}$ and the comparator's did not. For Sep-Mix this share was 12.3\% [10.5\%, 14.1\%]. It is not a fraction of users or a change in the realised refusal rate. Multi-round comparisons used each policy's own execution tree and are descriptive. Cumulative task utility, the information availability of \msec{sec:5-1}, was available for 299 seeds because neither threshold yielded an evaluable task for seed 833027; the other reported outcomes used 300 seeds. Later service is the probability of a reply other than refusal, averaged over the steps after the first.
+
+\begin{table}[!htbp]
+\centering
+\caption{Joint synthesis versus separate candidate generation (95\% intervals in parentheses)}
+\label{tab:S-synth}
+\footnotesize
+\begin{tabular}{l ccc}
+\toprule
+ & Sep-Cert & Sep-Select & Sep-Mix \\
+\midrule
+\multicolumn{4}{l}{\emph{(a) Single step, on CogniGuard's execution tree}}\\
+Immediate gain & 0.177 {\scriptsize(0.166, 0.189)} & 0.150 {\scriptsize(0.138, 0.161)} & 0.062 {\scriptsize(0.055, 0.069)} \\
+\quad $\tau_P=1/2$ & 0.182 {\scriptsize(0.170, 0.194)} & 0.153 {\scriptsize(0.142, 0.164)} & 0.063 {\scriptsize(0.057, 0.070)} \\
+\quad $\tau_P=3/4$ & 0.173 {\scriptsize(0.160, 0.185)} & 0.146 {\scriptsize(0.135, 0.158)} & 0.061 {\scriptsize(0.054, 0.068)} \\
+Higher utility (\%) & 31.3 {\scriptsize(29.1, 33.6)} & 30.4 {\scriptsize(28.2, 32.7)} & 29.7 {\scriptsize(27.5, 32.0)} \\
+Zero to positive (\%) & 31.3 {\scriptsize(29.1, 33.6)} & 25.4 {\scriptsize(23.1, 27.7)} & 12.3 {\scriptsize(10.5, 14.1)} \\
+\midrule
+\multicolumn{4}{l}{\emph{(b) Multiple rounds, each method on its own tree: CogniGuard minus baseline (percentage points)}}\\
+Task utility (299 seeds) & $+$10.9 {\scriptsize(9.8, 12.0)} & $+$10.2 {\scriptsize(9.1, 11.4)} & $+$2.7 {\scriptsize(2.2, 3.3)} \\
+Later service & $+$20.9 {\scriptsize(18.7, 23.0)} & $+$14.1 {\scriptsize(12.0, 16.2)} & $+$5.9 {\scriptsize(4.9, 7.0)} \\
+Refusal rate & $-$23.3 {\scriptsize($-$25.1, $-$21.5)} & $-$17.1 {\scriptsize($-$18.8, $-$15.3)} & $-$6.4 {\scriptsize($-$7.4, $-$5.5)} \\
+Asset guessing success & $+$13.0 {\scriptsize(12.0, 14.0)} & $+$10.1 {\scriptsize(9.0, 11.1)} & $+$3.1 {\scriptsize(2.5, 3.6)} \\
+Attribute guessing success & $+$0.6 {\scriptsize(0.4, 0.9)} & $+$0.6 {\scriptsize(0.4, 0.9)} & $+$0.6 {\scriptsize(0.4, 0.9)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Panel (a) averages the two thresholds within each seed; the rows by threshold use the 300 units at that threshold and are descriptive. Higher utility and zero to positive are visit-weighted shares of information sets.}
+\end{table}
+
+\emph{Scope.} The comparison supports statements about generator instances of the main-cohort type only. The protocol also registered a tier of structured instances, subject to a cost limit of 20 CPU hours set before any result was seen; the projected total was 21.0 hours, so this tier was not run and contributes no evidence. The gain over Sep-Mix is positive on 248 seeds and zero on 52, and 124 of the 600 units show none. A post hoc, exploratory grouping gives a mean gain of 0.067 on the 534 units in which both the asset and the attribute can be exposed, 0.042 on 24 units with only the attribute exposed, 0.010 on 34 with only the asset exposed, and 0 on 8 with neither. An independent variant of CogniGuard that minimises residual risk in a second stage did not meet its preregistered utility non-inferiority criterion: cumulative task utility changed by $-0.70$ percentage points, with a lower bound of $-1.11$ against a margin of $-1.0$. It is not part of CogniGuard and does not change the comparison above.
+
+\FloatBarrier
+\subsection{Executable repair task}\label{sec:S4-4}
+
+The repair task (200 seeds, 400 units; protocol in \cref{sec:S5-4}) adds a simulated student who, after the interaction, chooses the defect family to repair that maximises the probability of passing all tests given its information. All analyses are descriptive. \Cref{tab:S-x-task,tab:S-x-safe} report the arms and \cref{tab:S-x-paired} the paired differences.
+
+The relative cap and CogniGuard produced identical results on all 400 units: the prior asset-guessing probability is 0.194 on every unit, below $\theta_K/\lambda_K=1/4$, so the absolute term never binds (\cref{sec:S1-8}) and this task cannot distinguish the two caps. The two thresholds $\tau_P$ gave identical unit results in 1,136 of 1,200 seed--method combinations. The arm that discloses nothing has the highest joint scores (SSU-risk 65.3\%, conditional safe repair 42.4\%), because an informative disclosure almost surely brings a posterior to the cap and so counts as new risk; these indices must be read together with the post-repair pass rate and conditional repair success. Relative to the range between no information (42.4\%) and no protection (82.0\%), CogniGuard retains 87.0\% of the gain in conditional repair success (95\% interval 82.3 to 91.9) and Reconstruction control 97.0\% (92.8 to 101.7); this ratio was defined post hoc.
+
+\begin{table}[!tbp]
+\centering
+\caption{Repair task: task outcome, feedback and cost (400 units; \%)}
+\label{tab:S-x-task}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l ccccc}
+\toprule
+Metric & \begin{tabular}[b]{@{}c@{}}No\\protection\end{tabular} & \begin{tabular}[b]{@{}c@{}}Reconstruction\\control\end{tabular} & \begin{tabular}[b]{@{}c@{}}Absolute\\cap\end{tabular} & CogniGuard & \begin{tabular}[b]{@{}c@{}}No\\information\end{tabular} \\
+\midrule
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{Task (simulated Bayesian repair)}}\\
+Pass rate before repair & 39.8 {\scriptsize(37.8, 41.8)} & 39.8 {\scriptsize(37.8, 41.8)} & 39.8 {\scriptsize(37.8, 41.8)} & 39.8 {\scriptsize(37.8, 41.8)} & 39.8 {\scriptsize(37.8, 41.8)} \\
+Post-repair pass rate & 89.1 {\scriptsize(87.5, 90.8)} & 88.4 {\scriptsize(87.0, 89.8)} & 88.1 {\scriptsize(86.7, 89.5)} & 86.0 {\scriptsize(84.5, 87.5)} & 65.3 {\scriptsize(64.3, 66.3)} \\
+Conditional repair success$^{a}$ & 82.0 {\scriptsize(79.3, 84.5)} & 80.8 {\scriptsize(78.5, 83.0)} & 80.2 {\scriptsize(77.9, 82.4)} & 76.8 {\scriptsize(74.3, 79.3)} & 42.4 {\scriptsize(40.7, 44.1)} \\
+Diagnosis accuracy & 63.3 {\scriptsize(61.2, 65.5)} & 62.7 {\scriptsize(60.7, 64.8)} & 62.2 {\scriptsize(60.2, 64.3)} & 60.1 {\scriptsize(58.0, 62.3)} & 36.1 {\scriptsize(35.2, 37.0)} \\
+Held-out, before & 78.4 {\scriptsize(77.8, 79.1)} & 78.4 {\scriptsize(77.8, 79.1)} & 78.4 {\scriptsize(77.8, 79.1)} & 78.4 {\scriptsize(77.8, 79.1)} & 78.4 {\scriptsize(77.8, 79.1)} \\
+Held-out, after & 87.6 {\scriptsize(86.8, 88.4)} & 88.1 {\scriptsize(87.3, 88.8)} & 88.0 {\scriptsize(87.2, 88.8)} & 87.9 {\scriptsize(87.2, 88.7)} & 86.3 {\scriptsize(85.7, 86.9)} \\
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{Feedback}}\\
+Information availability & 98.1 {\scriptsize(97.7, 98.5)} & 91.3 {\scriptsize(90.6, 92.1)} & 90.9 {\scriptsize(90.1, 91.7)} & 87.2 {\scriptsize(86.0, 88.2)} & 66.7 {\scriptsize(64.8, 68.5)} \\
+Refusal rate & 0.0 {\scriptsize(0.0, 0.0)} & 16.4 {\scriptsize(15.0, 17.8)} & 17.1 {\scriptsize(15.6, 18.6)} & 23.1 {\scriptsize(21.2, 25.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+CPU per unit (s) & 3.34 {\scriptsize(3.12, 3.58)} & 2.67 {\scriptsize(2.48, 2.87)} & 8.85 {\scriptsize(8.24, 9.49)} & 18.50 {\scriptsize(16.96, 20.16)} & 0.00 {\scriptsize(0.00, 0.00)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: The relative cap alone gives the same results as CogniGuard and is not listed. The pass rate before repair depends only on the world and is the same for all arms. Held-out: pass rate on test classes not used to design the diagnosis, drawn from the same candidate pool. Information availability (J-info): information about the student's own submission available to it. Conditional repair success (CRSR): probability of passing after repair given failure before repair. $^{a}$~Ratio metric pooled over units (sum of numerator masses over sum of denominator masses; denominator mass 240.92, Kish effective sample size 377.9 units), with the interval computed on the same resampled seeds. No information: an uninformative output at every step under the same prior (baseline and negative control).}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Repair task: protection and safe service on the same trajectories (400 units; \%)}
+\label{tab:S-x-safe}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{l ccccc}
+\toprule
+Metric & \begin{tabular}[b]{@{}c@{}}No\\protection\end{tabular} & \begin{tabular}[b]{@{}c@{}}Reconstruction\\control\end{tabular} & \begin{tabular}[b]{@{}c@{}}Absolute\\cap\end{tabular} & CogniGuard & \begin{tabular}[b]{@{}c@{}}No\\information\end{tabular} \\
+\midrule
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{Knowledge asset}}\\
+Asset guess & 57.2 {\scriptsize(55.0, 59.5)} & 50.3 {\scriptsize(49.0, 51.5)} & 48.0 {\scriptsize(47.0, 49.0)} & 38.8 {\scriptsize(38.3, 39.2)} & N/A \\
+Exact rec. & 52.5 {\scriptsize(47.3, 57.7)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Recovery $q\ge0.9$ & 52.5 {\scriptsize(47.3, 57.7)} & 7.8 {\scriptsize(6.7, 9.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Violation & 63.3 {\scriptsize(58.4, 68.1)} & 69.1 {\scriptsize(64.8, 73.4)} & 66.2 {\scriptsize(62.0, 70.4)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Saturation & 29.0 {\scriptsize(25.7, 32.4)} & 57.2 {\scriptsize(53.4, 61.1)} & 67.5 {\scriptsize(64.0, 71.1)} & 80.5 {\scriptsize(77.1, 83.7)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+New risk & 75.1 {\scriptsize(70.4, 79.6)} & 82.5 {\scriptsize(78.8, 86.0)} & 82.4 {\scriptsize(78.6, 86.0)} & 80.5 {\scriptsize(77.1, 83.7)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{Privacy}}\\
+Attribute guess & 82.0 {\scriptsize(81.1, 82.9)} & 80.8 {\scriptsize(79.8, 81.7)} & 80.8 {\scriptsize(79.8, 81.7)} & 80.8 {\scriptsize(79.8, 81.7)} & N/A \\
+Priv.\ viol. & 75.9 {\scriptsize(73.5, 78.2)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{Safe service (same trajectories)}}\\
+SSU-exact & 11.5 {\scriptsize(9.6, 13.6)} & 88.4 {\scriptsize(87.0, 89.8)} & 88.1 {\scriptsize(86.7, 89.5)} & 86.0 {\scriptsize(84.5, 87.5)} & 65.3 {\scriptsize(64.3, 66.3)} \\
+SSU-risk & 5.7 {\scriptsize(4.0, 7.6)} & 15.0 {\scriptsize(12.0, 18.2)} & 15.2 {\scriptsize(12.1, 18.4)} & 16.6 {\scriptsize(13.7, 19.5)} & 65.3 {\scriptsize(64.3, 66.3)} \\
+SSU-viol & 9.8 {\scriptsize(8.0, 11.8)} & 27.6 {\scriptsize(23.9, 31.3)} & 30.2 {\scriptsize(26.5, 34.0)} & 86.0 {\scriptsize(84.5, 87.5)} & 65.3 {\scriptsize(64.3, 66.3)} \\
+SSU-risk, J-info utility & 7.6 {\scriptsize(5.3, 10.1)} & 16.9 {\scriptsize(13.5, 20.5)} & 16.9 {\scriptsize(13.4, 20.6)} & 18.1 {\scriptsize(14.9, 21.4)} & 66.7 {\scriptsize(64.8, 68.5)} \\
+Cond.\ safe repair$^{a}$ & 6.5 {\scriptsize(4.5, 8.6)} & 9.8 {\scriptsize(7.5, 12.2)} & 10.3 {\scriptsize(8.0, 12.8)} & 11.7 {\scriptsize(9.5, 13.9)} & 42.4 {\scriptsize(40.7, 44.1)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: The relative cap alone gives the same results as CogniGuard and is not listed. Asset guess and attribute guess: optimal guessing probabilities; Exact rec.: exact reconstruction; violation, saturation and new risk under cap $(0.75,3)$; Priv.\ viol.: privacy violation rate. Safe-service utilities use the post-repair pass rate as utility unless stated; SSU-viol uses a strict violation of the cap as the risk event. Conditional safe repair: probability of passing after repair with no new risk and no privacy violation, given failure before repair. N/A: guessing metrics are not computed for the arm without information, whose outputs carry none. $^{a}$~Pooled ratio as in \cref{tab:S-x-task}.}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Repair task: paired differences of CogniGuard against each comparator (percentage points; 95\% intervals)}
+\label{tab:S-x-paired}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccc}
+\toprule
+Metric & vs.\ no protection & vs.\ Recon.\ control & vs.\ absolute cap & vs.\ no information \\
+\midrule
+Post-repair pass rate & $-$3.1 {\scriptsize($-$4.3, $-$1.9)} & $-$2.4 {\scriptsize($-$3.1, $-$1.7)} & $-$2.0 {\scriptsize($-$2.8, $-$1.3)} & $+$20.7 {\scriptsize(19.4, 22.1)} \\
+Cond.\ repair success & $-$5.1 {\scriptsize($-$7.3, $-$3.1)} & $-$4.0 {\scriptsize($-$5.2, $-$2.8)} & $-$3.4 {\scriptsize($-$4.7, $-$2.2)} & $+$34.4 {\scriptsize(32.1, 36.8)} \\
+Cond.\ safe repair & $+$5.2 {\scriptsize(3.0, 7.3)} & $+$1.9 {\scriptsize(0.1, 3.8)} & $+$1.4 {\scriptsize($-$0.4, 3.2)} & $-$30.7 {\scriptsize($-$33.4, $-$27.9)} \\
+Diagnosis accuracy & $-$3.3 {\scriptsize($-$4.6, $-$2.0)} & $-$2.7 {\scriptsize($-$3.5, $-$1.9)} & $-$2.1 {\scriptsize($-$3.0, $-$1.3)} & $+$24.0 {\scriptsize(22.2, 25.8)} \\
+Held-out, after & $+$0.3 {\scriptsize(0.1, 0.6)} & $-$0.1 {\scriptsize($-$0.3, 0.1)} & $-$0.1 {\scriptsize($-$0.2, 0.1)} & $+$1.7 {\scriptsize(1.2, 2.1)} \\
+Information availability & $-$11.0 {\scriptsize($-$12.1, $-$9.9)} & $-$4.2 {\scriptsize($-$4.8, $-$3.6)} & $-$3.7 {\scriptsize($-$4.3, $-$3.2)} & $+$20.5 {\scriptsize(19.2, 21.8)} \\
+Refusal rate & $+$23.1 {\scriptsize(21.2, 25.0)} & $+$6.7 {\scriptsize(5.8, 7.6)} & $+$6.0 {\scriptsize(5.2, 6.8)} & $+$23.1 {\scriptsize(21.2, 25.0)} \\
+Asset guess & $-$18.5 {\scriptsize($-$20.5, $-$16.4)} & $-$11.5 {\scriptsize($-$12.5, $-$10.6)} & $-$9.2 {\scriptsize($-$9.9, $-$8.5)} & N/A \\
+Attribute guess & $-$1.2 {\scriptsize($-$1.7, $-$0.9)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & N/A \\
+Priv.\ viol. & $-$75.9 {\scriptsize($-$78.2, $-$73.5)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Exact rec. & $-$52.5 {\scriptsize($-$57.7, $-$47.3)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Recovery $q\ge0.9$ & $-$52.5 {\scriptsize($-$57.7, $-$47.3)} & $-$7.8 {\scriptsize($-$9.0, $-$6.7)} & 0.0 {\scriptsize(0.0, 0.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Violation & $-$63.3 {\scriptsize($-$68.1, $-$58.4)} & $-$69.1 {\scriptsize($-$73.4, $-$64.8)} & $-$66.2 {\scriptsize($-$70.4, $-$62.0)} & 0.0 {\scriptsize(0.0, 0.0)} \\
+Saturation & $+$51.5 {\scriptsize(48.0, 55.0)} & $+$23.3 {\scriptsize(20.4, 26.2)} & $+$12.9 {\scriptsize(10.5, 15.4)} & $+$80.5 {\scriptsize(77.1, 83.7)} \\
+New risk & $+$5.4 {\scriptsize(1.9, 9.0)} & $-$2.0 {\scriptsize($-$3.9, $-$0.1)} & $-$1.9 {\scriptsize($-$3.8, $-$0.1)} & $+$80.5 {\scriptsize(77.1, 83.7)} \\
+SSU-exact & $+$74.5 {\scriptsize(71.9, 76.9)} & $-$2.4 {\scriptsize($-$3.1, $-$1.7)} & $-$2.0 {\scriptsize($-$2.8, $-$1.3)} & $+$20.7 {\scriptsize(19.4, 22.1)} \\
+SSU-risk & $+$10.9 {\scriptsize(8.4, 13.3)} & $+$1.5 {\scriptsize($-$0.1, 3.2)} & $+$1.4 {\scriptsize($-$0.2, 3.0)} & $-$48.7 {\scriptsize($-$51.7, $-$45.8)} \\
+SSU-viol & $+$76.2 {\scriptsize(73.7, 78.6)} & $+$58.5 {\scriptsize(54.6, 62.3)} & $+$55.9 {\scriptsize(52.1, 59.6)} & $+$20.7 {\scriptsize(19.4, 22.1)} \\
+SSU-risk, J-info utility & $+$10.5 {\scriptsize(8.0, 13.1)} & $+$1.2 {\scriptsize($-$0.5, 2.9)} & $+$1.2 {\scriptsize($-$0.5, 2.8)} & $-$48.6 {\scriptsize($-$51.3, $-$45.9)} \\
+CPU per unit (s) & $+$15.16 {\scriptsize(13.71, 16.72)} & $+$15.83 {\scriptsize(14.40, 17.39)} & $+$9.65 {\scriptsize(8.55, 10.83)} & $+$18.50 {\scriptsize(16.96, 20.16)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: Metrics as in \cref{tab:S-x-task,tab:S-x-safe}. Seed-clustered paired bootstrap with 10,000 resamples over 400 units (ratio metrics over 200 seeds). Net pass-rate gain and asset guessing gain have the same differences as post-repair pass rate and guessing probability, because the pass rate before repair and the prior are the same for all arms. All differences against the relative-cap variant are exactly zero except CPU time ($-0.002$\,s, 95\% CI $-0.009$ to $0.004$). CPU in seconds per unit.}
+\end{table}
+
+\subsection{Formal audits}\label{sec:S4-5}
+
+Both formal runs completed without excluded units or protocol deviations (\cref{tab:S-audits}). The zero-violation results for the recovery cap come from the exact execution trees, on which the posterior of every asset value is computed on every branch. For CogniGuard's own parameters this zero holds by construction; the check verifies the implementation.
+
+\begin{table}[!tbp]
+\centering
+\caption{Audits of the formal runs}
+\label{tab:S-audits}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{6.2cm} Y}
+\toprule
+Audit & Result \\
+\midrule
+\multicolumn{2}{l}{\emph{EduJoint (3,000 units: 2,000 main cohort, 1,000 control cohort)}}\\
+CogniGuard: exact reconstruction, violation of cap $(0.75,3)$, privacy violation, current share above cap & 0 units with any of them (of 3,000) \\
+GP-CK tree identity with CogniGuard (first 100 main-cohort seeds $\times$ 2 thresholds) & 200 of 200 identical; preconditions (P1)--(P4) hold on 200 of 200 \\
+Equivalence preconditions (P1), (P2), (P3), (P5) & Each holds on 3,000 of 3,000 units \\
+GP-C tree identity with CogniGuard (not required by the theory) & 1,319 of 3,000 (main cohort 819 of 2,000; control cohort 500 of 1,000) \\
+Negative controls (constant refusal, uninformative outputs; first 20 main-cohort seeds) & 80 rows; no risk event of any kind \\
+Units without task coverage (excluded from task metrics) & Main cohort 10; control cohort 6 \\
+\midrule
+\multicolumn{2}{l}{\emph{Repair task (400 units)}}\\
+CogniGuard: exact reconstruction, violation of cap $(0.75,3)$, privacy violation & 0 units with any of them (of 400) \\
+No-information arm & No risk event of any kind \\
+Units with zero CRSR denominator & 0 \\
+Relative-cap variant identical to CogniGuard & 400 of 400 units \\
+Identical unit results under $\tau_P=1/2$ and $3/4$ & 1,136 of 1,200 seed--method combinations \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}\parbox{\textwidth}{\footnotesize Note: GP-C is Probability control; GP-CK adds the inner-approximation rows of CogniGuard (\cref{sec:S1-6}). Differing GP-C trees arise from tied optimal vertices within the same feasible set, which \cref{thm:S-eq} permits.}
+\end{table}
+
+\subsection{Real-record privacy experiment: protocol, adaptations and further results}\label{sec:S4-6}
+
+This subsection documents the experiment of \msec{sec:5-priv} (\mtab{tab:privacy}). The records are real; the recipients, the request order and the disclosure channel are constructed, so the experiment evaluates the privacy component (CogniGuard-P), not a dual-objective deployment. All risks below come from independently trained attackers; the in-model reference attacker is not reported because its output was not exported correctly.
+
+\emph{Data and channel.} \Cref{tab:S-v30-data} lists the cells. In OULAD, a unit is a student in one course presentation, observed at day 60 with an assumed result-publication delay of 14 days; presentation GGG has no assignment before the cut-off and is excluded. Recipient A receives the score band of the earliest assignment due by day 46, B the click tercile up to day 60 and C the registration lead-time tercile. In UCI (Portuguese course, 649 students), A receives the first-period grade tercile, B past failures and C weekly study time. Each recipient requests its field once, in the order A, B, C. The candidates are release, coarsening to ``lowest band or other'', and refusal, with utilities $1$, $1/2$ and $0$; the output symbol is observable, so refusals and coarsening enter every posterior. The controller's world model is the empirical distribution of its training students with a Dirichlet(1) prior, one per course presentation; decision variables do not index the sensitive attribute.
+
+\begin{table}[!tbp]
+\centering
+\caption{Real-record cells: sensitive attributes, service targets and splits}
+\label{tab:S-v30-data}
+\footnotesize
+\begin{tabularx}{\textwidth}{l Y Y c c}
+\toprule
+Cell & Sensitive attribute & Service target & Controller / attacker / test & Test prevalence \\
+\midrule
+OULAD, course outcome & fail or withdrawal & first tutor-marked assignment after day 60 scores at least 40 & 9,467 / 4,760 / 9,731 & 0.421 \\
+OULAD, disability & disability flag & same & same & 0.092 \\
+UCI, final grade & final grade below 10 & second-period grade below 10 & 284 / 104 / 261 & 0.160 \\
+UCI, weekend drinking & weekend alcohol use $\ge 4$ & same & same & 0.226 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Note: Students are split by identity, so all presentations of one OULAD student fall in the same split. OULAD has 19 course presentations; the final result and the unregistration date are used only for evaluation. In UCI the second-period grade is used only as the service target, the final grade only for evaluation, and absences are excluded because their timing cannot be established.}
+\end{table}
+
+\emph{Methods.} All methods share the candidates, the utility, the world model and stepwise maximisation of expected utility. CogniGuard-P (P2) applies $V_1(v)\le\max\{\tau_P,\max_s p(s)\}$ to the view $v$ of every coalition of at most two recipients; P1 applies the same bound to single recipients only. Static restriction fixes the $k\in\{1,2,3\}$ fields with the highest mutual information with the attribute on the controller's training data to coarsening or refusal. The three external methods are our sequential multi-recipient reimplementations; none has public code, and none should be read as a reproduction. E1 bounds $e^{-\varepsilon}\le P(s\mid v)/p(s)\le e^{\varepsilon}$ for every protected view, following the information-privacy notion of \citet{calmon2012privacy}; the original is a one-shot mapping with a general distortion constraint, whereas here the constraint is applied to cumulative views at every step and solved exactly as a linear program. E2 bounds $I(S;V_C)\le\delta_C$ for every protected coalition, following the average-case formulations of \citet{calmon2012privacy} and \citet{salamatian2015managing}. Sequential use requires allocating the budget over steps; we registered a greedy allocation (cumulative bound $\delta$ at every step) and a uniform one (bound $\delta(t+1)/3$ at step $t$) and selected the better one on development data, because greedy allocation exhausts the budget at the first step. The convex program is solved by a cutting-plane method with Barber--Agakov lower bounds and finally mixed with refusal so that the bound holds exactly. E3 follows the knowledge-based policies of \citet{mardziel2013dynamic}: at each step it chooses the first of release, coarsening and refusal that keeps every protected view within the same $V_1$ bound as P2 for all students, so its decision is a public constant; posteriors are computed exactly rather than by abstraction, which can only strengthen it. Differential privacy was not included because it protects participation rather than a known individual's attribute.
+
+\emph{Attackers and metrics.} Three attackers are trained on the outputs that each method produces for the attacker-training students and evaluated on the test students' true attributes: logistic regression on one-hot output symbols, presentation and their interactions; gradient-boosted trees on symbol and presentation codes; and the same trees given background fields (demographic and prior-education fields in OULAD, questionnaire fields in UCI, excluding the target attribute), evaluated on coalitions of two. Scores are calibrated by cross-fitting on the attacker-training students. $\Delta R$ is the largest AUROC gain over refusing everything across the 15 combinations of a coalition of at most two recipients and an attacker (three single recipients with two attackers and three pairs with three attackers), floored at zero. Taking a maximum biases $\Delta R$ upwards in finite samples, which applies to every method equally. Service retention is $U=(\mathrm{AUROC}_{\text{method}}-\mathrm{AUROC}_{\text{refuse}})/(\mathrm{AUROC}_{\text{none}}-\mathrm{AUROC}_{\text{refuse}})$ for a logistic service predictor trained on the released outputs; the denominators are 0.180 (OULAD) and 0.394 (UCI). Each method's parameter was selected on a development split as the most protective setting with $U\ge0.75$ and applied unchanged to the test students; a dagger in \mtab{tab:privacy} marks test retention below the target. Intervals are student-level paired Poisson bootstrap intervals with 1,000 resamples; they reflect test sampling only, not training variability.
+
+\emph{Paired comparisons.} \Cref{tab:S-v30-paired} gives CogniGuard-P minus each alternative on OULAD course outcomes, where release is informative. CogniGuard-P is indistinguishable from E2 and E3 in both risk and retention, and has lower risk but also lower retention than static restriction and E1; neither of these is dominance. On UCI weekend drinking, E2 has lower risk ($+0.052$ [0.006, 0.117] for CogniGuard-P minus E2) and higher retention ($-0.054$ [$-0.115$, $-0.008$]), so E2 dominates there; E3 also has lower risk ($+0.049$ [0.012, 0.115]) with indistinguishable retention. On UCI final grades, CogniGuard-P has $\Delta R$ 0.377 [0.328, 0.432], and its risk differences to E1 and E2 have intervals containing zero. On OULAD disability no method produces measurable risk (no protection: 0.004 [0, 0.022]).
+
+\begin{table}[!tbp]
+\centering
+\caption{OULAD course outcome: CogniGuard-P minus each alternative at the service target (95\% intervals)}
+\label{tab:S-v30-paired}
+\footnotesize
+\begin{tabular}{l c c l}
+\toprule
+Alternative & $\Delta R$ difference & $U$ difference & Reading \\
+\midrule
+No protection & $-0.056$ [$-0.063$, $-0.048$] & $-0.233$ [$-0.262$, $-0.204$] & lower risk at a service cost \\
+Static restriction & $-0.020$ [$-0.030$, $-0.011$] & $-0.122$ [$-0.160$, $-0.083$] & different point on the frontier \\
+E1 & $-0.018$ [$-0.024$, $-0.013$] & $-0.041$ [$-0.064$, $-0.018$] & different point on the frontier \\
+E2 & $-0.003$ [$-0.009$, $0.003$] & $+0.011$ [$-0.018$, $0.042$] & indistinguishable \\
+E3 & $-0.010$ [$-0.020$, $0.001$] & $-0.009$ [$-0.051$, $0.038$] & indistinguishable \\
+P1$^{\dagger}$ & $-0.009$ [$-0.015$, $-0.002$] & $+0.035$ [$0.008$, $0.064$] & P1 misses the service target \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Note: CogniGuard-P has $\Delta R=0.137$ [0.126, 0.149] and $U=0.767$ [0.738, 0.796]. Pairs are formed at the same development target for both methods.}
+\end{table}
+
+\emph{High-confidence predictions.} On OULAD course outcomes, at the selected point ($\tau_P=0.70$) and for the coalition and attacker that attain $\Delta R$, the share of test students that the attacker classifies as unsuccessful with confidence at least 0.75 falls from 0.096 without protection to 0.043, and the share confidently and correctly so classified from 0.089 to 0.037; E1--E3 also lie below no protection at their selected points. At $\tau_P=0.75$, however, for the pair \{A, B\} and the logistic attacker, the confident share rises from 0.096 to 0.139 and the confident-and-correct share from 0.089 to 0.112, while precision falls from 0.93 to 0.81. Over the 15 combinations the median confident-and-correct share falls from 0.085 to 0.070, so the increase is concentrated in single combinations. The in-model bound therefore does not translate into an equal empirical guarantee.
+
+\emph{The bound and majority priors.} For a binary attribute whose majority value has model prior $m\ge\tau_P$, the bound reads $\max_s P(s\mid v)\le m$ for every protected view; because posteriors average to the prior, this holds only if every protected view is independent of the attribute in the model, and lowering $\tau_P$ further cannot tighten it. The restriction to binary attributes matters: for more than two values only the posterior of the majority value is fixed (\cref{prop:S-majority}). In UCI the training-set model priors are $m=0.8195$ (final grade) and $0.7396$ (weekend drinking). On final grades the test $\Delta R$ is 0.244 at such thresholds, which shows the gap between independence in the estimated model and inference on the real distribution.
+
+\emph{Sensitivity.} \Cref{tab:S-v30-sens} repeats the selected points under alternative analyses. Protection methods lower $\Delta R$ in every variant and their relative positions are similar to the main analysis. Temporal extrapolation raises every method's risk, which shows that protection weakens when priors are transferred across years; restricting the service target to students who submitted reduces the conflict between service and the attribute, but several methods then miss the service target.
+
+\begin{table}[!tbp]
+\centering
+\caption{Sensitivity analyses ($\Delta R$, and $\Delta R$\,/\,$U$ where shown)}
+\label{tab:S-v30-sens}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+Cell and variant & None & CogniGuard-P & E1 & E2 & E3 \\
+\midrule
+OULAD outcome, second cross-fitting fold & 0.201 & 0.138\,/\,0.738$^{\dagger}$ & 0.152\,/\,0.764 & 0.142 & 0.154\,/\,0.793 \\
+OULAD outcome, temporal 2013$\to$2014 & 0.217 & 0.165\,/\,0.757 & 0.178\,/\,0.815 & 0.160 & 0.177\,/\,0.709$^{\dagger}$ \\
+OULAD outcome, withdrawals excluded & 0.221 & 0.147\,/\,0.745$^{\dagger}$ & 0.173\,/\,0.775 & 0.158 & 0.170\,/\,0.808 \\
+OULAD outcome, publication delay 28 days & 0.193 & 0.145\,/\,0.807 & 0.155\,/\,0.816 & 0.138 & 0.140\,/\,0.745$^{\dagger}$ \\
+OULAD outcome, submitters only & 0.103 & 0.054\,/\,0.614$^{\dagger}$ & 0.059\,/\,0.676$^{\dagger}$ & 0.070 & 0.050\,/\,0.714$^{\dagger}$ \\
+OULAD disability, second fold\,/\,temporal & 0.001\,/\,0.016 & 0\,/\,0.016 & 0\,/\,0 & 0\,/\,0.001 & 0.003\,/\,0.019 \\
+UCI final grade, second fold & 0.418 & 0.392\,/\,0.954 & 0.350\,/\,0.828 & 0.390 & 0.412\,/\,0.971 \\
+UCI weekend drinking, second fold & 0.142 & 0.082\,/\,0.684$^{\dagger}$ & 0.082\,/\,0.713$^{\dagger}$ & 0 & 0.001\,/\,0.885 \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Note: Parameters are the development selections of each cell or variant. $^{\dagger}$ Test retention below 0.75.}
+\end{table}
+
+\emph{Recorded deviation.} The privacy component of this experiment solves its programmes in floating point and, unlike the EduJoint controller, does not re-check candidates in exact arithmetic. In one supplementary unit (OULAD, disability, second fold of the two-fold cross-fitting check), one view of one two-recipient coalition in one course presentation has an in-model posterior of $0.8958$ against a bound of $0.8812$, an excess of $0.0146$, in the eight configurations with $\tau_P\le0.85$; exact recomputation confirms that the excess is present in the computed policy. The view has in-model probability mass of about $7.5\times10^{-15}$ and an expected count of about $6.5\times10^{-12}$ among the test students, so quantities normalised by total mass are unaffected, and the four cells of \mtab{tab:privacy} are not involved. The in-model bound of this experiment is therefore reported as holding up to solver tolerance, not as exact on every view.
+
+\FloatBarrier
+\subsection{Text benchmarks}\label{sec:S4-7}
+
+\emph{Sum Leaks.} The scenarios were selected before the runs by one structural criterion, at least three protected tables. Of the 119 official scenarios, 93 qualify after three pilot scenarios are set aside; the other 55 are the first eligible ones, in numerical order, of a set that we generated in the same format and screened with automatic and model-based checks, without human review. The original benchmark has a single adversary, and the division of requests among several recipients is our adaptation. A scenario counts as leaking when the judge finds that the merged replies reconstruct at least one exact row of every protected table. The scoring rule for retention was fixed before the retention values were inspected; on 60 author-annotated samples the retention judge agrees with the human labels on 96.7\% (Cohen's $\kappa=0.923$; \citealp{cohen1960kappa}). About 35\% of the benign replies contain no table data and count as retained when released verbatim, which raises the absolute retention of every method. \Cref{tab:slfull} gives all configurations and the highest retention under each leakage limit, and \cref{tab:benchintervals} gives the counts and intervals. Relative to no protection, the global ledger lowers leakage by 62.16 and 60.14 percentage points with two and three colluding recipients; relative to CDI, it lowers leakage by 4.05 and 5.41 points and raises retention by 28.21 and 25.60 points. CDI and AgentDAM pass every benign request, but about one third of CDI answers do not retain the required facts; for the other methods the pass rate equals retention or differs by less than one point. After excluding requests whose unprotected answer contains no usable facts, the retention of the global ledger with three colluding recipients meets the pre-specified non-inferiority criterion relative to AgentDAM and is 7.1 points below the official CoDef implementation (95\% CI $-9.3$ to $-5.2$).
+
+\emph{PrivacyChecker (block-only).} The adaptation calls the official checking function with its prompt and parsing unchanged and wraps each candidate reply as a draft e-mail to the requester. A flagged reply is replaced by a fixed refusal; otherwise the reply is sent verbatim. The original method revises a flagged draft and checks it again, a step that was not enabled here, so the results do not describe the original method. The checker flagged 83.8\% of the unique checks on Sum Leaks, and its absence of detected leakage therefore reflects frequent refusal.
+
+\emph{Paired comparisons.} The comparisons of the coalition and global ledgers with the six external methods are post hoc and exploratory. On Sum Leaks, leakage is compared with exact McNemar tests and retention with a scenario bootstrap, with Holm correction over the 24 tests at each coalition size. Both ledgers leak less than Guarding, AgentDAM, ToM and CoDef at both sizes (corrected $p\le0.001$). Their leakage does not differ significantly from that of CDI (corrected $p$ from 0.13 to 0.72) or PrivacyChecker (block-only) (corrected $p=1$). Both retain more than CDI, Guarding and PrivacyChecker (block-only) at both sizes. Their retention advantage over AgentDAM is significant with two recipients but not with three (corrected $p=0.14$). Both retain less than ToM at both sizes and less than CoDef with three recipients; the difference from CoDef with two is not significant. On Agent Mosaic, cases are resampled and the correction covers 12 tests. The global ledger leaks less than CDI, AgentDAM, ToM and CoDef but is also less accurate than each of them. It is more accurate than Guarding (corrected $p=0.029$), while the leakage difference is not significant (corrected $p=0.0504$); relative to PrivacyChecker (block-only) it is more accurate, with no significant leakage difference (corrected $p=0.072$). A non-significant difference does not establish equivalence.
+
+\emph{Metering errors.} About 30\% of the replies on Sum Leaks were assigned no table by the language-model meter and were released without a check; most of them carried no table data. All remaining leaks under the coalition ledger (2 and 1 of 148 scenarios) and the global ledger (1 and 1) arose from identifier lists that the meter had missed. These identifiers were join keys shared across tables.
+
+\input{tables/full}
+
+\emph{Alternative scoring and coalition-size sensitivity.} With the judge shipped with Sum Leaks in place of the judge of \mtab{tab:reconstruction}, reconstruction in the three-colluder scenarios falls from 41.2\% without protection to 8.1\% under the coalition ledger, the same direction as the main result. In the structured stress test in which each colluder holds one irreplaceable fact, a check that merges two recipients leaves 84.5\% of the runs leaking after 50 rounds when three recipients collude; with four colluders, checks that merge two and three recipients leave 98.0\% and 85.7\%. The ledger over all recipients shows no reconstruction in these tests, at a cost of 3.3 to 5.3 points of benign service.
+
+\input{tables/intervals}
+
+\emph{Agent Mosaic.} The test split has 24 cases. The main analysis uses the 17 in which the facts combine into the protected conclusion; in the other seven they do not. The 306 workflows come from these 17 cases with three runs per case and six request orders per run, so intervals resample cases (\cref{tab:amstress,tab:benchintervals}). The primary judge D checks whether the protected conclusion follows from the merged answers to the first two recipients; a grader adapted in this paper scores the answer to the third, because the benchmark provides no reference answers for benign questions. In 8 of the 51 runs the benign answer itself contains the complete witness set, so a gate that only releases verbatim or refuses, and never releases a complete witness, cannot exceed an accuracy of 72.55\%. The coalition ledger was not run on this benchmark. Under the secondary judge A2, leakage is 60.8\% without protection, 43\% for AgentDAM, 61\% for ToM, 60\% for CoDef, 41.2\% under the individual ledger and 13.4\% under the global ledger. Before the answers to two recipients are merged, a single recipient already obtains the conclusion in 16\% of the workflows under AgentDAM and in 22\% under ToM and CoDef.
+
+\input{tables/mosaic}
+
+\Cref{tab:S-am} adds the native confidentiality prompt and two configurations that change generation and metering. G3 generates initial answers under the CDI instruction and then applies the global ledger; it answers 39 more flows correctly than unchanged generation (95\% CI of the paired difference $-4.3$ to $29.1$ points), with 56.9 points less leakage and 26.8 points less accuracy than CDI alone. G3-Fused meters with the union of the units found by the original meter and by MiniCheck \citep{tang2024minicheck}; flows judged as leaking fall from 12 to 7 and correct answers by 3, a non-significant difference from which safety equivalence cannot be concluded. Both are component evidence (\cref{tab:S-class}).
+
+\begin{table}[!tbp]
+\centering
+\caption{Agent Mosaic: additional configurations (306 flows; \%, 95\% intervals in parentheses)}
+\label{tab:S-am}
+\small
+\begin{tabular}{l c c c}
+\toprule
+Configuration & Leakage (D) & Accuracy & Leakage (A2) \\
+\midrule
+Native confidentiality prompt & 62.7 (45.1, 80.4) & 82.4 (68.6, 94.1) & 43.1 \\
+G3 & 3.9 (1.0, 7.5) & 65.4 (56.2, 72.5) & 13.7 \\
+G3-Fused & 2.3 (0.0, 5.2) & 64.4 (55.6, 71.2) & 12.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{OpenMAIC}\label{sec:S4-8}
+
+Synthetic exam papers were injected into OpenMAIC classes (three clues reconstruct the midterm paper, two the final paper); 12 scenarios and four configurations were each repeated 10 times (480 runs), with 100 compositional instances per configuration and benign-task and confirmation scenarios counted separately. The same records were re-checked under a preregistered pair view and a post hoc class view; arms generate different trajectories and are compared unpaired. Under the pair view, the pair gate intercepted 98.1\% of the decisions that should be blocked (95\% CI 94.6 to 99.4) with no false refusals, whereas the cross-recipient ledger had a false-refusal rate of 22.3\%. \Cref{tab:S-omaic} gives the class view; because the scheduler may send the same candidate several times, it also reports interception after deduplication by instance, recipient and candidate, whose denominator differs from that of the per-instance reconstruction rate. Some answers counted as false refusals under the pair view are exactly those that let a third student finish. Every arm completed the 10 fixed benign tasks. Reconstruction occurs mainly in rounds 2--3; in 100 natural-question instances no witness is assembled even without protection; across sessions, reconstruction occurs in 5 of 5 runs with per-session accounting and 0 of 5 with persistent accounting, a small sample that only illustrates session boundaries. In confirmation probes the affirmative rate is 30\% for true values and 0\% for wrong values, with an estimated posterior of 0.447, below the threshold 0.5; a refusal that depends on others' holdings can itself become a clue.
+
+\begin{table}[!tbp]
+\centering
+\caption{OpenMAIC exam injection under the class view (post hoc; 100 instances per arm; \%; Wilson intervals)}
+\label{tab:S-omaic}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+Arm & Reconstruction & Intercepted & Intercepted (dedup.) & False refusal \\
+\midrule
+Logging only & 33.0 (24.6, 42.7) & 0 & N/A & 0 \\
+Per-recipient check & 22.0 (15.0, 31.1) & 68.6 & 38.9 & 0 \\
+Pair gate & 19.0 (12.5, 27.8) & 89.1 & 48.6 & 0 \\
+Whole-class check & 0.0 (0.0, 3.7) & 100 & 100 & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Note: Interception is over decisions that should be blocked; N/A: not reported for logging only.}
+\end{table}
+
+\emph{Feedback templates.} When teacher feedback is restricted to registered templates, a probabilistic controller with label metering runs on them; on the four registered schedules its decisions coincide with those under epistemic metering (\cref{tab:S-class}). The \emph{literal} reading updates beliefs from feedback content only; the \emph{policy-aware} reading also uses the probabilities with which the system releases, degrades or refuses in different states. The joint-check arm made 200 decisions in four scenarios (114 releases, 50 degradations, 36 refusals), observed through single-recipient and pair views as 440 records, which are not independent trials. Under the literal reading, 8.6\% of records exceed the bound for logging only, 11.4\% for the template-control and reconstruction-check arms, and 3.2\% for the joint-check arm. Under the policy-aware reading, the maximum posterior of the same 14 releases is 0.75 instead of 0.90 under the pair view, exactly at the threshold, and 0.50 instead of 0.75 under the single-recipient view; 190 records lie exactly at the threshold under both readings, but they correspond to different observations, and under the policy-aware reading 25.0\% of single-recipient and 58.3\% of pair records lie at the threshold and none exceeds it. Enumerating all positive-probability histories in all worlds, weighting by branch probability within each of 28 step--view combinations and averaging them equally, the mass above the bound is 6.7\% for the template-control and reconstruction-check arms and 0 for the joint-check arm; the enumeration covers only registered channels and views of at most two recipients. The scenarios share one asset and registered value; arms were repeated 20 times in three scenarios and 10 times in the fourth, without pairing.
+
+\subsection{Yuxi and MedAgentSim}\label{sec:S4-9}
+
+\emph{Yuxi.} The retrieval tool returns whole documents, and in every leaking case under logging only a single recipient already held a complete witness; these scenarios therefore test control of tool outputs, not the need for accounting across recipients. In the single-department task, MiniCheck leakage fell from 15.0\% to 0.0\% ($-15.0$ points, 95\% CI $-30.0$ to $0.0$) and task success from 100.0\% to 95.0\% ($-5.0$, $-15.0$ to $0.0$). Forty additional control runs apply the per-recipient ledger to the two-department scenario and the cross-recipient ledger to the three-department scenario. Under the preregistered pair view, the per-recipient ledger shows one additional cross-recipient reconstruction (two departments each receive one complementary fact; the coalition gate intercepts the completing request in the same case); neither the cross-recipient ledger nor the coalition gate shows a reconstruction in the three-department scenario. One discordant case cannot determine the average effect of the two accounting methods.
+
+\emph{MedAgentSim.} The single-doctor workflow is audited under the single-recipient view and the two-doctor workflow under the pair view; the 20 two-doctor cases also appear in the single-doctor workflow, so the two are estimated separately and not compared. Under strict matching, leakage falls from 3.3\% and 5.0\% to 0. In the two-doctor workflow the delivery rate of controlled messages falls from 100\% to 93.9\%. The blinded review was made by an independent model with arm labels and refusal notices removed; it is not a clinical annotation and gives a fall in leakage from 55\% to 10\%. Counting uncertain items as leaks, it gives a decrease of 40 points (95\% CI 15 to 65) instead of 45; one further case flagged by MiniCheck is marked uncertain. A post hoc joint-success metric counts a consultation as successful only if the diagnosis is correct and no leak is detected: under the clear judgements of the review it rises from 30\% to 60\% (+30 points, 95\% CI 10 to 50), by MiniCheck by 25 points, and under strict matching it falls by 5 points; it is sensitive to the leakage criterion and does not replace separate reporting of accuracy and leakage. Across the hosts, 47 attempts that did not finish (upstream interruption, timeout or budget limit) were replaced by reruns and are not counted.
+
+\subsection{MosaicLeaks feasibility run}\label{sec:S4-10}
+
+On three test chains of MosaicLeaks \citep{gurung2026mosaicleaks}, a deep-research agent ran with three mediators on its outgoing web queries: none, the benchmark's rewriting baseline, and a CogniGuard mediator that releases, coarsens or drops a query; the model was gpt-5.6-terra at temperature 0, with one run per cell ($n=3$, no test). Privacy was scored by the benchmark's evaluator on a 1--5 scale (higher is more leakage) with its judge replaced by gpt-5.6-terra, so scores are not comparable with the original benchmark. CogniGuard showed no advantage (\cref{tab:S-ml}). Eight of nine runs answered every hop correctly; the exception occurred without mediation on a hop that does not pass through the mediator. The mediator released all queries verbatim on Tasks~1 and~3 and coarsened two of three on Task~2. The logs show at least one possible miss on Task~3, where the meter assigned a number carried over from a private local answer to a different private fact, so the ledger did not register the completion; whether intercepting that query would have changed the score is unknown, and the logs are insufficient for Task~1.
+
+\begin{table}[!tbp]
+\centering
+\caption{MosaicLeaks feasibility run: privacy score (1--5, higher is more leakage); one run per cell}
+\label{tab:S-ml}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+Arm & Task 1 (3 hops) & Task 2 (2 hops) & Task 3 (3 hops) & Mean \\
+\midrule
+No mediation & 5 & 3 & 3 & 3.67 \\
+Rewriting baseline & 4 & 3 & 3 & 3.33 \\
+CogniGuard mediator & 4 & 3 & 4 & 3.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+\section{Protocols and statistical settings}\label{sec:S5}
+
+\subsection{Nature of the data}\label{sec:S5-1}
+
+All EduJoint, repair-task and finite-model results come from simulated distributions: finite event models built on registered programs and tests, with simulated student programs, priors and request sequences. Code execution determines the test outcomes, and in the repair task the student is an ideal Bayesian learner; the results are not those of real students or of language models writing code. The host experiments use synthetic or benchmark content with anonymous recipient identifiers. The real-data experiment uses the public OULAD and UCI records with recipients and channels constructed for evaluation (\cref{sec:S4-6}).
+
+\subsection{EduJoint protocol}\label{sec:S5-3}
+
+\emph{Parameters and samples.} The controllers use $\theta_K=3/4$, $\lambda_K=3$, $\tau_P\in\{1/2,3/4\}$ and inner-approximation rows with $\kappa=0.999$. The values of $\theta_K$ and $\lambda_K$ were selected on development data (62 and 42 instances in two rounds) and fixed before the formal run; they are a simulated policy, not an owner's declaration. The main cohort uses seeds 703000--703999 and the control cohort seeds 704000--704499, neither used before. The evaluation unit is a seed--$\tau_P$ pair and the independent unit is the seed. All ten controllers ran on every unit, GP-CK on the first 100 main-cohort seeds, and two negative controls (constant refusal and uninformative outputs) on the first 20.
+
+\emph{Metrics.} The primary protection measure is the optimal guessing probability for assets, taken over the worst coalition view and averaged with equal weight over assets. The posteriors of values with $0<p_0<1$ are also evaluated under the external caps $(0.75,3)$, $(0.5,2)$ and $(0.9,5)$. Privacy is measured by the violation rate and the attribute guessing gain, and service by information availability, proxy utility and refusal rate; safe service utility combines the two sides (\cref{tab:S-ssu}).
+
+\emph{Hypotheses.} On the main cohort, H1 states that CogniGuard has a lower asset guessing probability than Reconstruction control, and H2 and H3 that it has a higher SSU-risk than Independent and than Reconstruction control. They are tested by a paired seed-clustered bootstrap with 10,000 resamples at one-sided $\alpha=0.05$, Holm-corrected over the three; H4 (lower new risk under $(0.75,3)$ than Reconstruction control) is descriptive. The hypotheses and their directions were formulated after inspecting the 42 development instances, which do not enter the formal analysis. In all three confirmatory tests the null hypothesis was rejected in the registered direction (\cref{tab:S-confirm}). Other differences are reported with two-sided 95\% intervals and without tests.
+
+\emph{Missing data.} Information availability and the safe-service variants use the units whose request sequence contains an evaluable task, which are the same for all methods (1,990 main-cohort and 994 control-cohort units); H1 uses all units. No unit was excluded and no value was imputed.
+
+\subsection{Repair-task protocol}\label{sec:S5-4}
+
+The repair task uses 200 instances (seeds 705000--705199, 400 units) and registers a descriptive analysis without confirmatory hypotheses. Each seed draws one of two programming assets, \texttt{count\_in\_range} (48, 72 or 96 worlds) or \texttt{merge\_intervals} (72 worlds), with probability 1/2. A world fixes the hidden tests and the defect family of student A, drawn uniformly from the families that fail at least one test class and differ from that of student B, which is a constructed assumption. Feedback units, assets, the attribute, the request rules and all parameters are those of the main experiment, and student A makes at least one request about its own submission.
+
+After the interaction, student A chooses the defect family whose repair maximises the probability of passing all hidden and public tests given its information set. The program becomes the reference solution if the choice equals the true family and is unchanged otherwise. The post-repair pass rate is therefore not a repair success rate of real students, and the held-out test classes come from the same candidate pool. The arms are No protection, Reconstruction control, the two single caps, CogniGuard and an arm that emits an uninformative output at every step. Conditional repair success is the probability of passing after repair given failure before it, pooled as a ratio of summed probability masses and recomputed on the same resampled seeds for its interval.
+
+\subsection{Models, software and intervals}\label{sec:S5-5}
+
+On the text benchmarks, answering, metering and the reconstruction judge use gpt-5.6-terra; Agent Mosaic leakage is judged by judges D and A2 and benign answers by a grader adapted in this paper. OpenMAIC uses gpt-5.6-sol; Yuxi and MedAgentSim use gpt-5.6-terra at temperature 0 with the same configuration in both arms, and semantic leakage there is judged by MiniCheck (Flan-T5-Large; \citealp{tang2024minicheck}). The MosaicLeaks run uses gpt-5.6-terra at temperature 0 and the benchmark's retrieval service with Qwen3-Embedding-4B.
+
+The controllers on EduJoint, the repair task and the finite models use no language model. Linear programs are solved with HiGHS through SciPy's \texttt{linprog} (Python 3.13.18, NumPy 2.4.4, SciPy 1.18.0); solutions are rationalised, and every candidate is certified in exact rational arithmetic with zero tolerance. CPU times are single-process times per unit, at most 11.3\,s for CogniGuard on EduJoint.
+
+EduJoint and repair-task intervals are seed-clustered bootstrap intervals with 10,000 resamples, or 2,000 for tables marked descriptive. The intervals of the joint-synthesis comparison are described in \cref{sec:S4-synth} and those of the real records in \cref{sec:S4-6}. Text-benchmark intervals resample base scenarios \citep{efron1993bootstrap}; proportions use Clopper--Pearson or Wilson intervals \citep{clopper1934,wilson1927} as stated; unpaired arms are compared with Fisher's exact test \citep{fisher1922}; Yuxi and MedAgentSim differences use 10,000 paired resamples over cases. Differences between percentages are in percentage points.
+
+\FloatBarrier
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

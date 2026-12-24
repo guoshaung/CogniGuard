@@ -1,0 +1,62 @@
+%% Section 6: Implementation and validation in real multi-agent applications (v14.5)
+\section{Implementation and validation in real multi-agent applications}\label{sec:6}
+
+The preceding experiments run the controllers offline on enumerable worlds. This section integrates CogniGuard into three open-source hosts: OpenMAIC, a multi-agent classroom \citep{openmaicSoftware,yu2026maic}, the enterprise knowledge retrieval system Yuxi \citep{yuxiSoftware} and the simulated medical consultation system MedAgentSim \citep{almansoori2025medagentsim}. All three deploy the reconstruction check on the ledger, not the full probabilistic controller of \cref{sec:4}; one additional OpenMAIC configuration with templated replies runs an early implementation of probabilistic control. The question here is whether delivery stays consistent with authorisation: which paths a gate has to cover, and what can be verified afterwards.
+
+\subsection{Framework components and host integration}\label{sec:6-1}
+
+CogniGuard runs as a separate process. Where content leaves the application, the host passes the draft, the recipient identifier and the request to a gate, which returns a decision and a receipt; after sending, the host reports the delivery outcome. \Cref{tab:hostmap} and \cref{fig:replay}(a) show where this happens in each host.
+
+\begin{table*}[!t]
+\centering
+\caption{Counterparts of the framework components in the three hosts. Ledger maintenance, the receipt chain and offline audit are the same in all three hosts; see the text.}
+\label{tab:hostmap}
+\smallskip
+\footnotesize
+\begin{tabular}{@{}p{0.11\linewidth}p{0.27\linewidth}p{0.27\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Framework component & OpenMAIC & Yuxi & MedAgentSim \\
+\midrule
+Protected asset registration & Answer entries of synthetic exam papers; the witness of the midterm paper consists of three entries and that of the final paper of two & Synthetic fact entries, written into the knowledge-base documents of two or three departments; all entries form one witness & Two values in the test results of a case that are designated as protected; the two form one witness \\
+Identification & Learner session identifier resolved on the server side; the several agents in one classroom belong to the sender & User account, one user per department & Consultation role identifier; the host itself has no authorisation principal \\
+Delivery control & The function through which agents send text to learners, and the prompt output of the director agent & Agent replies and retrieval tool outputs at the event adapter layer & Four role handoffs among measurement, patient and doctor \\
+Client capture & Independent learner client & Written by the integration code on the host side & Written by the integration code on the host side \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+A registration file lists the protected atoms with their text and the witness sets they form, and its hash is part of the policy identifier recorded with every receipt. The gate maps outgoing text to registered atoms by lexical matching, counts reserved and delivered atoms as held, and checks each release against the ledgers of the other recipients in a coalition. It either delivers the text unchanged or sends a fixed refusal, and the host refuses whenever the gate is unavailable. Recipient identifiers come from the host, not from the request. MedAgentSim has no notion of an authorised principal, so the consultation role serves as the identifier and recipients are not authenticated.
+
+Integration changes how output is presented but not how agents reason or are orchestrated. Streamed text is buffered into whole messages, Yuxi no longer displays intermediate reasoning, and the whiteboard tool of OpenMAIC is disabled. One delivery path remains uncovered: course scenes that the OpenMAIC client holds and renders directly do not pass through the gate. The transaction of \cref{sec:4-5} is only partly implemented. Content is committed inside the gate call, before the host sends it, and stays in the ledger if sending fails; the re-check of authorisation before commit, and the cancellation it triggers, were not enabled in the host runs.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{CogniGuard_replay.png}
+\caption{Replay of recorded interactions. (a) Integration points in the three host applications: the scenario, the agents and the hooked gate function of each host. (b) In one OpenMAIC session, the gate delivered a reply to one student and refused a complementary request from another student; the decisions and receipts are listed below. (c) Read-only verification of the decision and delivery evidence of the same session, which checks label-level reconstruction only. The console is used to visualise recorded events and did not run experiments. The screenshots are only cropped and scaled, and recipient identifiers are anonymised codes.}
+\label{fig:replay}
+\end{figure*}
+
+Free-text hosts provide neither an enumerable world model nor the counterfactual output distributions required by \cref{eq:rcheck,eq:pcheck}, so the gate evaluates only \cref{eq:ledger-rec} on the atoms recorded as released. Its refusals depend on what other recipients have received and do not satisfy the product premise of \cref{eq:channel}. Section~S3 of the supplement gives sufficient conditions under which coalitions within the checked scope cannot complete a registered witness set: the prior factorises over the units and assets are registered as value atoms, requests arrive on a schedule that is independent of the protected values, metering accurately records every released value, and the gate covers all coalitions of the checked size. When replies are restricted to registered templates, the output channel can be enumerated and probabilistic control becomes available.
+
+\subsection{Host validation}\label{sec:6-2}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{CogniGuard_hosts.pdf}
+\caption{Disclosure and task outcomes in the three host applications. (a) OpenMAIC: post-hoc audit of class-wide reconstruction, 100 cases per setting. The midterm paper needs three clues held by different students, the final paper two. (b) Yuxi: cases in which MiniCheck detects leakage, and recipients who obtained the requested fact, 20 pairs per setting. (c) MedAgentSim: 20 paired two-doctor simulations. The masked review is made by another model with group labels and refusal notices hidden (55\% to 10\%); it is not a clinical annotation. The hosts test the deployed components, not the full controller, and their results are not pooled.}
+\label{fig:hosts}
+\end{figure*}
+
+OpenMAIC exposed a mismatch between the coalition covered by the gate and the group that could pool replies (\cref{fig:hosts}a). When the entire class shared its observations, reconstruction fell from 33\% under logging alone to 19\% under pairwise checks. No reconstruction was detected under class-wide checks. Of the 19 remaining cases under pairwise checks, seven involved three students, nine involved policy changes and three relied on public content outside the gate.
+
+A separate OpenMAIC configuration restricts requests and teacher feedback to registered templates, which makes the output channel enumerable and allows control of the privacy bound. Exact enumeration over all worlds and all views of at most two students shows that the probability mass violating \cref{eq:privacy} falls from 6.7\% with template control alone to zero. This early implementation meters by label and has no cap on asset recovery, so the result does not stand for the full controller.
+
+Yuxi and MedAgentSim tested different failure modes (\cref{fig:hosts}b,c). In Yuxi, a retrieval tool could return an entire protected document to one user. Gating tool outputs as well as replies eliminated detected reconstruction in both departmental settings but reduced access to requested facts. In MedAgentSim, paraphrases escaped lexical matching. MiniCheck \citep{tang2024minicheck}, which takes no part in the gate's decisions, detected leakage in 5\% of protected consultations versus 40\% with logging alone, while diagnostic accuracy fell from 80\% to 70\%. A single recipient could obtain both protected facts in the confirmed leaks, so these two applications do not isolate the benefit of coalition accounting.
+
+\subsection{Delivery verification and audit}\label{sec:6-3}
+
+The receipts state what the gate permitted, the host records what was sent, and the client captures what was finally displayed. The receipts and the host records each form a hash chain. Comparing the three sources item by item establishes whether the records are intact, whether every delivery has a matching authorisation and whether the delivered text is the approved text. The audit then decides from confirmed deliveries whether a coalition within the checked scope obtained a complete registered witness set. In the session of \cref{fig:replay}(b,c), all four decisions pass, including a refusal: the audit judges whether the application followed the registered rules, not whether each request was answered.
+
+The audit cannot establish the recovery cap or the privacy condition, which require a world model. Nor can it detect paraphrases that metering misses or content that bypasses the gate, so consistent records do not amount to semantic protection. The records are not signed, and their integrity rests on the hash chains and the build hash.
+
+The computational overhead of the gate was measured only for the two-doctor workflow of MedAgentSim. Over 20 pairs, the mean computation time per decision inside the gate process rises from 0.98\,ms with logging only to 2.35\,ms, excluding the network round trip; one consultation takes several minutes of model generation time. This measurement does not represent the full probabilistic controller.

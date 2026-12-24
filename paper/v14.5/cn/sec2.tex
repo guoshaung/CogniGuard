@@ -1,0 +1,22 @@
+%% 第2章：相关工作（v14.5）
+\section{相关工作}\label{sec:2}
+
+\subsection{多智能体应用中的信息流与服务边界}\label{sec:2-1}
+
+基于大语言模型的智能体通过对话、共享状态或工具调用协同完成单个模型难以处理的任务 \citep{wang2024survey,guo2024survey,tran2025collaboration}。角色分工与对话式协作 \citep{li2023camel,wu2023autogen,hong2024metagpt,qian2024chatdev} 已被带入多智能体课堂 \citep{yu2026maic,openmaicSoftware,chu2025education}、医疗问诊 \citep{kim2024mdagents,almansoori2025medagentsim} 与企业知识服务 \citep{yuxiSoftware}。辅导场景的研究考察如何给出有用的提示而不把答案泄露给带有对抗意图的学生 \citep{zhao2026tutor}，面向多智能体系统的风险分析指出了用户合谋与共享状态带来的泄露 \citep{hammond2025multiagent,owasp2026agentic,yang2026sok}。这些工作指明了风险出现的位置，尚未回答的是：接收者日后可能合并所得内容时，服务方应当如何选择每一次答复。本文以这一选择为控制对象，评价的依据是联盟能够推断什么，而不是单条消息的内容。
+
+\subsection{知识资产保护、知识抽取与组合重构}\label{sec:2-2}
+
+针对语言模型的知识保护研究最初围绕抽取展开，对象包括训练数据 \citep{carlini2021extracting}、系统提示 \citep{zhang2024extraction} 与外接知识库 \citep{zeng2024goodbad,qi2025spill,jiang2024ragthief,anderson2024membership}。水印与数据集推断可以在事后证明知识库被使用 \citep{jovanovic2025ward,lv2025ragwm}，输出过滤则阻止敏感文本外流。这些防护适用于文档与文本片段；用户可以变换或组合输出时，语义审查难以同时做到有用和完整 \citep{glukhov2023censorship}。
+
+另一条路线关注从允许的回答中能够推出什么。数据库推断控制检测通向受保护数据的逻辑与统计通道 \citep{farkas2002inference,chin1982auditing,brodsky2000secure,staddon2003dynamic,dinur2003revealing}，合谋检查考虑多方已发布视图的并集 \citep{deutsch2005privacy}，联合推出的知识对应分布式知识 \citep{fagin1995reasoning}，对 Horn 规则可以在线性时间内计算 \citep{dowling1984horn}。在语言模型智能体中，Sum Leaks 研究跨交互的组合泄露，并提出基于意图推测与共享状态的防御 \citep{patil2025sumleaks}；Agent Mosaic 度量智能体如何披露由获准文档拼合而成的结论 \citep{ruiz2026agentmosaic}。可推导性能够判断受保护的事实是否已经可以从释放的内容中得出，但在此之前，联盟可能已经持有高置信的猜测。CogniGuard 沿用合并持有与规则闭包，在实际执行的信道上计算它们，使降级与拒绝也被计入，并对各个取值的置信程度施加上限。
+
+\subsection{个人隐私与概率推断控制}\label{sec:2-3}
+
+语言模型能够从普通文本中推断个人属性 \citep{staab2024beyond}，多方场景中的智能体也会披露人类不会透露的信息 \citep{mireshghallah2024secret,shao2024privacylens,juneja2025magpie}。推断控制以观察者信念的变化度量这类风险，常用的度量有贝叶斯脆弱性 \citep{smith2009foundations}、逐点最大泄露 \citep{saeidian2023pml} 以及后验与先验之比 \citep{kasiviswanathan2014semantics,kifer2014pufferfish,dwork2014algorithmic}。针对推断优化随机化输出也已有成熟的方法：统计推断框架在失真约束下以凸优化设计随机化映射 \citep{calmon2012privacy,salamatian2015managing}，$\rho_1$-to-$\rho_2$ 判据结合了绝对与相对的后验限制 \citep{evfimievski2003limiting}，基于知识的策略在查询序列上执行信念阈值 \citep{mardziel2013dynamic}，后续工作还在一次发布中保护多个汇总统计量 \citep{wang2024multisecret}。OCELOT 为攻击者在智能体整条轨迹上的信念增益设定预算，涵盖合谋的接收方，并在防御模型提议的变体中授权披露最少且仍然有用的一个 \citep{ocelot2026}。
+
+是否回答本身也是一条信道。受控查询评估在已知策略下决定回答、拒绝或说谎 \citep{biskup2001lying,biskup2004cqe,biskup2004combining}；可模拟审计表明，除非拒绝与否只依赖查询者已知的内容，否则拒绝就会泄露信息 \citep{kenthapadi2005simulatable,kenthapadi2013simulatable}，匿名化算法公开时也有类似现象 \citep{wong2007minimality}。CogniGuard 以这些判据和前述后验限制为基础，并把其中三种基于后验的方法重新实现为实验对照。本文与它们有两点实质区别。其一，保护对象是可经规则恢复的结构化知识与他人的个人属性，两者针对每个相关联盟在同一输出信道上受到约束。其二，所研究的问题不同：最终检查相同时，服务在多大程度上取决于候选是分别生成的，还是在两类约束之下生成的。用于回答这一问题的分离式设计是本文为比较而构造的，并不代表上述方法。
+
+\subsection{运行时安全控制与可审计执行}\label{sec:2-4}
+
+面向智能体的防御在运行时约束其可接触的数据与可执行的动作。它们减少智能体接收的个人数据 \citep{zharmagambetov2025agentdam,bagdasarian2024airgap,abdelnabi2026firewalls}，依据规范审查信息流 \citep{wang2025privacyinaction,wen2026cdi}，或者执行访问规则与信息流标签 \citep{xiang2025guardagent,debenedetti2025camel,costa2025fides,wang2026agentspec}；哈希链与时间戳保护记录的完整性 \citep{haber1991timestamp,fips180-4}，OCELOT 把经过验证的证据与这类账本结合起来 \citep{ocelot2026}。这些机制能够确认一次流动或释放是否获得准许。概率保证的要求更多，因为它只对接收者实际观察到的信道成立，而回退、取消或交付失败都可能在决策之后改变这条信道。CogniGuard 因此对经过回退与后置过滤的信道作认证，把实际执行的信道写回状态，并由独立审计比对所授权的内容与所交付的内容。

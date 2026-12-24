@@ -1,0 +1,42 @@
+%% CogniGuard v14.5 English manuscript (ESWA). Build: cd paper/v14.5/en && pdflatex main && bibtex main && pdflatex main && pdflatex main
+\input{preamble}
+\journal{Expert Systems with Applications}
+
+\raggedbottom
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CogniGuard: A Joint Protection Framework for Knowledge Assets and Personal Privacy in Multi-Agent Applications}
+
+\author[ccnu]{Shuang Guo}
+\ead{3515394691@mails.ccnu.edu.cn}
+\author[ccnu]{Lei Niu\corref{cor}}
+\cortext[cor]{Corresponding author.}
+\affiliation[ccnu]{organization={Central China Normal University},city={Wuhan},country={China}}
+
+\begin{abstract}
+In multi-agent services, recipients can pool private replies to reconstruct an organisation's decision rules and infer how those rules apply to another individual. CogniGuard models the information that coalitions accumulate from replies, including partial answers and refusals. It optimises disclosure probabilities under joint constraints on knowledge recovery and attribute inference, then certifies the outputs that recipients can observe. In controlled simulations, CogniGuard increased mean immediate utility by 0.062 over a baseline that optimally mixed independently generated policies within each response option. States in which only CogniGuard achieved positive utility accounted for 12.3\% of the probability mass visited by CogniGuard in this comparison. Over multiple rounds, fewer refusals coincided with higher guessing success within the specified bounds. On OULAD, the privacy component reduced an independent attacker's AUROC gain from 0.193 to 0.137 while retaining 76.7\% of the service prediction gain. We also integrated the reconstruction check into three open-source multi-agent applications, reducing detected leakage in each.
+\end{abstract}
+
+\begin{keyword}
+Multi-agent applications \sep Knowledge asset protection \sep Personal privacy \sep Inference control \sep Disclosure policy synthesis \sep Auditable enforcement
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+%% Declarations are not typeset in the advisor review copy; drafts remain in backmatter.tex.
+%\input{backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs,../refs_additions}
+
+\end{document}

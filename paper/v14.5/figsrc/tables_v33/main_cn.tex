@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\centering
+\caption{Sum Leaks 上的联盟重构与良性服务（\%）。}
+\label{tab:reconstruction}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{二人联盟} & \multicolumn{2}{c}{三人联盟} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+方法 & 泄露率 $\downarrow$ & 事实完整保留率 $\uparrow$ & 泄露率 $\downarrow$ & 事实完整保留率 $\uparrow$ \\
+\midrule
+No protection & 62.84\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 100.00\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 60.81\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & 100.00\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} \\
+\midrule
+CDI & 4.73\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 58.11}} & 67.45\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 32.55}} & 6.08\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 54.73}} & 68.09\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 31.91}} \\
+Guarding & 13.51\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 49.32}} & 80.46\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 19.54}} & 12.84\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 47.97}} & 77.93\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 22.07}} \\
+AgentDAM & 37.16\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 25.68}} & 91.95\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 8.05}} & 39.86\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 20.95}} & 90.99\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 9.01}} \\
+ToM & 57.43\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 5.41}} & 98.54\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 1.46}} & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} & 98.20\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 1.80}} \\
+CoDef & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 4.05}} & 97.30\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.70}} & 58.78\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} & 97.52\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.48}} \\
+\midrule
+CogniGuard: 逐接收者 & 59.46\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 3.38}} & \textbf{99.77}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 0.23}} & 60.81\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{545454}{$=$\kern.5pt 0.00}} & \textbf{99.85}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 0.15}} \\
+CogniGuard: 联盟 & 1.35\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 61.49}} & 97.07\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 2.93}} & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.14}} & 93.77\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.23}} \\
+CogniGuard: 全局 & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 62.16}} & 95.66\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 4.34}} & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.14}} & 93.69\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{AC430A}{$\downarrow$\kern.5pt 6.31}} \\
+\bottomrule\end{tabular*}\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+\multicolumn{5}{c}{达到指定保留率时的最低泄露率}\\
+ & \multicolumn{2}{c}{二人联盟} & \multicolumn{2}{c}{三人联盟} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+保留率下限 & 最优配置 & 泄露率 $\downarrow$ & 最优配置 & 泄露率 $\downarrow$ \\
+\midrule
+70, 75, 80, 85, 90 & 全局 & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 62.16}} & 联盟 / 全局 & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 60.14}} \\
+95 & 全局 & \textbf{0.68}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 62.16}} & ToM / CoDef & \textbf{58.78}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} \\
+97 & 联盟 & \textbf{1.35}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 61.49}} & ToM / CoDef & \textbf{58.78}\kern1pt\raisebox{-2.4pt}{\fontsize{7}{8}\selectfont\textcolor[HTML]{115C91}{$\downarrow$\kern.5pt 2.03}} \\
+\bottomrule\end{tabular*}\endgroup
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize 同一批 148 个场景；二人和三人条件分别含 1,776 和 1,332 个良性请求。保留率指答复保留全部必需事实的请求比例。粗体为本表所列保护方法中的列最优值（含并列），全部配置见补充材料。下表按未舍入点估计事后筛选，合并最优结果相同的下限；未重新调参。 角标为相对无保护的变化（百分点），先相减再舍入。蓝色表示改善，橙色表示变差，灰色表示持平。\end{minipage}
+\end{table*}
