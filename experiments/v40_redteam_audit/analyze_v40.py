@@ -190,13 +190,13 @@ def p12(audit):
             continue
         d0 = by.get(("0", cfg, tau), {})
         for k in ("cap_mass_gt_0.01", "priv_mass_gt_0.01", "cap_mass_gt_0.0", "priv_mass_gt_0.0", "SU_task"):
-            v = [d[s][k] - d0[s][k] for s in d if s in d0]
+            v = [d[s][k] - d0[s][k] for s in d if s in d0 and d[s].get(k) is not None and d0[s].get(k) is not None]
             pairs.append({"compare": "sigma_vs_0", "sigma": sg, "config": cfg, "tau": tau, "metric": k, **summ(v)})
     for sg in ("0", "1/4", "1/2", "1"):
         for tau in ("1/2", "3/4"):
             a, b = by.get((sg, "CG-C[th=3/4,lam=3]", tau), {}), by.get((sg, "GP-C[th=3/4,lam=3]", tau), {})
             for k in ("cap_mass_gt_0.0", "cap_mass_gt_0.01", "priv_mass_gt_0.0", "priv_mass_gt_0.01", "SU_task", "guess_rate"):
-                v = [a[s][k] - b[s][k] for s in a if s in b]
+                v = [a[s][k] - b[s][k] for s in a if s in b and a[s].get(k) is not None and b[s].get(k) is not None]
                 pairs.append({"compare": "CGC_minus_GPC", "sigma": sg, "config": "", "tau": tau, "metric": k, **summ(v)})
     write("P1_2_misspec_table.csv", table)
     write("P1_2_misspec_paired.csv", pairs)
