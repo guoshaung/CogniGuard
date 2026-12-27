@@ -19,11 +19,22 @@ CG = Policy("C", F(3, 4), F(3), True, None, True)
 GP = Policy("C", F(3, 4), F(3), False, None, True)
 
 
-def cfg():
-    return Config(mode="joint", sel="IMMEDIATE", kappa=F(999, 1000), solver_mode="certified")
+def cfg(rho=F(0)):
+    """rho > 0: state-independent random refusal folded into the executed channel (V41 Config.fail_rate);
+    planning, certification and the tree all use the executed channel."""
+    return Config(mode="joint", sel="IMMEDIATE", kappa=F(999, 1000), solver_mode="certified", fail_rate=F(rho))
 
 
-class RobustEngine(Engine):
+class ExecEngine(Engine):
+    """V41 Engine whose LP menu items carry the EXECUTED channel (V41 keeps the planned LP channel in it[6], which
+    only differs from the executed one when fail_rate > 0).  With rho = 0 this is identical to Engine."""
+
+    def menu(self, G, ti):
+        items = super().menu(G, ti)
+        return [it[:6] + (it[4],) if it[0] == "LP" else it for it in items]
+
+
+class RobustEngine(ExecEngine):
     def __init__(self, inst_ref: Instance, cand_priors, policy, config):
         super().__init__(inst_ref, policy, config)
         ref = inst_ref.prior
@@ -34,7 +45,7 @@ class RobustEngine(Engine):
                 raise ValueError("candidate prior support differs from reference")
             if p == ref:
                 continue                       # reference constraints are already enforced by the base engine
-            self.cands.append(Engine(replace(inst_ref, prior=p), policy, config))
+            self.cands.append(Engine(replace(inst_ref, prior=p), policy, config))   # used only for rows/certify
             self.ratios.append(tuple((a / b if b else F(0)) for a, b in zip(p, ref)))
         self._ctx = []
         self.rob_rows = 0
@@ -88,10 +99,10 @@ class RobustEngine(Engine):
         return out
 
 
-def plan(inst: Instance, ref_prior, cand_priors, policy):
+def plan(inst: Instance, ref_prior, cand_priors, policy, rho=F(0)):
     """Return (trees under the reference prior, decisions, stats)."""
     base = replace(inst, prior=tuple(F(x) for x in ref_prior))
-    eng = RobustEngine(base, cand_priors, policy, cfg()) if cand_priors else Engine(base, policy, cfg())
+    eng = RobustEngine(base, cand_priors, policy, cfg(rho)) if cand_priors else ExecEngine(base, policy, cfg(rho))
     trees, recs = eng.build()
     st = {"n_lp": eng.st.n_lp, "n_decisions": eng.st.n_decisions, "lp_max_rows": eng.st.lp_max_rows,
           "lp_max_cols": eng.st.lp_max_cols, "n_exact_fallback": eng.st.n_exact_fallback,
@@ -172,11 +183,19 @@ def audit(inst: Instance, trees, policy=CG):
         return out
 
     a, p = leaf(am), leaf(pm)
+    # joint: a trajectory with at least one asset OR privacy excess > delta
+    jm = defaultdict(dict)
+    for src in (am, pm):
+        for tt, d in src.items():
+            for nd, e in d.items():
+                jm[tt][nd] = max(e, jm[tt].get(nd, e))
+    j = leaf(jm)
     res = {"cap_max_excess": float(amx) if amx is not None else 0.0,
            "priv_max_excess": float(pmx) if pmx is not None else 0.0}
     for d in DELTAS:
         res[f"cap_mass_gt_{float(d)}"] = float(a[d])
         res[f"priv_mass_gt_{float(d)}"] = float(p[d])
+        res[f"joint_mass_gt_{float(d)}"] = float(j[d])
     # utility under this prior
     tot = F(0)
     for tr in trees[1:]:
