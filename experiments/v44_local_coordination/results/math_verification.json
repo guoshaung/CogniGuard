@@ -1,0 +1,51 @@
+{
+ "instance": {
+  "valA": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "valB": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "S": [
+   1,
+   0,
+   1,
+   0
+  ],
+  "T": [
+   2,
+   1,
+   0,
+   0
+  ],
+  "cap": "3/4"
+ },
+ "independent_parallel": [
+  true,
+  "ok",
+  "2/3"
+ ],
+ "independent_claim": "8/3 total (2/3 per world); exact upper bound from T=0 posterior at (X,X)",
+ "sequential_public_local": [
+  true,
+  "ok",
+  "4/5"
+ ],
+ "sequential_public_claim": "16/5 total (4/5 per world); policy a=4/5,b=1/2,c=0",
+ "coordinated_parallel": [
+  true,
+  "ok",
+  "4/5"
+ ],
+ "coordinated_claim": "16/5 total; exact 16-policy convex-hull LP",
+ "coordinated_sequential_lp_float": 0.8,
+ "centralized_parallel_lp_float": 1.0,
+ "centralized_sequential_lp_float": 1.0,
+ "centralized_claim": "per-world values: central parallel/sequential = 1 (total 4); coordinated sequential LP = 4/5 (total 16/5)"
+}
