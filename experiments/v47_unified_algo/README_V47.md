@@ -18,3 +18,12 @@ Files:
 - `worker_v47.py`: old snapshot adapter + 8 methods + finite-prior/out-of-set robust audit.
 - `run_v47.py`: five-snapshot runner/CSV/JSON.
 - `REPORT_V47.md`, `INSTANCE_INTERFACE_V47.md`, `results/`.
+
+## 30-seed pre-registered V38 pilot (739000-739029)
+```bash
+$PY -B experiments/v47_unified_algo/run_pilot30.py
+$PY -B experiments/v47_unified_algo/analyze_pilot30.py
+$PY -B experiments/v47_unified_algo/audit_local_planner.py v29 703001
+$PY -B experiments/v47_unified_algo/audit_local_planner.py v38 738000
+# writes results/pilot30/*, results/pilot30_summary.json, results/pilot30_rows.csv, results/planner_local_audit.json
+```

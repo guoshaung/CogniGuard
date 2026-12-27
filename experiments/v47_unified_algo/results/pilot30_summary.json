@@ -1,0 +1,4023 @@
+{
+ "n_seeds": 30,
+ "n_paired_valid": 29,
+ "n_error": 1,
+ "methods": [
+  "Local Greedy",
+  "Local H2",
+  "Robust Local H2",
+  "Matched GP-Full",
+  "Centralized H2"
+ ],
+ "plan_gain": {
+  "n": 29,
+  "mean": "0",
+  "mean_float": 0.0,
+  "sd_float": 0.0,
+  "ci95_low": 0.0,
+  "ci95_high": 0.0,
+  "positive": 0,
+  "negative": 0,
+  "zero": 29,
+  "max": "0",
+  "min": "0"
+ },
+ "robust_cost": {
+  "n": 29,
+  "mean": "-5/58464",
+  "mean_float": -8.552271483305966e-05,
+  "sd_float": 0.0004605539141295929,
+  "ci95_low": -0.0002607080546828172,
+  "ci95_high": 8.96626250166979e-05,
+  "positive": 0,
+  "negative": 1,
+  "zero": 28,
+  "max": "0",
+  "min": "-5/2016"
+ },
+ "plan_plus_robust": {
+  "n": 29,
+  "mean": "-5/58464",
+  "mean_float": -8.552271483305966e-05,
+  "sd_float": 0.0004605539141295929,
+  "ci95_low": -0.0002607080546828172,
+  "ci95_high": 8.96626250166979e-05,
+  "positive": 0,
+  "negative": 1,
+  "zero": 28,
+  "max": "0",
+  "min": "-5/2016"
+ },
+ "gp_full_vs_robust_cg": {
+  "n": 29,
+  "mean": "1/1624",
+  "mean_float": 0.0006157635467980296,
+  "sd_float": 0.003677846086480655,
+  "ci95_low": -0.0007832142857818859,
+  "ci95_high": 0.002014741379377945,
+  "positive": 7,
+  "negative": 4,
+  "zero": 18,
+  "max": "1/168",
+  "min": "-1/168"
+ },
+ "central_vs_local_h2": {
+  "n": 29,
+  "mean": "18414863/2436852600",
+  "mean_float": 0.007556822681847888,
+  "sd_float": 0.005555867683288318,
+  "ci95_low": 0.005443483638586006,
+  "ci95_high": 0.009670161725109771,
+  "positive": 25,
+  "negative": 1,
+  "zero": 3,
+  "max": "16/729",
+  "min": "-5/2016"
+ },
+ "Local Greedy": {
+  "U_mean": "17237/58464",
+  "U_mean_float": 0.2948310071154899,
+  "answer_rate_mean": 0.06116584564860427,
+  "candidate_cap_max": "7/2367",
+  "candidate_cap_n_violating_seeds": 1,
+  "candidate_pvr_n_violating_seeds": 1,
+  "out_of_set_cap_max": "1591/322380",
+  "cpu_mean_s": 1.5316482758620689,
+  "cpu_median_s": 1.5154,
+  "lp_max_cols_max": 81,
+  "lp_max_rows_max": 1496,
+  "n_lp_mean": 14.793103448275861,
+  "planner_evals_mean": 0.0,
+  "planner_evals_total": 0
+ },
+ "Local H2": {
+  "U_mean": "17237/58464",
+  "U_mean_float": 0.2948310071154899,
+  "answer_rate_mean": 0.06116584564860427,
+  "candidate_cap_max": "7/2367",
+  "candidate_cap_n_violating_seeds": 1,
+  "candidate_pvr_n_violating_seeds": 1,
+  "out_of_set_cap_max": "1591/322380",
+  "cpu_mean_s": 3.6258586206896553,
+  "cpu_median_s": 3.5883,
+  "lp_max_cols_max": 81,
+  "lp_max_rows_max": 1496,
+  "n_lp_mean": 46.37931034482759,
+  "planner_evals_mean": 15.517241379310345,
+  "planner_evals_total": 450
+ },
+ "Robust Local H2": {
+  "U_mean": "359/1218",
+  "U_mean_float": 0.2947454844006568,
+  "answer_rate_mean": 0.06116584564860427,
+  "candidate_cap_max": "0",
+  "candidate_cap_n_violating_seeds": 0,
+  "candidate_pvr_n_violating_seeds": 0,
+  "out_of_set_cap_max": "4717/1269270",
+  "cpu_mean_s": 7.413375862068966,
+  "cpu_median_s": 7.3226,
+  "lp_max_cols_max": 81,
+  "lp_max_rows_max": 1969,
+  "n_lp_mean": 46.37931034482759,
+  "planner_evals_mean": 15.517241379310345,
+  "planner_evals_total": 450
+ },
+ "Matched GP-Full": {
+  "U_mean": "1439/4872",
+  "U_mean_float": 0.29536124794745483,
+  "answer_rate_mean": 0.06116584564860427,
+  "candidate_cap_max": "0",
+  "candidate_cap_n_violating_seeds": 0,
+  "candidate_pvr_n_violating_seeds": 0,
+  "out_of_set_cap_max": "4717/1269270",
+  "cpu_mean_s": 4.729293103448276,
+  "cpu_median_s": 4.6981,
+  "lp_max_cols_max": 81,
+  "lp_max_rows_max": 1354,
+  "n_lp_mean": 47.10344827586207,
+  "planner_evals_mean": 15.827586206896552,
+  "planner_evals_total": 459
+ },
+ "Centralized H2": {
+  "U_mean": "2947498277/9747410400",
+  "U_mean_float": 0.30238782979733775,
+  "answer_rate_mean": 0.06194420793718367,
+  "candidate_cap_max": "1/117",
+  "candidate_cap_n_violating_seeds": 29,
+  "candidate_pvr_n_violating_seeds": 29,
+  "out_of_set_cap_max": "689/47790",
+  "cpu_mean_s": 3.5490137931034487,
+  "cpu_median_s": 3.5745,
+  "lp_max_cols_max": 162,
+  "lp_max_rows_max": 1474,
+  "n_lp_mean": 51.827586206896555,
+  "planner_evals_mean": 34.206896551724135,
+  "planner_evals_total": 992
+ },
+ "per_seed": [
+  {
+   "seed": 739000,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739000,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739000,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739000,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739000,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739000,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "4717/1269270",
+    "Local H2": "4717/1269270",
+    "Robust Local H2": "4717/1269270",
+    "Matched GP-Full": "2047/637470",
+    "Centralized H2": "689/47790"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.8627,
+    "Local H2": 4.1451,
+    "Robust Local H2": 9.0827,
+    "Matched GP-Full": 5.7071,
+    "Centralized H2": 4.574
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 43,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1532,
+    "Matched GP-Full": 892,
+    "Centralized H2": 1427
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739001,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739001,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739001,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739001,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739001,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739001,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "1489/390420"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5747,
+    "Local H2": 3.6554,
+    "Robust Local H2": 7.8195,
+    "Matched GP-Full": 4.7708,
+    "Centralized H2": 3.9171
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 43,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1404,
+    "Matched GP-Full": 875,
+    "Centralized H2": 1473
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739002,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "1829/5832"
+   },
+   "plan_gain": {
+    "seed": 739002,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739002,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739002,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739002,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739002,
+    "delta": "16/729",
+    "delta_float": 0.02194787379972565,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "1829/5832",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "1663/20412"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/369"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "2101/856980",
+    "Centralized H2": "317/63585"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5724,
+    "Local H2": 3.6947,
+    "Robust Local H2": 7.8146,
+    "Matched GP-Full": 5.4987,
+    "Centralized H2": 3.2417
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 58,
+    "Centralized H2": 43
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 940,
+    "Local H2": 940,
+    "Robust Local H2": 1204,
+    "Matched GP-Full": 1212,
+    "Centralized H2": 942
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 18,
+    "Centralized H2": 30
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 72
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 11,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739003,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739003,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739003,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739003,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739003,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739003,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "19919/29862"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "1/81"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5867,
+    "Local H2": 3.5883,
+    "Robust Local H2": 7.5854,
+    "Matched GP-Full": 4.9012,
+    "Centralized H2": 3.2566
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 43,
+    "Centralized H2": 43
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1194,
+    "Matched GP-Full": 875,
+    "Centralized H2": 951
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 15,
+    "Centralized H2": 30
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739004,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739004,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739004,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739004,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739004,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739004,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "89639/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "511/49410"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6213,
+    "Local H2": 3.5958,
+    "Robust Local H2": 7.5478,
+    "Matched GP-Full": 5.6128,
+    "Centralized H2": 4.0224
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 58,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1236,
+    "Matched GP-Full": 1354,
+    "Centralized H2": 1356
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 11,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739005,
+   "error": false,
+   "U": {
+    "Local Greedy": "19/56",
+    "Local H2": "19/56",
+    "Robust Local H2": "19/56",
+    "Matched GP-Full": "19/56",
+    "Centralized H2": "759917/2122848"
+   },
+   "plan_gain": {
+    "seed": 739005,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "19/56",
+    "b": "19/56"
+   },
+   "robust_cost": {
+    "seed": 739005,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "19/56",
+    "b": "19/56"
+   },
+   "plan_plus_robust": {
+    "seed": 739005,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "19/56",
+    "b": "19/56"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739005,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "19/56",
+    "b": "19/56"
+   },
+   "central_vs_local_h2": {
+    "seed": 739005,
+    "delta": "39665/2122848",
+    "delta_float": 0.018684804564434193,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "759917/2122848",
+    "b": "19/56"
+   },
+   "answer_rate": {
+    "Local Greedy": "3/28",
+    "Local H2": "3/28",
+    "Robust Local H2": "3/28",
+    "Matched GP-Full": "3/28",
+    "Centralized H2": "955/9072"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "14695/14931"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "7827779/637169490"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6728,
+    "Local H2": 4.0263,
+    "Robust Local H2": 8.2838,
+    "Matched GP-Full": 4.6981,
+    "Centralized H2": 4.0077
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 58,
+    "Centralized H2": 67
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1372,
+    "Local H2": 1372,
+    "Robust Local H2": 1657,
+    "Matched GP-Full": 1209,
+    "Centralized H2": 1469
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 18,
+    "Centralized H2": 40
+   },
+   "nodes": {
+    "Local Greedy": 88,
+    "Local H2": 88,
+    "Robust Local H2": 88,
+    "Matched GP-Full": 88,
+    "Centralized H2": 103
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 11,
+    "Centralized H2": 13
+   }
+  },
+  {
+   "seed": 739006,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "7/24"
+   },
+   "plan_gain": {
+    "seed": 739006,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739006,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739006,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739006,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739006,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "773/268281"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "89639/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "5161/1016550"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.409,
+    "Local H2": 3.3833,
+    "Robust Local H2": 7.3226,
+    "Matched GP-Full": 4.6455,
+    "Centralized H2": 3.3006
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 43,
+    "Centralized H2": 43
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 929,
+    "Local H2": 929,
+    "Robust Local H2": 1130,
+    "Matched GP-Full": 827,
+    "Centralized H2": 928
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 15,
+    "Centralized H2": 30
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 64
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739007,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739007,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739007,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739007,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739007,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739007,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "2311/195210"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5792,
+    "Local H2": 3.7582,
+    "Robust Local H2": 7.6772,
+    "Matched GP-Full": 4.7453,
+    "Centralized H2": 3.2001
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 43,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1244,
+    "Matched GP-Full": 875,
+    "Centralized H2": 1428
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739008,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "463/1512"
+   },
+   "plan_gain": {
+    "seed": 739008,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739008,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739008,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739008,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739008,
+    "delta": "11/756",
+    "delta_float": 0.01455026455026455,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "463/1512",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "211/3402"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "4/531"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "4979/6636"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "611/95580"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4772,
+    "Local H2": 3.5529,
+    "Robust Local H2": 7.1724,
+    "Matched GP-Full": 4.5511,
+    "Centralized H2": 3.194
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 43,
+    "Centralized H2": 41
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1236,
+    "Matched GP-Full": 916,
+    "Centralized H2": 962
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 15,
+    "Centralized H2": 28
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 83
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739009,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "6355/20412"
+   },
+   "plan_gain": {
+    "seed": 739009,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739009,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739009,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739009,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739009,
+    "delta": "10/729",
+    "delta_float": 0.013717421124828532,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "6355/20412",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "3321/4424"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "2483/2603340",
+    "Centralized H2": "635891/122373180"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.7373,
+    "Local H2": 4.3522,
+    "Robust Local H2": 8.3446,
+    "Matched GP-Full": 5.3569,
+    "Centralized H2": 3.8031
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 52,
+    "Centralized H2": 58
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1467,
+    "Local H2": 1467,
+    "Robust Local H2": 1791,
+    "Matched GP-Full": 1113,
+    "Centralized H2": 1176
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 17,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 90,
+    "Centralized H2": 84
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 10,
+    "Centralized H2": 11
+   }
+  },
+  {
+   "seed": 739010,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739010,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739010,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739010,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739010,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739010,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "89639/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "79/7290"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.7197,
+    "Local H2": 4.2514,
+    "Robust Local H2": 8.3381,
+    "Matched GP-Full": 5.2265,
+    "Centralized H2": 3.6955
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 54,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1444,
+    "Local H2": 1444,
+    "Robust Local H2": 1762,
+    "Matched GP-Full": 1180,
+    "Centralized H2": 1471
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 90,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739011,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "31277/102600"
+   },
+   "plan_gain": {
+    "seed": 739011,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739011,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739011,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739011,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739011,
+    "delta": "169/12825",
+    "delta_float": 0.01317738791423002,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "31277/102600",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "58403/7186707"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "55939277/56737800"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2101/856980",
+    "Local H2": "2101/856980",
+    "Robust Local H2": "2101/856980",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "16799/1497690"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4574,
+    "Local H2": 3.6349,
+    "Robust Local H2": 7.1646,
+    "Matched GP-Full": 4.3802,
+    "Centralized H2": 3.1305
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 41,
+    "Centralized H2": 43
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 940,
+    "Local H2": 940,
+    "Robust Local H2": 1227,
+    "Matched GP-Full": 817,
+    "Centralized H2": 945
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 14,
+    "Centralized H2": 30
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 86
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739012,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739012,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739012,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739012,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739012,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739012,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "401/46980"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5154,
+    "Local H2": 3.551,
+    "Robust Local H2": 6.9794,
+    "Matched GP-Full": 4.3425,
+    "Centralized H2": 3.7134
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 43,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1329,
+    "Matched GP-Full": 881,
+    "Centralized H2": 1467
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739013,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "12805/40824"
+   },
+   "plan_gain": {
+    "seed": 739013,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739013,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739013,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739013,
+    "delta": "-1/168",
+    "delta_float": -0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739013,
+    "delta": "655/40824",
+    "delta_float": 0.01604448363707623,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "12805/40824",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "356/42723"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "12373/1347030"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6307,
+    "Local H2": 3.9646,
+    "Robust Local H2": 8.0349,
+    "Matched GP-Full": 4.4166,
+    "Centralized H2": 3.5952
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 56,
+    "Robust Local H2": 56,
+    "Matched GP-Full": 43,
+    "Centralized H2": 56
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1496,
+    "Local H2": 1496,
+    "Robust Local H2": 1838,
+    "Matched GP-Full": 916,
+    "Centralized H2": 1172
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 17,
+    "Robust Local H2": 17,
+    "Matched GP-Full": 15,
+    "Centralized H2": 34
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 72,
+    "Centralized H2": 85
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 9,
+    "Centralized H2": 11
+   }
+  },
+  {
+   "seed": 739014,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739014,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739014,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739014,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739014,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739014,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "689/47790"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4663,
+    "Local H2": 3.2876,
+    "Robust Local H2": 6.866,
+    "Matched GP-Full": 4.3097,
+    "Centralized H2": 3.0689
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 41,
+    "Centralized H2": 41
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 924,
+    "Local H2": 924,
+    "Robust Local H2": 1144,
+    "Matched GP-Full": 810,
+    "Centralized H2": 947
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 14,
+    "Centralized H2": 28
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739015,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "12575/40824"
+   },
+   "plan_gain": {
+    "seed": 739015,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739015,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739015,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739015,
+    "delta": "-1/168",
+    "delta_float": -0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739015,
+    "delta": "425/40824",
+    "delta_float": 0.010410542817950225,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "12575/40824",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "2101/856980",
+    "Centralized H2": "751/127980"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6116,
+    "Local H2": 4.0595,
+    "Robust Local H2": 8.1103,
+    "Matched GP-Full": 4.3595,
+    "Centralized H2": 3.6943
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 43,
+    "Centralized H2": 58
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1386,
+    "Local H2": 1386,
+    "Robust Local H2": 1674,
+    "Matched GP-Full": 827,
+    "Centralized H2": 1164
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 72,
+    "Centralized H2": 85
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 9,
+    "Centralized H2": 11
+   }
+  },
+  {
+   "seed": 739016,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739016,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739016,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739016,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739016,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739016,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/435780",
+    "Local H2": "191/435780",
+    "Robust Local H2": "191/435780",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "391/39690"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4127,
+    "Local H2": 3.3424,
+    "Robust Local H2": 6.8157,
+    "Matched GP-Full": 4.4076,
+    "Centralized H2": 2.9545
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 43,
+    "Centralized H2": 41
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 940,
+    "Local H2": 940,
+    "Robust Local H2": 1334,
+    "Matched GP-Full": 810,
+    "Centralized H2": 986
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 15,
+    "Centralized H2": 28
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739017,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739017,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739017,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739017,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739017,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739017,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "649/86013"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "109565/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "689/47790"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4733,
+    "Local H2": 3.51,
+    "Robust Local H2": 7.0798,
+    "Matched GP-Full": 5.227,
+    "Centralized H2": 3.8499
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 54,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1518,
+    "Matched GP-Full": 1238,
+    "Centralized H2": 1353
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739018,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739018,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739018,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739018,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739018,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739018,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "89639/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "4717/1269270",
+    "Local H2": "4717/1269270",
+    "Robust Local H2": "4717/1269270",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "2489/193590"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4579,
+    "Local H2": 3.3442,
+    "Robust Local H2": 7.0929,
+    "Matched GP-Full": 4.4519,
+    "Centralized H2": 3.6716
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 41,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1334,
+    "Matched GP-Full": 916,
+    "Centralized H2": 1359
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 14,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739019,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739019,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739019,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739019,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739019,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739019,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "649/86013"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "109565/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "5899/477090"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5024,
+    "Local H2": 3.4435,
+    "Robust Local H2": 7.1964,
+    "Matched GP-Full": 4.393,
+    "Centralized H2": 3.657
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 43,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1236,
+    "Matched GP-Full": 916,
+    "Centralized H2": 1459
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739020,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "17/56"
+   },
+   "plan_gain": {
+    "seed": 739020,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739020,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739020,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739020,
+    "delta": "-1/168",
+    "delta_float": -0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739020,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "17/56",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "2101/856980",
+    "Centralized H2": "79/7290"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6386,
+    "Local H2": 3.9316,
+    "Robust Local H2": 7.6227,
+    "Matched GP-Full": 4.3235,
+    "Centralized H2": 3.5685
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 43,
+    "Centralized H2": 58
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1367,
+    "Local H2": 1367,
+    "Robust Local H2": 1653,
+    "Matched GP-Full": 843,
+    "Centralized H2": 1130
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 15,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 9,
+    "Centralized H2": 11
+   }
+  },
+  {
+   "seed": 739021,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739021,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739021,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739021,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739021,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739021,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2101/856980",
+    "Local H2": "2101/856980",
+    "Robust Local H2": "2101/856980",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "1777/200070"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4047,
+    "Local H2": 3.2609,
+    "Robust Local H2": 6.7494,
+    "Matched GP-Full": 4.955,
+    "Centralized H2": 3.5165
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 54,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1519,
+    "Matched GP-Full": 1293,
+    "Centralized H2": 1361
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739022,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739022,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739022,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739022,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739022,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739022,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2101/856980",
+    "Local H2": "2101/856980",
+    "Robust Local H2": "2101/856980",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "533/67230"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.3659,
+    "Local H2": 3.2558,
+    "Robust Local H2": 6.6559,
+    "Matched GP-Full": 4.8404,
+    "Centralized H2": 3.5827
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 56,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 996,
+    "Local H2": 996,
+    "Robust Local H2": 1401,
+    "Matched GP-Full": 1339,
+    "Centralized H2": 1462
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 17,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 11,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739023,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "17/56"
+   },
+   "plan_gain": {
+    "seed": 739023,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739023,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739023,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739023,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739023,
+    "delta": "1/84",
+    "delta_float": 0.011904761904761904,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "17/56",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "89639/119448"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "511/49410"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.3556,
+    "Local H2": 3.1991,
+    "Robust Local H2": 6.5617,
+    "Matched GP-Full": 4.0896,
+    "Centralized H2": 3.4373
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 41,
+    "Centralized H2": 58
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 929,
+    "Local H2": 929,
+    "Robust Local H2": 1297,
+    "Matched GP-Full": 817,
+    "Centralized H2": 1148
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 14,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 74
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 11
+   }
+  },
+  {
+   "seed": 739024,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739024,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739024,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739024,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739024,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739024,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "3321/4424"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2047/637470",
+    "Local H2": "2047/637470",
+    "Robust Local H2": "2047/637470",
+    "Matched GP-Full": "4717/1269270",
+    "Centralized H2": "533/67230"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.3283,
+    "Local H2": 3.0908,
+    "Robust Local H2": 6.3658,
+    "Matched GP-Full": 4.0073,
+    "Centralized H2": 2.9488
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 41,
+    "Centralized H2": 43
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 929,
+    "Local H2": 929,
+    "Robust Local H2": 1130,
+    "Matched GP-Full": 827,
+    "Centralized H2": 951
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 14,
+    "Centralized H2": 30
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 9,
+    "Centralized H2": 9
+   }
+  },
+  {
+   "seed": 739025,
+   "error": true,
+   "missing": [
+    "Centralized H2"
+   ]
+  },
+  {
+   "seed": 739026,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739026,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739026,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739026,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739026,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739026,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "191/95580",
+    "Local H2": "191/95580",
+    "Robust Local H2": "191/95580",
+    "Matched GP-Full": "191/95580",
+    "Centralized H2": "593/124740"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.4034,
+    "Local H2": 3.2048,
+    "Robust Local H2": 6.6286,
+    "Matched GP-Full": 4.8766,
+    "Centralized H2": 3.6717
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 41,
+    "Robust Local H2": 41,
+    "Matched GP-Full": 54,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1490,
+    "Matched GP-Full": 1256,
+    "Centralized H2": 1474
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 14,
+    "Robust Local H2": 14,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739027,
+   "error": false,
+   "U": {
+    "Local Greedy": "25/84",
+    "Local H2": "25/84",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739027,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "robust_cost": {
+    "seed": 739027,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "plan_plus_robust": {
+    "seed": 739027,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739027,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739027,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "25/84"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "19/28980",
+    "Local H2": "19/28980",
+    "Robust Local H2": "19/28980",
+    "Matched GP-Full": "19/28980",
+    "Centralized H2": "1/81"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.6071,
+    "Local H2": 3.8776,
+    "Robust Local H2": 7.7143,
+    "Matched GP-Full": 4.8806,
+    "Centralized H2": 3.5106
+   },
+   "n_lp": {
+    "Local Greedy": 16,
+    "Local H2": 54,
+    "Robust Local H2": 54,
+    "Matched GP-Full": 54,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1300,
+    "Local H2": 1300,
+    "Robust Local H2": 1969,
+    "Matched GP-Full": 1113,
+    "Centralized H2": 1445
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 18,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 90,
+    "Local H2": 90,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 90,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 10,
+    "Local H2": 10,
+    "Robust Local H2": 10,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739028,
+   "error": false,
+   "U": {
+    "Local Greedy": "605/2016",
+    "Local H2": "605/2016",
+    "Robust Local H2": "25/84",
+    "Matched GP-Full": "7/24",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739028,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "605/2016",
+    "b": "605/2016"
+   },
+   "robust_cost": {
+    "seed": 739028,
+    "delta": "-5/2016",
+    "delta_float": -0.00248015873015873,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "605/2016"
+   },
+   "plan_plus_robust": {
+    "seed": 739028,
+    "delta": "-5/2016",
+    "delta_float": -0.00248015873015873,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "25/84",
+    "b": "605/2016"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739028,
+    "delta": "-1/168",
+    "delta_float": -0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "7/24",
+    "b": "25/84"
+   },
+   "central_vs_local_h2": {
+    "seed": 739028,
+    "delta": "-5/2016",
+    "delta_float": -0.00248015873015873,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "605/2016"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "7/2367",
+    "Local H2": "7/2367",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "123/2528",
+    "Local H2": "123/2528",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "369/553"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "1591/322380",
+    "Local H2": "1591/322380",
+    "Robust Local H2": "2483/2603340",
+    "Matched GP-Full": "191/435780",
+    "Centralized H2": "689/47790"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.5747,
+    "Local H2": 3.924,
+    "Robust Local H2": 7.6745,
+    "Matched GP-Full": 4.2391,
+    "Centralized H2": 3.5627
+   },
+   "n_lp": {
+    "Local Greedy": 17,
+    "Local H2": 58,
+    "Robust Local H2": 58,
+    "Matched GP-Full": 41,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 1484,
+    "Local H2": 1484,
+    "Robust Local H2": 1820,
+    "Matched GP-Full": 916,
+    "Centralized H2": 1355
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 18,
+    "Robust Local H2": 18,
+    "Matched GP-Full": 14,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 106,
+    "Local H2": 106,
+    "Robust Local H2": 90,
+    "Matched GP-Full": 72,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 11,
+    "Local H2": 11,
+    "Robust Local H2": 11,
+    "Matched GP-Full": 9,
+    "Centralized H2": 10
+   }
+  },
+  {
+   "seed": 739029,
+   "error": false,
+   "U": {
+    "Local Greedy": "7/24",
+    "Local H2": "7/24",
+    "Robust Local H2": "7/24",
+    "Matched GP-Full": "25/84",
+    "Centralized H2": "25/84"
+   },
+   "plan_gain": {
+    "seed": 739029,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "robust_cost": {
+    "seed": 739029,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local H2",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "plan_plus_robust": {
+    "seed": 739029,
+    "delta": "0",
+    "delta_float": 0.0,
+    "from": "Robust Local H2",
+    "to": "Local Greedy",
+    "a": "7/24",
+    "b": "7/24"
+   },
+   "gp_full_vs_robust_cg": {
+    "seed": 739029,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Matched GP-Full",
+    "to": "Robust Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "central_vs_local_h2": {
+    "seed": 739029,
+    "delta": "1/168",
+    "delta_float": 0.005952380952380952,
+    "from": "Centralized H2",
+    "to": "Local H2",
+    "a": "25/84",
+    "b": "7/24"
+   },
+   "answer_rate": {
+    "Local Greedy": "5/84",
+    "Local H2": "5/84",
+    "Robust Local H2": "5/84",
+    "Matched GP-Full": "5/84",
+    "Centralized H2": "5/84"
+   },
+   "candidate_cap": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "1/117"
+   },
+   "candidate_pvr": {
+    "Local Greedy": "0",
+    "Local H2": "0",
+    "Robust Local H2": "0",
+    "Matched GP-Full": "0",
+    "Centralized H2": "3321/4424"
+   },
+   "out_of_set_cap": {
+    "Local Greedy": "2101/856980",
+    "Local H2": "2101/856980",
+    "Robust Local H2": "2101/856980",
+    "Matched GP-Full": "2047/637470",
+    "Centralized H2": "79/7290"
+   },
+   "cpu_s": {
+    "Local Greedy": 1.3988,
+    "Local H2": 3.264,
+    "Robust Local H2": 6.6863,
+    "Matched GP-Full": 4.9354,
+    "Centralized H2": 3.5745
+   },
+   "n_lp": {
+    "Local Greedy": 14,
+    "Local H2": 43,
+    "Robust Local H2": 43,
+    "Matched GP-Full": 52,
+    "Centralized H2": 54
+   },
+   "lp_max_cols": {
+    "Local Greedy": 81,
+    "Local H2": 81,
+    "Robust Local H2": 81,
+    "Matched GP-Full": 81,
+    "Centralized H2": 162
+   },
+   "lp_max_rows": {
+    "Local Greedy": 972,
+    "Local H2": 972,
+    "Robust Local H2": 1204,
+    "Matched GP-Full": 1129,
+    "Centralized H2": 1427
+   },
+   "planner_evals": {
+    "Local Greedy": 0,
+    "Local H2": 15,
+    "Robust Local H2": 15,
+    "Matched GP-Full": 17,
+    "Centralized H2": 36
+   },
+   "nodes": {
+    "Local Greedy": 72,
+    "Local H2": 72,
+    "Robust Local H2": 72,
+    "Matched GP-Full": 90,
+    "Centralized H2": 75
+   },
+   "n_decisions": {
+    "Local Greedy": 9,
+    "Local H2": 9,
+    "Robust Local H2": 9,
+    "Matched GP-Full": 10,
+    "Centralized H2": 10
+   }
+  }
+ ]
+}
