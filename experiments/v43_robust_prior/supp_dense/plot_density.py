@@ -3,7 +3,7 @@
 Unit = seed (tau-averaged, as in analyze_dense.py).  Densities are Gaussian KDE (Silverman bandwidth, reflected at
 the [0, 1] bounds so no mass leaks outside the feasible range); this IS smoothing, unlike fig1-3, so every panel
 also draws the raw seed values as a rug, and the per-seed values are written to seed_values_density.csv.
-Usage: python plot_density.py [zh|en]   (default zh)
+Usage: python plot_density.py [zh|en] [light|dark]   (default zh light)
 """
 from __future__ import annotations
 
@@ -20,9 +20,17 @@ RUN = HERE / "results" / "runs"
 OUT = HERE / "results" / "figures"
 AOUT = HERE / "results" / "analysis"
 LANG = sys.argv[1] if len(sys.argv) > 1 else "zh"
+THEME = sys.argv[2] if len(sys.argv) > 2 else "light"
+SUF = LANG + ("_dark" if THEME == "dark" else "")
+TH = ({"bg": "#2E3240", "grid": "#474C5A", "grid2": "#3D4250", "tick": "#C8CBD3", "frame": "#9AA0AC",
+       "ink": "#E8E9ED", "title": "#F2F3F5", "ref": "#B0B5C0", "muted": "#9AA0AC", "fill": 0.45}
+      if THEME == "dark" else
+      {"bg": "white", "grid": "#e6e6e6", "grid2": "#f0f0f0", "tick": "#444", "frame": "#999",
+       "ink": "#222", "title": "#111", "ref": "#555", "muted": "#888", "fill": 0.28})
 J, U = "joint_mass_gt_0.01", "U_mean"
 
-COL = {"CG-C": "#0072B2", "UM-CG-C": "#009E73", "R-CG-C": "#D55E00", "Oracle": "#000000"}
+COL = ({"CG-C": "#9C8CFF", "UM-CG-C": "#4FD1A5", "R-CG-C": "#FF7B72", "Oracle": "#F2F3F5"} if THEME == "dark" else
+       {"CG-C": "#0072B2", "UM-CG-C": "#009E73", "R-CG-C": "#D55E00", "Oracle": "#000000"})
 T = {
     "zh": {"CG-C": "CG-C（无稳健）", "UM-CG-C": "随机拒答（效用匹配）", "R-CG-C": "R-CG-C（r = 0.1）",
            "Oracle": "Oracle（已知 π_true）", "dens": "概率密度", "U": "服务效用 U", "J": "联合风险（越界轨迹质量）",
@@ -98,17 +106,17 @@ class Panel:
         self.x, self.y, self.w, self.h, self.xr, self.yr, self.o = x, y, w, h, xr, yr, []
         o = self.o
         for v in yt:
-            o.append(f'<line x1="{x}" x2="{x+w}" y1="{self.Y(v):.1f}" y2="{self.Y(v):.1f}" stroke="#e6e6e6"/>')
-            o.append(f'<text x="{x-6}" y="{self.Y(v)+4:.1f}" text-anchor="end" fill="#444">{v:g}</text>')
+            o.append(f'<line x1="{x}" x2="{x+w}" y1="{self.Y(v):.1f}" y2="{self.Y(v):.1f}" stroke="{TH["grid"]}"/>')
+            o.append(f'<text x="{x-6}" y="{self.Y(v)+4:.1f}" text-anchor="end" fill="{TH["tick"]}">{v:g}</text>')
         for v in xt:
-            o.append(f'<line x1="{self.X(v):.1f}" x2="{self.X(v):.1f}" y1="{y}" y2="{y+h}" stroke="#f0f0f0"/>')
-            o.append(f'<text x="{self.X(v):.1f}" y="{y+h+15}" text-anchor="middle" fill="#444">{v:g}</text>')
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#999"/>')
-        o.append(f'<text x="{x+w/2}" y="{y+h+34}" text-anchor="middle" font-size="12" fill="#222">{xlab}</text>')
+            o.append(f'<line x1="{self.X(v):.1f}" x2="{self.X(v):.1f}" y1="{y}" y2="{y+h}" stroke="{TH["grid2"]}"/>')
+            o.append(f'<text x="{self.X(v):.1f}" y="{y+h+15}" text-anchor="middle" fill="{TH["tick"]}">{v:g}</text>')
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{TH["frame"]}"/>')
+        o.append(f'<text x="{x+w/2}" y="{y+h+34}" text-anchor="middle" font-size="12" fill="{TH["ink"]}">{xlab}</text>')
         if ylab:
             o.append(f'<text transform="translate({x-38},{y+h/2}) rotate(-90)" text-anchor="middle" font-size="12" '
-                     f'fill="#222">{ylab}</text>')
-        o.append(f'<text x="{x}" y="{y-8}" font-weight="bold" fill="#222">{title}</text>')
+                     f'fill="{TH["ink"]}">{ylab}</text>')
+        o.append(f'<text x="{x}" y="{y-8}" font-weight="bold" fill="{TH["ink"]}">{title}</text>')
 
     def X(self, v):
         return self.x + (v - self.xr[0]) / (self.xr[1] - self.xr[0]) * self.w
@@ -122,7 +130,7 @@ class Panel:
         if fill:
             g = grid[m]
             self.o.append(f'<polygon points="{self.X(g[0]):.1f},{self.Y(0):.1f} {pts} {self.X(g[-1]):.1f},{self.Y(0):.1f}" '
-                          f'fill="{col}" fill-opacity="0.28" stroke="none"/>')
+                          f'fill="{col}" fill-opacity="{TH["fill"]}" stroke="none"/>')
         d = f' stroke-dasharray="{dash}"' if dash else ""
         self.o.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="1.8"{d}/>')
 
@@ -133,9 +141,10 @@ class Panel:
                 self.o.append(f'<line x1="{self.X(v):.1f}" x2="{self.X(v):.1f}" y1="{y0:.1f}" y2="{y0-5:.1f}" '
                               f'stroke="{col}" stroke-opacity="0.45" stroke-width="0.8"/>')
 
-    def text(self, x, y, s, col="#222", anchor="start", size=11):
+    def text(self, x, y, s, col=None, anchor="start", size=11):
+        col = col or TH["ink"]
         self.o.append(f'<text x="{self.X(x):.1f}" y="{self.Y(y):.1f}" text-anchor="{anchor}" font-size="{size}" '
-                      f'fill="{col}" stroke="white" stroke-width="3" paint-order="stroke">{s}</text>')
+                      f'fill="{col}" stroke="{TH["bg"]}" stroke-width="3" paint-order="stroke">{s}</text>')
 
 
 def legend(items, x, y, dx):
@@ -144,17 +153,17 @@ def legend(items, x, y, dx):
         xx = x + i * dx
         d = f' stroke-dasharray="{dash}"' if dash else ""
         if dash is None:
-            o.append(f'<rect x="{xx}" y="{y-8}" width="22" height="10" fill="{col}" fill-opacity="0.28" stroke="{col}"/>')
+            o.append(f'<rect x="{xx}" y="{y-8}" width="22" height="10" fill="{col}" fill-opacity="{TH["fill"]}" stroke="{col}"/>')
         else:
             o.append(f'<line x1="{xx}" x2="{xx+22}" y1="{y-3}" y2="{y-3}" stroke="{col}" stroke-width="1.8"{d}/>')
-        o.append(f'<text x="{xx+28}" y="{y+1}" fill="#222">{lab}</text>')
+        o.append(f'<text x="{xx+28}" y="{y+1}" fill="{TH["ink"]}">{lab}</text>')
     return o
 
 
 def write(name, W, H, body, title):
     s = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-         f'font-family="{FONT}" font-size="11">\n<rect width="{W}" height="{H}" fill="white"/>\n'
-         f'<text x="20" y="22" font-size="13" font-weight="bold" fill="#111">{title}</text>\n' + "\n".join(body) + "\n</svg>\n")
+         f'font-family="{FONT}" font-size="11">\n<rect width="{W}" height="{H}" fill="{TH["bg"]}"/>\n'
+         f'<text x="20" y="22" font-size="13" font-weight="bold" fill="{TH["title"]}">{title}</text>\n' + "\n".join(body) + "\n</svg>\n")
     (OUT / name).write_text(s, encoding="utf-8")
 
 
@@ -191,8 +200,8 @@ def fig4():
             um, rc = SV[(e, "UM-CG-C")], SV[(e, "R-CG-C")]
             ss = sorted(set(um) & set(rc))
             nl = sum(1 for s in ss if rc[s][1] < um[s][1] - 1e-12)
-            P.text(xr[1] - 0.015, top * 0.88, T["lower"].format(nl, len(ss)), "#222", "end")
-            P.text(xr[1] - 0.015, top * 0.76, T["zero"], "#222", "end")
+            P.text(xr[1] - 0.015, top * 0.88, T["lower"].format(nl, len(ss)), TH["ink"], "end")
+            P.text(xr[1] - 0.015, top * 0.76, T["zero"], TH["ink"], "end")
             for k, m in enumerate(("R-CG-C", "UM-CG-C", "CG-C")):
                 v = SV[(e, m)]
                 nz = sum(1 for a in v.values() if a[1] == 0)
@@ -204,7 +213,7 @@ def fig4():
         body += P.o
     body += legend([(T["CG-C"], COL["CG-C"], None), (T["UM-CG-C"], COL["UM-CG-C"], None),
                     (T["R-CG-C"], COL["R-CG-C"], None), (T["Oracle"], COL["Oracle"], "2,3")], 75, 650, 205)
-    write(f"fig4_seed_density_{LANG}.svg", 1000, 670, body, T["t4"])
+    write(f"fig4_seed_density_{SUF}.svg", 1000, 670, body, T["t4"])
     return bw
 
 
@@ -222,22 +231,22 @@ def fig5():
         dJ = np.array([rc[s][1] - b[s][1] for s in ss])
         P = Panel(80 + i * 470, 55, 380, 330, (-0.5, 0.25), (-1.05, 0.5), T["dU"], T["dJ"] if i == 0 else "", ttl,
                   [-0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2], [-1, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4])
-        P.o.append(f'<line x1="{P.X(0):.1f}" x2="{P.X(0):.1f}" y1="{P.y}" y2="{P.y+P.h}" stroke="#555" stroke-dasharray="4,3"/>')
-        P.o.append(f'<line x1="{P.x}" x2="{P.x+P.w}" y1="{P.Y(0):.1f}" y2="{P.Y(0):.1f}" stroke="#555" stroke-dasharray="4,3"/>')
+        P.o.append(f'<line x1="{P.X(0):.1f}" x2="{P.X(0):.1f}" y1="{P.y}" y2="{P.y+P.h}" stroke="{TH["ref"]}" stroke-dasharray="4,3"/>')
+        P.o.append(f'<line x1="{P.x}" x2="{P.x+P.w}" y1="{P.Y(0):.1f}" y2="{P.Y(0):.1f}" stroke="{TH["ref"]}" stroke-dasharray="4,3"/>')
         for u, j in zip(dU, dJ):
             P.o.append(f'<circle cx="{P.X(np.clip(u, -0.5, 0.25)):.1f}" cy="{P.Y(np.clip(j, -1.05, 0.5)):.1f}" r="3" '
-                       f'fill="{COL["R-CG-C"]}" fill-opacity="0.45" stroke="white" stroke-width="0.6"/>')
-        P.o.append(f'<circle cx="{P.X(dU.mean()):.1f}" cy="{P.Y(dJ.mean()):.1f}" r="5.5" fill="black" stroke="white" '
+                       f'fill="{COL["R-CG-C"]}" fill-opacity="{0.8 if THEME == "dark" else 0.45}" stroke="{TH["bg"]}" stroke-width="0.6"/>')
+        P.o.append(f'<circle cx="{P.X(dU.mean()):.1f}" cy="{P.Y(dJ.mean()):.1f}" r="5.5" fill="{TH["ink"]}" stroke="{TH["bg"]}" '
                    f'stroke-width="1.5"/>')
         lo, eq, hi = int((dJ < -1e-12).sum()), int((abs(dJ) <= 1e-12).sum()), int((dJ > 1e-12).sum())
         tx, an = (0.24, "end") if i == 0 else (-0.49, "start")
-        P.text(tx, -0.86, T["q"].format(lo, eq, hi), "#222", an)
-        P.text(tx, -0.95, f"mean ΔU = {dU.mean():+.3f},  ΔJ = {dJ.mean():+.3f}", "#222", an)
+        P.text(tx, -0.86, T["q"].format(lo, eq, hi), TH["ink"], an)
+        P.text(tx, -0.95, f"mean ΔU = {dU.mean():+.3f},  ΔJ = {dJ.mean():+.3f}", TH["ink"], an)
         out = int(((dU < -0.5) | (dU > 0.25) | (dJ < -1.05) | (dJ > 0.5)).sum())
         if out:
-            P.text(0.24, 0.42, f"{out} clipped to frame", "#888", "end")
+            P.text(0.24, 0.42, f"{out} clipped to frame", TH["muted"], "end")
         body += P.o
-    write(f"fig5_paired_scatter_{LANG}.svg", 960, 440, body, T["t5"].format(n))
+    write(f"fig5_paired_scatter_{SUF}.svg", 960, 440, body, T["t5"].format(n))
 
 
 if __name__ == "__main__":

@@ -163,3 +163,5 @@
   - (b) R-CG-C 对随机拒答：降低 155 个，持平 16 个，升高 29 个；效用差均值为 +0.005，接近 0。
   - 反向种子在图中如实保留。
 - **逐种子数据**：`results/analysis/seed_values_density.csv`。
+
+- **深色版**：`plot_density.py <zh|en> dark` 生成 `fig4_seed_density_{zh,en}_dark.svg` 和 `fig5_paired_scatter_{zh,en}_dark.svg`。只换了配色，数据和标注与浅色版相同。浅色版图 5 中均值点的颜色由纯黑改为深灰 #222，数值不变。
