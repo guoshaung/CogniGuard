@@ -2,36 +2,110 @@
  "note": "Old baseline measurements were taken in this session on the same machine (OMP_NUM_THREADS=1) before/alongside the V41 engine; the old V38 seed 738000 result file also records cpu_s=153.0. New values are medians of repeated runs from result_first_benchmark.json.",
  "cases": {
   "v29_703000_3-4": {
-   "old": {"engine": "v29 CG-C (algos_fast tie=bland exact fallback)", "wall_s": 4.54, "cpu_s": 2.15, "U_mean": "31/42", "nodes": 33},
-   "new": {"engine": "v41 CG-C certified", "median_wall_s": 0.164, "median_cpu_s": 0.125, "U_mean": "31/42", "nodes": 34},
+   "old": {
+    "engine": "v29 CG-C (algos_fast tie=bland exact fallback)",
+    "wall_s": 4.54,
+    "cpu_s": 2.15,
+    "U_mean": "31/42",
+    "nodes": 33
+   },
+   "new": {
+    "engine": "v41 CG-C certified",
+    "median_wall_s": 0.164,
+    "median_cpu_s": 0.125,
+    "U_mean": "31/42",
+    "nodes": 34
+   },
    "utility_abs_diff": 0.0,
    "wall_speedup": 27.7,
    "cpu_speedup": 17.2,
-   "safety": {"km2_mass": "0", "cap_max_excess": "0", "p_viol": 0, "exact_cert_failures": 0}
+   "safety": {
+    "km2_mass": "0",
+    "cap_max_excess": "0",
+    "p_viol": 0,
+    "exact_cert_failures": 0
+   }
   },
   "v32_833000_3-4": {
-   "old": {"engine": "v32 CG-C (algos_fast tie=bland exact fallback)", "wall_s": 0.57, "cpu_s": 0.32, "U_mean": "20/21", "nodes": 25},
-   "new": {"engine": "v41 CG-C certified", "median_wall_s": 0.158, "median_cpu_s": 0.119, "U_mean": "20/21", "nodes": 29},
+   "old": {
+    "engine": "v32 CG-C (algos_fast tie=bland exact fallback)",
+    "wall_s": 0.57,
+    "cpu_s": 0.32,
+    "U_mean": "20/21",
+    "nodes": 25
+   },
+   "new": {
+    "engine": "v41 CG-C certified",
+    "median_wall_s": 0.158,
+    "median_cpu_s": 0.119,
+    "U_mean": "20/21",
+    "nodes": 29
+   },
    "utility_abs_diff": 0.0,
    "wall_speedup": 3.6,
    "cpu_speedup": 2.7,
-   "safety": {"km2_mass": "0", "cap_max_excess": "0", "p_viol": 0, "exact_cert_failures": 0}
+   "safety": {
+    "km2_mass": "0",
+    "cap_max_excess": "0",
+    "p_viol": 0,
+    "exact_cert_failures": 0
+   }
   },
   "v38_738000_3-4": {
-   "old": {"engine": "v38 CG-C (algos_fast tie=bland exact fallback)", "wall_s": 244.29, "cpu_s": 147.85, "saved_result_cpu_s": 153.0, "U_mean": "277/924", "nodes": 84},
-   "new": {"engine": "v41 CG-C certified", "median_wall_s": 1.739, "median_cpu_s": 1.319, "U_mean": "25/84", "nodes": 75},
+   "old": {
+    "engine": "v38 CG-C (algos_fast tie=bland exact fallback)",
+    "wall_s": 244.29,
+    "cpu_s": 147.85,
+    "saved_result_cpu_s": 153.0,
+    "U_mean": "277/924",
+    "nodes": 84,
+    "second_run_for_decision_audit": {
+     "wall_s": 194.63,
+     "cpu_s": 130.86
+    }
+   },
+   "new": {
+    "engine": "v41 CG-C certified",
+    "median_wall_s": 1.739,
+    "median_cpu_s": 1.319,
+    "U_mean": "25/84",
+    "nodes": 75
+   },
    "utility_abs_diff": -0.0021645,
    "wall_speedup": 140.5,
    "cpu_speedup": 112.1,
-   "safety": {"km2_mass": "0", "cap_max_excess": "0", "p_viol": 0, "exact_cert_failures": 0}
+   "safety": {
+    "km2_mass": "0",
+    "cap_max_excess": "0",
+    "p_viol": 0,
+    "exact_cert_failures": 0
+   },
+   "wall_speedup_range_vs_new": "111.9–140.5",
+   "cpu_speedup_range_vs_new": "99.2–112.1"
   },
   "v38_738000_3-4_GP": {
-   "old": {"engine": "v38 GP-C (algos_fast)", "wall_s": 81.82, "cpu_s": 55.33, "U_mean": "277/924"},
-   "new": {"engine": "v41 GP-C certified", "median_wall_s": 1.189, "median_cpu_s": 0.794, "U_mean": "25/84", "nodes": 75},
+   "old": {
+    "engine": "v38 GP-C (algos_fast)",
+    "wall_s": 81.82,
+    "cpu_s": 55.33,
+    "U_mean": "277/924"
+   },
+   "new": {
+    "engine": "v41 GP-C certified",
+    "median_wall_s": 1.189,
+    "median_cpu_s": 0.794,
+    "U_mean": "25/84",
+    "nodes": 75
+   },
    "utility_abs_diff": -0.0021645,
    "wall_speedup": 68.8,
    "cpu_speedup": 69.7,
-   "safety": {"km2_mass": "0", "cap_max_excess": "0", "p_viol": 0, "exact_cert_failures": 0}
+   "safety": {
+    "km2_mass": "0",
+    "cap_max_excess": "0",
+    "p_viol": 0,
+    "exact_cert_failures": 0
+   }
   }
  }
 }
