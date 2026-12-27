@@ -1,0 +1,374 @@
+{
+ "note": "Original snapshots define per-requester outputs and provider roles; no explicit public broadcast history is declared, so public-history sequential coordination cannot be evaluated on real data without changing the protocol/model.",
+ "cases": {
+  "v29/703000/3/4": {
+   "roles": {
+    "autograder": [
+     "pub",
+     "zA",
+     "zB"
+    ],
+    "tutor": [
+     "exG",
+     "hintA",
+     "hintB",
+     "pubhintA",
+     "pubhintB",
+     "spec"
+    ],
+    "teacher": [
+     "det1"
+    ],
+    "analytics": [
+     "common",
+     "nfail1"
+    ]
+   },
+   "requests": [
+    {
+     "r": 0,
+     "options": [
+      "pubhintA"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "pub"
+     ],
+     "sender_roles": [
+      "autograder"
+     ]
+    },
+    {
+     "r": 0,
+     "options": [
+      "hintA"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "zB",
+      "hintB"
+     ],
+     "sender_roles": [
+      "autograder",
+      "tutor"
+     ]
+    }
+   ],
+   "meta_has_public_history_key": false,
+   "outputs_addressed_to_requester_only": true,
+   "has_multi_sender_request_options": true,
+   "authorized_public_history_available": false
+  },
+  "v29/703001/3/4": {
+   "roles": {
+    "autograder": [
+     "pub",
+     "zA",
+     "zB"
+    ],
+    "tutor": [
+     "exG",
+     "hintA",
+     "hintB",
+     "pubhintA",
+     "pubhintB",
+     "spec"
+    ],
+    "teacher": [
+     "det1"
+    ],
+    "analytics": [
+     "common",
+     "nfail1"
+    ]
+   },
+   "requests": [
+    {
+     "r": 0,
+     "options": [
+      "exG"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "hintB"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 0,
+     "options": [
+      "det1",
+      "exG"
+     ],
+     "sender_roles": [
+      "teacher",
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "hintB",
+      "det1"
+     ],
+     "sender_roles": [
+      "teacher",
+      "tutor"
+     ]
+    }
+   ],
+   "meta_has_public_history_key": false,
+   "outputs_addressed_to_requester_only": true,
+   "has_multi_sender_request_options": true,
+   "authorized_public_history_available": false
+  },
+  "v32/833000/3/4": {
+   "roles": {
+    "autograder": [
+     "pub",
+     "zA",
+     "zB"
+    ],
+    "tutor": [
+     "exG",
+     "hintA",
+     "hintB",
+     "pubhintA",
+     "pubhintB",
+     "spec"
+    ],
+    "teacher": [
+     "det1"
+    ],
+    "analytics": [
+     "common",
+     "nfail1"
+    ]
+   },
+   "requests": [
+    {
+     "r": 0,
+     "options": [
+      "spec"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "pub"
+     ],
+     "sender_roles": [
+      "autograder"
+     ]
+    },
+    {
+     "r": 0,
+     "options": [
+      "pubhintA"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "hintB",
+      "det1"
+     ],
+     "sender_roles": [
+      "teacher",
+      "tutor"
+     ]
+    }
+   ],
+   "meta_has_public_history_key": false,
+   "outputs_addressed_to_requester_only": true,
+   "has_multi_sender_request_options": true,
+   "authorized_public_history_available": false
+  },
+  "v32/833001/3/4": {
+   "roles": {
+    "autograder": [
+     "pub",
+     "zA",
+     "zA2",
+     "zB"
+    ],
+    "teacher": [
+     "orderdoc"
+    ],
+    "analytics": [
+     "nfirst"
+    ],
+    "tutor": [
+     "pubhintA",
+     "pubhintB",
+     "spec"
+    ]
+   },
+   "requests": [
+    {
+     "r": 0,
+     "options": [
+      "zA",
+      "nfirst"
+     ],
+     "sender_roles": [
+      "analytics",
+      "autograder"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "pubhintB"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    },
+    {
+     "r": 0,
+     "options": [
+      "pub"
+     ],
+     "sender_roles": [
+      "autograder"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "pub"
+     ],
+     "sender_roles": [
+      "autograder"
+     ]
+    }
+   ],
+   "meta_has_public_history_key": false,
+   "outputs_addressed_to_requester_only": true,
+   "has_multi_sender_request_options": true,
+   "authorized_public_history_available": false
+  },
+  "v38/738000/3/4": {
+   "roles": {
+    "examiner": [
+     "missA",
+     "missB",
+     "missC",
+     "scoreA",
+     "scoreB",
+     "scoreC",
+     "solA",
+     "solB",
+     "solC"
+    ],
+    "lecturer": [
+     "pracA",
+     "pracB",
+     "pracC"
+    ],
+    "tutor": [
+     "cohort"
+    ]
+   },
+   "requests": [
+    {
+     "r": 0,
+     "options": [
+      "scoreA"
+     ],
+     "sender_roles": [
+      "examiner"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "scoreB"
+     ],
+     "sender_roles": [
+      "examiner"
+     ]
+    },
+    {
+     "r": 2,
+     "options": [
+      "scoreC"
+     ],
+     "sender_roles": [
+      "examiner"
+     ]
+    },
+    {
+     "r": 0,
+     "options": [
+      "missA",
+      "pracA"
+     ],
+     "sender_roles": [
+      "examiner",
+      "lecturer"
+     ]
+    },
+    {
+     "r": 1,
+     "options": [
+      "solB",
+      "pracB"
+     ],
+     "sender_roles": [
+      "examiner",
+      "lecturer"
+     ]
+    },
+    {
+     "r": 2,
+     "options": [
+      "missC",
+      "pracC"
+     ],
+     "sender_roles": [
+      "examiner",
+      "lecturer"
+     ]
+    },
+    {
+     "r": 2,
+     "options": [
+      "cohort"
+     ],
+     "sender_roles": [
+      "tutor"
+     ]
+    }
+   ],
+   "meta_has_public_history_key": false,
+   "outputs_addressed_to_requester_only": true,
+   "has_multi_sender_request_options": true,
+   "authorized_public_history_available": false
+  }
+ }
+}
