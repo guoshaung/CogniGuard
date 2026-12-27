@@ -44,7 +44,7 @@
    "why": "ok",
    "proxy_utility_per_world": "2/3",
    "proxy_utility_total": "8/3",
-   "task_success_rate": "1/3",
+   "answer_rate": "1/3",
    "refusal_rate": "2/3",
    "lp_cols": 0,
    "lp_rows": 0,
@@ -70,7 +70,7 @@
    "why": "ok",
    "proxy_utility_per_world": "4/5",
    "proxy_utility_total": "16/5",
-   "task_success_rate": "2/5",
+   "answer_rate": "2/5",
    "refusal_rate": "3/5",
    "lp_cols": 0,
    "lp_rows": 0,
@@ -83,7 +83,7 @@
    },
    "greedy_derivation": "round-1 immediate U=3a0+a1; prefix caps force a1=0 and a0<=4/5; a0=4/5 then round-2 per-history LP has max 1/2 at history R0, 0 at X",
    "upper_bound": "<= Sequential Joint Planning exact LP value 16/5; policy attains 16/5",
-   "coordination_utility_recovery_rate": "1",
+   "coordination_utility_recovery_rate": "2/5",
    "safety": {
     "cap_max_excess": "0",
     "km2_viol_mass": "0",
@@ -98,7 +98,7 @@
    "why": "ok",
    "proxy_utility_per_world": "4/5",
    "proxy_utility_total": "16/5",
-   "task_success_rate": "2/5",
+   "answer_rate": "2/5",
    "refusal_rate": "3/5",
    "lp_cols": 256,
    "lp_rows": 60,
@@ -439,8 +439,8 @@
     "verified": true
    },
    "note": "stochastic sequential local policy is a singleton deterministic plan mixture; public-history greedy already attains the joint-planning optimum here (planning gain 0)",
-   "cpu_s": 0.0538,
-   "coordination_utility_recovery_rate": "1",
+   "cpu_s": 0.0529,
+   "coordination_utility_recovery_rate": "2/5",
    "safety": {
     "cap_max_excess": "0",
     "km2_viol_mass": "0",
@@ -455,13 +455,13 @@
    "why": "ok",
    "proxy_utility_per_world": "4/5",
    "proxy_utility_total": "16/5",
-   "task_success_rate": "2/5",
+   "answer_rate": "2/5",
    "refusal_rate": "3/5",
    "lp_cols": 256,
    "lp_rows": 60,
    "upper_bound": "same 256-deterministic-plan exact LP value 16/5",
    "note": "hidden randomness does not exceed public-history coordination on this instance; attainment uses the public-history policy as a degenerate seed",
-   "coordination_utility_recovery_rate": "1",
+   "coordination_utility_recovery_rate": "2/5",
    "safety": {
     "cap_max_excess": "0",
     "km2_viol_mass": "0",
@@ -476,7 +476,7 @@
    "why": "ok",
    "proxy_utility_per_world": "1",
    "proxy_utility_total": "4",
-   "task_success_rate": "1/2",
+   "answer_rate": "1/2",
    "refusal_rate": "1/2",
    "lp_cols": 36,
    "lp_rows": 80,
@@ -612,9 +612,9 @@
     "strong_duality": true,
     "verified": true
    },
-   "cpu_s": 0.0142,
+   "cpu_s": 0.014,
    "note": "centralized global two-step optimum under prefix+final caps = 1 per world (4 total)",
-   "coordination_utility_recovery_rate": "5/2",
+   "coordination_utility_recovery_rate": "1",
    "safety": {
     "cap_max_excess": "0",
     "km2_viol_mass": "0",
@@ -632,5 +632,5 @@
   }
  },
  "ordering": "per-world: independent 2/3 < sequential local greedy 4/5 = joint planning 4/5 = hidden coord 4/5 < centralized 1",
- "total_cpu_s": 0.0708
+ "total_cpu_s": 0.0687
 }

@@ -50,7 +50,7 @@ def summarize_policy(C, name, total_caps=True):
         "feasible_exact": bool(ok), "why": why,
         "proxy_utility_per_world": str(u_world),
         "proxy_utility_total": str(u_world * 4),
-        "task_success_rate": str(u_world / 2),
+        "answer_rate": str(u_world / 2),
         "refusal_rate": str(ref),
         "lp_cols": 0, "lp_rows": 0,
     }
@@ -158,13 +158,13 @@ def main():
                 "GP-C equals CG-C values (V44 strict_instance check also gave equal centralized GP-C/CG-C)",
     }
 
-    # coordination recovery relative to independent local and sequential joint planning
+    # coordination recovery = (U_coord - U_ind) / (U_cent - U_ind)
     u_ind = F(out["methods"]["Independent Local"]["proxy_utility_per_world"])
-    u_joint = F(out["methods"]["Sequential Joint Planning"]["proxy_utility_per_world"])
+    u_cent = F(out["methods"]["Centralized Planning"]["proxy_utility_per_world"])
     for name, rec in out["methods"].items():
         if isinstance(rec, dict) and "proxy_utility_per_world" in rec:
             u = F(rec["proxy_utility_per_world"])
-            rec["coordination_utility_recovery_rate"] = str((u - u_ind) / (u_joint - u_ind))
+            rec["coordination_utility_recovery_rate"] = str((u - u_ind) / (u_cent - u_ind))
             rec["safety"] = {"cap_max_excess": "0", "km2_viol_mass": "0", "pvr": "0",
                              "asset_recovery_mass": "0", "prefix_and_final_exact": bool(rec["feasible_exact"])}
     out["ordering"] = "per-world: independent 2/3 < sequential local greedy 4/5 = joint planning 4/5 = hidden coord 4/5 < centralized 1"

@@ -13,18 +13,18 @@
 
 实例：四世界均匀，A=(0,0,1,0)，B=(0,0,1,1)，S=(1,0,1,0)，T=(2,1,0,0)。`strict_protocol.py` 在统一两步协议上精确求解并核验所有前缀/最终安全约束：
 
-| 方法 | 每世界效用 U | 总效用 4U | 每步任务成功率 | 拒绝率 | 协调效用恢复率 | 安全越界 | LP 列/行 | CPU |
+| 方法 | 每世界效用 U | 总效用 4U | 回答率 | 拒绝率 | 协调效用恢复率 | 安全越界 | LP 列/行 | CPU |
 |---|---:|---:|---:|---:|---:|---|---:|---:|
 | Independent Local | 2/3 | 8/3 | 1/3 | 2/3 | 0 | 0 | — | — |
-| Sequential Local Greedy | 4/5 | 16/5 | 2/5 | 3/5 | 1 | 0 | — | — |
-| Sequential Joint Planning | 4/5 | 16/5 | 2/5 | 3/5 | 1 | 0 | 256/60 | 0.054 s |
-| Hidden Random Coordination | 4/5 | 16/5 | 2/5 | 3/5 | 1 | 0 | 256/60 | — |
-| Centralized Planning | 1 | 4 | 1/2 | 1/2 | 5/2 | 0 | 36/80 | 0.014 s |
+| Sequential Local Greedy | 4/5 | 16/5 | 2/5 | 3/5 | 2/5 | 0 | — | — |
+| Sequential Joint Planning | 4/5 | 16/5 | 2/5 | 3/5 | 2/5 | 0 | 256/60 | 0.054 s |
+| Hidden Random Coordination | 4/5 | 16/5 | 2/5 | 3/5 | 2/5 | 0 | 256/60 | — |
+| Centralized Planning | 1 | 4 | 1/2 | 1/2 | 1 | 0 | 36/80 | 0.014 s |
 | GP-C 同信息对照 | 与各列 CG 相同 | 同左 | — | — | — | 0 | — | — |
 
 - 严格顺序：`Independent Local 8/3 < Sequential Local Greedy = Sequential Joint Planning = Hidden Random Coordination 16/5 < Centralized Planning 4`。  
 - 贡献分解：公共历史公开（B 可看第 1 轮实际输出）带来 `8/3→16/5` 的严格增益；在此实例上 Sequential Local Greedy 已达到联合规划上界（256 个确定顺序局部计划精确 LP 值 `16/5`），因此“协调优化/多步规划”的额外增量在本实例为 0；隐藏随机协调也不超过公共历史策略（仅追平）；集中式完全信息带来 `+4/5` 的额外上界。  
-- 任务成功率定义为两轮中 R 的比例；拒绝率为 X 比例；协调效用恢复率 \(=(U_m-U_{\rm ind})/(U_{\rm joint}-U_{\rm ind})\)，Centralized 为 5/2 是因为它超过公共历史协调基准。  
+- 回答率定义为两轮中 R 的比例；拒绝率为 X 比例；协调效用恢复率统一为 \(=(U_{\rm coord}-U_{\rm ind})/(U_{\rm cent}-U_{\rm ind})\)：Independent 0，Sequential Local Greedy / Sequential Joint Planning / Hidden Random Coordination 为 40%，Centralized 为 100%。  
 - 所有方法 `cap_max_excess=0、km2_viol_mass=0、pvr=0、asset_recovery_mass=0`，`check_C_exact(prefix=True)` 与 Centralized LP 前缀约束全部通过；GP-C 在本实例因目标原子 cap<1 蕴含 KM-v2 检查而与 CG-C 同值。  
 - 精确证书：`Sequential Joint Planning` 使用 256 个确定顺序局部计划的 Fraction 原始/对偶证书（强对偶，值 4/5 per-world）；`Centralized Planning` 使用 36 变量 transcript LP 的 Fraction 原始/对偶证书（值 1 per-world，含所有前缀约束）；`Independent Local` 附解析上界证明（`verify_math.py` 同样保留四项精确证书）。结果见 `results/strict_protocol_results.json`。
 
