@@ -1,0 +1,66 @@
+{
+ "note": "single-answer request protocol; mathematical instance needs simultaneous pair output (oA,oB)",
+ "runs": {
+  "Centralized GP-C": {
+   "U_mean": "2/3",
+   "U_total": "2/3",
+   "nodes": 5,
+   "decisions": [
+    {
+     "kind": "LP",
+     "oi": 0,
+     "value": "2/3"
+    }
+   ],
+   "cap": "0",
+   "pvr": "0"
+  },
+  "Centralized CG-C": {
+   "U_mean": "2/3",
+   "U_total": "2/3",
+   "nodes": 5,
+   "decisions": [
+    {
+     "kind": "LP",
+     "oi": 0,
+     "value": "2/3"
+    }
+   ],
+   "cap": "0",
+   "pvr": "0"
+  },
+  "Independent Local": {
+   "U_mean": "3/5",
+   "U_total": "3/5",
+   "nodes": 7,
+   "decisions": [
+    {
+     "kind": "LP",
+     "oi": 0,
+     "value": "3/5"
+    }
+   ],
+   "cap": "0",
+   "pvr": "0"
+  },
+  "Coordinated CG": {
+   "U_mean": "3/5",
+   "U_total": "3/5",
+   "nodes": 7,
+   "decisions": [
+    {
+     "kind": "LP",
+     "oi": 0,
+     "value": "3/5"
+    }
+   ],
+   "cap": "0",
+   "pvr": "0"
+  }
+ },
+ "math_reference": {
+  "independent_parallel": "2/3 per world (8/3 total)",
+  "sequential_public_or_hidden_coord": "4/5 per world (16/5 total)",
+  "centralized_parallel_or_sequential": "1 per world (4 total)"
+ }
+}

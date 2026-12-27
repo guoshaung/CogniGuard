@@ -37,6 +37,13 @@ U_{\rm ind}(8/3) < U_{\rm seq\ local}(16/5)=U_{\rm coord}(16/5) < U_{\rm cent}(4
 - Coordinated CG 在 5 个快照上未带来严格增益（全等于 local），保留负面结果；因此按约定不启动 30 个新种子，也不无限扩大处方搜索。原因：现有请求中单次只交付一个回答、输出身份可见，受限处方凸包在本数据上未提供超过局部菜单的可行信道；隐藏共同随机在数学上可严格增益，但需要多发送者/多步联合处方与更丰富策略库，当前低成本处方库未捕获。
 - 响应率/安全：所有方法所有快照 `cap_max_excess=0`、`asset_cap_viol_mass=0`、`km2_viol_mass=0`、`pvr=0`、`asset_recovery_mass=0`、`privacy_viol_events=0`，逐决策精确认证失败 0、精确回退 0。例如 V29/703000 Local R/D/X=0.667/0/0.333；V38 Local=0.060/0.464/0.476；详细逐方法指标见 `results/v44_summary.csv`。
 
+
+## 2a. 修复与复核（4f1d83a0 审查项）
+
+- **`_policy_library` bug 已修复**：原实现第一个循环只收集策略名，第二个循环的 lambda 使用了最后一个 `c0`，使非末局部类的 `R_one/D_one/R_except/D_except` 重复。现按 `(choice,c0)` 逐个构造，并按执行信道签名去重。新增 `tests/test_v44_policy_library.py`：三局部类单元中修复前有效唯一策略 **7** 个（3 个 all + 4 个末类策略），修复后 **15** 个（3 个 all + 4×3 个逐类策略）；重复类实例也验证去重。仅复跑原 5 快照：所有方法效用、响应率、安全指标、LP 最大列/行数与修复前完全相同（如 V29/703000 Local 2/3、cols 21；V38 Local 7/24、cols 81；Coordinated 仍等于 local），无严格协调增益；CPU 因机器负载波动（各处含未改动的 Centralized 也变慢），不作为算法变慢结论。故仍不启动 30 新种子。
+- **精确证书**：`verify_math.py` 现对 Centralized 并行/顺序、Coordinated 并行(16 确定策略)/顺序(256 确定策略) 给出 Fraction 原始解与对偶解并逐条核验强对偶（`results/math_verification.json`）；Independent 并行给出解析上界证明；Sequential Public 策略精确验证 4/5，其上界由 Coordinated Sequential 精确 LP（16/5）给出。
+- **接入原四状态严格实例**：`verify_strict_instance.py` 在 V41/V44 单回答协议上端到端运行得到 Centralized GP-C/CG-C=`2/3`、Independent Local=`3/5`、Coordinated CG=`3/5`（均安全 0 越界），**不能复现数学实例的公共历史/隐藏协调值 16/5**。原因：数学实例是同一轮 A、B 两个发送者同时各输出一条消息 (oA,oB)，而当前 V41/V44 请求协议每步只选择一个选项交付一条消息；受限处方库混合的是“单消息选项策略”，没有 A×B 的联合动作字母表/跨角色同时发送，也没有跨轮隐藏处方计划。该能力缺失本轮不通过大规模重构补齐。”
+
 ## 3. 计算加速
 
 - 直接按发送者局部等价类建变量：LP 最大列数大幅下降——V29/V32 从 72→21（V32/833001 36→18），V38 从 162→81；约束行数因联盟分组/证据行仍按世界展开，只小幅下降（如 V38 CG-C 1448→996），因此墙钟未按列数同比例下降（V38 CG-C CPU 1.36 s vs Local 1.26 s）。本地方法无精确回退。

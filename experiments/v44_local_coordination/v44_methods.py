@@ -244,10 +244,24 @@ class BaseLocalMenu(V42Engine):
         for oi, u in enumerate(opts):
             # option value/class cells; policies depending on them are sender-local implementable
             ocells = sorted({(inst.values[u][y], inst.classes[u][y]) for y in base}, key=repr)
-            def mk(choice_fn):
+            def mk(choice, c0=None):
                 mech = {}
                 for y in base:
-                    action = choice_fn(inst.values[u][y], inst.classes[u][y])
+                    v, c = inst.values[u][y], inst.classes[u][y]
+                    if choice == "all_X":
+                        action = "X"
+                    elif choice == "all_R":
+                        action = "R"
+                    elif choice == "all_D":
+                        action = "D"
+                    elif choice == "R_one":
+                        action = "R" if (v, c) == c0 else "X"
+                    elif choice == "D_one":
+                        action = "D" if (v, c) == c0 else "X"
+                    elif choice == "R_except":
+                        action = "X" if (v, c) == c0 else "R"
+                    else:
+                        action = "X" if (v, c) == c0 else "D"
                     if action == "R":
                         mech[y] = {("R", u, inst.values[u][y]): F(1)}
                     elif action == "D" and dD:
@@ -255,26 +269,22 @@ class BaseLocalMenu(V42Engine):
                     else:
                         mech[y] = {XOUT: F(1)}
                 return mech
-            choices = ["all_X", "all_R"] + (["all_D"] if dD else [])
+            specs = [("all_X", None), ("all_R", None)] + ([("all_D", None)] if dD else [])
             for c0 in ocells:
-                choices += ["R_one", "D_one", "R_except", "D_except"]
-            for choice in choices:
-                if choice == "all_X":
-                    fn = lambda v, c: "X"
-                elif choice == "all_R":
-                    fn = lambda v, c: "R"
-                elif choice == "all_D":
-                    fn = lambda v, c: "D"
-                elif choice == "R_one":
-                    fn = lambda v, c, c0=c0: "R" if (v, c) == c0 else "X"
-                elif choice == "D_one":
-                    fn = lambda v, c, c0=c0: "D" if (v, c) == c0 else "X"
-                elif choice == "R_except":
-                    fn = lambda v, c, c0=c0: "X" if (v, c) == c0 else "R"
-                else:
-                    fn = lambda v, c, c0=c0: "X" if (v, c) == c0 else "D"
-                policies.append((oi, u, mk(fn)))
-        return policies
+                specs.extend([("R_one", c0), ("D_one", c0), ("R_except", c0), ("D_except", c0)])
+            for choice, c0 in specs:
+                policies.append((oi, u, mk(choice, c0)))
+        # Deduplicate identical executed channels (e.g. empty-cell / duplicate-class policies).
+        seen = set()
+        uniq = []
+        for oi, u, mech in policies:
+            sig = tuple(sorted((y, tuple(sorted(((repr(o), str(p)) for o, p in d.items() if p))))
+                               for y, d in mech.items() if d))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            uniq.append((oi, u, mech))
+        return uniq
 
     def _solve_mixture(self, cols, cvec, ub_rows):
         k = len(cols)
