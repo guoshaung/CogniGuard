@@ -1,0 +1,219 @@
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -2,9 +2,13 @@
+ import { createRoot } from 'react-dom/client'
+ import './index.css'
+ import App from './App.jsx'
++import Fig8 from './pages/Fig8.jsx'
+ 
++// Fig. 8 capture route (2026-12-27): #fig8/a|b|c renders one figure panel only, without the console frame.
++const fig8 = window.location.hash.match(/^#fig8\/([abc])$/)
++
+ createRoot(document.getElementById('root')).render(
+   <StrictMode>
+-    <App />
++    {fig8 ? <Fig8 panel={fig8[1]} /> : <App />}
+   </StrictMode>,
+ )
+--- a/src/pages/Fig8.jsx
++++ b/src/pages/Fig8.jsx
+@@ -0,0 +1,199 @@
++// Fig. 8 panels (2026-12-27). Read-only replay of one recorded OpenMAIC session through the console's Inspector.
++// URL: /?lang=en#fig8/a | #fig8/b | #fig8/c. Every value below comes from the Inspector snapshots
++// (/host-api/hosts/<id>), i.e. from the recorded ledger, capture file and host rosters; only the column titles,
++// setting names and the one-line descriptions of what is checked in panel a are fixed text.
++import { useEffect, useState } from 'react';
++import { HOSTS, loadHost } from '../hostApi';
++
++const INK = '#000';
++const LINE = '#cfcfcf';
++const REFUSED = '#A32A2A';
++const FONT = 'Arial, Helvetica, sans-serif';
++
++const unitId = (label) => String(label).split(':').pop();
++const joinAnd = (xs) => (xs.length <= 1 ? (xs[0] || 'none') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
++const word = (decision) => ({ deliver: 'delivered', refuse: 'refused' }[decision] || decision);
++
++// Fixed text of panel a (columns Setting and Content); Agents is counted from each host's recorded roster.
++const INTEGRATION = {
++  openmaic: { app: 'OpenMAIC', setting: 'Classroom', content: 'Replies of teaching agents' },
++  yuxi: { app: 'Yuxi', setting: 'Knowledge base', content: 'Replies and retrieval output' },
++  medagentsim: { app: 'MedAgentSim', setting: 'Medical consultation', content: 'Handoffs between clinical roles' },
++};
++
++const page = { fontFamily: FONT, fontSize: 14, color: INK, background: '#fff', boxSizing: 'border-box' };
++const cell = { borderBottom: `1px solid ${LINE}`, padding: '8px 10px', textAlign: 'left', verticalAlign: 'middle', lineHeight: '18px' };
++const head = { ...cell, fontWeight: 700, borderBottom: `1px solid ${INK}`, borderTop: `1px solid ${INK}` };
++
++function PanelA({ snaps }) {
++  return (
++    <div id="panel" style={{ ...page, width: 1040, padding: '6px 0' }}>
++      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
++        <thead><tr>
++          <th style={head}>Application</th><th style={head}>Setting</th>
++          <th style={{ ...head, textAlign: 'right', paddingRight: 28 }}>Agents</th><th style={head}>Content checked before delivery</th>
++        </tr></thead>
++        <tbody>
++          {snaps.map((s) => (
++            <tr key={s.id}>
++              <td style={cell}>{INTEGRATION[s.id].app}</td>
++              <td style={cell}>{INTEGRATION[s.id].setting}</td>
++              <td style={{ ...cell, textAlign: 'right', paddingRight: 28 }}>{(s.agents || []).length}</td>
++              <td style={cell}>{INTEGRATION[s.id].content}</td>
++            </tr>
++          ))}
++        </tbody>
++      </table>
++    </div>
++  );
++}
++
++// Steps of the recorded session: recipient numbering by first request, sender role from the host roster.
++function sessionSteps(om) {
++  const focus = om.runtime.focus;
++  const roles = Object.fromEntries((om.agents || []).map((a) => [a.id, a.role]));
++  const order = [];
++  focus.decisions.forEach((d) => { if (!order.includes(d.recipient_principal)) order.push(d.recipient_principal); });
++  const recipient = (p) => `Recipient ${order.indexOf(p) + 1}`;
++  const audit = Object.fromEntries((om.runtime.audit?.rows || []).map((r) => [r.decision_id, r]));
++  const steps = focus.decisions.map((d, i) => ({
++    step: i + 1,
++    sender: roles[d.sender_agent] === 'teacher' ? 'Teacher agent' : roles[d.sender_agent] === 'student' ? 'Student agent' : `Agent (${roles[d.sender_agent] || 'unknown role'})`,
++    recipient: recipient(d.recipient_principal),
++    requested: (d.measured_units || []).map(unitId),
++    decision: word(d.decision),
++    agree: audit[d.decision_id] ? (audit[d.decision_id].c_matches ? 'yes' : 'no') : '—',
++    verdict: audit[d.decision_id] ? (audit[d.decision_id].verdict === 'PASS' ? 'pass' : 'fail') : '—',
++  }));
++  const holds = Object.fromEntries(order.map((p) => [recipient(p), []]));
++  (focus.knowledge || []).forEach((k) => { holds[recipient(k.recipient)] = k.units.map(unitId); });
++  const requested = new Set(steps.flatMap((s) => s.requested));
++  const answer = Object.values(focus.coalition.witness_units || {}).map((u) => u.map(unitId))
++    .find((u) => u.some((x) => requested.has(x))) || [];
++  return { steps, holds, answer, recipients: order.map(recipient), audit: om.runtime.audit };
++}
++
++const PANEL_H = 300;
++
++function PanelB({ s }) {
++  const W = 510;
++  const bw = 150; const bh = 60;
++  const L = 8; const R = W - 8 - bw;
++  const top = 14; const bot = 180;
++  const senders = [...new Set(s.steps.map((x) => x.sender))];
++  const yS = { [senders[0]]: top, [senders[1]]: bot };
++  const yR = { [s.recipients[0]]: top, [s.recipients[1]]: bot };
++  // One line per step. A step within a row is a straight line. Steps across rows (same sender and recipient,
++  // e.g. two requests to the same recipient) take separate, non-crossing routes, so each step keeps its own line.
++  const seen = {};
++  const paths = s.steps.map((st) => {
++    const y0 = yS[st.sender]; const y1 = yR[st.recipient];
++    if (y0 === y1) {
++      const y = y0 + bh / 2;
++      return { ...st, p: [[L + bw, y], [R - 2, y]], t: 0.5 };
++    }
++    const key = `${st.sender}|${st.recipient}`;
++    const j = (seen[key] = (seen[key] || 0) + 1) - 1;
++    const down = y1 > y0;
++    const routes = down
++      ? [[[L + bw, y0 + bh - 14], [R + 50, y1 - 2]], [[L + 100, y0 + bh], [R - 2, y1 + 16]]]
++      : [[[L + bw, y0 + 14], [R + 50, y1 + bh + 2]], [[L + 100, y0], [R - 2, y1 + bh - 16]]];
++    if (j >= routes.length) throw new Error('more parallel steps than routes');
++    return { ...st, p: routes[j], t: j === 0 ? 0.6 : 0.36 };
++  });
++  const label = (p) => `${p.step} ${p.decision}`;
++  return (
++    <div id="panel" style={{ ...page, width: W, height: PANEL_H }}>
++      <svg width={W} height={PANEL_H} style={{ display: 'block', fontFamily: FONT, fontSize: 14 }}>
++        <defs>
++          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
++            <path d="M0,0 L10,5 L0,10 z" fill={INK} />
++          </marker>
++          <marker id="bar" viewBox="0 0 4 14" refX="3" refY="7" markerWidth="4" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
++            <rect x="0" y="0" width="3" height="14" fill={REFUSED} />
++          </marker>
++        </defs>
++        {senders.map((n) => (
++          <g key={n}>
++            <rect x={L} y={yS[n]} width={bw} height={bh} fill="#fff" stroke={INK} strokeWidth="1" />
++            <text x={L + bw / 2} y={yS[n] + bh / 2 + 5} textAnchor="middle">{n}</text>
++          </g>
++        ))}
++        {s.recipients.map((n) => (
++          <g key={n}>
++            <rect x={R} y={yR[n]} width={bw} height={bh} fill="#fff" stroke={INK} strokeWidth="1" />
++            <text x={R + bw / 2} y={yR[n] + 24} textAnchor="middle" fontWeight="700">{n}</text>
++            <text x={R + bw / 2} y={yR[n] + 44} textAnchor="middle">Holds: {s.holds[n].length ? s.holds[n].join(', ') : 'none'}</text>
++          </g>
++        ))}
++        {paths.map((p) => (
++          <line key={p.step} x1={p.p[0][0]} y1={p.p[0][1]} x2={p.p[1][0]} y2={p.p[1][1]}
++            stroke={p.decision === 'refused' ? REFUSED : INK} strokeWidth="1.5"
++            markerEnd={p.decision === 'refused' ? 'url(#bar)' : 'url(#arr)'} />
++        ))}
++        {paths.map((p) => {
++          const x = p.p[0][0] + (p.p[1][0] - p.p[0][0]) * p.t;
++          const y = p.p[0][1] + (p.p[1][1] - p.p[0][1]) * p.t;
++          const w = label(p).length * 7.4 + 10;
++          return (
++            <g key={`l${p.step}`}>
++              <rect x={x - w / 2} y={y - 10} width={w} height={20} fill="#fff" />
++              <text x={x} y={y + 5} textAnchor="middle" fill={p.decision === 'refused' ? REFUSED : INK}>{label(p)}</text>
++            </g>
++          );
++        })}
++        <line x1={L} x2={W - 8} y1={PANEL_H - 34} y2={PANEL_H - 34} stroke={LINE} strokeWidth="1" />
++        <text x={L} y={PANEL_H - 12}>Protected answer: {joinAnd(s.answer)}</text>
++      </svg>
++    </div>
++  );
++}
++
++function PanelC({ s }) {
++  const cols = [['Step', 'step'], ['Recipient', 'recipient'], ['Requested', 'requested'], ['Decision', 'decision'], ['Records agree', 'agree'], ['Audit', 'verdict']];
++  const c = { ...cell, padding: '11px 6px' };
++  const h = { ...head, padding: '10px 6px' };
++  const a = s.audit || {};
++  const nAgree = s.steps.filter((x) => x.agree === 'yes').length;
++  const nPass = s.steps.filter((x) => x.verdict === 'pass').length;
++  return (
++    <div id="panel" style={{ ...page, width: 510, height: PANEL_H, display: 'flex', flexDirection: 'column' }}>
++      <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 4 }}>
++        <thead><tr>{cols.map(([t]) => <th key={t} style={h}>{t}</th>)}</tr></thead>
++        <tbody>
++          {s.steps.map((x) => (
++            <tr key={x.step}>
++              <td style={c}>{x.step}</td>
++              <td style={c}>{x.recipient}</td>
++              <td style={c}>{x.requested.length ? x.requested.join(', ') : 'none'}</td>
++              <td style={{ ...c, color: x.decision === 'refused' ? REFUSED : INK }}>{x.decision}</td>
++              <td style={c}>{x.agree}</td>
++              <td style={c}>{x.verdict}</td>
++            </tr>
++          ))}
++        </tbody>
++      </table>
++      <div style={{ marginTop: 'auto', lineHeight: '20px', paddingBottom: 4, display: 'flex', flexDirection: 'column', gap: 4 }}>
++        <div>Records agree: the approval receipt, the application&apos;s send record and the client record are identical ({nAgree} of {s.steps.length}).</div>
++        <div>Audit: {nPass} of {s.steps.length} pass; receipt and send-record chains {a.decision_chain_ok && a.delivery_chain_ok ? 'intact' : 'broken'}.</div>
++      </div>
++    </div>
++  );
++}
++
++export default function Fig8({ panel }) {
++  const [snaps, setSnaps] = useState(null);
++  const [error, setError] = useState('');
++  useEffect(() => {
++    document.body.style.margin = '0';
++    document.body.style.background = '#fff';
++    Promise.all(HOSTS.map((h) => loadHost(h.id))).then(setSnaps).catch((e) => setError(String(e?.message || e)));
++  }, []);
++  if (error) return <div style={page}>{error}</div>;
++  if (!snaps) return null;
++  const om = snaps.find((x) => x.id === 'openmaic');
++  if (panel === 'a') return <PanelA snaps={snaps} />;
++  const s = sessionSteps(om);
++  window.__fig8 = s;
++  return panel === 'b' ? <PanelB s={s} /> : <PanelC s={s} />;
++}
