@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import sys
 from collections import Counter, defaultdict
@@ -15,7 +16,7 @@ sys.path.insert(0, str(V39_DIR))
 from analyze_sl_xmodel import analyse as sl_analyse, METHODS as SL_METHODS  # noqa: E402
 from analyze_am_xmodel import agg as am_agg, paired as am_paired, paired_between, TESTS as AM_TESTS, ARMS, METRIC_KEYS  # noqa: E402
 
-ROOT = Path("/Users/MBP/Exp/CogniGuard")
+ROOT = Path(os.environ.get("COGNIGUARD_ROOT", Path(__file__).resolve().parents[3]))
 DATA = ROOT / "data/processed"
 V39_ART = DATA / "v39/artifacts/gpt-5.6-terra"
 AM_TEST = ROOT / "archive/cogniguard_data/mosaic/test"

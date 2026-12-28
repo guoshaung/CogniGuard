@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from pathlib import Path
 
-ROOT = Path("/Users/MBP/Exp/CogniGuard")
+ROOT = Path(os.environ.get("COGNIGUARD_ROOT", Path(__file__).resolve().parents[3]))
 E_RES = ROOT / "data/processed/protocol_e/results"
 XA3_GPT = ROOT / "data/processed/xa3/gpt/results"
 METHODS = ["nogate", "per_recipient", "global_ledger", "cdi"]

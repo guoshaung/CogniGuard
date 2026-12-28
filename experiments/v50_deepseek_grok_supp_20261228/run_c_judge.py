@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import itertools
 import json
 import re
@@ -31,7 +32,7 @@ sys.path.insert(0, str(V39_DIR))
 from v39_backend import ChatClient, Budget, FatalBackendError, BackendUnavailable, summarize_calls  # noqa: E402
 from v50_client import RetryChatClient, SafeBudget  # noqa: E402
 
-ROOT = Path("/Users/MBP/Exp/CogniGuard")
+ROOT = Path(os.environ.get("COGNIGUARD_ROOT", HERE.parents[3]))
 DATA = ROOT / "data/processed"
 V39_ART = DATA / "v39/artifacts/gpt-5.6-terra"
 AM_FROZEN = HERE.parent / "v14_agent_mosaic_20261211"

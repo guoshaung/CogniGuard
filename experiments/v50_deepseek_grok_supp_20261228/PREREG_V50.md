@@ -16,7 +16,7 @@
   新判官可能改变 `premise.class`，报告同时给出原 GPT premise-ok 17 例、新判官 premise-ok 与全 24 例口径。
 - 先做零调用校验：用 archive 中 GPT 判官原始回复重放全部 72 份，必须与存档逐字段一致（V50 校验结果 0 差异）。
 - 模型：DeepSeek `opencode-go/deepseek-v4.1-flash`（temperature 0，无额外 reasoning effort）；Grok 通过
-  用户提供的 `https://testvideo.site/v1`、模型 `grok-4.7`（key 只从本地 `.env.v39_thirdparty` 读取，不记录）。
+  通过第三方转发服务 A 接入，模型 `grok-4.7`（key 只从本地 `.env.v39_thirdparty` 读取，不记录）。
 - 分析：与 GPT 原判官逐条一致率、Cohen κ、混淆矩阵、不一致样本；按冻结 `analyze_sl_xmodel.py` 与
   `analyze_am_xmodel.py` 的定义重算主表与配对检验。所有失败和解析失败保留报告。
 
@@ -48,6 +48,6 @@
 ## 4. 顺序、预算与停止
 
 - 顺序：C（DeepSeek 与 Grok 并行）→ A（DeepSeek 与 Grok 并行）→ B（Grok；DeepSeek 复用）。
-- DeepSeek 走 OpenCode Go；Grok 走用户提供的 testvideo relay（key 不入库）。逐调用记录 provider、
+- DeepSeek 走 OpenCode Go；Grok 走第三方转发服务 A（key 不入库）。逐调用记录 provider、
   requested/returned model、token、耗时、费用/allowance、原始请求与回复、失败重试。
 - 中途失败不删除已完成结果；按输出目录与样本 id 断点续跑；不覆盖任何旧结果。

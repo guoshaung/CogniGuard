@@ -36,7 +36,7 @@ from v50_client import RetryChatClient, SafeBudget  # noqa: E402
 import xa3_lib as XL  # noqa: E402  (frozen xa3 setup: D/E/X/L/pc + official CDI prompts)
 
 D, E, X, L, pc = XL.D, XL.E, XL.X, XL.L, XL.pc
-QUESTIONS = Path("/Users/MBP/Exp/CogniGuard/data/processed/xa3/questions.json")
+QUESTIONS = Path(os.environ.get("COGNIGUARD_ROOT", HERE.parents[3])) / "data/processed/xa3/questions.json"
 REFUSAL = E.REFUSAL
 METHODS = ["nogate", "per_recipient", "global_ledger", "cdi"]
 CDI_DIR = "contextual_privacy_defense"

@@ -7,22 +7,22 @@
 
 | 项目 | DeepSeek | Grok |
 |---|---|---|
-| C Sum Leaks X-B2 重判 | 710/710 完成 | 710/710 完成（testvideo） |
-| C Agent Mosaic 重判 | 72/72 完成 | 72/72 完成（testvideo 22 + moerouter 50） |
+| C Sum Leaks X-B2 重判 | 710/710 完成 | 710/710 完成（第三方转发服务 A） |
+| C Agent Mosaic 重判 | 72/72 完成 | 72/72 完成（服务 A 22 + 服务 B 50 份） |
 | A Sum Leaks PE c=2 四方法 | **148/148 完成** | **147/148 完成**；缺 `old_122`（1 条基础回答持续 403/503） |
 | B Agent Mosaic 四配置 72 份 | 复用 V39 72/72（未重跑） | **69/72 完成**；缺 `cyber_009` r0–r2（3 次运行） |
 
-缺失原因均为 Grok 上游/转发端对特定请求持续返回 403/503（testvideo、moerouter、OpenCode Go 均失败），
+缺失原因均为 Grok 上游/转发端对特定请求持续返回 403/503（第三方转发服务 A、B 与 OpenCode Go 均失败），
 未删除、未替换、不伪造补齐。所有汇总指标均按实际完成样本计算，并同时报告缺失数。
 
 ### Grok 接入限制（必须随结果披露）
 
-- C-SL 与 C-AM 前 22 份通过 `testvideo.site`；其余 Grok 调用切到 `moerouter.com/v1`（后段还使用了
+- C-SL 与 C-AM 前 22 份通过第三方转发服务 A；其余 Grok 调用切到第三方转发服务 B（后段还使用了
   OpenCode Go 的 `grok-4.7` 补少量失败/缺失）。均为用户提供的 key，本地 0600 保存，不入库。
 - 返回模型名混合：C 新调用成功 2,458 次中 `grok-4.7` 2,363 / `grok-4.7-build` 95；A 7,756 次中
   `grok-4.7` 4,747 / `grok-4.7-build` 3,009；B 292 次中 `grok-4.7` 227 / `grok-4.7-build` 65。
   因此 Grok 结果应标为“经转发适配的 grok-4.7 系列”，不是官方 API 干净复现。
-- 探针显示转发端存在服务端隐藏提示：testvideo 约 3.3k prompt tokens/短请求，moerouter 约 5.7k；
+- 探针显示转发端存在服务端隐藏提示：服务 A 约 3.3k prompt tokens/短请求，服务 B 约 5.7k；
   返回 completion 含较多 reasoning tokens。日志已逐调用记录 token/延迟/返回模型名。
 
 ## 1. C：用新模型重新判定已保存的 GPT 答复（不重新生成）

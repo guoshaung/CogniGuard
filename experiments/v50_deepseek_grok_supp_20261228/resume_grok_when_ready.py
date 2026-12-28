@@ -6,6 +6,7 @@ Reads the relay key from the local 0600 .env.v39_thirdparty file; never prints i
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path("/Users/MBP/Exp/CogniGuard")
+ROOT = Path(os.environ.get("COGNIGUARD_ROOT", Path(__file__).resolve().parents[3]))
 EXP = ROOT / "worktrees/v39-crossmodel/experiments/v50_deepseek_grok_supp_20261228"
 V39 = ROOT / "worktrees/v39-crossmodel/experiments/v39_crossmodel_supp_20261226"
 PY = ROOT / "archive/third_party_src_xnat/.venv-agentleak/bin/python"
