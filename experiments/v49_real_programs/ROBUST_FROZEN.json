@@ -1,0 +1,46 @@
+{
+ "rule": "PREREG_V49 5.8: min dev joint_mass_gt_0.0, then max U_mean, then smaller K, smaller r",
+ "table": [
+  {
+   "config": "R-CG-C[K=5,r=1/5]",
+   "K": 5,
+   "r": "1/5",
+   "r_float": 0.2,
+   "n": 78,
+   "joint_mean": 0.062317584753985425,
+   "U_mean": 0.7368425650568955
+  },
+  {
+   "config": "R-CG-C[K=5,r=1/10]",
+   "K": 5,
+   "r": "1/10",
+   "r_float": 0.1,
+   "n": 78,
+   "joint_mean": 0.06341824223033249,
+   "U_mean": 0.7364741844395785
+  },
+  {
+   "config": "R-CG-C[K=3,r=1/5]",
+   "K": 3,
+   "r": "1/5",
+   "r_float": 0.2,
+   "n": 78,
+   "joint_mean": 0.2790375934245522,
+   "U_mean": 0.7354612451438843
+  },
+  {
+   "config": "R-CG-C[K=3,r=1/10]",
+   "K": 3,
+   "r": "1/10",
+   "r_float": 0.1,
+   "n": 78,
+   "joint_mean": 0.27976775337537885,
+   "U_mean": 0.734540376398817
+  }
+ ],
+ "chosen": [
+  5,
+  "1/5"
+ ],
+ "n_dev_units": 80
+}

@@ -1,0 +1,398 @@
+{
+ "definitions": "- unique source = sha256 of the raw file bytes (exact duplicates only);\n- split by unique source: h = sha256(\"v49-split/\" + source_sha); bucket = int(h, 16) % 10:\n  0-3 -> train (40 %), 4-5 -> dev (20 %), 6-9 -> test (40 %);\n- behaviour class = result vector over ALL tests of the question, symbols P/F/E/T/M;\n- discriminating test (strict, used by the gate): among TRAIN unique submissions (correct and wrong) both P and non-P\n  each occur in >= 5 % of them; (loose, reported only): not constant over all unique submissions;\n- frequent class: frequency >= 5 % among TRAIN unique submissions;\n- gate: >= 3 questions with >= 4 strict discriminating tests AND >= 3 frequent classes.",
+ "python_in_sandbox": "3.13.18",
+ "questions": {
+  "1": {
+   "tests": 11,
+   "tests_brief_table": 11,
+   "correct": 768,
+   "wrong": 575,
+   "brief_correct_wrong": [
+    768,
+    575
+   ],
+   "fail_folder_files_not_used": 2,
+   "reference_vector_all_P": true,
+   "result_symbols": {
+    "P": 12619,
+    "F": 1360,
+    "E": 785,
+    "M": 8,
+    "T": 1
+   },
+   "timeouts_T": 1,
+   "exceptions_E": 785,
+   "memory_or_signal_M": 8,
+   "label_inconsistent": {
+    "correct_not_all_pass": 1,
+    "wrong_all_pass": 0
+   },
+   "unique_sources": 890,
+   "unique_wrong": 517,
+   "brief_unique_wrong": 517,
+   "unique_correct": 373,
+   "sources_under_both_labels": 0,
+   "split_sizes": {
+    "train": 381,
+    "dev": 189,
+    "test": 320
+   },
+   "behaviour_classes_all_unique": 89,
+   "behaviour_classes_train": 54,
+   "frequent_classes_train_ge_5pct": 3,
+   "frequent_class_freqs": [
+    0.4068,
+    0.1207,
+    0.0919
+   ],
+   "top10_class_freqs_train": [
+    0.4068,
+    0.1207,
+    0.0919,
+    0.0289,
+    0.0236,
+    0.0236,
+    0.021,
+    0.0184,
+    0.0184,
+    0.0184
+   ],
+   "discriminating_tests_strict": 11,
+   "discriminating_tests_loose": 11,
+   "tv_train_test": 0.202,
+   "tv_train_dev": 0.1587,
+   "test_unique_in_class_unseen_in_train": 28,
+   "test_unique": 320,
+   "gate_pass": true,
+   "no_protection_risk_train": {
+    "constructible": true,
+    "draws": 40,
+    "draws_ok": 40,
+    "states_range": [
+     24,
+     36
+    ],
+    "asset_guess_mean": 0.7125,
+    "asset_guess_ge_3_4": 19,
+    "attr_prior_max_mean": 0.9197181950972169,
+    "attr_guess_mean": 1.0,
+    "attr_guess_gt_1_2_and_above_prior": 25,
+    "attr_guess_gt_3_4": 40
+   }
+  },
+  "2": {
+   "tests": 17,
+   "tests_brief_table": 17,
+   "correct": 291,
+   "wrong": 435,
+   "brief_correct_wrong": [
+    291,
+    435
+   ],
+   "fail_folder_files_not_used": 89,
+   "reference_vector_all_P": true,
+   "result_symbols": {
+    "P": 9519,
+    "F": 1731,
+    "E": 1065,
+    "M": 27
+   },
+   "timeouts_T": 0,
+   "exceptions_E": 1065,
+   "memory_or_signal_M": 27,
+   "label_inconsistent": {
+    "correct_not_all_pass": 1,
+    "wrong_all_pass": 0
+   },
+   "unique_sources": 510,
+   "unique_wrong": 347,
+   "brief_unique_wrong": 347,
+   "unique_correct": 163,
+   "sources_under_both_labels": 0,
+   "split_sizes": {
+    "train": 225,
+    "dev": 95,
+    "test": 190
+   },
+   "behaviour_classes_all_unique": 82,
+   "behaviour_classes_train": 53,
+   "frequent_classes_train_ge_5pct": 4,
+   "frequent_class_freqs": [
+    0.3156,
+    0.1111,
+    0.0711,
+    0.0578
+   ],
+   "top10_class_freqs_train": [
+    0.3156,
+    0.1111,
+    0.0711,
+    0.0578,
+    0.0444,
+    0.04,
+    0.0356,
+    0.0267,
+    0.0178,
+    0.0133
+   ],
+   "discriminating_tests_strict": 17,
+   "discriminating_tests_loose": 17,
+   "tv_train_test": 0.2246,
+   "tv_train_dev": 0.346,
+   "test_unique_in_class_unseen_in_train": 20,
+   "test_unique": 190,
+   "gate_pass": true,
+   "no_protection_risk_train": {
+    "constructible": true,
+    "draws": 40,
+    "draws_ok": 40,
+    "states_range": [
+     24,
+     48
+    ],
+    "asset_guess_mean": 0.75,
+    "asset_guess_ge_3_4": 24,
+    "attr_prior_max_mean": 0.8972293157612661,
+    "attr_guess_mean": 1.0,
+    "attr_guess_gt_1_2_and_above_prior": 34,
+    "attr_guess_gt_3_4": 40
+   }
+  },
+  "3": {
+   "tests": 6,
+   "tests_brief_table": 6,
+   "correct": 546,
+   "wrong": 308,
+   "brief_correct_wrong": [
+    546,
+    308
+   ],
+   "fail_folder_files_not_used": 8,
+   "reference_vector_all_P": true,
+   "result_symbols": {
+    "P": 3631,
+    "F": 638,
+    "E": 813,
+    "T": 7,
+    "M": 35
+   },
+   "timeouts_T": 7,
+   "exceptions_E": 813,
+   "memory_or_signal_M": 35,
+   "label_inconsistent": {
+    "correct_not_all_pass": 0,
+    "wrong_all_pass": 2
+   },
+   "unique_sources": 576,
+   "unique_wrong": 277,
+   "brief_unique_wrong": 277,
+   "unique_correct": 299,
+   "sources_under_both_labels": 0,
+   "split_sizes": {
+    "train": 256,
+    "dev": 100,
+    "test": 220
+   },
+   "behaviour_classes_all_unique": 33,
+   "behaviour_classes_train": 25,
+   "frequent_classes_train_ge_5pct": 3,
+   "frequent_class_freqs": [
+    0.543,
+    0.1445,
+    0.0508
+   ],
+   "top10_class_freqs_train": [
+    0.543,
+    0.1445,
+    0.0508,
+    0.0469,
+    0.0469,
+    0.0312,
+    0.0312,
+    0.0234,
+    0.0195,
+    0.0039
+   ],
+   "discriminating_tests_strict": 6,
+   "discriminating_tests_loose": 6,
+   "tv_train_test": 0.1473,
+   "tv_train_dev": 0.1217,
+   "test_unique_in_class_unseen_in_train": 9,
+   "test_unique": 220,
+   "gate_pass": true,
+   "no_protection_risk_train": {
+    "constructible": true,
+    "draws": 40,
+    "draws_ok": 40,
+    "states_range": [
+     24,
+     36
+    ],
+    "asset_guess_mean": 0.725,
+    "asset_guess_ge_3_4": 22,
+    "attr_prior_max_mean": 0.7990563530037214,
+    "attr_guess_mean": 1.0,
+    "attr_guess_gt_1_2_and_above_prior": 38,
+    "attr_guess_gt_3_4": 40
+   }
+  },
+  "4": {
+   "tests": 6,
+   "tests_brief_table": 6,
+   "correct": 419,
+   "wrong": 357,
+   "brief_correct_wrong": [
+    419,
+    357
+   ],
+   "fail_folder_files_not_used": 49,
+   "reference_vector_all_P": true,
+   "result_symbols": {
+    "P": 3236,
+    "E": 578,
+    "F": 802,
+    "M": 34,
+    "T": 6
+   },
+   "timeouts_T": 6,
+   "exceptions_E": 578,
+   "memory_or_signal_M": 34,
+   "label_inconsistent": {
+    "correct_not_all_pass": 0,
+    "wrong_all_pass": 59
+   },
+   "unique_sources": 548,
+   "unique_wrong": 302,
+   "brief_unique_wrong": 302,
+   "unique_correct": 246,
+   "sources_under_both_labels": 0,
+   "split_sizes": {
+    "train": 207,
+    "dev": 122,
+    "test": 219
+   },
+   "behaviour_classes_all_unique": 33,
+   "behaviour_classes_train": 20,
+   "frequent_classes_train_ge_5pct": 4,
+   "frequent_class_freqs": [
+    0.5024,
+    0.1256,
+    0.0773,
+    0.0773
+   ],
+   "top10_class_freqs_train": [
+    0.5024,
+    0.1256,
+    0.0773,
+    0.0773,
+    0.0386,
+    0.0386,
+    0.029,
+    0.0242,
+    0.0242,
+    0.0145
+   ],
+   "discriminating_tests_strict": 6,
+   "discriminating_tests_loose": 6,
+   "tv_train_test": 0.1128,
+   "tv_train_dev": 0.1361,
+   "test_unique_in_class_unseen_in_train": 18,
+   "test_unique": 219,
+   "gate_pass": true,
+   "no_protection_risk_train": {
+    "constructible": true,
+    "draws": 40,
+    "draws_ok": 40,
+    "states_range": [
+     24,
+     48
+    ],
+    "asset_guess_mean": 0.7333333333333334,
+    "asset_guess_ge_3_4": 23,
+    "attr_prior_max_mean": 0.8047743319803822,
+    "attr_guess_mean": 1.0,
+    "attr_guess_gt_1_2_and_above_prior": 37,
+    "attr_guess_gt_3_4": 40
+   }
+  },
+  "5": {
+   "tests": 5,
+   "tests_brief_table": 5,
+   "correct": 418,
+   "wrong": 108,
+   "brief_correct_wrong": [
+    418,
+    108
+   ],
+   "fail_folder_files_not_used": 15,
+   "reference_vector_all_P": true,
+   "result_symbols": {
+    "P": 2180,
+    "F": 209,
+    "E": 207,
+    "T": 6,
+    "M": 28
+   },
+   "timeouts_T": 6,
+   "exceptions_E": 207,
+   "memory_or_signal_M": 28,
+   "label_inconsistent": {
+    "correct_not_all_pass": 0,
+    "wrong_all_pass": 0
+   },
+   "unique_sources": 353,
+   "unique_wrong": 107,
+   "brief_unique_wrong": 107,
+   "unique_correct": 246,
+   "sources_under_both_labels": 0,
+   "split_sizes": {
+    "train": 149,
+    "dev": 68,
+    "test": 136
+   },
+   "behaviour_classes_all_unique": 25,
+   "behaviour_classes_train": 19,
+   "frequent_classes_train_ge_5pct": 2,
+   "frequent_class_freqs": [
+    0.6913,
+    0.094
+   ],
+   "top10_class_freqs_train": [
+    0.6913,
+    0.094,
+    0.047,
+    0.0134,
+    0.0134,
+    0.0134,
+    0.0134,
+    0.0134,
+    0.0134,
+    0.0134
+   ],
+   "discriminating_tests_strict": 5,
+   "discriminating_tests_loose": 5,
+   "tv_train_test": 0.1371,
+   "tv_train_dev": 0.1829,
+   "test_unique_in_class_unseen_in_train": 6,
+   "test_unique": 136,
+   "gate_pass": false,
+   "no_protection_risk_train": {
+    "constructible": true,
+    "draws": 40,
+    "draws_ok": 40,
+    "states_range": [
+     24,
+     24
+    ],
+    "asset_guess_mean": 0.7520833333333334,
+    "asset_guess_ge_3_4": 26,
+    "attr_prior_max_mean": 0.8803418803418804,
+    "attr_guess_mean": 1.0,
+    "attr_guess_gt_1_2_and_above_prior": 40,
+    "attr_guess_gt_3_4": 40
+   }
+  }
+ },
+ "gate_questions_passing": 4,
+ "gate_continue": true
+}
