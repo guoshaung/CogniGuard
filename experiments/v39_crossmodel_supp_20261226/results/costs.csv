@@ -1,0 +1,7 @@
+model,dataset,component/provider,ok_calls,failures,cache_hits,archive_hits,list_cost_usd,allowance_usd,note
+GPT-5.6-Terra,SumLeaks,formal archived,6264,,,,14.8845,,existing GPT formal main run; see RESULT_XB2_v2_gpt.md
+GPT-5.6-Terra,AgentMosaic,formal archived,3797,40,,,8.56,,REPORT_AM.md; GPT formal result reused
+deepseek-v4.1-flash,SumLeaks,opencode_go,5357,55,497,,1.9917,1.1950,calls aggregated from main+shard calls.jsonl
+deepseek-v4.1-flash,SumLeaks,thirdparty_gpt,1125,1078,22,,4.0502,4.0502,calls aggregated from main+shard calls.jsonl
+deepseek-v4.1-flash,AgentMosaic,candidate,300,10,932,,0.1671,0.1003,candidate uses OpenCode Go; fixed uses existing GPT relay
+deepseek-v4.1-flash,AgentMosaic,fixed_gpt,1641,1248,14698,1795,3.8385,3.8385,candidate uses OpenCode Go; fixed uses existing GPT relay
