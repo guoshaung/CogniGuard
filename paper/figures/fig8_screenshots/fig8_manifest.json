@@ -17,23 +17,24 @@
   "data_path": "Fig8.jsx reads only the Inspector snapshots /hosts/openmaic, /hosts/yuxi, /hosts/medagentsim (focus decisions, holdings, coalition witness, audit rows, host rosters)"
  },
  "capture": {
-  "time_utc": "2026-12-28T08:01:19Z",
+  "time_utc": "2026-12-28T08:08:46Z",
   "browser": "Google Chrome, headless (new), --force-device-scale-factor=4, --window-size equal to the panel size",
   "font": "Arial, Helvetica; 14 px",
-  "post_processing": "none"
+  "post_processing": "none",
+  "layout": "each panel is one console view built with the console's own antd components: bordered view with a title bar (title left, context right), table or session graph, and a status footer; no shadows, gradients, coloured bars, menus or buttons"
  },
  "png": {
   "fig8_a_integration.png": {
    "browser_window_css_px": [
     1040,
-    153
+    168
    ],
    "device_pixel_ratio": 4,
    "pixels": [
     4160,
-    612
+    672
    ],
-   "sha256": "dd07d7adbc783abbb1189010b7892db897a24ef273621de8e5c2a29861652050"
+   "sha256": "fecd37dad7d5c7ab8d42eca6c4609b2d059ee58e2b8bd0539be6300aee9a18a5"
   },
   "fig8_b_runtime.png": {
    "browser_window_css_px": [
@@ -45,7 +46,7 @@
     2040,
     1200
    ],
-   "sha256": "a127a4fd44f2929c44ce51a5643f656e315f4e47f8ca3d7a035bd3d47c6accfa"
+   "sha256": "8a602d97c2d1f7a09f5d929d22313c08b8445491d2ac04cf609f5e43c4aee338"
   },
   "fig8_c_audit.png": {
    "browser_window_css_px": [
@@ -57,15 +58,15 @@
     2040,
     1200
    ],
-   "sha256": "0badb19d1c2edc55e88275a0c4e2d5dcd1e6b8213abe03e26e7b0212d8bca985"
+   "sha256": "69e769758f6b34f1df207c40152ee6528d5190dacc022b9f31d025f5cc25511c"
   }
  },
  "capture_files_sha256": {
   "capture/README.md": "677e4e0f86cadaf8ac55003143315f701821f66f50a3a95ebf1dae93523e4bd8",
-  "capture/console_fig8.patch": "7b8d9faacf1b55e09926b455cc47b46feffcc32fd226901311d498827d00ac79",
+  "capture/console_fig8.patch": "0feb06af22583887c0fe101d364dc264ad62403eb06926009caff91cbac08d9d",
   "capture/inspector_fig8.py": "08517642c6633aa57e7f17d8a61cce53e3eda7a11429e050eb38937953e2103a",
   "capture/prepare_record.sh": "44b795ce392fc6fdccde2e51e9f0d244415dd63f05087519907a9cbc22b57455",
-  "capture/shoot.sh": "907b8b2e0fd39ddd5eb525a2b3618448481bde921c84005817142b95a199f675",
+  "capture/shoot.sh": "ea95c4fede5b18004e290ab80d6c522aa81700c1826a95a94bac437624718569",
   "capture/vite_fig8.mjs": "df096294ae220954d55ed60397c8f4cb8a372863a812acdf215cf96a5a3ad4d1"
  },
  "values_shown": {
@@ -119,7 +120,8 @@
  "differences_from_brief": [
   "Panel a, OpenMAIC 'Replies of teaching agents': the recorded integration point checks the replies of all classroom agents (teacher, assistant and student roles) plus director cues; step 3 of this very session is a student-agent reply that was checked. The brief's wording is kept in the image; 'Replies of classroom agents' would match the record more closely.",
   "Panel c, steps 2 and 4: a refused request still produces an approval receipt and a host send record (status emitted) for the refusal reply; 'Records agree = yes' there means the three records of that refusal reply are identical.",
-  "Panel c: two footnote lines were added under the table (what 'Records agree' means; 4 of 4 pass, hash chains intact) so that panel c has the same height as panel b without a blank block; both lines come from the audit output.",
+  "Panel c: a status footer under the table (what 'Records agree' means; receipt and send-record chains intact) keeps panel c at the height of panel b; both statements come from the audit output.",
+  "Each panel carries a console title bar ('Connected applications', 'Runtime control', 'Post-delivery audit') with a grey context line ('3 applications · checked before each delivery', 'Classroom session · 4 decisions', '4 of 4 pass'); application, agent and recipient entries carry monochrome antd icons. These are not panel letters; the counts come from the same snapshots.",
   "Panel b: refused steps end in a short bar instead of an arrowhead.",
   "Branch base: exp/fig8-screenshots was cut from origin/exp/v9-host-infer (e33a97dd). The local exp/v9-host-infer has unpushed commits; they were not published."
  ],

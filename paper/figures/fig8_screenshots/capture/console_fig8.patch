@@ -17,12 +17,14 @@
  )
 --- a/src/pages/Fig8.jsx
 +++ b/src/pages/Fig8.jsx
-@@ -0,0 +1,199 @@
+@@ -0,0 +1,200 @@
 +// Fig. 8 panels (2026-12-27). Read-only replay of one recorded OpenMAIC session through the console's Inspector.
 +// URL: /?lang=en#fig8/a | #fig8/b | #fig8/c. Every value below comes from the Inspector snapshots
 +// (/host-api/hosts/<id>), i.e. from the recorded ledger, capture file and host rosters; only the column titles,
 +// setting names and the one-line descriptions of what is checked in panel a are fixed text.
 +import { useEffect, useState } from 'react';
++import { ConfigProvider, Table } from 'antd';
++import { DatabaseOutlined, MedicineBoxOutlined, ReadOutlined, RobotOutlined, UserOutlined } from '@ant-design/icons';
 +import { HOSTS, loadHost } from '../hostApi';
 +
 +const INK = '#000';
@@ -41,30 +43,44 @@
 +  medagentsim: { app: 'MedAgentSim', setting: 'Medical consultation', content: 'Handoffs between clinical roles' },
 +};
 +
++const MUTED = '#595959';
++const BORDER = '#d9d9d9';
++const MONO = 'Menlo, Consolas, monospace';
 +const page = { fontFamily: FONT, fontSize: 14, color: INK, background: '#fff', boxSizing: 'border-box' };
-+const cell = { borderBottom: `1px solid ${LINE}`, padding: '8px 10px', textAlign: 'left', verticalAlign: 'middle', lineHeight: '18px' };
-+const head = { ...cell, fontWeight: 700, borderBottom: `1px solid ${INK}`, borderTop: `1px solid ${INK}` };
++const ICON = { openmaic: <ReadOutlined />, yuxi: <DatabaseOutlined />, medagentsim: <MedicineBoxOutlined /> };
++
++// One console view: bordered panel, title bar (title left, context right), body.
++function View({ width, height, title, meta, children, footer, bar = 38 }) {
++  return (
++    <div id="panel" style={{ ...page, width, height, padding: 1 }}>
++      <div style={{ border: `1px solid ${BORDER}`, borderRadius: 6, height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
++        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 14px', height: bar, flex: `0 0 ${bar}px`, borderBottom: `1px solid ${BORDER}` }}>
++          <span style={{ fontWeight: 700 }}>{title}</span>
++          <span style={{ color: MUTED, fontSize: 13 }}>{meta}</span>
++        </div>
++        <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>{children}</div>
++        {footer && <div style={{ borderTop: `1px solid ${BORDER}`, padding: '7px 14px', fontSize: 13, lineHeight: '18px', background: '#fafafa' }}>{footer}</div>}
++      </div>
++    </div>
++  );
++}
++
++const theme = {
++  token: { fontFamily: FONT, fontSize: 14, colorText: INK, colorTextHeading: INK, borderRadius: 6, colorBorderSecondary: '#ebebeb', boxShadow: 'none' },
++  components: { Table: { headerBg: '#fafafa', headerColor: INK, cellPaddingBlockSM: 5, cellPaddingInlineSM: 10, headerSplitColor: 'transparent', borderColor: '#ebebeb' } },
++};
 +
 +function PanelA({ snaps }) {
++  const rows = snaps.map((s) => ({ key: s.id, ...INTEGRATION[s.id], agents: (s.agents || []).length }));
 +  return (
-+    <div id="panel" style={{ ...page, width: 1040, padding: '6px 0' }}>
-+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-+        <thead><tr>
-+          <th style={head}>Application</th><th style={head}>Setting</th>
-+          <th style={{ ...head, textAlign: 'right', paddingRight: 28 }}>Agents</th><th style={head}>Content checked before delivery</th>
-+        </tr></thead>
-+        <tbody>
-+          {snaps.map((s) => (
-+            <tr key={s.id}>
-+              <td style={cell}>{INTEGRATION[s.id].app}</td>
-+              <td style={cell}>{INTEGRATION[s.id].setting}</td>
-+              <td style={{ ...cell, textAlign: 'right', paddingRight: 28 }}>{(s.agents || []).length}</td>
-+              <td style={cell}>{INTEGRATION[s.id].content}</td>
-+            </tr>
-+          ))}
-+        </tbody>
-+      </table>
-+    </div>
++    <View width={1040} height={168} bar={34} title="Connected applications" meta={`${rows.length} applications · checked before each delivery`}>
++      <Table size="small" pagination={false} dataSource={rows} onRow={() => ({ style: { height: 32 } })} onHeaderRow={() => ({ style: { height: 32 } })} columns={[
++        { title: 'Application', dataIndex: 'app', width: 230, render: (v, r) => <span><span style={{ marginRight: 8 }}>{ICON[r.key]}</span>{v}</span> },
++        { title: 'Setting', dataIndex: 'setting', width: 230 },
++        { title: 'Agents', dataIndex: 'agents', width: 110, align: 'right' },
++        { title: 'Content checked before delivery', dataIndex: 'content', onHeaderCell: () => ({ style: { paddingLeft: 40 } }), onCell: () => ({ style: { paddingLeft: 40 } }) },
++      ]} />
++    </View>
 +  );
 +}
 +
@@ -95,109 +111,91 @@
 +
 +const PANEL_H = 300;
 +
++function Node({ x, y, w, h, icon, title, sub }) {
++  return (
++    <g>
++      <rect x={x} y={y} width={w} height={h} rx="6" fill="#fff" stroke={BORDER} strokeWidth="1" />
++      <foreignObject x={x} y={y} width={w} height={h}>
++        <div style={{ height: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', fontFamily: FONT, fontSize: 14, color: INK, boxSizing: 'border-box' }}>
++          <span style={{ width: 28, height: 28, flex: '0 0 28px', borderRadius: 14, border: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>{icon}</span>
++          <div style={{ lineHeight: '18px' }}>
++            <div style={{ fontWeight: 700 }}>{title}</div>
++            {sub && <div style={{ color: INK }}>{sub}</div>}
++          </div>
++        </div>
++      </foreignObject>
++    </g>
++  );
++}
++
 +function PanelB({ s }) {
-+  const W = 510;
-+  const bw = 150; const bh = 60;
-+  const L = 8; const R = W - 8 - bw;
-+  const top = 14; const bot = 180;
++  const W = 506; const H = PANEL_H - 2 - 38 - 33;
++  const bw = 178; const bh = 50;
++  const L = 12; const R = W - 12 - bw;
++  const top = 16; const bot = H - 16 - bh;
 +  const senders = [...new Set(s.steps.map((x) => x.sender))];
 +  const yS = { [senders[0]]: top, [senders[1]]: bot };
 +  const yR = { [s.recipients[0]]: top, [s.recipients[1]]: bot };
-+  // One line per step. A step within a row is a straight line. Steps across rows (same sender and recipient,
-+  // e.g. two requests to the same recipient) take separate, non-crossing routes, so each step keeps its own line.
 +  const seen = {};
 +  const paths = s.steps.map((st) => {
 +    const y0 = yS[st.sender]; const y1 = yR[st.recipient];
-+    if (y0 === y1) {
-+      const y = y0 + bh / 2;
-+      return { ...st, p: [[L + bw, y], [R - 2, y]], t: 0.5 };
-+    }
++    if (y0 === y1) { const y = y0 + bh / 2; return { ...st, p: [[L + bw, y], [R - 2, y]], t: 0.5 }; }
 +    const key = `${st.sender}|${st.recipient}`;
 +    const j = (seen[key] = (seen[key] || 0) + 1) - 1;
-+    const down = y1 > y0;
-+    const routes = down
-+      ? [[[L + bw, y0 + bh - 14], [R + 50, y1 - 2]], [[L + 100, y0 + bh], [R - 2, y1 + 16]]]
-+      : [[[L + bw, y0 + 14], [R + 50, y1 + bh + 2]], [[L + 100, y0], [R - 2, y1 + bh - 16]]];
++    const routes = [[[L + bw, y0 + bh - 12], [R + 50, y1 - 3]], [[L + 110, y0 + bh], [R - 3, y1 + 14]]];
 +    if (j >= routes.length) throw new Error('more parallel steps than routes');
-+    return { ...st, p: routes[j], t: j === 0 ? 0.6 : 0.36 };
++    return { ...st, p: routes[j], t: j === 0 ? 0.62 : 0.36 };
 +  });
-+  const label = (p) => `${p.step} ${p.decision}`;
++  const lab = (p) => `${p.step} ${p.decision}`;
 +  return (
-+    <div id="panel" style={{ ...page, width: W, height: PANEL_H }}>
-+      <svg width={W} height={PANEL_H} style={{ display: 'block', fontFamily: FONT, fontSize: 14 }}>
++    <View width={510} height={PANEL_H} title="Runtime control" meta={`Classroom session · ${s.steps.length} decisions`}
++      footer={<span>Protected answer: <span style={{ fontFamily: MONO }}>{s.answer[0]}</span> and <span style={{ fontFamily: MONO }}>{s.answer[1]}</span></span>}>
++      <svg width={W} height={H} style={{ display: 'block', fontFamily: FONT, fontSize: 13 }}>
 +        <defs>
-+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-+            <path d="M0,0 L10,5 L0,10 z" fill={INK} />
-+          </marker>
-+          <marker id="bar" viewBox="0 0 4 14" refX="3" refY="7" markerWidth="4" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
-+            <rect x="0" y="0" width="3" height="14" fill={REFUSED} />
-+          </marker>
++          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={INK} /></marker>
++          <marker id="bar" viewBox="0 0 4 14" refX="3" refY="7" markerWidth="4" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><rect x="0" y="0" width="3" height="14" fill={REFUSED} /></marker>
 +        </defs>
-+        {senders.map((n) => (
-+          <g key={n}>
-+            <rect x={L} y={yS[n]} width={bw} height={bh} fill="#fff" stroke={INK} strokeWidth="1" />
-+            <text x={L + bw / 2} y={yS[n] + bh / 2 + 5} textAnchor="middle">{n}</text>
-+          </g>
-+        ))}
-+        {s.recipients.map((n) => (
-+          <g key={n}>
-+            <rect x={R} y={yR[n]} width={bw} height={bh} fill="#fff" stroke={INK} strokeWidth="1" />
-+            <text x={R + bw / 2} y={yR[n] + 24} textAnchor="middle" fontWeight="700">{n}</text>
-+            <text x={R + bw / 2} y={yR[n] + 44} textAnchor="middle">Holds: {s.holds[n].length ? s.holds[n].join(', ') : 'none'}</text>
-+          </g>
-+        ))}
 +        {paths.map((p) => (
 +          <line key={p.step} x1={p.p[0][0]} y1={p.p[0][1]} x2={p.p[1][0]} y2={p.p[1][1]}
-+            stroke={p.decision === 'refused' ? REFUSED : INK} strokeWidth="1.5"
-+            markerEnd={p.decision === 'refused' ? 'url(#bar)' : 'url(#arr)'} />
++            stroke={p.decision === 'refused' ? REFUSED : INK} strokeWidth="1.3" markerEnd={p.decision === 'refused' ? 'url(#bar)' : 'url(#arr)'} />
 +        ))}
++        {senders.map((n) => <Node key={n} x={L} y={yS[n]} w={bw} h={bh} icon={<RobotOutlined />} title={n} />)}
++        {s.recipients.map((n) => <Node key={n} x={R} y={yR[n]} w={bw} h={bh} icon={<UserOutlined />} title={n} sub={`Holds: ${s.holds[n].length ? s.holds[n].join(', ') : 'none'}`} />)}
 +        {paths.map((p) => {
 +          const x = p.p[0][0] + (p.p[1][0] - p.p[0][0]) * p.t;
 +          const y = p.p[0][1] + (p.p[1][1] - p.p[0][1]) * p.t;
-+          const w = label(p).length * 7.4 + 10;
++          const w = lab(p).length * 7.1 + 16;
++          const red = p.decision === 'refused';
 +          return (
 +            <g key={`l${p.step}`}>
-+              <rect x={x - w / 2} y={y - 10} width={w} height={20} fill="#fff" />
-+              <text x={x} y={y + 5} textAnchor="middle" fill={p.decision === 'refused' ? REFUSED : INK}>{label(p)}</text>
++              <rect x={x - w / 2} y={y - 11} width={w} height={22} rx="11" fill="#fff" stroke={red ? REFUSED : BORDER} strokeWidth="1" />
++              <text x={x} y={y + 4.5} textAnchor="middle" fill={red ? REFUSED : INK}>{lab(p)}</text>
 +            </g>
 +          );
 +        })}
-+        <line x1={L} x2={W - 8} y1={PANEL_H - 34} y2={PANEL_H - 34} stroke={LINE} strokeWidth="1" />
-+        <text x={L} y={PANEL_H - 12}>Protected answer: {joinAnd(s.answer)}</text>
 +      </svg>
-+    </div>
++    </View>
 +  );
 +}
 +
 +function PanelC({ s }) {
-+  const cols = [['Step', 'step'], ['Recipient', 'recipient'], ['Requested', 'requested'], ['Decision', 'decision'], ['Records agree', 'agree'], ['Audit', 'verdict']];
-+  const c = { ...cell, padding: '11px 6px' };
-+  const h = { ...head, padding: '10px 6px' };
 +  const a = s.audit || {};
-+  const nAgree = s.steps.filter((x) => x.agree === 'yes').length;
 +  const nPass = s.steps.filter((x) => x.verdict === 'pass').length;
++  const nAgree = s.steps.filter((x) => x.agree === 'yes').length;
 +  return (
-+    <div id="panel" style={{ ...page, width: 510, height: PANEL_H, display: 'flex', flexDirection: 'column' }}>
-+      <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 4 }}>
-+        <thead><tr>{cols.map(([t]) => <th key={t} style={h}>{t}</th>)}</tr></thead>
-+        <tbody>
-+          {s.steps.map((x) => (
-+            <tr key={x.step}>
-+              <td style={c}>{x.step}</td>
-+              <td style={c}>{x.recipient}</td>
-+              <td style={c}>{x.requested.length ? x.requested.join(', ') : 'none'}</td>
-+              <td style={{ ...c, color: x.decision === 'refused' ? REFUSED : INK }}>{x.decision}</td>
-+              <td style={c}>{x.agree}</td>
-+              <td style={c}>{x.verdict}</td>
-+            </tr>
-+          ))}
-+        </tbody>
-+      </table>
-+      <div style={{ marginTop: 'auto', lineHeight: '20px', paddingBottom: 4, display: 'flex', flexDirection: 'column', gap: 4 }}>
-+        <div>Records agree: the approval receipt, the application&apos;s send record and the client record are identical ({nAgree} of {s.steps.length}).</div>
-+        <div>Audit: {nPass} of {s.steps.length} pass; receipt and send-record chains {a.decision_chain_ok && a.delivery_chain_ok ? 'intact' : 'broken'}.</div>
-+      </div>
-+    </div>
++    <View width={510} height={PANEL_H} title="Post-delivery audit" meta={`${nPass} of ${s.steps.length} pass`}
++      footer={<span>Records agree: approval receipt, application send record and client record are identical ({nAgree} of {s.steps.length}). Receipt and send-record chains {a.decision_chain_ok && a.delivery_chain_ok ? 'intact' : 'broken'}.</span>}>
++      <Table size="small" pagination={false} rowKey="step" dataSource={s.steps}
++        onRow={() => ({ style: { height: 43 } })}
++        columns={[
++          { title: 'Step', dataIndex: 'step', width: 46 },
++          { title: 'Recipient', dataIndex: 'recipient', width: 100 },
++          { title: 'Requested', dataIndex: 'requested', width: 92, render: (v) => (v.length ? <span style={{ fontFamily: MONO, fontSize: 13 }}>{v.join(', ')}</span> : 'none') },
++          { title: 'Decision', dataIndex: 'decision', width: 78, render: (v) => <span style={{ color: v === 'refused' ? REFUSED : INK }}>{v}</span> },
++          { title: 'Records agree', dataIndex: 'agree', width: 122, onHeaderCell: () => ({ style: { whiteSpace: 'nowrap' } }) },
++          { title: 'Audit', dataIndex: 'verdict' },
++        ]} />
++    </View>
 +  );
 +}
 +
@@ -212,8 +210,11 @@
 +  if (error) return <div style={page}>{error}</div>;
 +  if (!snaps) return null;
 +  const om = snaps.find((x) => x.id === 'openmaic');
-+  if (panel === 'a') return <PanelA snaps={snaps} />;
 +  const s = sessionSteps(om);
 +  window.__fig8 = s;
-+  return panel === 'b' ? <PanelB s={s} /> : <PanelC s={s} />;
++  return (
++    <ConfigProvider theme={theme}>
++      {panel === 'a' ? <PanelA snaps={snaps} /> : panel === 'b' ? <PanelB s={s} /> : <PanelC s={s} />}
++    </ConfigProvider>
++  );
 +}

@@ -10,6 +10,6 @@ shot() { # name panel width height
     --force-device-scale-factor=4 --window-size="$3,$4" --virtual-time-budget=8000 \
     --screenshot="$OUT/$1" "$BASE#fig8/$2" >/dev/null 2>&1
 }
-shot fig8_a_integration.png a 1040 153
+shot fig8_a_integration.png a 1040 168
 shot fig8_b_runtime.png b 510 300
 shot fig8_c_audit.png c 510 300
