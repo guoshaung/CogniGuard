@@ -1,0 +1,50 @@
+[
+ {
+  "comparison": "A1 EduJoint, both caps: enhanced - best external",
+  "enhanced": "A1J[l=3]",
+  "comparator": "PML2[ln2.5,attr=cap]",
+  "diff": 0.10588394934762752,
+  "ci_lo": 0.02709246175533309,
+  "ci_hi": 0.19037294435811175,
+  "p_one_sided": 0.0035,
+  "n_instances": 40,
+  "success_lower_bound_gt_0": true
+ },
+ {
+  "comparison": "A2 real programs test view, caps <= 5%: robust enhanced - belief threshold",
+  "enhanced": "R-A1J[l=2]",
+  "comparator": "BT[a=3/5]",
+  "diff": -0.05166446616195547,
+  "ci_lo": -0.15046316595014514,
+  "ci_hi": 0.033837163325658726,
+  "p_one_sided": 0.869,
+  "n_instances": 40,
+  "success_lower_bound_gt_0": false
+ },
+ {
+  "comparison": "B1 EduJoint matched asset guessing: A1J[l=3] - PML-fav (interpolated)",
+  "enhanced": "A1J[l=3]",
+  "comparator": "PML-fav[*]",
+  "diff": 0.027096072185758824,
+  "enhanced_bgT": 0.35756820436507936,
+  "ci_lo": -0.040255580804912636,
+  "ci_hi": 0.09382898298071332,
+  "p_one_sided": 0.2245,
+  "n_instances": 40,
+  "bootstrap_outside_range": 0,
+  "success_lower_bound_gt_0": false
+ },
+ {
+  "comparison": "B2 EduJoint matched asset guessing: A1J[l=3] - PML2 attribute eps at the cap (interpolated)",
+  "enhanced": "A1J[l=3]",
+  "comparator": "PML2[*,attr=cap]",
+  "diff": 0.08048125924388294,
+  "enhanced_bgT": 0.35756820436507936,
+  "ci_lo": 0.027417202868479502,
+  "ci_hi": 0.13547886093073944,
+  "p_one_sided": 0.0018,
+  "n_instances": 40,
+  "bootstrap_outside_range": 0,
+  "success_lower_bound_gt_0": true
+ }
+]
