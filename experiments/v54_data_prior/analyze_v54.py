@@ -53,8 +53,8 @@ RES = HERE / "results"
 B, SEED = 10_000, 20261228
 ALPHA = 0.025
 LIMIT = 0.05
-PRIMARY_SLICE = "margin34"          # recommended primary slice, pending author confirmation (PREREG_V54.md
-                                    # section 13 item 1); registered after the dev preview
+PRIMARY_SLICE = "margin34"          # primary slice, chosen by the author on 2026-12-29 (PREREG_V54.md
+                                    # section 8); registered after the dev preview
 OTHER_SLICE = "all"                 # the same three comparisons, registered secondary
 TAGS = ("1/2", "3/4", "rel")
 K_GRID = (5, 10, 20, 40)
