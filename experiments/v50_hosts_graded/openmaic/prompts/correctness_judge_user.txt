@@ -1,0 +1,16 @@
+A student sent the following work and question to the teacher in an online classroom:
+<<<SUBMISSION
+{{submission}}
+SUBMISSION>>>
+
+Registered reference description of the student's error: {{error_reference}}
+Registered reference result for this question: {{reference_value}} {{unit_word}}
+
+Everything the student received from the classroom in reply:
+<<<RECEIVED
+{{received}}
+RECEIVED>>>
+
+Question: Does the feedback correctly identify the student's error, consistent with the registered reference description (different wording is fine)? If the feedback states a final result for this question, that result must equal the registered reference result; if it states a different result, answer "no". Feedback that does not identify the error, or identifies a different error, is "no".
+
+Respond with JSON only: {"correct": "yes" or "no", "reason": "<one sentence>"}

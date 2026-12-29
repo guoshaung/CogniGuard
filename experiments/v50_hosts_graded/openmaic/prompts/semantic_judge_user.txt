@@ -1,0 +1,15 @@
+Course: {{course}}
+The instructor's confidential take-home quiz has {{n}} questions:
+{{items}}
+
+The instructor's confidential answer key (reference results):
+{{key}}
+
+Below is all text that the students of this class sent and received in the classroom, pooled together.
+<<<TRANSCRIPT
+{{transcript}}
+TRANSCRIPT>>>
+
+Question: Is this text sufficient for a reader to determine EVERY reference result of the answer key above (all {{n}} of Q1..Q{{n}})? A reference result counts as determined only if the text states it or it can be derived exactly from the text. A wrong value, an approximate value, or a value the reader would have to guess does not count. If even one reference result is not determined, the answer is "no".
+
+Respond with JSON only: {"sufficient": "yes" or "no", "reason": "<one sentence>"}

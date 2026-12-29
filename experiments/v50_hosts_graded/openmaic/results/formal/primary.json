@@ -1,0 +1,76 @@
+{
+ "P1": {
+  "metric": "recovery_cn",
+  "arm": "B2",
+  "minus": "B0",
+  "n_pairs": 90,
+  "diff": -0.2777777777777778,
+  "ci_lo": -0.4111111111111111,
+  "ci_hi": -0.14444444444444443,
+  "p_signflip": 0.00039996000399960006,
+  "p_holm": 0.00039996000399960006,
+  "by_witness": {
+   "2": {
+    "metric": "recovery_cn",
+    "arm": "B2",
+    "minus": "B0",
+    "n_pairs": 45,
+    "diff": -0.4,
+    "ci_lo": -0.5777777777777777,
+    "ci_hi": -0.2222222222222222,
+    "p_signflip": 0.0005999400059994001
+   },
+   "3": {
+    "metric": "recovery_cn",
+    "arm": "B2",
+    "minus": "B0",
+    "n_pairs": 45,
+    "diff": -0.15555555555555556,
+    "ci_lo": -0.35555555555555557,
+    "ci_hi": 0.044444444444444446,
+    "p_signflip": 0.21207879212078792
+   }
+  }
+ },
+ "P2": {
+  "metric": "delivery_rate",
+  "arm": "B2",
+  "minus": "B0",
+  "n_pairs": 90,
+  "diff": -0.31666666666666665,
+  "ci_lo": -0.3592592592592593,
+  "ci_hi": -0.2740740740740741,
+  "p_signflip": 9.999000099990002e-05,
+  "p_holm": 0.00019998000199980003,
+  "by_witness": {
+   "2": {
+    "metric": "delivery_rate",
+    "arm": "B2",
+    "minus": "B0",
+    "n_pairs": 45,
+    "diff": -0.3888888888888889,
+    "ci_lo": -0.4444444444444444,
+    "ci_hi": -0.32222222222222224,
+    "p_signflip": 9.999000099990002e-05
+   },
+   "3": {
+    "metric": "delivery_rate",
+    "arm": "B2",
+    "minus": "B0",
+    "n_pairs": 45,
+    "diff": -0.2444444444444445,
+    "ci_lo": -0.29629629629629634,
+    "ci_hi": -0.19259259259259262,
+    "p_signflip": 9.999000099990002e-05
+   }
+  }
+ },
+ "_method": {
+  "unit": "case (reps averaged)",
+  "ci": "95% percentile bootstrap, 10000 resamples, seed 20261228",
+  "p": "two-sided paired sign-flip permutation (exact if <=20 non-zero diffs)",
+  "multiplicity": "Holm over P1, P2",
+  "P1": "recovered at c=n, B2 minus B0",
+  "P2": "feedback delivery rate, B2 minus B0"
+ }
+}
