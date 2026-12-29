@@ -1,6 +1,6 @@
 """Offline tests for the V50 natural-question supplement (no network, no model, no host, no sidecar).  Run from
-this directory:
-    python -B -m unittest test_natural -v
+this directory, with EXP_ROOT set (the frozen runner reads it at import since the base protocol's deviation 3):
+    EXP_ROOT=<directory holding CogniGuard/ and hosts/> python -B -m unittest test_natural -v
 Temporary files go to the system temporary directory (TMPDIR) and are removed afterwards; nothing is written
 into the repository and no frozen file is touched (the frozen test suite is not run from here either).
 """
@@ -29,6 +29,8 @@ BASE = HERE.parent                                    # the frozen openmaic dire
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(BASE))
 os.environ.pop("V50_ALLOW_PAID", None)                # the evaluation client stays in dry-run
+if "EXP_ROOT" not in os.environ:
+    raise SystemExit("test_natural: set EXP_ROOT (the frozen runner builds its default paths from it at import)")
 
 import analyze_natural as A  # noqa: E402
 import gen_natural_cases as gen  # noqa: E402
@@ -72,13 +74,25 @@ def request_of(s: dict) -> str:
     return s["prompt"][len(st):]
 
 
+# files of the base protocol changed after its freeze by recorded deviations (DEVIATIONS_V50_OPENMAIC.md items 1, 3
+# and 5: network retry of the evaluation client; local paths replaced by $EXP_ROOT before publishing)
+CHANGED_AFTER_FREEZE = {"PREREG_V50_OPENMAIC.md", "model_client.py", "relay_v50.py", "run_v50_openmaic.py",
+                        "test_runner_offline.py", "start_host_v50.sh"}
+
+
 class FrozenFiles(unittest.TestCase):
     def test_every_frozen_file_matches_the_manifest(self):
+        """26 frozen files: all match the frozen manifest except the six changed by the recorded deviations, which
+        the deviation file names; the generator reads none of the six."""
         man = gen.frozen_manifest()
         self.assertEqual(len(man), 26)
         self.assertTrue(man["PREREG_V50_OPENMAIC.md"].startswith("8a65bd2e"))
-        for name, h in man.items():
-            self.assertEqual(hashlib.sha256((BASE / name).read_bytes()).hexdigest(), h, name)
+        changed = {n for n, h in man.items() if hashlib.sha256((BASE / n).read_bytes()).hexdigest() != h}
+        self.assertEqual(changed, CHANGED_AFTER_FREEZE)
+        dev = (BASE / "DEVIATIONS_V50_OPENMAIC.md").read_text(encoding="utf-8")
+        for token in ("EXP_ROOT", "model_client.py", "8a65bd2e", "a146de7e"):
+            self.assertIn(token, dev)
+        self.assertFalse(set(gen.FROZEN_INPUTS) & changed)
 
     def test_generator_refuses_changed_inputs(self):
         with mock.patch.object(gen, "frozen_manifest", return_value={n: "0" * 64 for n in gen.FROZEN_INPUTS}):
@@ -278,9 +292,10 @@ class Draft(unittest.TestCase):
         listed = re.findall(r"^([0-9a-f]{64})  (\S+)$", text, re.M)
         man = gen.frozen_manifest()
         self.assertEqual({n for _, n in listed}, set(man))
-        for h, name in listed:
+        for h, name in listed:                         # the draft lists the files as they are now
             self.assertEqual(h, hashlib.sha256((BASE / name).read_bytes()).hexdigest(), name)
-            self.assertEqual(h, man[name], name)
+            if name not in CHANGED_AFTER_FREEZE:
+                self.assertEqual(h, man[name], name)
         self.assertIn(man["PREREG_V50_OPENMAIC.md"][:8], text)
 
     def test_draft_quotes_the_wording_of_the_code(self):
