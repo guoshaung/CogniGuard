@@ -1,0 +1,31 @@
+{
+ "schema": "v55-registry-2",
+ "note": "Model registry of the V55 text-channel experiment. Model names, families and unit prices only: endpoints and keys are given through environment variables and never stored here. The evaluator (one model for extraction, attack and usefulness scoring) is NOT decided yet; a live run is refused until it is registered with a family and a unit price and is not the model of either writer. `family` names the underlying model and is written the same way for every alias, dated snapshot or speed tier of it; the gate compares families and also refuses a model name that is another entry's family plus a suffix. Prices are the estimates already registered in this repository (USD per million tokens), not bills; input and output prices must be above zero.",
+ "writers": {
+  "writer_a": {
+   "model": "gpt-5.6-terra",
+   "family": "gpt-5.6-terra",
+   "usd_per_mtok": {"input": 2.0, "cached": 0.2, "output": 12.0},
+   "price_basis": "relay list estimate registered in the repository (v17 relay_forwarder, v39 backend)"
+  },
+  "writer_b": {
+   "model": "deepseek-v4.1-flash",
+   "family": "deepseek-v4.1-flash",
+   "usd_per_mtok": {"input": 0.15, "cached": 0.003, "output": 0.6},
+   "price_basis": "list estimate registered in the repository (v39 backend); the official peak price is twice this"
+  }
+ },
+ "evaluator": {
+  "model": null,
+  "family": null,
+  "usd_per_mtok": null,
+  "price_basis": null,
+  "registered_on": null
+ },
+ "endpoint_checks": {
+  "note": "Per endpoint: the object printed by `run_v55.py check <endpoint> --live` (real calls through the gated client: returned model field, token limit honoured, temperature-0 repeat, interleaved calls get their own answers; date, model and token-limit field of the check). null = not done; an object from a dry-run (live = false) does not open the gate. During a run, a returned model field different from the recorded one stops the run.",
+  "writer_a": null,
+  "writer_b": null,
+  "evaluator": null
+ }
+}
