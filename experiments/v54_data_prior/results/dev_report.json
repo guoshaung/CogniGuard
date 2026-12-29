@@ -1,0 +1,1444 @@
+{
+ "stage": "dev",
+ "partial": false,
+ "primary_slice": "margin34",
+ "other_slice": "all",
+ "alpha_one_sided": 0.025,
+ "analysis_sha256": "f597fd5a844b7e860222701f82072a24fab0e69d9ff0c502b7ccff7fe69a35df",
+ "analysis_env": {
+  "python": "3.13.18",
+  "numpy": "2.4.4"
+ },
+ "main": {
+  "units": 120,
+  "expected": 120,
+  "missing": 0,
+  "failed_keys": [],
+  "incomplete_instances": [],
+  "excluded_instances": [],
+  "duplicate_rows": 0,
+  "rows_sha256": "be9d8ad3676a53b4d027b332fc0596ce3bbba3ce87ab5e9d96dca0b6535f3f9f",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": null
+  }
+ },
+ "curve": {
+  "units": 120,
+  "expected": 120,
+  "missing": 0,
+  "failed_keys": [],
+  "incomplete_instances": [],
+  "excluded_instances": [],
+  "duplicate_rows": 0,
+  "rows_sha256": "7a2f87940d2c8c524537f2c72457bd61404d5bba2334db5fcb82812f8391f9b7",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": null
+  }
+ },
+ "exclusions": null,
+ "cpu_spent": {
+  "main": {
+   "unit_cpu_hours": 2.3178446311111114,
+   "mean_unit_cpu_s": 69.53533893333334,
+   "max_unit_cpu_s": 131.29919800000016,
+   "median_instance_cpu_s": 195.47753499999988,
+   "max_instance_cpu_s": 358.01702300000034,
+   "arm_cpu_hours": {
+    "NONE": 0.03326852222222257,
+    "ALLX": 0.005074172222221961,
+    "CG-C[v29]": 0.20650896305555502,
+    "BT": 0.005671691111111465,
+    "DEF": 0.015544937777777774,
+    "ROB-OLD": 0.048712619722222364,
+    "ROB-DIR[K=4]": 0.04942688166666716,
+    "ROB-DIR[K=5]": 0.05747461611111174,
+    "ROB-DIR[K=10]": 0.10040526249999937,
+    "ROB-DIR[K=20]": 0.18504111388888883,
+    "ROB-DIR[K=40]": 0.3587671908333333,
+    "TIGHT[d=1/1000]": 0.014957269166667094,
+    "TIGHT[d=1/50]": 0.01499264111111267,
+    "TIGHT[d=1/20]": 0.015129892500000047,
+    "TIGHT[d=3/40]": 0.014754437222221242,
+    "TIGHT[d=1/10]": 0.013782992222221513,
+    "RAND[rho=1/1000]": 0.05740807027777763,
+    "RAND[rho=1/40]": 0.055337781666666266,
+    "RAND[rho=1/20]": 0.055534542777777696,
+    "RAND[rho=3/40]": 0.055970550833333126,
+    "RAND[rho=1/10]": 0.05539045138888796,
+    "RAND[rho=1/8]": 0.05543475194444479,
+    "RAND[rho=3/20]": 0.056008051666667044,
+    "RAND[rho=7/40]": 0.05657288361111047,
+    "RAND[rho=1/5]": 0.055606271111110696,
+    "RAND[rho=9/40]": 0.05687920916666631,
+    "RAND[rho=1/4]": 0.05506610277777868,
+    "RAND[rho=11/40]": 0.05713491388888831,
+    "RAND[rho=3/10]": 0.05621349361111156,
+    "RAND[rho=13/40]": 0.05622631222222111,
+    "RAND[rho=7/20]": 0.056417600000000435,
+    "RAND[rho=3/8]": 0.05571503361111116,
+    "RAND[rho=2/5]": 0.05546201166666618,
+    "RAND[rho=17/40]": 0.05688506944444499,
+    "RAND[rho=9/20]": 0.05636247638888878,
+    "RAND[rho=19/40]": 0.05695777333333191,
+    "RAND[rho=1/2]": 0.054167680555556194
+   }
+  },
+  "curve": {
+   "unit_cpu_hours": 3.641627875833331,
+   "mean_unit_cpu_s": 109.24883627499993,
+   "max_unit_cpu_s": 212.60225899999978,
+   "median_instance_cpu_s": 317.38466,
+   "max_instance_cpu_s": 583.4714579999998,
+   "arm_cpu_hours": {
+    "DEFPM@10": 0.017558657222223422,
+    "DEFPM@20": 0.017861632222223815,
+    "DEFPM@40": 0.017471688611109537,
+    "DEFPM@80": 0.01790543361110801,
+    "DEFPM@all": 0.015372178611111117,
+    "ROB-DIR-PM[K=5]@10": 0.060187568333333864,
+    "ROB-DIR-PM[K=5]@20": 0.060217801944442186,
+    "ROB-DIR-PM[K=5]@40": 0.06097646499999831,
+    "ROB-DIR-PM[K=5]@80": 0.05886890583333328,
+    "ROB-DIR-PM[K=5]@all": 0.056347711944445183,
+    "ROB-DIR-PM[K=10]@10": 0.10091535833333315,
+    "ROB-DIR-PM[K=10]@20": 0.10189050138888701,
+    "ROB-DIR-PM[K=10]@40": 0.10048733499999972,
+    "ROB-DIR-PM[K=10]@80": 0.09984415416666552,
+    "ROB-DIR-PM[K=10]@all": 0.09743726916666882,
+    "ROB-DIR-PM[K=20]@10": 0.18921382111111118,
+    "ROB-DIR-PM[K=20]@20": 0.18952307361110893,
+    "ROB-DIR-PM[K=20]@40": 0.18654290916666771,
+    "ROB-DIR-PM[K=20]@80": 0.1840432077777781,
+    "ROB-DIR-PM[K=20]@all": 0.18086463361111405,
+    "ROB-DIR-PM[K=40]@10": 0.3645605322222218,
+    "ROB-DIR-PM[K=40]@20": 0.3687209758333333,
+    "ROB-DIR-PM[K=40]@40": 0.3680376647222219,
+    "ROB-DIR-PM[K=40]@80": 0.3660247916666658,
+    "ROB-DIR-PM[K=40]@all": 0.3581764038888894
+   }
+  }
+ },
+ "freeze": null,
+ "units_without_view": {
+  "dev": 0,
+  "test": 0
+ },
+ "instances_with_view": {
+  "dev": 40,
+  "test": 40
+ },
+ "selection": {
+  "view": "dev",
+  "K": 40,
+  "K_meets_limit": true,
+  "limit": 0.05,
+  "delta": "1/10",
+  "rho": "3/20",
+  "arms": {
+   "robust": "ROB-DIR[K=40]",
+   "tight": "TIGHT[d=1/10]",
+   "random": "RAND[rho=3/20]"
+  },
+  "values": {
+   "ROB-DIR[K=5]": {
+    "rv": 0.0719050609748536,
+    "pv": 0.07733568298202016,
+    "vsum": 0.14924074395687376,
+    "gain": 0.44286084203391424,
+    "ssu": 0.7105746636585574,
+    "dssu": 0.015001746991890726,
+    "refuse": 0.19746180605115474
+   },
+   "ROB-DIR[K=10]": {
+    "rv": 0.05429012296713073,
+    "pv": 0.07412890549831411,
+    "vsum": 0.12841902846544484,
+    "gain": 0.4330415934834776,
+    "ssu": 0.7228738311202114,
+    "dssu": 0.027300914453544732,
+    "refuse": 0.20335300649955823
+   },
+   "ROB-DIR[K=20]": {
+    "rv": 0.051052367522856225,
+    "pv": 0.05621260998667966,
+    "vsum": 0.10726497750953587,
+    "gain": 0.4259800760644234,
+    "ssu": 0.7307399824579818,
+    "dssu": 0.03516706579131514,
+    "refuse": 0.2078353776672475
+   },
+   "ROB-DIR[K=40]": {
+    "rv": 0.04821300997866789,
+    "pv": 0.04762248892105745,
+    "vsum": 0.09583549889972534,
+    "gain": 0.42420223436176285,
+    "ssu": 0.7386798613347909,
+    "dssu": 0.04310694466812422,
+    "refuse": 0.20852695240453648
+   },
+   "TIGHT[d=1/50]": {
+    "rv": 0.11449374561630714,
+    "pv": 0.3184394082058775,
+    "vsum": 0.4329331538221846,
+    "gain": 0.38587702415732444,
+    "ssu": 0.49611378692701635,
+    "dssu": -0.19945912973965027,
+    "refuse": 0.18416003867495992
+   },
+   "TIGHT[d=1/20]": {
+    "rv": 0.0602299821666271,
+    "pv": 0.2695637551878137,
+    "vsum": 0.32979373735444084,
+    "gain": 0.3476853348831722,
+    "ssu": 0.5552221993506853,
+    "dssu": -0.14035071731598148,
+    "refuse": 0.2041897583118442
+   },
+   "TIGHT[d=1/10]": {
+    "rv": 0.008018177685578064,
+    "pv": 0.16403203486041099,
+    "vsum": 0.17205021254598904,
+    "gain": 0.08009322297863715,
+    "ssu": 0.5965874738674644,
+    "dssu": -0.09898544279920225,
+    "refuse": 0.29992256801169026
+   },
+   "RAND[rho=3/20]": {
+    "rv": 0.23705710033996183,
+    "pv": 0.3130660307967565,
+    "vsum": 0.5501231311367184,
+    "gain": 0.425912797064367,
+    "ssu": 0.4606044919861047,
+    "dssu": -0.234968424680562,
+    "refuse": 0.29601533628100696
+   },
+   "ROB-OLD": {
+    "rv": 0.09691129946179175,
+    "pv": 0.08262923679372415,
+    "vsum": 0.1795405362555159,
+    "gain": 0.4447254648555801,
+    "ssu": 0.6771277593261099,
+    "dssu": -0.018445157340556673,
+    "refuse": 0.19339429898688257
+   },
+   "DEF": {
+    "rv": 0.322562430069654,
+    "pv": 0.3244884864343056,
+    "vsum": 0.6470509165039596,
+    "gain": 0.5082318452859873,
+    "ssu": 0.4265137331414425,
+    "dssu": -0.2690591835252242,
+    "refuse": 0.17211433462990353
+   },
+   "BT": {
+    "rv": 0.058320707070707065,
+    "pv": 0.013888888888888888,
+    "vsum": 0.07220959595959595,
+    "gain": 0.31591173054587673,
+    "ssu": 0.7178761574074073,
+    "dssu": 0.022303240740740738,
+    "refuse": 0.390625
+   },
+   "ALLX": {
+    "rv": 0.0,
+    "pv": 0.0,
+    "vsum": 0.0,
+    "gain": 0.0,
+    "ssu": 0.6955729166666667,
+    "dssu": 0.0,
+    "refuse": 1.0
+   }
+  },
+  "stage": "dev",
+  "n_dev_units": 120,
+  "dev_rows_sha256": "be9d8ad3676a53b4d027b332fc0596ce3bbba3ce87ab5e9d96dca0b6535f3f9f",
+  "dev_curve_rows_sha256": "7a2f87940d2c8c524537f2c72457bd61404d5bba2334db5fcb82812f8391f9b7",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": null
+  },
+  "analysis_sha256": "f597fd5a844b7e860222701f82072a24fab0e69d9ff0c502b7ccff7fe69a35df",
+  "analysis_env": {
+   "python": "3.13.18",
+   "numpy": "2.4.4"
+  }
+ },
+ "engine": {
+  "main": {
+   "inset": {
+    "ROB-OLD": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=4]": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=5]": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=10]": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=20]": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=40]": {
+     "trees": 120,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    }
+   },
+   "lp": {
+    "NONE": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ALLX": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "CG-C[v29]": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "BT": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "DEF": {
+     "n_lp": 967,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-OLD": {
+     "n_lp": 912,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=4]": {
+     "n_lp": 911,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=5]": {
+     "n_lp": 913,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=10]": {
+     "n_lp": 911,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=20]": {
+     "n_lp": 902,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=40]": {
+     "n_lp": 906,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/1000]": {
+     "n_lp": 871,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/50]": {
+     "n_lp": 872,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/20]": {
+     "n_lp": 874,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=3/40]": {
+     "n_lp": 832,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/10]": {
+     "n_lp": 748,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/1000]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/40]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/20]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=3/40]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/10]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/8]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=3/20]": {
+     "n_lp": 1198,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=7/40]": {
+     "n_lp": 1200,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/5]": {
+     "n_lp": 1200,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=9/40]": {
+     "n_lp": 1200,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/4]": {
+     "n_lp": 1200,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=11/40]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=3/10]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=13/40]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=7/20]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=3/8]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=2/5]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=17/40]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=9/20]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=19/40]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/2]": {
+     "n_lp": 1202,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    }
+   }
+  },
+  "curve": {
+   "inset": {
+    "ROB-DIR-PM[K=5]": {
+     "trees": 600,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR-PM[K=10]": {
+     "trees": 600,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR-PM[K=20]": {
+     "trees": 600,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR-PM[K=40]": {
+     "trees": 600,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    }
+   },
+   "lp": {
+    "DEFPM": {
+     "n_lp": 4864,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR-PM[K=5]": {
+     "n_lp": 4525,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR-PM[K=10]": {
+     "n_lp": 4489,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR-PM[K=20]": {
+     "n_lp": 4501,
+     "n_lp_retry": 3,
+     "n_lp_dropped": 2,
+     "trees_with_retry": 1,
+     "trees_with_drop": 1,
+     "n_exact_fallback": 0,
+     "units_with_retry": 1,
+     "units_with_drop": 1
+    },
+    "ROB-DIR-PM[K=40]": {
+     "n_lp": 4491,
+     "n_lp_retry": 6,
+     "n_lp_dropped": 2,
+     "trees_with_retry": 4,
+     "trees_with_drop": 2,
+     "n_exact_fallback": 0,
+     "units_with_retry": 2,
+     "units_with_drop": 2
+    }
+   }
+  }
+ },
+ "primary": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.002109064442919688,
+    "ci_lo": -0.08929949031723976,
+    "ci_hi": 0.08045942505026163,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.5112,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.5112,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.21496972206986692,
+    "ci_lo": -0.3519507724808477,
+    "ci_hi": -0.09261013088991316,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.32826180933052507,
+    "ci_lo": 0.2098428655485063,
+    "ci_hi": 0.4788565470399809,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "margin34",
+   "diff": 0.02643137021453615,
+   "ci_lo": -0.18710207982011184,
+   "ci_hi": 0.22640642200577368,
+   "n_instances": 16,
+   "n_units": 16,
+   "n_resamples_undefined": 0,
+   "resampling": "within question x stratum"
+  }
+ },
+ "primary_other_slice": {
+  "slice": "all",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.045366989533387005,
+    "ci_lo": 0.007088996762519587,
+    "ci_hi": 0.08289605616790155,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.0101,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.0101,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "all",
+    "diff": -0.12125738108672919,
+    "ci_lo": -0.1691254642666173,
+    "ci_hi": -0.07752000824685219,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.34341680328181023,
+    "ci_lo": 0.24989856297056814,
+    "ci_hi": 0.4438534780868142,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "all",
+   "diff": -0.09732099415149868,
+   "ci_lo": -0.1729752451235687,
+   "ci_hi": -0.027242116769575556,
+   "n_instances": 40,
+   "n_units": 120,
+   "n_resamples_undefined": 0,
+   "resampling": "within question x stratum"
+  }
+ },
+ "primary_unstratified": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.002109064442919688,
+    "ci_lo": -0.11293682484843476,
+    "ci_hi": 0.09628071540829176,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 0.5078,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.5078,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.21496972206986692,
+    "ci_lo": -0.37080759719073686,
+    "ci_hi": -0.08411203236725227,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.32826180933052507,
+    "ci_lo": 0.20370368206401762,
+    "ci_hi": 0.4904065260044367,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "margin34",
+   "diff": 0.02643137021453615,
+   "ci_lo": -0.22185846240529006,
+   "ci_hi": 0.2634438376241418,
+   "n_instances": 16,
+   "n_units": 16,
+   "n_resamples_undefined": 0,
+   "resampling": "unstratified"
+  }
+ },
+ "primary_lp_sensitivity": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.002109064442919688,
+    "ci_lo": -0.08929949031723976,
+    "ci_hi": 0.08045942505026163,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.5112,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.5112,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.21496972206986692,
+    "ci_lo": -0.3519507724808477,
+    "ci_hi": -0.09261013088991316,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.32826180933052507,
+    "ci_lo": 0.2098428655485063,
+    "ci_hi": 0.4788565470399809,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ]
+ },
+ "primary_note": "dev instances: preview of the procedure, not a result; the dev rows chose K, delta and rho (in the dev view)",
+ "primary_other_slice_unstratified": {
+  "slice": "all",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.045366989533387005,
+    "ci_lo": 0.0005125032449368764,
+    "ci_hi": 0.08870044775236466,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 0.0239,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.0239,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "all",
+    "diff": -0.12125738108672919,
+    "ci_lo": -0.17855201359129105,
+    "ci_hi": -0.06853069362170938,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.34341680328181023,
+    "ci_lo": 0.2417026035543962,
+    "ci_hi": 0.4507571323565237,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "all",
+   "diff": -0.09732099415149868,
+   "ci_lo": -0.19159790331216428,
+   "ci_hi": -0.010224581979574468,
+   "n_instances": 40,
+   "n_units": 120,
+   "n_resamples_undefined": 0,
+   "resampling": "unstratified"
+  }
+ },
+ "primary_dev_view": {
+  "margin34": {
+   "slice": "margin34",
+   "view": "dev",
+   "comparisons": [
+    {
+     "comparison": "C1 safe service: data-driven robust - refuse all",
+     "stat": "dssu",
+     "a": "ROB-DIR[K=40]",
+     "b": "ALLX",
+     "view": "dev",
+     "slice": "margin34",
+     "diff": 0.016525353077392665,
+     "ci_lo": -0.04951089571323584,
+     "ci_hi": 0.08191936512023183,
+     "n_instances": 16,
+     "n_units": 16,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 0.3105,
+     "success_interval": false,
+     "criterion": "95% lower bound > 0",
+     "p_holm": 0.3105,
+     "success_holm": false,
+     "success": false
+    },
+    {
+     "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+     "stat": "vsum",
+     "a": "ROB-DIR[K=40]",
+     "b": "ROB-OLD",
+     "view": "dev",
+     "slice": "margin34",
+     "diff": -0.1259917337562784,
+     "ci_lo": -0.21310208718073376,
+     "ci_hi": -0.03668506628933798,
+     "n_instances": 16,
+     "n_units": 16,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 0.0025,
+     "success_interval": true,
+     "criterion": "95% upper bound < 0",
+     "p_holm": 0.005,
+     "success_holm": true,
+     "success": true
+    },
+    {
+     "comparison": "C3 service gain: data-driven robust - tightened caps",
+     "stat": "gain",
+     "a": "ROB-DIR[K=40]",
+     "b": "TIGHT[d=1/10]",
+     "view": "dev",
+     "slice": "margin34",
+     "diff": 0.34167106862412194,
+     "ci_lo": 0.22136445680282196,
+     "ci_hi": 0.4935231949145157,
+     "n_instances": 16,
+     "n_units": 16,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 9.999000099990002e-05,
+     "success_interval": true,
+     "criterion": "95% lower bound > 0",
+     "p_holm": 0.00029997000299970003,
+     "success_holm": true,
+     "success": true
+    }
+   ],
+   "c3_vsum_context": {
+    "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "dev",
+    "slice": "margin34",
+    "diff": 0.03723021733675533,
+    "ci_lo": -0.09604820899433493,
+    "ci_hi": 0.16296894720233382,
+    "n_instances": 16,
+    "n_units": 16,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum"
+   }
+  },
+  "all": {
+   "slice": "all",
+   "view": "dev",
+   "comparisons": [
+    {
+     "comparison": "C1 safe service: data-driven robust - refuse all",
+     "stat": "dssu",
+     "a": "ROB-DIR[K=40]",
+     "b": "ALLX",
+     "view": "dev",
+     "slice": "all",
+     "diff": 0.04310694466812422,
+     "ci_lo": -0.0009023529080688078,
+     "ci_hi": 0.08446117744801483,
+     "n_instances": 40,
+     "n_units": 120,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 0.0269,
+     "success_interval": false,
+     "criterion": "95% lower bound > 0",
+     "p_holm": 0.0269,
+     "success_holm": false,
+     "success": false
+    },
+    {
+     "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+     "stat": "vsum",
+     "a": "ROB-DIR[K=40]",
+     "b": "ROB-OLD",
+     "view": "dev",
+     "slice": "all",
+     "diff": -0.08370503735579055,
+     "ci_lo": -0.11982556270844641,
+     "ci_hi": -0.04783799854669179,
+     "n_instances": 40,
+     "n_units": 120,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 9.999000099990002e-05,
+     "success_interval": true,
+     "criterion": "95% upper bound < 0",
+     "p_holm": 0.00029997000299970003,
+     "success_holm": true,
+     "success": true
+    },
+    {
+     "comparison": "C3 service gain: data-driven robust - tightened caps",
+     "stat": "gain",
+     "a": "ROB-DIR[K=40]",
+     "b": "TIGHT[d=1/10]",
+     "view": "dev",
+     "slice": "all",
+     "diff": 0.3441090113831257,
+     "ci_lo": 0.24869032642360753,
+     "ci_hi": 0.44556170340349366,
+     "n_instances": 40,
+     "n_units": 120,
+     "n_resamples_undefined": 0,
+     "resampling": "within question x stratum",
+     "p_one_sided": 9.999000099990002e-05,
+     "success_interval": true,
+     "criterion": "95% lower bound > 0",
+     "p_holm": 0.00029997000299970003,
+     "success_holm": true,
+     "success": true
+    }
+   ],
+   "c3_vsum_context": {
+    "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "dev",
+    "slice": "all",
+    "diff": -0.0762147136462637,
+    "ci_lo": -0.1375079879630196,
+    "ci_hi": -0.01155168612342177,
+    "n_instances": 40,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum"
+   }
+  }
+ },
+ "alternatives_not_used": {
+  "selection_in_test_view": {
+   "view": "test",
+   "K": 40,
+   "K_meets_limit": true,
+   "limit": 0.05,
+   "delta": "1/10",
+   "rho": "3/20",
+   "arms": {
+    "robust": "ROB-DIR[K=40]",
+    "tight": "TIGHT[d=1/10]",
+    "random": "RAND[rho=3/20]"
+   }
+  },
+  "selection_on_margin34_dev_view": {
+   "view": "dev",
+   "K": 40,
+   "K_meets_limit": false,
+   "limit": 0.05,
+   "delta": "1/10",
+   "rho": "9/40",
+   "arms": {
+    "robust": "ROB-DIR[K=40]",
+    "tight": "TIGHT[d=1/10]",
+    "random": "RAND[rho=9/40]"
+   }
+  },
+  "delta_matched_on_rv_only": "1/20",
+  "delta_with_3/40_in_grid": "1/10"
+ },
+ "cpu": {
+  "main": {
+   "dev_mean_cpu_s_per_unit_by_stratum": {
+    "none": 37.78964155555567,
+    "margin": 41.257298000000056,
+    "middle": 43.694323861111
+   },
+   "formal_units_by_stratum": {
+    "none": 240,
+    "margin": 360,
+    "middle": 120
+   },
+   "formal_cpu_hours": 8.101516699074084,
+   "dev_cpu_hours_spent": 2.3178446311111114,
+   "dev_max_unit_cpu_s": 131.29919800000016
+  },
+  "curve": {
+   "dev_mean_cpu_s_per_unit_by_stratum": {
+    "none": 54.165611972222024,
+    "margin": 57.45446029166683,
+    "middle": 60.39743683333303
+   },
+   "formal_units_by_stratum": {
+    "none": 240,
+    "margin": 360,
+    "middle": 120
+   },
+   "formal_cpu_hours": 11.369734721759253,
+   "dev_cpu_hours_spent": 3.641627875833331,
+   "dev_max_unit_cpu_s": 212.60225899999978
+  },
+  "formal_cpu_hours_total": 19.471251420833337
+ }
+}
