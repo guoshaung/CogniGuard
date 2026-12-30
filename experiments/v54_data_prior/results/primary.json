@@ -1,0 +1,882 @@
+{
+ "stage": "formal",
+ "partial": false,
+ "primary_slice": "margin34",
+ "other_slice": "all",
+ "alpha_one_sided": 0.025,
+ "analysis_sha256": "02b61bfee321426d8206d5acf42c775ef914a084f20cbf8c6a44bec40cd21ec5",
+ "analysis_env": {
+  "python": "3.13.18",
+  "numpy": "2.4.4"
+ },
+ "main": {
+  "units": 720,
+  "expected": 720,
+  "missing": 0,
+  "failed_keys": [],
+  "incomplete_instances": [],
+  "excluded_instances": [],
+  "duplicate_rows": 0,
+  "rows_sha256": "fe385696192b6d5bcdbeb0b1d665ea2a9f0556f9c558c9d4c7fc593cc9efaeb5",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": "40c10e30eded3e0cfa5fd99b5cd14ba7c684ec38837cfe07cb3c03c2d1b69ad0"
+  }
+ },
+ "curve": {
+  "units": 720,
+  "expected": 720,
+  "missing": 0,
+  "failed_keys": [],
+  "incomplete_instances": [],
+  "excluded_instances": [],
+  "duplicate_rows": 0,
+  "rows_sha256": "6517bf2e9017f5f8507ac37212278bfd13388b9fd80205530abc3bc1a278687a",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": "40c10e30eded3e0cfa5fd99b5cd14ba7c684ec38837cfe07cb3c03c2d1b69ad0"
+  }
+ },
+ "exclusions": null,
+ "cpu_spent": {
+  "main": {
+   "unit_cpu_hours": 6.809652091388889,
+   "mean_unit_cpu_s": 34.04826045694445,
+   "max_unit_cpu_s": 73.79786400000012,
+   "median_instance_cpu_s": 97.48993149999933,
+   "max_instance_cpu_s": 214.31848100000025,
+   "arm_cpu_hours": {
+    "NONE": 0.16623974750000572,
+    "ALLX": 0.02445773888888672,
+    "CG-C[v29]": 0.9426097883333348,
+    "BT": 0.028113548333325297,
+    "DEF": 0.07493011305556514,
+    "ROB-OLD": 0.24018037055556912,
+    "ROB-DIR[K=4]": 0.24703587722222792,
+    "ROB-DIR[K=5]": 0.2878759241666772,
+    "ROB-DIR[K=10]": 0.5069463300000089,
+    "ROB-DIR[K=20]": 0.9469412275000082,
+    "ROB-DIR[K=40]": 1.8572201030555584,
+    "TIGHT[d=1/1000]": 0.07391043861111327,
+    "TIGHT[d=1/50]": 0.07406150277777876,
+    "TIGHT[d=1/20]": 0.0741000016666743,
+    "TIGHT[d=3/40]": 0.07268205666666916,
+    "TIGHT[d=1/10]": 0.068814785833332,
+    "RAND[rho=1/1000]": 0.28527792083333403,
+    "RAND[rho=1/8]": 0.275196019722231,
+    "RAND[rho=3/20]": 0.2772022511111207,
+    "RAND[rho=7/40]": 0.278622074166667
+   }
+  },
+  "curve": {
+   "unit_cpu_hours": 9.577727042500007,
+   "mean_unit_cpu_s": 47.88863521250003,
+   "max_unit_cpu_s": 121.85820400000011,
+   "median_instance_cpu_s": 133.8645744999995,
+   "max_instance_cpu_s": 291.6349790000013,
+   "arm_cpu_hours": {
+    "DEFPM@10": 0.08442495333332568,
+    "DEFPM@20": 0.08513112722222918,
+    "DEFPM@40": 0.08568854972221583,
+    "DEFPM@80": 0.08626025916667288,
+    "DEFPM@all": 0.07397288472221915,
+    "ROB-DIR-PM[K=40]@10": 1.8335014388888928,
+    "ROB-DIR-PM[K=40]@20": 1.8436052161110938,
+    "ROB-DIR-PM[K=40]@40": 1.8367872944444605,
+    "ROB-DIR-PM[K=40]@80": 1.82781024361111,
+    "ROB-DIR-PM[K=40]@all": 1.8112827980555752
+   }
+  }
+ },
+ "freeze": {
+  "frozen_ok": true,
+  "manifest_sha256": "254b97efbcdc22a3866bb64905be3c1076b32f0463e943fb66dd50c225e63992",
+  "prereg_sha256": "3964930ae49883a0449e43f436c1b152c33e8bbfe1218d30bffbeabb60fd4afb",
+  "env": {
+   "python": "3.13.18",
+   "numpy": "2.4.4",
+   "scipy": "1.18.0"
+  }
+ },
+ "units_without_view": {
+  "dev": 0,
+  "test": 0
+ },
+ "instances_with_view": {
+  "dev": 240,
+  "test": 240
+ },
+ "selection": {
+  "view": "dev",
+  "K": 40,
+  "K_meets_limit": true,
+  "limit": 0.05,
+  "delta": "1/10",
+  "rho": "3/20",
+  "arms": {
+   "robust": "ROB-DIR[K=40]",
+   "tight": "TIGHT[d=1/10]",
+   "random": "RAND[rho=3/20]"
+  },
+  "values": {
+   "ROB-DIR[K=5]": {
+    "rv": 0.0719050609748536,
+    "pv": 0.07733568298202016,
+    "vsum": 0.14924074395687376,
+    "gain": 0.44286084203391424,
+    "ssu": 0.7105746636585574,
+    "dssu": 0.015001746991890726,
+    "refuse": 0.19746180605115474
+   },
+   "ROB-DIR[K=10]": {
+    "rv": 0.05429012296713073,
+    "pv": 0.07412890549831411,
+    "vsum": 0.12841902846544484,
+    "gain": 0.4330415934834776,
+    "ssu": 0.7228738311202114,
+    "dssu": 0.027300914453544732,
+    "refuse": 0.20335300649955823
+   },
+   "ROB-DIR[K=20]": {
+    "rv": 0.051052367522856225,
+    "pv": 0.05621260998667966,
+    "vsum": 0.10726497750953587,
+    "gain": 0.4259800760644234,
+    "ssu": 0.7307399824579818,
+    "dssu": 0.03516706579131514,
+    "refuse": 0.2078353776672475
+   },
+   "ROB-DIR[K=40]": {
+    "rv": 0.04821300997866789,
+    "pv": 0.04762248892105745,
+    "vsum": 0.09583549889972534,
+    "gain": 0.42420223436176285,
+    "ssu": 0.7386798613347909,
+    "dssu": 0.04310694466812422,
+    "refuse": 0.20852695240453648
+   },
+   "TIGHT[d=1/50]": {
+    "rv": 0.11449374561630714,
+    "pv": 0.3184394082058775,
+    "vsum": 0.4329331538221846,
+    "gain": 0.38587702415732444,
+    "ssu": 0.49611378692701635,
+    "dssu": -0.19945912973965027,
+    "refuse": 0.18416003867495992
+   },
+   "TIGHT[d=1/20]": {
+    "rv": 0.0602299821666271,
+    "pv": 0.2695637551878137,
+    "vsum": 0.32979373735444084,
+    "gain": 0.3476853348831722,
+    "ssu": 0.5552221993506853,
+    "dssu": -0.14035071731598148,
+    "refuse": 0.2041897583118442
+   },
+   "TIGHT[d=1/10]": {
+    "rv": 0.008018177685578064,
+    "pv": 0.16403203486041099,
+    "vsum": 0.17205021254598904,
+    "gain": 0.08009322297863715,
+    "ssu": 0.5965874738674644,
+    "dssu": -0.09898544279920225,
+    "refuse": 0.29992256801169026
+   },
+   "RAND[rho=3/20]": {
+    "rv": 0.23705710033996183,
+    "pv": 0.3130660307967565,
+    "vsum": 0.5501231311367184,
+    "gain": 0.425912797064367,
+    "ssu": 0.4606044919861047,
+    "dssu": -0.234968424680562,
+    "refuse": 0.29601533628100696
+   },
+   "ROB-OLD": {
+    "rv": 0.09691129946179175,
+    "pv": 0.08262923679372415,
+    "vsum": 0.1795405362555159,
+    "gain": 0.4447254648555801,
+    "ssu": 0.6771277593261099,
+    "dssu": -0.018445157340556673,
+    "refuse": 0.19339429898688257
+   },
+   "DEF": {
+    "rv": 0.322562430069654,
+    "pv": 0.3244884864343056,
+    "vsum": 0.6470509165039596,
+    "gain": 0.5082318452859873,
+    "ssu": 0.4265137331414425,
+    "dssu": -0.2690591835252242,
+    "refuse": 0.17211433462990353
+   },
+   "BT": {
+    "rv": 0.058320707070707065,
+    "pv": 0.013888888888888888,
+    "vsum": 0.07220959595959595,
+    "gain": 0.31591173054587673,
+    "ssu": 0.7178761574074073,
+    "dssu": 0.022303240740740738,
+    "refuse": 0.390625
+   },
+   "ALLX": {
+    "rv": 0.0,
+    "pv": 0.0,
+    "vsum": 0.0,
+    "gain": 0.0,
+    "ssu": 0.6955729166666667,
+    "dssu": 0.0,
+    "refuse": 1.0
+   }
+  },
+  "stage": "dev",
+  "n_dev_units": 120,
+  "dev_rows_sha256": "be9d8ad3676a53b4d027b332fc0596ce3bbba3ce87ab5e9d96dca0b6535f3f9f",
+  "dev_curve_rows_sha256": "7a2f87940d2c8c524537f2c72457bd61404d5bba2334db5fcb82812f8391f9b7",
+  "run_identity": {
+   "code": {
+    "gen_v53_shared.py": "b319519cba52e1f00fe2358ef04fcfe1b52c775faf8bd2bd98fbd400d75865b0",
+    "plan_v54.py": "1e0da9cde9e13d211234c44cc1b80b26013655dce6a1728284567548743e0a7a",
+    "prior_v54.py": "c9d142aa32c81f61167833ca7d510e024b2959ad4e308b50e4d76a8ab3002f20",
+    "run_v54.py": "328d6364074ec03ecc29eb1c0150a06eca47f651ca93d3fbd0389956b60e8f9a"
+   },
+   "inset": true,
+   "numpy": "2.4.4",
+   "python": "3.13.18",
+   "scipy": "1.18.0",
+   "selection_sha256": null
+  },
+  "analysis_sha256": "02b61bfee321426d8206d5acf42c775ef914a084f20cbf8c6a44bec40cd21ec5",
+  "analysis_env": {
+   "python": "3.13.18",
+   "numpy": "2.4.4"
+  }
+ },
+ "engine": {
+  "main": {
+   "inset": {
+    "ROB-OLD": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=4]": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=5]": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=10]": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=20]": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    },
+    "ROB-DIR[K=40]": {
+     "trees": 720,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    }
+   },
+   "lp": {
+    "NONE": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ALLX": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "CG-C[v29]": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "BT": {
+     "n_lp": 0,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "DEF": {
+     "n_lp": 5553,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-OLD": {
+     "n_lp": 5372,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=4]": {
+     "n_lp": 5382,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=5]": {
+     "n_lp": 5371,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=10]": {
+     "n_lp": 5389,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=20]": {
+     "n_lp": 5365,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR[K=40]": {
+     "n_lp": 5339,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/1000]": {
+     "n_lp": 5228,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/50]": {
+     "n_lp": 5228,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/20]": {
+     "n_lp": 5191,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=3/40]": {
+     "n_lp": 4940,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "TIGHT[d=1/10]": {
+     "n_lp": 4424,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=1/1000]": {
+     "n_lp": 7061,
+     "n_lp_retry": 4,
+     "n_lp_dropped": 1,
+     "trees_with_retry": 4,
+     "trees_with_drop": 1,
+     "n_exact_fallback": 0,
+     "units_with_retry": 4,
+     "units_with_drop": 1
+    },
+    "RAND[rho=1/8]": {
+     "n_lp": 7061,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=3/20]": {
+     "n_lp": 7061,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "RAND[rho=7/40]": {
+     "n_lp": 7061,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    }
+   }
+  },
+  "curve": {
+   "inset": {
+    "ROB-DIR-PM[K=40]": {
+     "trees": 3600,
+     "trees_without_audit": 0,
+     "max_cap_excess": 0.0,
+     "max_priv_excess": 0.0,
+     "trees_with_excess": 0
+    }
+   },
+   "lp": {
+    "DEFPM": {
+     "n_lp": 27854,
+     "n_lp_retry": 0,
+     "n_lp_dropped": 0,
+     "trees_with_retry": 0,
+     "trees_with_drop": 0,
+     "n_exact_fallback": 0,
+     "units_with_retry": 0,
+     "units_with_drop": 0
+    },
+    "ROB-DIR-PM[K=40]": {
+     "n_lp": 26393,
+     "n_lp_retry": 19,
+     "n_lp_dropped": 7,
+     "trees_with_retry": 17,
+     "trees_with_drop": 6,
+     "n_exact_fallback": 0,
+     "units_with_retry": 14,
+     "units_with_drop": 4
+    }
+   }
+  }
+ },
+ "primary": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.05140607100454207,
+    "ci_lo": -0.09382733010552655,
+    "ci_hi": -0.011116968266126726,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.9938,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.9938,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.104922772819949,
+    "ci_lo": -0.16364622509683704,
+    "ci_hi": -0.04694362523821474,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.0001,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.30775887446924205,
+    "ci_lo": 0.24960776787489303,
+    "ci_hi": 0.3710222716070658,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "margin34",
+   "diff": 0.09221684727408305,
+   "ci_lo": 0.028576723969770956,
+   "ci_hi": 0.15352218001632076,
+   "n_instances": 120,
+   "n_units": 120,
+   "n_resamples_undefined": 0,
+   "resampling": "within question x stratum"
+  }
+ },
+ "primary_other_slice": {
+  "slice": "all",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.023616199252231077,
+    "ci_lo": 0.00382670427142153,
+    "ci_hi": 0.042806892324134226,
+    "n_instances": 240,
+    "n_units": 720,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.0112,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.0112,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "all",
+    "diff": -0.09032740484863673,
+    "ci_lo": -0.11312279897654662,
+    "ci_hi": -0.06814534951689308,
+    "n_instances": 240,
+    "n_units": 720,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "all",
+    "diff": 0.3269436723593759,
+    "ci_lo": 0.283507784317642,
+    "ci_hi": 0.37253963782391336,
+    "n_instances": 240,
+    "n_units": 720,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "all",
+   "diff": -0.08576381620805094,
+   "ci_lo": -0.11368504386163027,
+   "ci_hi": -0.05816737258439189,
+   "n_instances": 240,
+   "n_units": 720,
+   "n_resamples_undefined": 0,
+   "resampling": "within question x stratum"
+  }
+ },
+ "primary_unstratified": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.05140607100454207,
+    "ci_lo": -0.09577011857041978,
+    "ci_hi": -0.011284926300382653,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 0.9936,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.9936,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.104922772819949,
+    "ci_lo": -0.1659573302794503,
+    "ci_hi": -0.04591394272503968,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.30775887446924205,
+    "ci_lo": 0.25157291213248156,
+    "ci_hi": 0.37045639937613295,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "unstratified",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ],
+  "c3_vsum_context": {
+   "comparison": "C3 context: violation sum (rv + pv) of the same two arms",
+   "stat": "vsum",
+   "a": "ROB-DIR[K=40]",
+   "b": "TIGHT[d=1/10]",
+   "view": "test",
+   "slice": "margin34",
+   "diff": 0.09221684727408305,
+   "ci_lo": 0.026341659397033666,
+   "ci_hi": 0.15669456666125067,
+   "n_instances": 120,
+   "n_units": 120,
+   "n_resamples_undefined": 0,
+   "resampling": "unstratified"
+  }
+ },
+ "primary_lp_sensitivity": {
+  "slice": "margin34",
+  "view": "test",
+  "comparisons": [
+   {
+    "comparison": "C1 safe service: data-driven robust - refuse all",
+    "stat": "dssu",
+    "a": "ROB-DIR[K=40]",
+    "b": "ALLX",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.05140607100454207,
+    "ci_lo": -0.09382733010552655,
+    "ci_hi": -0.011116968266126726,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.9938,
+    "success_interval": false,
+    "criterion": "95% lower bound > 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.9938,
+    "success_holm": false,
+    "success": false
+   },
+   {
+    "comparison": "C2 violation sum (rv + pv): data-driven robust - existing robust",
+    "stat": "vsum",
+    "a": "ROB-DIR[K=40]",
+    "b": "ROB-OLD",
+    "view": "test",
+    "slice": "margin34",
+    "diff": -0.104922772819949,
+    "ci_lo": -0.16364622509683704,
+    "ci_hi": -0.04694362523821474,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 0.0001,
+    "success_interval": true,
+    "criterion": "95% upper bound < 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   },
+   {
+    "comparison": "C3 service gain: data-driven robust - tightened caps",
+    "stat": "gain",
+    "a": "ROB-DIR[K=40]",
+    "b": "TIGHT[d=1/10]",
+    "view": "test",
+    "slice": "margin34",
+    "diff": 0.30775887446924205,
+    "ci_lo": 0.24960776787489303,
+    "ci_hi": 0.3710222716070658,
+    "n_instances": 120,
+    "n_units": 120,
+    "n_resamples_undefined": 0,
+    "resampling": "within question x stratum",
+    "p_one_sided": 9.999000099990002e-05,
+    "success_interval": true,
+    "criterion": "95% lower bound > 0",
+    "n_instances_dropped": 0,
+    "n_instances_affected_any_slice": 0,
+    "p_holm": 0.00029997000299970003,
+    "success_holm": true,
+    "success": true
+   }
+  ]
+ }
+}
