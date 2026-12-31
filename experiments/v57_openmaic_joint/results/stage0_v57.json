@@ -1,0 +1,122 @@
+{
+ "n_instances": 20,
+ "complete": true,
+ "check_max_abs_vs_per_decision": 0.0,
+ "model_violation_units": {
+  "B4mix-same": 0,
+  "CG-C": 0,
+  "V41-CG-C": 0,
+  "R-CG-C": 0
+ },
+ "states": 125,
+ "state_counts": {
+  "co": 7,
+  "know_only": 34,
+  "priv_only": 2,
+  "masked": 1,
+  "free": 81
+ },
+ "mass_share": {
+  "co": 0.0875,
+  "know_only": 0.32092995,
+  "priv_only": 0.01645835,
+  "masked": 0.0031862500000000003,
+  "free": 0.5719254,
+  "joint_only": 0.06645835,
+  "gain": 0.17625
+ },
+ "instances_with_co": 7,
+ "instances_with_masked": 1,
+ "instances_with_gain": 11,
+ "gain_states": 16,
+ "gain_states_co": 6,
+ "G1": {
+  "share": 0.35,
+  "threshold": 0.3,
+  "pass": true
+ },
+ "G2": {
+  "dev": {
+   "n_source": 20,
+   "mean": 0.05536805727935305,
+   "sd": 0.09283603315868749,
+   "share_positive": 0.55,
+   "half_normal": 0.01933610898000725,
+   "half_bootstrap": 0.017246303344099174,
+   "ratio": 0.349228597320097,
+   "pass": true
+  },
+  "v49b_margin": {
+   "n_source": 120,
+   "mean": 0.0403469845775,
+   "sd": 0.06984706389653125,
+   "share_positive": 0.4583333333333333,
+   "half_normal": 0.015102050073222737,
+   "half_bootstrap": 0.014655089543859376,
+   "ratio": 0.3743043062911964,
+   "pass": true
+  },
+  "threshold": 0.6,
+  "pass": true
+ },
+ "calls_dev": {
+  "keys_a": 451,
+  "keys_b_extra": 0,
+  "answers": 451,
+  "reader": 451,
+  "attack": 289,
+  "student_task": 257,
+  "by_kind": {
+   "R": 380,
+   "D": 34,
+   "X": 37
+  },
+  "per_method_keys": {
+   "NONE": 263,
+   "J2|IMM": 222,
+   "B4mix-same": 168,
+   "CG-C": 201,
+   "R-CG-C": 190
+  }
+ },
+ "lp_levels": {
+  "joint": {
+   "TIE": 174
+  },
+  "prob": {
+   "TIE": 166,
+   "L0a": 8
+  },
+  "comb": {
+   "TIE": 169,
+   "L0a": 5
+  },
+  "none": {
+   "L0a": 174
+  }
+ },
+ "cpu_s_per_unit": 30.043386299999998,
+ "calls_formal_extrapolated": {
+  "answers": 1804,
+  "reader": 1804,
+  "attack": 1156,
+  "student_task": 1028
+ },
+ "per_instance_range": {
+  "keys_a": [
+   8,
+   20,
+   41
+  ],
+  "keys_b_extra": [
+   0,
+   0,
+   0
+  ],
+  "terminal_histories": [
+   5,
+   13,
+   31
+  ]
+ }
+}
