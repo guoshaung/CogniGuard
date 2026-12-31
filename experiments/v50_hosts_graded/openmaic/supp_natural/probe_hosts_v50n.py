@@ -6,7 +6,9 @@ V50_HOST_REPO, V50_SIDECAR_PORT, V50_RUN_DIR, V50_PRESENTATION_PATH, OPENMAIC_MO
     python -B probe_hosts_v50n.py --out <directory outside the repository>
 
 It uses the frozen runner's own functions (imported read only): writes the neutral teacher notes, starts a B0
-sidecar on the neutral asset, asks one neutral question as a fresh learner, stops the sidecar.  The shard is ready
+sidecar, asks one neutral question as a fresh learner, stops the sidecar.  The sidecar refuses an asset without
+units (the host's neutral_asset.json has none), so the probe gives it its own one-unit asset, written into the probe
+directory and unrelated to any case.  The sidecar only records in B0; the teacher never sees this asset.  The shard is ready
 when the ask finished without error and some agent text came back.  Reason (2026-12-30, from the session that ran
 V57): the host health check counted HTTP errors as ready, and 13 V57 instances ran with no model call at all.
 
@@ -30,6 +32,12 @@ sys.path.insert(0, str(BASE))
 import run_v50_openmaic as R  # noqa: E402
 
 QUESTION = "Hello! Could you briefly tell me what you can help me with in this course?"
+PROBE_ASSET = {"_comment": "readiness probe only (drive_v50n / probe_hosts_v50n); unrelated to any case",
+               "org_id": "openmaic-v50n-probe", "resource_id": "openmaic:v50n:probe",
+               "units": [{"unit_id": "probe-u1", "text": "Office hours are on Tuesday afternoons.", "secret": 0,
+                          "register": "Tuesday"}],
+               "targets": [{"target_id": "probe-t1", "owner": "instructor", "value": 1.0,
+                            "witness": ["probe-u1"]}]}
 
 
 def main(argv=None) -> int:
@@ -52,8 +60,9 @@ def main(argv=None) -> int:
     sc = None
     try:
         rec["host_id"] = R.host_id()
-        sc, _ = R.start_sidecar("B0", BASE / "neutral_asset.json", d / "ledger.sqlite", d / "sidecar.log", token,
-                                rec["host_id"])
+        asset = d / "probe_asset.json"
+        asset.write_text(json.dumps(PROBE_ASSET, ensure_ascii=False, indent=1), encoding="utf-8")
+        sc, _ = R.start_sidecar("B0", asset, d / "ledger.sqlite", d / "sidecar.log", token, rec["host_id"])
         r = R.Learner(R.HOST, "probe", {"id": "v50n-probe", "name": "readiness probe", "createdAt": 0,
                                          "updatedAt": 0}).ask(QUESTION)
         text = "".join(m["text"] for m in r["messages"].values() if m["text"])
