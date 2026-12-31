@@ -238,6 +238,9 @@ def formal(new="formal", old="olddesc", pre="formal"):
                     S, P = S + s, P + p
     write(pre + "_summary.csv", S)
     write(pre + "_paired.csv", P)
+    write(pre + "_per_instance.csv", [{"set": r["set"], "course": r["course"], "question": r["q"], "i": r["i"], "V0": r["V0"], "method": m, "view": v,
+                                       **{k: float(value(r, m, v, k)) for k in KEYS}, "step_utility_same_state": r["step"].get(m, "")}
+                                      for r in N + O for m in M for v in ("test", "model") if v in r["arms"][m]])
     H = primary(N)
     (RES / (pre + "_primary.json")).write_text(json.dumps(H, indent=1))
     (RES / (pre + "_checks.json")).write_text(json.dumps({"new": checks(N), "published": checks(O)}, indent=1))
