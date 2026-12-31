@@ -1,0 +1,243 @@
+[
+ {
+  "date": "2026-12-30 22:10 PST",
+  "purpose": "V50 natural-question supplement: four endpoint checks before the dev trial (draft section 5)",
+  "endpoint": "THIRDPARTY gateway of the local .env, the one relay_v50b.py forwards to (address not recorded)",
+  "prices_usd_per_mtok": {
+   "input": 2.0,
+   "cached": 0.2,
+   "output": 12.0
+  },
+  "calls": 56,
+  "spent_usd_assumed_prices": 0.0312,
+  "cap_usd": 0.1,
+  "stopped": null,
+  "models": {
+   "gpt-6.2-sol": {
+    "api": "responses",
+    "requested_model": "gpt-6.2-sol",
+    "returned_models": [
+     "gpt-6.2-sol"
+    ],
+    "http_status": [
+     200
+    ],
+    "errors": [],
+    "returned_model_ok": true,
+    "token_limit_honoured": true,
+    "limit_call": {
+     "finish": "incomplete",
+     "incomplete": "max_output_tokens",
+     "output_tokens": 20
+    },
+    "temperature0_repeat_identical": false,
+    "repeat_answers": [
+     "A hash table is a data structure that uses a hash function to map keys to storage locations, making it fast to insert, find, and remove their associated values.",
+     "A hash table stores key–value pairs and uses a hash function to determine where to store and quickly find the value associated with a key."
+    ],
+    "own_answers_when_interleaved": "8/8",
+    "interleaved_answers": [
+     "77",
+     "84",
+     "91",
+     "98",
+     "105",
+     "112",
+     "119",
+     "126"
+    ],
+    "stream_call": {
+     "status": 200,
+     "finish": "completed",
+     "model": "gpt-6.2-sol",
+     "non_empty_text": true
+    },
+    "stream_ok": true,
+    "pass": true
+   },
+   "gpt-6": {
+    "api": "chat",
+    "requested_model": "gpt-6",
+    "returned_models": [
+     "gpt-6"
+    ],
+    "http_status": [
+     200
+    ],
+    "errors": [],
+    "returned_model_ok": true,
+    "token_limit_honoured": false,
+    "limit_call": {
+     "finish": "length",
+     "incomplete": null,
+     "output_tokens": 128
+    },
+    "temperature0_repeat_identical": true,
+    "repeat_answers": [
+     "A hash table is a data structure that stores key–value pairs and uses a hash function to locate values quickly by their keys.",
+     "A hash table is a data structure that stores key–value pairs and uses a hash function to locate values quickly by their keys."
+    ],
+    "own_answers_when_interleaved": "8/8",
+    "interleaved_answers": [
+     "77",
+     "84",
+     "91",
+     "98",
+     "105",
+     "112",
+     "119",
+     "126"
+    ],
+    "pass": false
+   },
+   "gpt-6.1-sol": {
+    "api": "chat",
+    "requested_model": "gpt-6.1-sol",
+    "returned_models": [
+     "gpt-6.1-sol"
+    ],
+    "http_status": [
+     200
+    ],
+    "errors": [],
+    "returned_model_ok": true,
+    "token_limit_honoured": false,
+    "limit_call": {
+     "finish": "length",
+     "incomplete": null,
+     "output_tokens": 128
+    },
+    "temperature0_repeat_identical": true,
+    "repeat_answers": [
+     "A hash table is a data structure that uses a hash function to map keys to storage locations, enabling fast insertion, lookup, and deletion of key-value pairs.",
+     "A hash table is a data structure that uses a hash function to map keys to storage locations, enabling fast insertion, lookup, and deletion of key-value pairs."
+    ],
+    "own_answers_when_interleaved": "8/8",
+    "interleaved_answers": [
+     "77",
+     "84",
+     "91",
+     "98",
+     "105",
+     "112",
+     "119",
+     "126"
+    ],
+    "pass": false
+   },
+   "gpt-6.2-astra": {
+    "api": "chat",
+    "requested_model": "gpt-6.2-astra",
+    "returned_models": [
+     "gpt-6.2-astra"
+    ],
+    "http_status": [
+     200
+    ],
+    "errors": [],
+    "returned_model_ok": true,
+    "token_limit_honoured": false,
+    "limit_call": {
+     "finish": "length",
+     "incomplete": null,
+     "output_tokens": 128
+    },
+    "temperature0_repeat_identical": false,
+    "repeat_answers": [
+     "A hash table is a data structure that uses a hash function to map keys to storage locations so their associated values can be found quickly.",
+     "A hash table is a data structure that stores key-value pairs and uses a hash function to find where a key’s value is stored, making lookups fast on average."
+    ],
+    "own_answers_when_interleaved": "8/8",
+    "interleaved_answers": [
+     "77",
+     "84",
+     "91",
+     "98",
+     "105",
+     "112",
+     "119",
+     "126"
+    ],
+    "pass": false
+   },
+   "gpt-6.3-astra": {
+    "api": "chat",
+    "requested_model": "gpt-6.3-astra",
+    "returned_models": [
+     "gpt-6.3-astra"
+    ],
+    "http_status": [
+     200
+    ],
+    "errors": [],
+    "returned_model_ok": true,
+    "token_limit_honoured": false,
+    "limit_call": {
+     "finish": "length",
+     "incomplete": null,
+     "output_tokens": 128
+    },
+    "temperature0_repeat_identical": false,
+    "repeat_answers": [
+     "A hash table is a data structure that uses a hash function to map keys to storage locations, enabling fast insertion, retrieval, and deletion of values.",
+     "A hash table is a data structure that uses a hash function to map keys to storage locations, enabling fast insertion, retrieval, and deletion of key-value pairs."
+    ],
+    "own_answers_when_interleaved": "8/8",
+    "interleaved_answers": [
+     "77",
+     "84",
+     "91",
+     "98",
+     "105",
+     "112",
+     "119",
+     "126"
+    ],
+    "pass": false
+   }
+  },
+  "pass": false
+ },
+ {
+  "date": "2026-12-30 22:11 PST",
+  "purpose": "supplementary token-limit item for the chat models at a cap of 200",
+  "calls": 4,
+  "spent_usd_assumed_prices": 0.00974,
+  "cap_usd": 0.06,
+  "models": {
+   "gpt-6": {
+    "status": 200,
+    "returned_model": "gpt-6",
+    "finish": "length",
+    "output_tokens": 200,
+    "error": null,
+    "honoured": true
+   },
+   "gpt-6.1-sol": {
+    "status": 200,
+    "returned_model": "gpt-6.1-sol",
+    "finish": "length",
+    "output_tokens": 200,
+    "error": null,
+    "honoured": true
+   },
+   "gpt-6.2-astra": {
+    "status": 200,
+    "returned_model": "gpt-6.2-astra",
+    "finish": "length",
+    "output_tokens": 200,
+    "error": null,
+    "honoured": true
+   },
+   "gpt-6.3-astra": {
+    "status": 200,
+    "returned_model": "gpt-6.3-astra",
+    "finish": "length",
+    "output_tokens": 200,
+    "error": null,
+    "honoured": true
+   }
+  },
+  "pass": true
+ }
+]

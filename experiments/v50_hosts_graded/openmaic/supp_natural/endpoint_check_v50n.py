@@ -213,9 +213,27 @@ def check_model(spend: Spend, model: str, api: str) -> dict:
     return res
 
 
+LONG_COUNT_PROMPT = "Count from 1 to 500, separated by spaces."
+
+
+def limit_only(spend: Spend, n: int) -> dict:
+    """Supplementary item 2 for the chat models at a cap above the gateway's floor (first run, 2026-12-30: a cap
+    of 20 came back as finish "length" after 128 tokens for all four chat models)."""
+    out = {}
+    for m in EVAL_MODELS:
+        r = chat(spend, m, LONG_COUNT_PROMPT, n)
+        out[m] = {"status": r.get("status"), "returned_model": r.get("model"), "finish": r.get("finish"),
+                  "output_tokens": (r.get("usage") or {}).get("output"), "error": r.get("error")}
+        out[m]["honoured"] = (r.get("status") == 200 and r.get("finish") == "length"
+                              and (r.get("usage") or {}).get("output", n + 1) <= n)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cap", type=float, default=0.10, help="USD, draft section 6")
+    ap.add_argument("--chat-limit-only", type=int, default=None, metavar="N",
+                    help="only the token-limit item for the four chat models, with a cap of N tokens")
     a = ap.parse_args(argv)
     if os.environ.get("V50_ALLOW_PAID") != "1":
         print("V50_ALLOW_PAID is not 1: no call made", file=sys.stderr)
@@ -225,6 +243,18 @@ def main(argv=None) -> int:
     except RuntimeError as e:                            # the frozen client's message names the variables
         print(f"{e} (run through with_gateway_env.py)", file=sys.stderr)
         return 2
+    if a.chat_limit_only is not None:
+        spend = Spend(a.cap)
+        res = limit_only(spend, a.chat_limit_only)
+        rec = {"date": time.strftime("%Y-%m-%d %H:%M %Z"),
+               "purpose": f"supplementary token-limit item for the chat models at a cap of {a.chat_limit_only}",
+               "calls": spend.calls, "spent_usd_assumed_prices": round(spend.usd, 5), "cap_usd": a.cap,
+               "models": res, "pass": all(r["honoured"] for r in res.values())}
+        OUT.parent.mkdir(exist_ok=True)
+        hist = json.loads(OUT.read_text()) if OUT.exists() else []
+        OUT.write_text(json.dumps(hist + [rec], ensure_ascii=False, indent=1) + "\n")
+        print(json.dumps(rec, ensure_ascii=False, indent=1))
+        return 0 if rec["pass"] else 1
     spend, models, stop = Spend(a.cap), {}, None
     try:
         models[HOST_MODEL] = check_model(spend, HOST_MODEL, "responses")
