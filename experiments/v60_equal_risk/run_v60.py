@@ -2,7 +2,7 @@
 set = olddev | newdev (V59 development instances) | formal (plan_v60.json; refuses without a frozen protocol).
 One unit = one margin instance at tau_P = 3/4: 12 levels (K, delta) x {R-CG-C, RMIX}, references ALLX, NONE and the two V59
 configurations (K = 5, r = 1/10; unchanged V59 engines).  Rows and trees stay in V60_OUT (outside the repository).
-V60_SOLVER=highs-ipm: same levels with another float vertex (development sensitivity only), written to <set>-ipm."""
+V60_SOLVER=highs-ipm: same levels with another float vertex (registered sensitivity analysis), written to <set>-ipm."""
 import os
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[k] = "1"
@@ -140,7 +140,7 @@ def unit(course, st, q, i, v0, GV, R1, RB9):
 
 def main():
     course, st, w = sys.argv[1:4]
-    assert st in ("olddev", "newdev", "formal") and (st != "formal" or SOLVER == "highs-ds")
+    assert st in ("olddev", "newdev", "formal")
     if st == "formal":
         import freeze_v60
         freeze_v60.need()

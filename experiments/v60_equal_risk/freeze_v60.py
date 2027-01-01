@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PRE, SHA, MAN = HERE / "PREREG_V60.md", HERE / "PREREG_V60.sha256", HERE / "FREEZE_MANIFEST_V60.json"
-OWN = ("PREREG_V60.md", "equal_risk.py", "shared_rows.py", "fastfrac.py", "prior_v54.py", "bind_v60.py", "run_v60.py", "analyze_v60.py", "audit_v60.py", "plan_v60.py", "plan_v60.json", "freeze_v60.py")
+OWN = ("PREREG_V60.md", "equal_risk.py", "shared_rows.py", "fastfrac.py", "prior_v54.py", "bind_v60.py", "run_v60.py", "analyze_v60.py", "audit_v60.py", "plot_v60.py", "plan_v60.py", "plan_v60.json", "freeze_v60.py")
 TREES = ("v23_core_question", "v24_core_algo", "v25_edujoint", "v26_algo", "v27", "v29_cgc", "v41_core_engine", "v43_robust_prior",
          "v49_real_programs", "v56_introclass", "v59_robust_mixing")
 

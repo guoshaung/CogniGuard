@@ -73,7 +73,7 @@ def envelope(v, g, at):
     return y.max(axis=(-3, -2))
 
 
-def equal_risk(mu, risk, low=None):
+def equal_risk(mu, risk, low=None, at_most=False):
     """mu: [... x arms x keys] -> mean gain difference (nan if the range is empty), lo, hi, curves."""
     G, V = gain(mu), mu[..., KEYS.index(risk)]
     zero = np.zeros(G.shape[:-1] + (1,))
@@ -89,7 +89,13 @@ def equal_risk(mu, risk, low=None):
     lo2, hi2 = np.where(ok, lo, 0.0), np.where(ok, hi, 0.0)
     at = lo2[..., None] + (hi2 - lo2)[..., None] * np.linspace(0, 1, NV)
     at = np.minimum(at, hi2[..., None])
-    c = {m: envelope(*p[m], at) for m in METH}
+    c = {}
+    for m in METH:
+        a = at
+        if at_most:                                                 # best gain at a violation rate of at most v: stop at the peak
+            v, g = p[m]
+            a = np.minimum(at, np.where(g >= g.max(-1, keepdims=True), v, np.inf).min(-1)[..., None])
+        c[m] = envelope(*p[m], a)
     d = np.where(ok, (c["R-CG-C"] - c["RMIX"]).mean(-1), np.nan)
     return d, lo, hi, at, c
 
@@ -108,8 +114,8 @@ def boot_mu(X, qs, seed=SEED, b=B, size=None):
         return num / den
 
 
-def chunks(mu, risk, n=500, low=None):
-    r = [equal_risk(mu[i:i + n], risk, low)[0] for i in range(0, len(mu), n)]
+def chunks(mu, risk, n=500, low=None, at_most=False):
+    r = [equal_risk(mu[i:i + n], risk, low, at_most)[0] for i in range(0, len(mu), n)]
     return np.concatenate(r)
 
 
@@ -123,14 +129,14 @@ def pct(x):
     return [float(v) for v in np.nanpercentile(x, [2.5, 97.5])]
 
 
-def compare(rows, risk="any0", size=None, seed=SEED):
+def compare(rows, risk="any0", size=None, seed=SEED, at_most=False):
     X, qs = tensor(rows), [f"{r['course']}/{r['q']}" for r in rows]
-    d, lo, hi, at, c = equal_risk(mean(X), risk)
-    b = chunks(boot_mu(X, qs, seed, size=size), risk)
+    d, lo, hi, at, c = equal_risk(mean(X), risk, at_most=at_most)
+    b = chunks(boot_mu(X, qs, seed, size=size), risk, at_most=at_most)
     empty = float(np.isnan(b).mean())
     ci = pct(b) if empty < 1 else [float("nan")] * 2
     bad = bool(np.isnan(d)) or empty > MAX_EMPTY
-    return {"risk": risk, "n": int((~np.isnan(X[:, 0, 0])).sum()), "diff": float(d), "ci": ci, "range": [float(lo), float(hi)], "empty_share": empty,
+    return {"risk": risk, "reading": "at most v" if at_most else "exactly v", "n": int((~np.isnan(X[:, 0, 0])).sum()), "diff": float(d), "ci": ci, "range": [float(lo), float(hi)], "empty_share": empty,
             "result": "cannot match" if bad else "above 0" if ci[0] > 0 else "below 0" if ci[1] < 0 else "includes 0",
             "grid_v": [float(v) for v in at], "R-CG-C": [float(v) for v in c["R-CG-C"]], "RMIX": [float(v) for v in c["RMIX"]]}
 
@@ -166,6 +172,23 @@ def levels(rows, tag, seed=6011):
     return out
 
 
+def safe_on_curve(rows):
+    """safe service of the policy that attains the envelope at each v of the common range (any-cap violation); point values."""
+    mu = mean(tensor(rows))
+    _, lo, hi, at, _ = equal_risk(mu, "any0")
+    if not lo < hi:
+        return []
+    G, x, out = gain(mu), ARMS.index("ALLX"), []
+    for m in METH:
+        j = [ARMS.index(f"{m}|{t}") for t in LEV] + [x]
+        P = [(mu[a, KEYS.index("any0")], G[a], mu[a, KEYS.index("SSU")]) for a in j]
+        for v in at:
+            g, s = max((a[1] + w * (b[1] - a[1]), a[2] + w * (b[2] - a[2])) for a in P for b in P if a[0] <= v <= b[0]
+                       for w in [(v - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0.0])
+            out.append({"method": m, "v": float(v), "gain": float(g), "safe_service": float(s), "refuse_all": float(mu[x, KEYS.index("SSU")])})
+    return out
+
+
 def checks(rows):
     g = [a for r in rows for m, a in r["arms"].items() if "|" in m]
     s = [a["same_state"] for a in g if "same_state" in a]
@@ -186,12 +209,14 @@ def report(rows, pre):
     groups = {"two courses": rows, **{c: [r for r in rows if r["course"] == c] for c in ("refactory", "introclass")}}
     for q in sorted({(r["course"], str(r["q"])) for r in rows}):
         groups["/".join(q)] = [r for r in rows if (r["course"], str(r["q"])) == q]
-    cmp_, lev = [], []
+    cmp_, lev, curve = [], [], []
     for t, rs in groups.items():
         if len(rs) < 2:
             continue
         lev += levels(rs, t)
-        cmp_ += [{"set": t, **compare(rs, k)} for k in ("any0", "cap0", "priv0", "any5")]
+        cmp_ += [{"set": t, **compare(rs, k)} for k in ("any0", "cap0", "priv0", "any5")] + [{"set": t, **compare(rs, at_most=True)}]
+        curve += [{"set": t, **x} for x in safe_on_curve(rs)]
+    write(pre + "_safe_on_curve.csv", curve)
     write(pre + "_levels.csv", lev)
     (RES / (pre + "_equal_risk.json")).write_text(json.dumps(cmp_, indent=1))
     ck = {"errors": [[r["course"], str(r["q"]), r["i"], r["error"]] for r in err], **checks(rows)}
@@ -199,11 +224,13 @@ def report(rows, pre):
     return cmp_, lev, ck
 
 
-def vertex():
-    """development only: same instances planned with the other HiGHS method (another equally optimal vertex)."""
-    b = [r for r in load(("olddev-ipm", "newdev-ipm")) if not r.get("error")]
+def vertex(sets=("olddev", "newdev"), pre="dev"):
+    """same instances planned with the other HiGHS method (another equally optimal vertex)."""
+    b = [r for r in load([s + "-ipm" for s in sets]) if not r.get("error")]
     ids = {(r["course"], str(r["q"]), r["i"], r["set"]) for r in b}
-    a = [r for r in load(("olddev", "newdev")) if not r.get("error") and (r["course"], str(r["q"]), r["i"], r["set"]) in ids]
+    a = [r for r in load(sets) if not r.get("error") and (r["course"], str(r["q"]), r["i"], r["set"]) in ids]
+    ids = {(r["course"], str(r["q"]), r["i"], r["set"]) for r in a}
+    b = [r for r in b if (r["course"], str(r["q"]), r["i"], r["set"]) in ids]
     assert len(a) == len(b)
     for x, y in zip(a, b):                                          # V59 references are only run with the default solver
         for m in ("V59:R-CG-C", "V59:RMIX"):
@@ -211,14 +238,14 @@ def vertex():
     out = {"units": len(a)}
     for k in ("any0", "cap0", "priv0", "any5"):
         p, q = compare(a, k), compare(b, k)
-        out[k] = {"default": [p["diff"], *p["ci"]], "other_vertex": [q["diff"], *q["ci"]], "moved": q["diff"] - p["diff"]}
+        out[k] = {"result": [p["result"], q["result"]], "default": [p["diff"], *p["ci"]], "other_vertex": [q["diff"], *q["ci"]], "moved": q["diff"] - p["diff"]}
     Ma, Mb = mean(tensor(a)), mean(tensor(b))
     Ga, Gb = gain(Ma), gain(Mb)
     v = KEYS.index("any0")
     out["levels"] = {m: {"gain": [float(Ga[j]), float(Gb[j])], "any0": [float(Ma[j, v]), float(Mb[j, v])]} for j, m in enumerate(ARMS) if "|" in m}
     ok = [r for r in b]
     out["other_vertex_checks"] = {k: checks(ok)[k] for k in ("candidate_prior_checks", "candidate_prior_violations", "states_compared", "states_joint_lower_solver_ok")}
-    (RES / "dev_vertex.json").write_text(json.dumps(out, indent=1))
+    (RES / (pre + "_vertex.json")).write_text(json.dumps(out, indent=1))
     print(json.dumps({k: w for k, w in out.items() if k != "levels"}, indent=1))
 
 
@@ -227,6 +254,10 @@ def main():
     mode = sys.argv[1]
     if mode == "vertex":
         return vertex()
+    if mode == "formal-vertex":
+        import freeze_v60
+        freeze_v60.need()
+        return vertex(("formal",), "formal")
     if mode == "formal":
         import freeze_v60
         freeze_v60.need()
@@ -252,7 +283,7 @@ def main():
         write("dev_precision.csv", prec)
         print(json.dumps(prec))
     for x in c:
-        print(x["set"], x["risk"], x["n"], round(100 * x["diff"], 2), [round(100 * v, 2) for v in x["ci"]], [round(100 * v, 1) for v in x["range"]], x["empty_share"], x["result"])
+        print(x["set"], x["risk"], x["reading"], x["n"], round(100 * x["diff"], 2), [round(100 * v, 2) for v in x["ci"]], [round(100 * v, 1) for v in x["range"]], x["empty_share"], x["result"])
     print(json.dumps(k, indent=1))
 
 
